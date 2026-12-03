@@ -225,7 +225,9 @@ async def test_test_alert_recap_de_session(bot, cmds, riot, monkeypatch) -> None
     assert embed.description.split("\n")[0] in variants_of(
         "session_bad", player="Alice#EUW", wins=1, losses=2
     )
-    assert "✅❌❌" in embed.description and "LP" not in embed.description
+    assert "✅❌❌" in embed.description
+    # Pas de ligne de LP (« 📈 +x LP sur la session ») ; un verdict tiré au hasard peut, lui, parler de LP.
+    assert "LP** sur la session" not in embed.description
 
 
 def test_permissions() -> None:
