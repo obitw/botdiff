@@ -1,0 +1,103 @@
+🎉 {who} **{player}** a atteint son objectif **{target}** ! GG ! Prochain objectif ? `/goal set`
+🏆 {who} **{player}** est **{target}** ! Objectif rempli, respect. On vise plus haut ? `/goal set`
+🎉 {who} Mission accomplie : **{player}** décroche **{target}** ! Qui paie sa tournée ?
+🥳 {who} **{player}** l'a fait : **{target}** ! Le ladder tremble. Prochain objectif ? `/goal set`
+🎉 {who} **{target}** pour **{player}** ! Ils disaient que c'était impossible (personne ne disait ça).
+🎉 {who} **{player}** est **{target}** ! On ne sait pas comment, mais c'est sur l'historique, c'est officiel.
+🏆 {who} Objectif atteint : **{player}** passe **{target}**. Le salon est obligé d'applaudir. À contrecœur.
+🎊 {who} **{target}** pour **{player}** ! Qu'est-ce qu'une saison blanche ? Pas cette saison-là.
+🥳 {who} **{player}** décroche **{target}** ! Le jungler mérite sans doute la moitié de ces LP, mais bon.
+🎉 {who} L'émission a commencé, et elle finit bien : **{player}** en **{target}** !
+🏆 {who} **{player}** atteint **{target}** ! Profite, le ladder adore reprendre ce qu'il donne.
+🎉 {who} **{target}** ! **{player}** l'a fait. On attend la capture d'écran encadrée.
+🍾 {who} Champagne : **{player}** est **{target}**. Le bouchon vient de toucher le jungler adverse.
+🎉 {who} **{player}** en **{target}** ! Combien de temps avant le premier derank ? Les paris sont ouverts.
+🏆 {who} Ils disaient que c'était impossible. Ils avaient tort : **{player}** est **{target}**.
+🥳 {who} **{target}** validé pour **{player}** ! La prochaine étape, c'est de ne pas en redescendre demain.
+🎉 {who} **{player}** atteint **{target}** ! Le smurf assumé arrive. Prochain objectif ? `/goal set`
+🏅 {who} Médaille d'or du ladder : **{player}**, **{target}**. Les autres, on prend des notes.
+🎉 {who} **{player}** en **{target}** ! On ne laissera pas faire le derank. Enfin, on essaiera.
+🎆 {who} Feu d'artifice : **{player}** décroche **{target}** ! Ce soir, dodo avec le sourire. Ou on rejoue, et le sourire part.
+🎉 {who} **{target}** atteint par **{player}** ! Le salon doit maintenant trouver un autre sujet de moquerie.
+🏆 {who} GG **{player}**, **{target}** ! Le ladder a cédé. On vise plus haut ? `/goal set`
+🥳 {who} **{player}** passe **{target}** ! Et ça, c'est un 1v9 sur toute une saison.
+🎉 {who} Tout le monde se lève : **{player}** est **{target}** ! Assis. Fin de la cérémonie.
+🙌 {who} **{player}** atteint **{target}** ! On avait parié contre, on doit payer.
+🎉 {who} **{target}** pour **{player}** ! C'est beau. On a presque une larme. Presque.
+🏆 {who} **{player}** en **{target}** : objectif atteint, ego en hausse, humilité en baisse.
+🎉 {who} Alerte rare : **{player}** a tenu sa promesse. **{target}** !
+🥂 {who} À **{player}**, nouvelle star **{target}** du serveur ! Santé !
+🎉 {who} **{player}** est **{target}** ! Ne regarde pas tout de suite les LP du prochain rang, c'est méchant.
+🏆 {who} **{target}** ! **{player}** l'a fait. Et non, le salon ne va pas arrêter de chambrer.
+🎉 {who} **{player}** atteint **{target}** ! C'est pas faux : c'était possible.
+🥳 {who} Mission accomplie pour **{player}** : **{target}** ! Le ladder demande un remake. Refusé.
+🎉 {who} **{player}** décroche **{target}** ! On met la date dans le calendrier, ça n'arrivera pas souvent.
+🏆 {who} Breaking news : **{player}** passe **{target}**. Les experts sont sous le choc.
+🎉 {who} **{target}** pour **{player}** ! Juste à temps avant que le salon perde espoir.
+👑 {who} Couronnement : **{player}** règne désormais sur **{target}**. Pour combien de temps ?
+🎉 {who} **{player}** est **{target}** ! Le prochain objectif devra être plus dur, ça devient trop facile. `/goal set`
+🥳 {who} **{player}** atteint **{target}** ! On sent la confiance. Attention, le melon gonfle.
+🎉 {who} Et c'est le but ! **{player}** marque **{target}** ! Le stade est en feu !
+🏆 {who} **{player}** passe **{target}** ! Il faudra maintenant gagner contre des gens qui savent jouer. Bon courage.
+🎉 {who} **{target}** ! **{player}** a vaincu le ladder. Le ladder demande sa revanche.
+🍰 {who} Gâteau pour **{player}**, **{target}** atteint ! Le jungler n'a pas droit à une part.
+🎉 {who} **{player}** est **{target}** ! On va devoir changer les blagues. Ça nous embête.
+🏆 {who} **{player}** atteint **{target}** ! Faker a été prévenu. Il dort tranquille quand même.
+🎉 {who} Le rêve est devenu réalité : **{player}** en **{target}** ! Le cauchemar, c'est le prochain match.
+🥳 {who} **{player}** décroche **{target}** ! Pas de derank ce soir, s'il te plaît, on veut garder le souvenir.
+🎉 {who} **{target}** validé ! **{player}** a gagné le droit de chambrer les autres pendant 24 h.
+🏆 {who} **{player}** en **{target}** ! Le salon s'incline. Légèrement. Pas trop.
+🎉 {who} Objectif **{target}** coché par **{player}** ! Une ligne de moins dans la liste des excuses.
+🎇 {who} **{player}** atteint **{target}** ! C'est la fête au village.
+🎉 {who} **{player}** passe **{target}** ! Le ladder vient de perdre un débat.
+🏆 {who} Victoire ! **{player}** est **{target}**. Les rageux diront que c'est la chance.
+🎉 {who} **{target}** pour **{player}** ! La date limite a été battue, le ladder aussi.
+🥳 {who} **{player}** en **{target}** ! À ce niveau, le prochain objectif est une question d'honneur. `/goal set`
+🎉 {who} **{player}** atteint **{target}** ! Le jungle diff, c'était toi cette fois.
+🏆 {who} **{target}** ! **{player}** l'a fait. Le salon dit « bien joué ». Une fois. N'en prends pas l'habitude.
+🎉 {who} **{player}** décroche **{target}** ! Prévois une capture d'écran, la saison est longue.
+🎈 {who} Ballons, confettis, **{target}** : bravo **{player}** !
+🎉 {who} **{player}** est **{target}** ! Un objectif atteint, une légende (locale) est née.
+🏆 {who} **{player}** atteint **{target}** ! Le classement est mis à jour, l'ego aussi.
+🎉 {who} Ça y est : **{player}** en **{target}** ! On a des preuves, ce n'est pas une rumeur.
+🥳 {who} **{target}** pour **{player}** ! Faites du bruit ! Pas trop, il y a des voisins.
+🎉 {who} **{player}** passe **{target}** ! On respecte. On attend aussi la chute. Mais on respecte.
+🏆 {who} GG **{player}**, **{target}** dans la poche ! La poche n'est pas trouée cette fois.
+🎉 {who} **{player}** atteint **{target}** ! Mais qu'est-ce que c'est que ce niveau ?
+🎉 {who} Rendez-vous honoré : **{player}** et **{target}**, c'est officiel.
+🏆 {who} **{player}** est **{target}** ! Le ladder a tout essayé, rien n'a marché.
+🎉 {who} **{target}** ! **{player}** l'a eu. Qui offre l'apéro ? Pas le jungler.
+🥳 {who} **{player}** atteint **{target}** ! On ne savait pas que c'était possible. Toi non plus, avoue.
+🎉 {who} **{player}** décroche **{target}** ! Le prochain objectif est déjà en train de trembler. `/goal set`
+🏆 {who} **{target}** pour **{player}** ! Ce n'est pas un rêve. On a vérifié deux fois.
+🎉 {who} **{player}** en **{target}** ! Ça mérite un tweet. Ou au moins un message ici.
+🎉 {who} Le ladder s'est fait carry par **{player}** : **{target}** !
+🏆 {who} **{player}** passe **{target}** ! À partir de demain, plus d'excuses.
+🥳 {who} **{player}** atteint **{target}** ! Le salon devra trouver une autre victime.
+🎉 {who} **{target}** ! **{player}** coche la case. La case est contente.
+🏆 {who} **{player}** est **{target}** ! On applaudit et on surveille les prochaines games.
+🎉 {who} **{player}** atteint **{target}** ! C'est l'histoire d'un compte qui y a cru. Et qui avait raison.
+🥳 {who} **{player}** en **{target}** ! Le plus dur commence : rester en **{target}**.
+🎉 {who} Score final : **{player}** 1, ladder 0. **{target}** !
+🏆 {who} **{player}** décroche **{target}** ! On garde la capture pour les jours de défaite.
+🎉 {who} **{target}** pour **{player}** ! Voilà, c'est fini. Au suivant : `/goal set`
+🍕 {who} Pizza party : **{player}** est **{target}** !
+🎉 {who} **{player}** atteint **{target}** ! Le ladder demande pardon pour toutes les games perdues.
+🏆 {who} **{player}** passe **{target}**. Les autres, prenez exemple. Ou pas, ça a pris du temps.
+🎉 {who} **{player}** est **{target}** ! Le salon commence à avoir peur.
+🥳 {who} **{target}** ! **{player}** a réussi là où beaucoup ont tilté.
+🎉 {who} **{player}** décroche **{target}** ! Prochaine étape : Worlds. On plaisante. Quoique.
+🏆 {who} **{player}** en **{target}** ! Le salon accorde une journée sans moquerie. Une seule.
+🎉 {who} Et c'est **{target}** pour **{player}** ! Même le matchmaking est fier.
+🥳 {who} **{player}** atteint **{target}** ! On sort les trompettes. Pouet.
+🎉 {who} **{player}** est **{target}** ! La pression retombe. Le derank guette.
+🏆 {who} **{target}** ! Gloire éternelle à **{player}**. Enfin, jusqu'au prochain patch.
+🎉 {who} **{player}** passe **{target}** ! Le ladder a perdu, et il est mauvais perdant.
+🥳 {who} **{player}** en **{target}** ! Moment historique, à rappeler à chaque défaite.
+🎉 {who} **{player}** atteint **{target}** ! Ouvrez, ouvrez la cage aux LP !
+🏆 {who} **{target}** pour **{player}** ! Sacré, sacré, sacré objectif. Bien joué.
+🎉 {who} Tout le salon se lève pour **{player}**, **{target}** ! Et ça, ça s'arrose.
+🥳 {who} **{player}** est **{target}** ! On ne laissera pas faire un derank dès ce soir. Au lit.
+🎉 {who} **{player}** atteint **{target}** ! C'est le genre de soirée qu'on raconte à ses petits-enfants. Ils s'en ficheront.
+🏆 {who} **{player}** décroche **{target}** ! Respect. Bon, maintenant on vise quoi ? `/goal set`
+🎉 {who} **{target}** ! **{player}** a fait le travail. Le reste du serveur a fait les commentaires.

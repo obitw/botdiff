@@ -1,0 +1,102 @@
+🎉 {who} **{player}** reached their goal: **{target}**! GG! Next goal? `/goal set`
+🏆 {who} **{player}** is **{target}**! Goal done, respect. Aim higher? `/goal set`
+🎉 {who} Mission accomplished: **{player}** gets **{target}**! Who's buying the next round?
+🥳 {who} **{player}** did it: **{target}**! The ladder trembles. Next goal? `/goal set`
+🎉 {who} **{target}** for **{player}**! They said it was impossible (nobody said that).
+🎉 {who} **{player}** is **{target}**! No idea how, but it's in the match history, so it's official.
+🏆 {who} Goal reached: **{player}** hits **{target}**. The channel is legally required to clap. Reluctantly.
+🥳 {who} **{player}** gets **{target}**! The jungler probably deserves half those LP, but okay.
+🎉 {who} **{player}** reached **{target}**! Enjoy it, the ladder loves taking back what it gives.
+🍾 {who} Champagne: **{player}** is **{target}**. The cork just hit the enemy jungler.
+🎉 {who} **{player}** in **{target}**! How long until the first demotion? Bets are open.
+🥳 {who} **{target}** secured by **{player}**! Next step: not dropping out of it tomorrow.
+🏅 {who} Ladder gold medal: **{player}**, **{target}**. Everyone else, take notes.
+🎆 {who} Fireworks: **{player}** hits **{target}**! Go to bed happy. Or queue again and go to bed sad.
+🎉 {who} **{target}** reached by **{player}**! The channel now needs a new person to roast.
+🏆 {who} GG **{player}**, **{target}**! The ladder folded. Aim higher? `/goal set`
+🥳 {who} **{player}** hits **{target}**! That's a 1v9 across an entire season.
+🙌 {who} **{player}** reached **{target}**! We bet against you. We owe money now.
+🎉 {who} **{target}** for **{player}**! Beautiful. Almost a tear. Almost.
+🏆 {who} **{player}** in **{target}**: goal reached, ego up, humility down.
+🎉 {who} Rare event: **{player}** kept a promise. **{target}**!
+🥂 {who} Cheers to **{player}**, the server's newest **{target}**!
+🎉 {who} **{player}** is **{target}**! Don't look at next tier's LP yet, it's mean.
+🏆 {who} **{target}**! **{player}** did it. And no, the channel won't stop roasting.
+🥳 {who} Mission accomplished for **{player}**: **{target}**! The ladder asked for a remake. Denied.
+🏆 {who} Breaking news: **{player}** hits **{target}**. Experts are stunned.
+👑 {who} All hail **{player}**, ruler of **{target}**. For how long though?
+🎉 {who} **{player}** is **{target}**! The next goal has to be harder, this is getting too easy. `/goal set`
+🥳 {who} **{player}** reached **{target}**! Confidence detected. Careful, the head is swelling.
+🎉 {who} GOOOAAL! **{player}** scores **{target}**! The crowd goes wild!
+🏆 {who} **{player}** hits **{target}**! Now you play against people who actually know the game. Good luck.
+🍰 {who} Cake for **{player}**, **{target}** reached! The jungler doesn't get a slice.
+🎉 {who} **{player}** is **{target}**! We'll have to write new jokes. Annoying.
+🏆 {who} **{player}** reached **{target}**! Faker has been notified. He's sleeping fine.
+🎉 {who} Dream became reality: **{player}** in **{target}**! The nightmare is the next game.
+🥳 {who} **{player}** gets **{target}**! No demotion tonight, please, let us keep the memory.
+🎉 {who} **{target}** secured! **{player}** earned 24 hours of roasting rights.
+🏆 {who} **{player}** in **{target}**! The channel bows. Slightly. Not too much.
+🎉 {who} **{target}** checked off by **{player}**! One fewer excuse on the list.
+🏆 {who} Victory! **{player}** is **{target}**. Haters will say it's luck.
+🥳 {who} **{player}** in **{target}**! At this point the next goal is a matter of honour. `/goal set`
+🎉 {who} **{player}** reached **{target}**! The jungle diff was you this time.
+🏆 {who} **{target}**! **{player}** did it. The channel says "well played". Once. Don't get used to it.
+🎈 {who} Balloons, confetti, **{target}**: well done **{player}**!
+🎉 {who} **{player}** is **{target}**! Goal reached, a (local) legend is born.
+🎉 {who} It's real: **{player}** in **{target}**! We have proof, it's not a rumour.
+🥳 {who} **{target}** for **{player}**! Make some noise! Not too much, neighbours.
+🎉 {who} **{player}** hits **{target}**! Respect. Also waiting for the fall. But respect.
+🏆 {who} GG **{player}**, **{target}** in the bag! No hole in the bag this time.
+🎉 {who} **{player}** reached **{target}**! They had us in the first half, not gonna lie.
+🏆 {who} **{player}** is **{target}**! The ladder tried everything. Nothing worked.
+🥳 {who} **{player}** reached **{target}**! We didn't know that was possible. Neither did you, admit it.
+🎉 {who} **{player}** gets **{target}**! The next goal is already shaking. `/goal set`
+🏆 {who} **{target}** for **{player}**! Not a dream. We double-checked.
+🎉 {who} The ladder got carried by **{player}**: **{target}**!
+🏆 {who} **{player}** hits **{target}**! Starting tomorrow, no more excuses.
+🎉 {who} **{target}**! **{player}** ticks the box. The box is happy.
+🥳 {who} **{player}** in **{target}**! Now the hard part: staying in **{target}**.
+🎉 {who} Final score: **{player}** 1, ladder 0. **{target}**!
+🏆 {who} **{player}** gets **{target}**! Screenshot saved for the bad days.
+🍕 {who} Pizza party: **{player}** is **{target}**!
+🎉 {who} **{player}** reached **{target}**! The ladder apologises for all those lost games.
+🥳 {who} **{target}**! **{player}** made it where many tilted.
+🎉 {who} **{player}** gets **{target}**! Next stop: Worlds. Kidding. Unless…?
+🏆 {who} **{player}** in **{target}**! The channel grants one roast-free day. Just one.
+🥳 {who} **{player}** reached **{target}**! Cue the trumpets. Toot.
+🏆 {who} **{target}**! Eternal glory to **{player}**. Well, until next patch.
+🎉 {who} **{player}** hits **{target}**! The ladder lost, and it's a sore loser.
+🥳 {who} **{player}** in **{target}**! Historic moment, to be brought up after every loss.
+🎉 {who} **{player}** reached **{target}**! Stonks.
+🏆 {who} **{player}** is **{target}**! We're so back.
+🎉 {who} **{target}** for **{player}**! Mom, get the camera!
+🥳 {who} **{player}** hits **{target}**! Built different, confirmed.
+🎉 {who} **{player}** reached **{target}**! Task completed successfully, for once.
+🏆 {who} **{target}** unlocked by **{player}**. Achievement get!
+🎉 {who} **{player}** is **{target}**! Somebody check if the ladder is okay.
+🥳 {who} **{player}** in **{target}**! Main character arc: complete. Sequel? `/goal set`
+🎉 {who} **{player}** hits **{target}**! It's free real estate now.
+🏆 {who} **{player}** reached **{target}**! The prophecy was true.
+🎉 {who} **{target}**! **{player}** said "I'm built different" and was, for once, correct.
+🥳 {who} **{player}** gets **{target}**! The haters are typing…
+🎉 {who} **{player}** reached **{target}**! Ladies and gentlemen, we got 'em.
+🏆 {who} **{target}** for **{player}**! Mission passed. Respect +.
+🎉 {who} **{player}** is **{target}**! This is the way.
+🥳 {who} **{player}** reached **{target}**! Now don't open ranked again tonight. Seriously.
+🎉 {who} **{target}**! **{player}** clutched it. The channel is shook.
+🏆 {who} **{player}** hits **{target}**! Plot twist nobody saw coming.
+🎉 {who} **{player}** in **{target}**! Victory royale. Wrong game, same energy.
+🥳 {who} **{player}** reached **{target}**! Time to update the bio.
+🎉 {who} **{player}** gets **{target}**! Hold this L, ladder.
+🏆 {who} **{target}** reached! **{player}**, you absolute legend. Next one? `/goal set`
+🎉 {who} **{player}** is **{target}**! And the crowd goes mild. Just kidding, wild.
+🥳 {who} **{player}** in **{target}**! Elo hell? Escaped.
+🎉 {who} **{player}** reached **{target}**! Let them cook, they said. They cooked.
+🏆 {who} **{player}** hits **{target}**! Big if true. It's true.
+🎉 {who} **{target}** for **{player}**! The grind paid off. Touch grass to celebrate.
+🥳 {who} **{player}** reached **{target}**! The channel will now pretend they always believed.
+🎉 {who} **{player}** is **{target}**! GG EZ (it was not easy).
+🏆 {who} **{player}** gets **{target}**! Hall of fame material. Local hall. Very local.
+🎉 {who} **{player}** reached **{target}**! Enjoy the view, the drop is steep.
+🎊 {who} **{player}** is **{target}**! Somewhere, a former teammate is typing "how?".
+🏆 {who} **{target}** for **{player}**! Everyone said "no way". Way.

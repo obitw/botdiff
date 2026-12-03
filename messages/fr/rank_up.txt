@@ -1,0 +1,103 @@
+📈 {name} a rank up ! ({old} ➔ **{new}**)
+📈 {name} grimpe : {old} ➔ **{new}**
+📈 Une division de plus pour {name} : **{new}** !
+📈 {name} monte d'un cran : **{new}** ({old}, oublié)
+📈 {old} ➔ **{new}**, {name} est en forme !
+📈 {name} gravit les échelons : **{new}** !
+📈 Enfin ! {name} passe en **{new}**. On commençait à s'inquiéter.
+📈 {name} monte en **{new}**. Profitez-en, ça ne va pas durer.
+📈 {old} ➔ **{new}** pour {name}. Qui a prêté son compte ?
+📈 {name} grimpe en **{new}**. Le boost est arrivé par la Poste ?
+📈 {name} gagne une division : **{new}**. Les mates ont dû bien jouer.
+📈 {name} passe en **{new}**. Il paraît que même une horloge cassée donne l'heure deux fois par jour.
+🍀 {name} monte en **{new}**. La chance du débutant, en plein milieu de saison.
+📈 {old} ➔ **{new}**. {name} peut maintenant regarder {old} de haut. De très, très peu haut.
+📈 {name} gagne une division ({old} ➔ **{new}**). Le salon demande un contrôle antidopage.
+📈 Coup de tonnerre : {name} passe en **{new}** ! Ce n'est qu'une division, mais quand même.
+📈 {name} est en **{new}**. Ne vous habituez pas, on parle de {name}.
+🎉 {name} monte en **{new}** ! Une division de gagnée, dix ans de vantardise en perspective.
+📈 {name} grimpe en **{new}**. Qu'est-ce qu'une saison blanche ? Pas celle-là, visiblement.
+📈 **{new}** pour {name} ! Pendant ce temps, les adversaires cherchent encore ce qui s'est passé.
+📈 {name} passe de {old} à **{new}**. Petit pas pour le ladder, grand pas pour l'ego.
+📈 {name} débloque **{new}**. Prochain objectif : y rester plus d'une soirée.
+📈 {old} ➔ **{new}** pour {name}. C'est beau, on dirait une vraie progression.
+📈 {name} prend une division : **{new}**. Les adversaires ont-ils joué avec les pieds ?
+📈 {name} monte en **{new}**. Si c'est du duo avec un smurf, on veut le savoir.
+📈 {name} passe en **{new}**. Vous avez vu ? Moi non plus, je n'y croyais pas.
+📈 {name} accède à **{new}**. Les LP ne sont qu'un prêt, ne l'oubliez pas.
+🫡 {name} gagne une division : **{new}**. Respect. Pour l'instant.
+📈 Une division de plus pour {name} ({old} ➔ **{new}**). L'algorithme a bugué ?
+📈 {name} est en **{new}**. Dites-le vite avant que ça redescende.
+📈 {name} monte en **{new}**. Le matchmaking présente ses excuses à {name}.
+📈 {old} ➔ **{new}** : {name} commence à y croire. C'est là que ça devient dangereux.
+📈 {name} gagne sa place en **{new}**. On ne dira à personne que c'était la troisième tentative.
+📈 {name} passe en **{new}**, et le ladder tremble. Légèrement. À peine, en fait.
+📈 {name} quitte {old} pour **{new}**. Une ascension digne d'un escalator.
+📈 {name} grimpe en **{new}**. Mesdames et messieurs, le niveau monte. Pas beaucoup, mais il monte.
+📈 **{new}** ! {name} a enfin compris à quoi servent les wards ?
+🧗 {name} escalade jusqu'en **{new}**. Encore quelques étages et on verra le soleil.
+📈 {name} monte en **{new}**. Les mauvaises langues parlent de chance. Les bonnes aussi.
+📈 {name} est maintenant **{new}**. Ça ne change rien, mais ça fait plaisir.
+📈 {old} ➔ **{new}** pour {name}. C'est pas Worlds, mais on prend.
+📈 {name} gagne une division. **{new}**, ce n'est pas encore Challenger, mais c'est un début.
+📈 {name} monte en **{new}**. Les mates de {name} réclament leur part.
+📈 Promotion : {name} passe en **{new}**. Quelqu'un vérifie que ce n'est pas un bug d'affichage ?
+📈 {name} grimpe en **{new}**. Faker a été prévenu. Il n'a pas répondu.
+📈 {name} passe en **{new}**. C'est fou ce qu'on peut faire quand on arrête d'int.
+📈 {name} prend **{new}** ! Pas mal, pour quelqu'un qui joue avec l'écran éteint.
+📈 {name} monte en **{new}** ({old}, c'est du passé). On réserve le champagne pour plus tard.
+📈 {old} ➔ **{new}** : {name} fait un pas de plus vers l'ELO de ses rêves. Encore 47 pas.
+📈 {name} gagne une division : **{new}**. Ça s'arrose ? Avec de l'eau, on n'est pas en tier up.
+📈 {name} est en **{new}**. Le salon applaudit, poliment, sans trop forcer.
+📈 {name} grimpe en **{new}**. La remontada a commencé. Ou c'est un accident. On verra.
+📈 Ça monte ! {name} passe en **{new}**. Garde ton calme, ce n'est qu'une division.
+📈 {name} rejoint **{new}**. Petit rappel : la prochaine série de défaites n'est jamais loin.
+📈 {name} gagne une division ({old} ➔ **{new}**). Les promesses de duo ont payé ?
+📈 {name} monte en **{new}**. Ce n'est pas un rank up, c'est un message envoyé au monde.
+📈 {name} débarque en **{new}**. Les habitants locaux sont inquiets.
+📈 {name} passe en **{new}**. Ne laissez personne vous dire que vous ne pouvez pas gagner 3 games d'affilée.
+📈 {old} ➔ **{new}**. {name} va le mettre dans son statut Discord, c'est sûr.
+📈 {name} gagne sa promo : **{new}**. Le pic de forme de l'année ?
+📈 {name} grimpe en **{new}** ! Une division, c'est le début de l'empire.
+📈 {name} monte en **{new}**. Le smurf n'a qu'à bien se tenir. Quel smurf ? Aucun, justement.
+📈 {name} passe en **{new}**. Le coach invisible a bien bossé.
+📈 {name} gagne une division. **{new}**, l'endroit idéal pour redescendre plus tard.
+📈 {name} grimpe en **{new}**. Même les stats ont été surprises.
+📈 {old} ➔ **{new}** : {name} a pris l'ascenseur. On espère que ce n'est pas celui qui redescend.
+📈 {name} passe en **{new}**. Les LP sont arrivés, l'ego aussi.
+📈 Notification importante : {name} est en **{new}**. Personne n'a demandé, mais voilà.
+📈 {name} monte en **{new}**. Respect, ou suspicion ? Un peu des deux.
+📈 {name} prend une division : **{new}**. On n'arrête plus le progrès. Si, en fait, souvent.
+📈 {name} est en **{new}**. Le jungler adverse est en train d'écrire une lettre ouverte.
+📈 Félicitations à {name}, désormais **{new}** ! Et à ses mates, surtout.
+📈 {name} passe de {old} à **{new}**. C'est énorme. C'est minuscule. C'est les deux.
+📈 {name} grimpe en **{new}**. Ça, c'est ce qu'on appelle une montée en puissance (douce).
+📈 {name} gagne sa promo : **{new}** ! L'émission a commencé, on dirait.
+📈 {name} monte en **{new}**. Vous êtes témoins : ça arrive, parfois.
+📈 {name} rejoint **{new}**. La hype est réelle. Fragile, mais réelle.
+📈 {old} ➔ **{new}** : {name} enchaîne. Enfin, une division. Mais quand même.
+📈 {name} est en **{new}**. On attend la vidéo YouTube « comment j'ai rank up ».
+📈 {name} gagne une division ({old} ➔ **{new}**). Prochaine étape : ne pas tout reperdre ce soir.
+📈 {name} monte en **{new}**. Ce n'est plus une chance, c'est une tendance. Ou une chance.
+📈 {name} passe en **{new}**. Les adversaires ont été maltraités, une enquête est ouverte.
+📈 {name} grimpe en **{new}**. Personne ne l'a vu venir. Surtout pas {name}.
+📈 {name} prend **{new}**. Félicitations, la file classée a eu pitié de toi.
+📈 {name} monte en **{new}**. Il paraît que le skill, ça s'apprend. Qui l'eût cru.
+📈 Et une division pour {name} ! **{new}**, c'est presque une adresse respectable.
+📈 {name} grimpe en **{new}**. La rumeur dit que les wards étaient enfin posées.
+📈 {name} débloque le rang **{new}**. Succès rare, à capturer en screenshot.
+📈 {name} monte en **{new}**. La méritocratie existe, on l'a vue ce soir.
+📈 {old} ➔ **{new}** : {name} progresse. Faut pas pousser non plus, c'est une division.
+📈 {name} passe en **{new}**. On ne laissera pas faire… la redescente. Normalement.
+📈 {name} est désormais **{new}**. Prochain arrêt : on n'ose pas le dire.
+📈 {name} gagne une division : **{new}**. Les copains, on applaudit, même jaloux.
+📈 {name} grimpe en **{new}** ! Ça mérite un tweet. Un petit.
+📈 {name} est en **{new}**. Les mains de {name} ont été déclarées patrimoine du salon.
+📈 {name} prend **{new}**. On dit bravo, et on surveille de près.
+📈 {name} monte en **{new}** ({old} n'était qu'un mauvais souvenir). Jusqu'au prochain.
+🤨 {name} passe en **{new}**. Le compte a-t-il changé de propriétaire ?
+📈 {name} grimpe en **{new}**. Allez, c'est bien, c'est très bien. Ne t'enflamme pas.
+🥂 {old} ➔ **{new}** : {name} trinque. Avec modération, la prochaine défaite arrive.
+📈 {name} monte en **{new}**. Le ladder fait un geste commercial.
+📈 {name} est en **{new}**. Une division en plus, une excuse en moins.
+📈 Alerte progrès : {name} passe en **{new}**. Ce n'est pas un exercice.

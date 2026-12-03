@@ -1,0 +1,104 @@
+😴 Aucune classée depuis {days} jours, le {target} ne viendra pas tout seul.
+😴 {days} jours sans classée. Le {target} commence à se sentir seul.
+😴 Ça fait {days} jours… la file classée s'ennuie de toi.
+😴 {days} jours de pause. Le {target}, ça se mérite.
+😴 {days} jours sans classée. Vacances ou peur du ladder ?
+😴 Le client LoL prend la poussière depuis {days} jours.
+😴 {days} jours sans classée. Qu'est-ce qu'une saison blanche ? On commence à comprendre.
+🕸️ {days} jours. Des toiles d'araignée sur le bouton « Classée ».
+😴 {days} jours sans classée : {target} a posté un avis de recherche.
+🦥 {days} jours d'inactivité. Le paresseux est impressionné.
+😴 {days} jours. On ne monte pas en {target} en regardant des VOD.
+📭 {days} jours sans nouvelles. {target} commence à s'inquiéter.
+😴 {days} jours sans classée. Le ladder envisage de relouer la place.
+🧊 Objectif {target} en hibernation depuis {days} jours.
+😴 {days} jours. Les placements de la saison prochaine se rapprochent plus vite que {target}.
+🪴 {days} jours. Même la plante du bureau a plus progressé.
+😴 {days} jours de pause. {target} ne se fait pas par télépathie.
+🏖️ {days} jours de vacances. {target} n'a pas posé de congés, lui.
+😴 {days} jours. Le decay rôde, et il a faim.
+📺 {days} jours à regarder des streams au lieu de jouer. {target} attend.
+😴 {days} jours sans classée. Le dodge ultime : ne pas lancer de partie.
+🔕 {days} jours en mode silencieux. {target} sonne dans le vide.
+😴 {days} jours. On ne laissera pas faire… mais visiblement si.
+🐌 {days} jours sans bouger. L'escargot a doublé.
+😴 {days} jours. {target}, c'était une promesse ou une blague ?
+🎮 {days} jours. La manette, la souris, le clavier : tout prend la poussière.
+😴 {days} jours. Le meilleur moyen de ne pas perdre de LP. Et de ne pas en gagner.
+🛋️ {days} jours dans le canapé. {target} est en haut des escaliers.
+😴 {days} jours sans classée. Le client LoL se demande s'il a fait quelque chose de mal.
+⏸️ Progression en pause depuis {days} jours. {target} aussi, du coup.
+😴 {days} jours. L'émission a commencé, mais le candidat est en loge.
+🥶 {days} jours. L'objectif {target} refroidit.
+😴 {days} jours. Les ARAM ne comptent pas, au cas où.
+🧭 {days} jours d'errance loin de la file classée. {target} est dans l'autre sens.
+😴 {days} jours de repos. Une pause bien méritée ? Méritée par quoi ?
+🔋 {days} jours de recharge. Ça devrait suffire pour {target}, non ?
+😴 {days} jours. Le ladder a oublié ton pseudo.
+👻 {days} jours sans classée. Le fantôme du ladder.
+😴 {days} jours. On a appelé pour {target}. Messagerie. Encore.
+📆 {days} jours cochés sur le calendrier. Aucune classée dedans.
+😴 {days} jours sans jouer. Peur de perdre, ou peur de gagner ?
+🐻 {days} jours d'hibernation. Le printemps n'est pas prévu.
+😴 {days} jours. {target} s'éloigne à chaque jour qui passe. Pas vraiment, mais symboliquement.
+🍿 {days} jours sans spectacle. Le salon s'ennuie.
+😴 {days} jours. Les autres montent pendant que tu fais une pause.
+🔌 {days} jours débranché. Rebrancher pour {target}.
+😴 {days} jours. On ne voit plus que la poussière sur l'historique.
+🧳 {days} jours de voyage loin du ladder. Retour prévu ?
+😴 {days} jours. Même les bots ont joué plus de classées.
+🏚️ {days} jours. Le compte classé ressemble à une maison abandonnée.
+😴 {days} jours sans classée. {target} pense à se trouver quelqu'un d'autre.
+🫥 {days} jours d'absence. Le ladder ne sait plus à quoi tu ressembles.
+😴 {days} jours. La stratégie de l'attente : audacieuse, inefficace.
+⏳ {days} jours. Le sablier tourne, la file classée attend.
+😴 {days} jours sans jouer. C'est une retraite anticipée ?
+🎣 {days} jours à la pêche. {target} ne mord pas.
+😴 {days} jours. Les LP ne viennent pas en dormant.
+🗿 {days} jours d'immobilité. Statue du ladder.
+😴 {days} jours. {target} commence à douter de ton existence.
+🚧 {days} jours de travaux sur le chemin de {target}. Aucun ouvrier en vue.
+😴 {days} jours. La file classée a mis une bougie à la fenêtre.
+🧘 {days} jours de méditation. L'illumination ne donne pas de LP.
+😴 {days} jours. Le ladder dit « tu dors ? ».
+🌵 {days} jours de désert classé.
+😴 {days} jours sans classée. Même le decay a pitié.
+🦗 {days} jours. On entend les grillons dans l'historique.
+😴 {days} jours de repos. {target} se fait vieux.
+🎬 {days} jours d'entracte. Le film reprend quand ?
+😴 {days} jours. On dirait une saison blanche en avance.
+🔍 {days} jours sans trace en classée. Les enquêteurs sont perplexes.
+😴 {days} jours. Ça s'appelle procrastiner. {target} appelle ça abandonner.
+🛌 {days} jours au lit côté classé. Debout !
+😴 {days} jours sans classée. Le jungler adverse s'ennuie de toi.
+🍂 {days} jours. Les feuilles tombent, le classement aussi bientôt.
+😴 {days} jours. Pas de défaite, pas de victoire, pas d'histoire.
+🧯 {days} jours. La flamme de {target} est en train de s'éteindre.
+😴 {days} jours de pause. Le tilt est passé, il faudrait revenir.
+📉 {days} jours. Ne pas jouer, c'est déjà un peu perdre.
+😴 {days} jours. {target} a demandé si c'était toujours d'actualité.
+🪦 {days} jours. On organise une veillée pour la motivation.
+😴 {days} jours sans classée. Et on parle de {target} ? Courage.
+🧲 {days} jours loin du ladder. {target} ne va pas se déplacer.
+😴 {days} jours. La file classée a changé ses serrures.
+🎻 {days} jours. Petite musique triste pour la file classée délaissée.
+😴 {days} jours. C'est pas faux, il faut se reposer. Mais pas autant.
+🥱 {days} jours. On s'ennuie ici. Lance une classée, qu'on rigole.
+😴 {days} jours. Le ladder a commencé à te parler au passé.
+🪫 {days} jours de batterie à plat. {target} attend la charge.
+😴 {days} jours sans classée. Ce n'est plus une pause, c'est une ère.
+🌙 {days} jours. Les soirées passent, la file classée reste vide.
+😴 {days} jours. {target} ? C'était quoi déjà ?
+🧱 {days} jours. Le mur entre toi et {target} ne va pas tomber tout seul.
+😴 {days} jours sans jouer. Les champions ont oublié tes combos.
+🫡 {days} jours. On salue la constance… dans l'inaction.
+😴 {days} jours. Le premier pas vers {target}, c'est cliquer sur « Jouer ».
+🏳️ {days} jours sans classée. On hisse le drapeau blanc ?
+😴 {days} jours sans nouvelles du front. Le QG s'inquiète.
+🛫 {days} jours en salle d'attente. Le vol pour {target} va partir sans toi.
+😴 {days} jours. {target} n'a jamais vu personne y arriver en restant au lobby.
+🔔 {days} jours. Petite notification : le ladder existe toujours.
+😴 {days} jours. Rome ne s'est pas faite en restant chez soi.
+😴 {days} jours. On se demande s'il faut appeler les secours ou juste lancer une classée.
+🏟️ {days} jours sur le banc de touche. Le coach attend l'entrée en jeu pour {target}.
+😴 {days} jours. Le ladder a ff15 en ton absence.

@@ -1,0 +1,102 @@
+⏱️ ~{wins} en {days} j pour {target} ? Tu comptes dormir quand ?
+☕ {days} j pour ~{wins}. Prévois des litres de café.
+🏃 ~{wins} en {days} j : ce n'est plus un objectif, c'est un marathon.
+📆 {target} en {days} j ? Faudra jouer la nuit, le jour, et pendant les repas.
+🔋 ~{wins} en {days} j. Ton clavier a signé pour ça ?
+⏱️ ~{wins} en {days} j. Le sommeil est officiellement annulé.
+🛏️ {target} en {days} j ? Ton lit a lancé un avis de recherche.
+🍕 ~{wins} en {days} j. Prévois un abonnement pizza.
+🏎️ {target} en {days} j : c'est pas un objectif, c'est un speedrun.
+📅 ~{wins} en {days} j. Le calendrier a fait un malaise.
+😵 {days} j pour ~{wins}. On a fait le calcul, et la calculatrice a pleuré.
+⚡ {target} en {days} j. Mode turbo activé, mode cerveau désactivé.
+🧮 ~{wins} en {days} j, ça fait beaucoup de victoires par jour. Et zéro défaite autorisée. Bonne chance.
+🌙 {target} en {days} j. Les nuits blanches, c'est à partir de ce soir.
+🏃 {days} j pour {target}. Un sprint de plusieurs jours, sans pause.
+🔥 ~{wins} en {days} j. Ton PC va fondre avant d'atteindre l'objectif.
+🧯 {target} en {days} j. On prévient les pompiers pour ta souris.
+⏰ ~{wins} en {days} j. L'horloge rigole. La deadline aussi.
+📉 {days} j pour ~{wins}. Une seule lose streak et c'est fini. Spoiler : il y aura une lose streak.
+🚀 {target} en {days} j. Même une fusée aurait besoin de plus de temps.
+💀 ~{wins} en {days} j. RIP ton rythme de sommeil.
+🎮 {target} en {days} j. Le grind ultime : dodo interdit, repas au clavier.
+🧃 ~{wins} en {days} j. Pense à t'hydrater entre deux games. Et à cligner des yeux.
+🥵 {days} j pour {target}. Le clavier va transpirer.
+🤯 ~{wins} en {days} j ? C'est de la folie. Mais une folie avec une date limite.
+📆 {target} en {days} j. Ton agenda a démissionné.
+🏁 ~{wins} en {days} j. La ligne d'arrivée est loin, et la course se fait à cloche-pied.
+🔋 {target} en {days} j. Ta batterie mentale est déjà à 3 %.
+🐌 ~{wins} en {days} j. À ton rythme habituel, il faudrait multiplier par dix.
+🎲 {days} j pour {target}. Il faudrait ne jamais perdre. Jamais. Tu as déjà perdu aujourd'hui ?
+🧠 ~{wins} en {days} j. Le cerveau a posé un congé avant même de commencer.
+📺 {target} en {days} j. L'émission a commencé, et c'est un direct non-stop.
+🫠 ~{wins} en {days} j. On fond rien qu'à l'idée.
+🚨 {days} j pour ~{wins}. Alerte deadline : ce n'est pas un exercice.
+🦥 {target} en {days} j. Le paresseux qui sommeille en toi vient de s'évanouir.
+🎯 ~{wins} en {days} j. Viser juste, d'accord. Viser vite, c'est autre chose.
+🏋️ {days} j pour {target}. Même les pros ne grindent pas comme ça. Enfin si, mais ils sont payés.
+🍿 ~{wins} en {days} j. On a pris le pop-corn, et un réveil pour suivre les sessions de nuit.
+🛌 {target} en {days} j. Ton oreiller t'attendra. Longtemps.
+🧪 ~{wins} en {days} j. Expérience : combien de games avant de voir des sbires en rêve ?
+🎢 {days} j pour ~{wins}. Les montagnes russes, en accéléré.
+😂 {target} en {days} j. On a ri. On a relu. On a ri encore.
+💸 ~{wins} en {days} j. Tu comptes poser des congés ? Beaucoup de congés ?
+🗓️ ~{wins} en {days} j. Le calendrier aurait besoin de jours supplémentaires.
+🦖 {target} en {days} j. Même avec une machine à remonter le temps, ça coince.
+🧘 {days} j pour ~{wins}. Respire. Ah non, pas le temps.
+🚂 {target} en {days} j. Un TGV sur des rails en carton.
+📞 ~{wins} en {days} j. On prévient tes proches que tu ne répondras plus avant la date limite.
+🥶 {days} j pour {target}. Le stress va te glacer les doigts.
+🐎 ~{wins} en {days} j. Faut galoper. Et ne jamais tomber.
+🍵 {target} en {days} j. Le thé ne suffira pas. Ni le café. Ni rien.
+🎰 {days} j pour ~{wins}. Faudrait gagner toutes les games ET que tes mates jouent. Deux miracles à la fois.
+🛫 ~{wins} en {days} j. Décollage immédiat, atterrissage brutal.
+🌪️ {target} en {days} j. Une tornade de games, et au milieu, ton mental.
+🔁 ~{wins} en {days} j. Queue, game, queue, game, queue… et le soleil qui se lève.
+😬 {days} j pour {target}. Ça serre. Très fort.
+🍔 ~{wins} en {days} j. Faudra manger pendant les écrans de chargement.
+🧊 {target} en {days} j. Garde la tête froide. Le PC, lui, va chauffer.
+📈 ~{wins} en {days} j. Faudrait que la courbe monte à la verticale.
+🐇 {days} j pour {target}. « En retard, en retard ! J'ai rendez-vous quelque part ! »
+🏆 ~{wins} en {days} j. Si tu y arrives, on t'inscrit directement aux Worlds.
+🦸 {target} en {days} j. Même un 1v9 par jour ne suffirait pas.
+💤 ~{wins} en {days} j. La sieste, c'est pour les gens qui ont des objectifs raisonnables.
+⛽ {days} j pour ~{wins}. Réservoir plein, autonomie nulle.
+🧱 {target} en {days} j. Tu vas te prendre le mur de la fatigue dès le deuxième jour.
+🎤 ~{wins} en {days} j. Et là, c'est le drame : il y a aussi les défaites.
+🫡 {days} j pour {target}. Mission commando, sans ravitaillement.
+🗿 ~{wins} en {days} j. Aucune émotion. Juste de la peur.
+🍫 {target} en {days} j. Faudra du sucre. Beaucoup de sucre.
+🔊 {days} j pour ~{wins}. On a mis un réveil toutes les heures pour suivre ta progression.
+🧭 ~{wins} en {days} j. Même avec un raccourci, la route est trop longue.
+🕹️ {target} en {days} j. Les touches du clavier vont finir lisses.
+🌅 ~{wins} en {days} j. Tu vas voir plus de levers de soleil que de victoires.
+🏗️ {days} j pour {target}. Rome ne s'est pas faite en un jour. {target} non plus.
+📦 ~{wins} en {days} j. Livraison express d'un colis qui n'existe pas.
+🎒 {target} en {days} j. Kit de survie : café, chargeur, mute all.
+🤡 ~{wins} en {days} j. Le nez rouge est livré en express, lui aussi.
+🥁 {days} j pour {target}. Roulement de tambour… en accéléré.
+🧾 ~{wins} en {days} j. La facture en heures de sommeil va être salée.
+🐢 {target} en {days} j. La tortue a fait le calcul : elle arrive en 2031.
+📣 ~{wins} en {days} j ! Allez, allez, allez ! … On peut aussi décaler la date, hein.
+🎬 {days} j pour {target}. Un film d'action en accéléré, sans coupure pub.
+🙏 ~{wins} en {days} j. Prie pour une win streak de légende.
+🍜 {target} en {days} j. Ramen au petit-déj, ramen au dîner, ranked entre les deux.
+🧲 ~{wins} en {days} j. Faudrait attirer les victoires comme un aimant. Tu attires surtout les AFK.
+🌀 {days} j pour {target}. Qu'est-ce qu'une nuit de sommeil, de toute façon ?
+🎻 ~{wins} en {days} j. Les violons jouent en double croche.
+🎓 {target} en {days} j. Réviser le bac en une nuit, version LoL.
+🥊 {days} j pour ~{wins}. Douze rounds par jour, sans tabouret.
+💥 {target} en {days} j. Le compte à rebours a déjà commencé. Il va plus vite que toi.
+🔦 ~{wins} en {days} j. Prévois une lampe frontale pour les sessions de nuit.
+🛒 {days} j pour {target}. Fais tes courses maintenant, après tu n'auras plus le temps.
+📊 ~{wins} en {days} j. Les stats ont regardé ça et ont démissionné.
+🐙 {target} en {days} j. Faudrait huit bras. N'essaie pas.
+😴 ~{wins} en {days} j. Dormir ? On en reparle après la date limite.
+🚑 {days} j pour {target}. On garde une ambulance en double file, au cas où.
+🌍 ~{wins} en {days} j. Le tour du monde en quelques jours, mais en elo.
+🫣 {target} en {days} j. On n'ose pas regarder la courbe de LP.
+🧨 ~{wins} en {days} j. Quelque chose va exploser : tes LP ou ton mental.
+🦉 ~{wins} en {days} j. La chouette a hululé de rire.
+📱 {target} en {days} j. Téléphone en mode avion, vie sociale aussi.
+😤 {days} j pour {target}. « Juste une dernière », multiplié par quelques centaines.

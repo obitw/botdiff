@@ -1,0 +1,60 @@
+# Messages à variantes
+
+Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont environ **100 formulations** chacun, en français et en anglais. Le bot en tire une au hasard à chaque fois, en évitant celles qu'il a utilisées récemment sur le serveur (voir `VariantPicker` dans `i18n.py`).
+
+## Format
+
+- Un fichier par situation et par langue : `messages/fr/tilt.txt`, `messages/en/tilt.txt`.
+- **Une formulation par ligne.** Les lignes vides et celles qui commencent par `#` sont ignorées.
+- Les paramètres s'écrivent entre accolades : `{player}`, `{count}`… La **première ligne** du fichier contient tous les paramètres de la situation. Les autres lignes en utilisent autant qu'elles veulent, mais aucun autre.
+- Markdown Discord permis : `**gras**`, `*italique*`, `` `code` ``. Pas d'accolades en dehors des paramètres.
+- Une ligne de 250 caractères au plus. Pas de doublon.
+
+Pour ajouter une formulation, il suffit d'ajouter une ligne. `pytest` vérifie tout ça (`tests/test_messages.py`).
+
+## Ton
+
+Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte, donc plus ça pique, mieux c'est.
+
+- Chambrer le jeu, les résultats, la soirée, le rang. Jamais la personne elle-même (physique, origine, genre, religion…), jamais de propos haineux, sexuels, ni d'incitation à se faire du mal.
+- Les références connues sont bienvenues : répliques cultes, memes, phrases de personnalités devenues des memes, culture LoL et gaming. On ne cite **jamais la source** : la phrase est glissée telle quelle dans le message, comme une phrase du bot.
+- En anglais, des références qui parlent aux anglophones (memes internet, gaming), pas des traductions de memes français.
+- En français, rester neutre sur le genre du joueur : « {player} enchaîne », « quelle soirée », pas « il est nul » ni « elle est en feu ».
+
+## Les situations
+
+| Fichier | Quand | Paramètres |
+| --- | --- | --- |
+| `game_finished` | Première ligne de l'alerte de fin de partie (un joueur) | `{names}` : pseudo déjà en gras |
+| `game_finished_many` | Pareil, plusieurs joueurs suivis dans la même partie | `{names}` : pseudos en gras, séparés par des virgules |
+| `rank_up` / `rank_down` | Montée / descente de division dans le même tier (Gold II → Gold I) | `{name}` (en gras), `{old}`, `{new}` (« Gold I ») |
+| `tier_up` / `tier_down` | Changement de tier (Gold I → Platinum IV) | `{name}` (en gras), `{old}`, `{new}` |
+| `tilt` | 4ᵉ défaite d'affilée | `{player}`, `{count}` (nombre de défaites) |
+| `goal_set_easy` | Réponse à `/goal set` : objectif à moins d'une division | `{target}` (« Gold II »), `{wins}` (« 4 victoires ») |
+| `goal_set_reasonable` | … moins de 4 divisions | `{target}`, `{wins}` |
+| `goal_set_ambitious` | … moins de 8 divisions | `{target}`, `{wins}` |
+| `goal_set_hopeful` | … moins de 14 divisions (« l'espoir fait vivre ») | `{target}`, `{wins}` |
+| `goal_set_crazy` | … moins de 20 divisions | `{target}`, `{wins}` |
+| `goal_set_delusional` | … 20 divisions ou plus (Iron → Master) | `{current}` (rang actuel), `{target}`, `{wins}` |
+| `goal_set_unranked` | Joueur non classé qui vise en dessous de Diamond | `{target}` |
+| `goal_set_unranked_crazy` | Joueur non classé qui vise Diamond ou plus | `{target}` |
+| `goal_set_rush` | Date limite intenable (plus de 8 victoires par jour) | `{target}`, `{wins}`, `{days}` (nombre de jours) |
+| `goal_state_unranked` | Ligne du point objectifs de 19 h : pas encore classé | aucun |
+| `goal_state_below_start` | … retombé sous son rang de départ | `{current}`, `{target}` |
+| `goal_state_close` | … à moins d'une division de l'objectif | `{remaining}` (LP restants, un nombre), `{wins}` |
+| `goal_state_on_track` | … plus de la moitié du chemin fait | `{wins}` (victoires nettes restantes) |
+| `goal_state_far` | … encore loin | `{wins}` |
+| `goal_state_rush` | … date limite proche, trop de victoires par jour à faire | `{days}`, `{wins}` |
+| `goal_state_failed` | … date limite dépassée, objectif raté | `{target}` |
+| `goal_inactive` | … aucune classée depuis plusieurs jours | `{days}`, `{target}` |
+| `goal_reached_alert` | Alerte : objectif atteint (mentionne le membre) | `{who}` (mention, peut être vide), `{player}`, `{target}` |
+| `goal_close_alert` | Alerte : objectif à moins d'une division | `{who}`, `{player}`, `{target}`, `{remaining}` |
+| `session_one_win` / `session_one_loss` | Verdict du récap de session : une seule partie, gagnée / perdue | aucun |
+| `session_flawless` / `session_disaster` | … que des victoires / que des défaites | `{games}` (« 4 parties ») |
+| `session_should_have_stopped` | … positif à un moment, puis tout reperdu (2V puis 4D) | `{stop}` (« 2 parties »), `{wins_then}`, `{losses_then}`, `{wins}`, `{losses}` |
+| `session_comeback` | … au fond du trou, puis remontada | mêmes paramètres |
+| `session_good` / `session_bad` | … bilan positif / négatif | `{wins}`, `{losses}` |
+| `session_even` | … autant de victoires que de défaites | `{games}` |
+| `session_marathon` | Ligne en plus à partir de 8 parties | `{games}`, `{time}` (« 4 h 10 ») |
+
+Le pseudo du joueur est déjà dans le titre du récap de session : les fichiers `session_*` n'utilisent pas `{player}`. Dans le point objectifs de 19 h, le pseudo est aussi déjà affiché au-dessus de la ligne.

@@ -1,0 +1,104 @@
+🚨 **Alerte tilt** : **{player}** enchaîne {count} défaites d'affilée, quelqu'un lui prend son clavier ⌨️🔥
+🚨 **{player}** : {count} défaites d'affilée. Pose la souris, va boire un verre d'eau 💧
+🚨 {count} défaites de suite pour **{player}**. Le ladder n'en peut plus, toi non plus.
+🚨 **Alerte tilt** : **{player}** à {count} défaites d'affilée. Désinstaller reste une option.
+🚨 **{player}** vient d'en perdre {count} de suite. Ce n'est pas toi, c'est tes mates (non).
+🚨 {count} défaites d'affilée : **{player}**, la file classée te dit d'aller dormir 😴
+🚨 **{player}** : {count} défaites d'affilée. Qu'est-ce qu'une saison blanche ? On est en train de le découvrir.
+🚨 {count} défaites de suite pour **{player}**. L'émission a commencé, et c'est une série tragique.
+🚨 **Alerte tilt** : **{player}** à {count} défaites. On ne laissera pas faire. Enfin, on regarde, surtout.
+🔥 **{player}** enchaîne {count} défaites. Le clavier fume, la chaise grince, le salon rigole.
+🚨 **{player}** : {count} défaites d'affilée. « Une dernière », qu'ils disaient.
+🚨 {count} défaites consécutives pour **{player}**. Mais c'est une catastrophe !
+🚨 **{player}** en est à {count} défaites de suite. Le bouton « Rechercher une partie » est en danger.
+🚨 **Alerte tilt** : **{player}** cumule {count} défaites. Ce n'est plus une série, c'est un abonnement.
+🧯 **{player}** : {count} défaites d'affilée. Quelqu'un a un extincteur ?
+🚨 {count} défaites de suite pour **{player}**. Le ladder envoie ses condoléances.
+🚨 **{player}** a perdu {count} games d'affilée. Mais c'est la faute du jungler, évidemment.
+🚨 **{player}** : {count} défaites de suite. L'important, c'est de participer. Et ça, on participe beaucoup.
+🚨 **Alerte tilt** : {count} défaites pour **{player}**. La file classée a lancé un appel aux dons.
+📉 **{player}** : {count} défaites d'affilée. Les LP s'évaporent, l'espoir aussi.
+🚨 {count} défaites de suite. **{player}**, le jeu essaie de te dire quelque chose.
+🚨 **{player}** en est à {count} défaites consécutives. Les adversaires remercient pour le service.
+🚨 **{player}** enchaîne {count} défaites. Le vrai 1v9, c'est toi contre ta propre équipe.
+🚨 **Alerte tilt** : **{player}**, {count} défaites. Le vocal est devenu très silencieux.
+🚨 {count} défaites d'affilée pour **{player}**. Il est l'heure. L'heure d'arrêter.
+🚨 **{player}** : {count} défaites de suite. Riot a appelé, ils veulent savoir si tout va bien.
+🚨 **{player}** perd sa {count}ᵉ d'affilée. Prochaine étape : accuser le patch.
+🚨 {count} défaites pour **{player}**. La relance est possible, mais pas ce soir.
+🥶 **{player}** : {count} défaites consécutives. Le tilt a officiellement pris le contrôle du compte.
+🚨 **Alerte tilt** : **{player}** enchaîne {count} défaites. C'est pas faux… c'est juste perdu.
+🚨 **{player}** a perdu {count} games de suite. La file classée devrait te bloquer. Pire : elle te laisse jouer.
+🚨 {count} défaites d'affilée pour **{player}**. Et si on essayait l'ARAM, pour changer ?
+🚨 **{player}** : {count} défaites de suite. Les mates précédents ont tous été reportés, ça ne marche pas.
+🚨 **{player}** enchaîne {count} défaites. Ça s'appelle un « streak », mais pas le bon.
+🚨 **Alerte tilt** : {count} défaites pour **{player}**. Respire. Ferme le client. Respire encore.
+🚨 {count} défaites d'affilée. **{player}**, ce n'est pas un ladder, c'est un toboggan.
+💀 **{player}** : {count} défaites consécutives. Le compte demande un arrêt maladie.
+🚨 **{player}** en est à {count} défaites. Pas de panique, la prochaine sera… probablement aussi perdue.
+🚨 **{player}** a perdu {count} parties de suite. Le ff15 est devenu un réflexe.
+🚨 **Alerte tilt** : **{player}** à {count} défaites. Les adversaires commencent à reconnaître ton pseudo.
+🚨 {count} défaites de suite pour **{player}**. Faker, lui, aurait arrêté après une.
+🚨 **{player}** : {count} défaites d'affilée. On propose un truc : demain.
+🚨 **{player}** enchaîne {count} défaites. La « dernière game » est devenue une saga.
+🚨 **Alerte tilt** : **{player}**, {count} défaites. L'ennemi n'était pas l'équipe adverse, c'était la file.
+🚨 {count} défaites d'affilée pour **{player}**. Le salon a lancé les paris : combien avant d'arrêter ?
+🚨 **{player}** en est à {count} défaites. Il y a des soirées comme ça. Beaucoup, en fait.
+🚨 **{player}** : {count} défaites de suite. La meilleure stratégie maintenant, c'est la touche Alt+F4.
+🚨 **{player}** a perdu {count} fois d'affilée. Le jeu est-il cassé ? Non. Juste toi, ce soir.
+🚨 **Alerte tilt** : {count} défaites pour **{player}**. Les wards sont de la déco, apparemment.
+😵 **{player}** : {count} défaites consécutives. On voit la fumée d'ici.
+🚨 {count} défaites de suite. **{player}**, tu joues contre des smurfs ou contre toi-même ?
+🚨 **{player}** enchaîne {count} défaites. Le mental est en mode avion.
+🚨 **Alerte tilt** : **{player}** cumule {count} défaites. Il n'y a pas de honte. Si, un peu.
+🚨 **{player}** : {count} défaites d'affilée. La remontada ? On en parle demain, à tête reposée.
+🚨 {count} défaites d'affilée pour **{player}**. Le gap est là, et il te regarde dans les yeux.
+🚨 **{player}** en est à {count} défaites. Les mains ont posé un congé sans prévenir.
+🚨 **{player}** : {count} défaites. Et la prochaine, c'est la bonne ? On a entendu ça {count} fois.
+🚨 **Alerte tilt** : **{player}** à {count} défaites. Le chat all n'a jamais été aussi animé.
+🚨 {count} défaites de suite pour **{player}**. Le ladder se demande si c'est personnel.
+🔥 **{player}** : {count} défaites consécutives. Ça brûle, et ce ne sont pas les tours adverses.
+🚨 **{player}** enchaîne {count} défaites. Désinstaller, réinstaller, perdre encore. Le cycle de la vie.
+🚨 **Alerte tilt** : **{player}**, {count} défaites. Change de champion. Change de rôle. Change de jeu ?
+🚨 **{player}** a perdu {count} games de suite. Promis, c'est pas le ping.
+🚨 {count} défaites pour **{player}**. Même les sbires ont pitié.
+🚨 **{player}** : {count} défaites d'affilée. Le compteur de défaites mérite une augmentation.
+🚨 **{player}** en est à {count} défaites. Les mates de la prochaine game sont déjà inquiets.
+🚨 **Alerte tilt** : {count} défaites d'affilée pour **{player}**. Mais qui a lancé cette file ?
+🚨 {count} défaites de suite. **{player}**, on t'aime bien, mais lâche la souris.
+🚨 **{player}** : {count} défaites. Le ladder a besoin de tes LP, et tu donnes sans compter.
+🚨 **Alerte tilt** : **{player}** à {count} défaites. Inting ou malchance ? On a notre avis.
+🚨 {count} défaites d'affilée pour **{player}**. La soirée est foutue, on peut aller dormir.
+🚨 **{player}** a perdu {count} fois de suite. Il paraît que la défaite est formatrice. Ce soir, la formation est intensive.
+🚨 **{player}** : {count} défaites consécutives. Un jour, on rira de tout ça. Le salon rit déjà.
+🚨 **Alerte tilt** : **{player}**, {count} défaites. Rappel : le bouton « Quitter » existe.
+🚨 {count} défaites de suite pour **{player}**. Les adversaires ont créé un fan-club.
+🧨 **{player}** : {count} défaites d'affilée. La prochaine game peut tout faire exploser.
+🚨 **{player}** en est à {count} défaites. Tu ne perds pas, tu fais de la redistribution de LP.
+🚨 **Alerte tilt** : {count} défaites pour **{player}**. Le diagnostic est tombé : tilt chronique.
+🚨 **{player}** enchaîne {count} défaites. Quelqu'un débranche la box, c'est pour son bien.
+🚨 {count} défaites d'affilée pour **{player}**. La file classée n'a aucune pitié. Toi non plus, pour tes mates.
+🚨 **{player}** : {count} défaites de suite. C'est plus de la malchance, c'est une spécialité.
+🚨 **Alerte tilt** : **{player}** à {count} défaites. « C'est les mates » : fausse réponse.
+🚨 **{player}** a perdu {count} games de suite. Le KDA demande la protection des témoins.
+🚨 {count} défaites pour **{player}**. Le jungle diff a frappé {count} fois.
+🚨 **{player}** : {count} défaites d'affilée. L'écran gris, tu le connais par cœur maintenant.
+🚨 **Alerte tilt** : **{player}** cumule {count} défaites. On a trouvé le boss de fin de la soirée : la file.
+🚨 {count} défaites de suite pour **{player}**. Allez, encore une, pour faire un compte rond ?
+🚨 **{player}** en est à {count} défaites. Pas grave, demain est un autre jour. Pour perdre aussi.
+🚨 **{player}** enchaîne {count} défaites. Le salon prépare une cellule de soutien. Et du pop-corn.
+🚨 **Alerte tilt** : **{player}**, {count} défaites consécutives. On ne joue plus, on subit.
+🚨 **{player}** : {count} défaites. C'est le moment de dire « gg » et d'aller faire autre chose.
+🚨 {count} défaites d'affilée pour **{player}**. À ce stade, c'est de l'art.
+🚨 **{player}** a perdu {count} fois de suite. Le ladder appelle ça « un don régulier ».
+🚨 **Alerte tilt** : {count} défaites pour **{player}**. Même la boutique de skins te propose une pause.
+🚨 **{player}** : {count} défaites d'affilée. Ce n'est pas un tilt, c'est un mode de vie.
+🎢 **{player}** enchaîne {count} défaites. Le grand huit ne fait que descendre.
+🚨 **Alerte tilt** : {count} défaites pour **{player}**. On appelle la cellule psychologique de la Faille.
+🚨 {count} défaites de suite pour **{player}**. Le seul objectif détruit ce soir, c'est le moral.
+🚨 **{player}** en est à {count} défaites. Tu sais ce qui gagne à tous les coups ? Le bouton « Fermer ».
+🌧️ **{player}** : {count} défaites consécutives. Il pleut des LP, mais chez les adversaires.
+🚨 **{player}** a perdu {count} parties d'affilée. Ce n'est pas une mauvaise passe, c'est un couloir.
+🚨 **Alerte tilt** : **{player}**, {count} défaites. Ton historique ressemble à un code-barres tout rouge.
+🚨 {count} défaites de suite pour **{player}**. Il faut savoir quitter la table, comme on dit au casino.
+🚨 **{player}** : {count} défaites. C'est une bonne situation, ça, la file classée ? Visiblement non.

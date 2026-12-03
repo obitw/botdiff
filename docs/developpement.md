@@ -23,7 +23,8 @@ Aucun test ne touche au réseau : l'API Riot, Discord et Data Dragon sont simul�
 ```
 main.py               point d'entrée : lit le .env, lance le bot
 bot.py                classe BotDiff : charge les cogs, boutons persistants, traduction des commandes
-i18n.py               tous les textes du bot (fr / en) et traduction des commandes slash
+i18n.py               textes du bot (fr / en), tirage des variantes, traduction des commandes slash
+messages/             messages à variantes : une centaine de formulations par situation et par langue
 cogs/commands.py      commandes slash
 cogs/prefix.py        commandes « $ » : convertit le message en appel de la commande slash
 cogs/backup.py        sauvegarde de la base dans un salon Discord (4 h et au démarrage)
@@ -89,6 +90,16 @@ await interaction.followup.send(t(lang, "added", player=player.display))
 - chaque clé doit exister en `fr` **et** en `en`, avec les **mêmes** `{paramètres}` (vérifié par `tests/test_i18n.py`) ;
 - les erreurs montrées à l'utilisateur : `raise UserFacingError("clé", param=...)` ;
 - les logs (`logger.info`…) restent en français, non traduits.
+
+### Messages à variantes
+
+Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont une centaine de formulations, dans `messages/<langue>/<clé>.txt` : une par ligne, la première contient tous les paramètres. Le bot en tire une au hasard, sans reprendre les dernières utilisées sur le serveur :
+
+```python
+text = self.bot.variants.pick(guild_id, lang, "tilt", player=..., count=4)
+```
+
+Pour une nouvelle situation, crée les deux fichiers (`fr` et `en`). Le format, le ton et la liste des situations sont dans [messages/README.md](../messages/README.md), et `tests/test_messages.py` vérifie les fichiers (au moins 100 formulations, pas de doublon, paramètres connus).
 
 ## Base de données et migrations
 

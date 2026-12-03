@@ -1,0 +1,103 @@
+🏆 {name} vient de **MONTER de division** ! {old} ➔ **{new}** 🎉
+🏆 {name} passe en **{new}** ! Adieu {old}, on ne te regrettera pas 👋
+🎉 {old} ➔ **{new}** : {name} change de catégorie !
+🚀 {name} décolle : bienvenue en **{new}** ! ({old}, c'est fini)
+👑 {name} est maintenant **{new}**. {old} ? Connais pas.
+🏆 Promotion validée pour {name} : {old} ➔ **{new}** 🥳
+🏆 {name} entre en **{new}** ! Qu'est-ce qu'une saison blanche ? Pas cette saison, en tout cas.
+🎉 {old} ➔ **{new}** : {name} change de tier. Le boost est livré, merci de signer le bon.
+🏆 Enfin ! {name} atteint **{new}**. Ça a pris le temps qu'il fallait. Beaucoup de temps.
+🚀 {name} décolle en **{new}**. Houston, on a… pas de problème, pour une fois.
+🏆 {name} passe en **{new}**. Profitez-en bien, le tier en dessous garde ta place au chaud.
+🎉 {name} rejoint **{new}** ! {old}, c'est comme une ex : on n'en parle plus.
+👑 {name} règne désormais sur **{new}**. Enfin, règne… habite.
+🏆 {old} ➔ **{new}** ! {name} a sûrement promis quelque chose à quelqu'un.
+🎉 {name} est **{new}** ! On veut voir le replay. Et le nom du duo.
+🏆 {name} monte en **{new}**. Les décos ont été changées : nouvelle bordure, nouvel ego.
+🎊 L'émission a commencé : {name} débarque en **{new}** !
+🏆 {name} passe en **{new}**. On ne va pas se mentir, personne n'y croyait.
+🎉 {old} ➔ **{new}**. {name} est en mission, et la mission avance.
+🏆 {name} accède à **{new}**. Les adversaires vont enfin savoir jouer, attention.
+🥳 {name} atteint **{new}** ! Champagne. Enfin, de l'eau pétillante, on reste raisonnable.
+🏆 {name} est en **{new}**. Garde le screen, il ne servira peut-être pas longtemps.
+🎉 {name} change de tier : **{new}** ! Les rumeurs de boost sont démenties. Pour l'instant.
+🚀 {name} sort de {old} comme une fusée. Atterrissage en **{new}**.
+🏆 {name} gagne sa promo : **{new}**. La bordure de profil n'en revient pas.
+🎉 {name} entre en **{new}**. À partir de maintenant, plus d'excuses : c'est le vrai niveau.
+🏆 {old} ➔ **{new}** pour {name} ! Le salon dresse une haie d'honneur. Courte.
+👑 {name} passe en **{new}**. Faker a liké. Non, pas vraiment, mais on y croit.
+🏆 {name} atteint **{new}**. Ça mérite une chanson. Ou au moins un emoji. 🎺
+🎉 {name} rejoint enfin **{new}** ! Les vrais savent combien de games ça a coûté.
+🏆 {name} gravit un tier entier : **{new}**. Le ladder a fait sa B.A. de l'année.
+🚀 Propulsion de {name} en **{new}** ! Les mates ont reçu une médaille de transport de colis.
+🏆 {name} est **{new}** ! On ne laissera pas faire… la redescente. On croise les doigts.
+🎉 {old} ➔ **{new}** ! {name} va le mettre sur son CV.
+🏆 {name} passe en **{new}**. La plus belle montée depuis le dernier escalator.
+🥇 {name} décroche **{new}** ! Ça, c'est un vrai bon point.
+🏆 {name} est en **{new}**. On veut un discours. Court. Très court.
+🎉 {name} monte en **{new}** ! Le tier précédent pousse un grand ouf de soulagement.
+🏆 {name} quitte {old} pour **{new}**. Personne ne regrettera {old}. Surtout pas {name}.
+🚀 {name} : {old} ➔ **{new}**. Le gap, cette fois, est dans le bon sens.
+🏆 {name} gagne sa promo : **{new}**. Le coach invisible demande une augmentation.
+🎉 {name} atteint **{new}**. Prochaine étape : ne pas faire une saison blanche dans ce tier.
+🏆 {name} passe en **{new}** ! On sort les trompettes. Elles sont un peu rouillées.
+🔑 {name} emménage en **{new}**. Les clés sont sous le paillasson.
+🏆 {name} monte en **{new}**. C'est historique. Enfin, c'est dans l'historique.
+🎉 {old} ➔ **{new}** ! {name} vient de passer un cap. Le prochain est loin, très loin.
+🏆 {name} débarque en **{new}**. Préparez-vous, ça va parler fort dans le vocal.
+🎉 {name} est **{new}** ! On se calme, on se calme. Non, en fait, on fête.
+🏆 {name} change de catégorie : **{new}**. Les adversaires vont piquer un peu plus.
+🚀 {name} atteint **{new}**. Petit pas pour l'humanité, grand pas pour le compte.
+🏆 {name} sort enfin de {old}. **{new}** ouvre ses portes, et un peu ses yeux.
+🎉 {name} passe en **{new}**. Les copains, on fait semblant de se réjouir ?
+🏆 {name} grimpe en **{new}** ! On va enfin pouvoir dire « je joue avec quelqu'un de **{new}** ».
+🏅 {name} est **{new}**. Un tier de plus, une raison de plus de se la raconter.
+🏆 {old} ➔ **{new}**. {name} a eu les mains, pour une fois.
+🎉 {name} rejoint **{new}**. Il paraît que l'air y est plus pur. Les games, moins.
+🏆 {name} décroche **{new}** ! On organise une fête. Places limitées : une.
+🚀 {name} saute en **{new}**. L'ascenseur social existe, au moins sur LoL.
+🏆 {name} est en **{new}**. Respect. Ça va durer combien de temps ? Respect quand même.
+🎉 Tier up pour {name} : **{new}** ! Ça, c'est de la gagne.
+🏆 {name} accède enfin à **{new}**. Les heures de sommeil sacrifiées n'auront pas été vaines.
+👑 {name} entre en **{new}**. Tremblez, mortels de {old}.
+🏆 {name} passe en **{new}**. Le smurf qui était dans ta team, on lui dit merci ?
+🎉 {name} atteint **{new}** ! Il faudrait presque prévenir la LEC.
+🏆 {name} change de tier ({old} ➔ **{new}**). Le salon applaudit, sincèrement, pour une fois.
+🎉 {name} monte en **{new}**. Les haters diront que c'est du boost. Les haters ont peut-être raison.
+🏆 {name} gagne sa promo : **{new}** ! C'est beau, on dirait la fin d'un film. Sauf que la saison continue.
+🚀 {name} file en **{new}**. Attachez vos ceintures, la chute pourrait être brutale.
+🏆 {name} débloque **{new}**. Un succès qui va être raconté à chaque soirée. Chaque. Soirée.
+🎉 {old} ➔ **{new}** : {name} entre dans la cour des grands. Enfin, des moyens.
+🏆 {name} passe en **{new}**. Mais qui est cette personne, et qu'a-t-elle fait de {name} ?
+🎆 {name} atteint **{new}** ! Feu d'artifice dans le salon.
+🏆 {name} est **{new}**. On espère que les LP ont été gagnés honnêtement.
+🎉 {name} rejoint **{new}**. Les adversaires de {old} poussent un soupir de soulagement.
+🏆 {name} monte en **{new}**. Le ladder a ouvert les vannes.
+🥳 {name} passe en **{new}** ! Une soirée qui se termine bien, ça existe.
+🏆 {old} ➔ **{new}** ! {name} va le rappeler à tout le monde pendant trois semaines.
+🎉 {name} est en **{new}**. On attend la première défaite pour voir si c'est mérité.
+🏆 {name} entre en **{new}**. C'est la consécration. Ou un coup de chance. Ou les deux.
+🚀 {name} : direction **{new}**. Et pas en touriste, pour une fois.
+🏆 {name} atteint **{new}**. Le 1v9, c'était donc possible.
+🎉 {name} change de tier ! **{new}**, nouveau terrain de jeu, nouvelles façons de perdre.
+🏆 {name} passe en **{new}**. Vous savez quoi ? C'est mérité. Ne le répétez pas.
+👑 {name} est **{new}** ! L'empire commence ici. L'empire est petit, mais c'est un empire.
+🏆 {name} monte en **{new}**. Le jungle diff a enfin joué en ta faveur.
+🎉 {name} débarque en **{new}**. Les wards, les objectifs, le macro : quelqu'un a appris des trucs.
+🏆 {name} décroche **{new}**. On le note quelque part, ça n'arrive pas tous les jours.
+🎉 {old} ➔ **{new}** ! {name}, c'est le moment de s'arrêter. Vraiment. Maintenant.
+🏆 {name} passe en **{new}**. Le salon est fier. Un peu jaloux aussi.
+🚀 {name} sort de l'atmosphère de {old}. Mise en orbite en **{new}**.
+🏆 {name} atteint **{new}** ! Et dire que certains en doutaient (nous).
+🏆 {name} passe en **{new}**. C'est une bonne situation, ça, **{new}** ? Oui, franchement, oui.
+🎉 {name} atteint **{new}**. Le ladder a perdu son pari.
+🏆 {old} ➔ **{new}** : {name} quitte le quartier. Pensez à faire suivre le courrier.
+🚀 {name} grimpe en **{new}**. Quelqu'un vérifie qu'il n'y a pas eu de bug Riot ?
+🏆 {name} est **{new}** ! Le salon réclame un tuto, de préférence gratuit.
+🎉 {name} entre en **{new}**. Qui a dit que les miracles n'existaient pas ?
+🏆 {name} passe en **{new}**. Il paraît que c'est l'heure de vérité. Elle est jolie, pour une fois.
+🏆 {name} quitte enfin {old} ! **{new}**, on y est. On n'y croyait plus.
+🦾 {name} décroche **{new}** à la force du poignet. Et des mates.
+🏆 {name} atteint **{new}**. Prochain objectif : ne pas en parler à chaque phrase.
+🎉 {name} passe en **{new}** ! La file classée a enfin cédé.
+🏆 {name} rejoint **{new}**. Tout le monde sur le serveur va le savoir. Ça commence maintenant.

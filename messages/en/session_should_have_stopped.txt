@@ -1,0 +1,100 @@
+🛑 After {stop}, it was {wins_then}W-{losses_then}L. That was the time to stop. Final score: {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L after {stop}: the perfect night to go to bed. Chose {wins}W-{losses}L instead.
+🛑 "One last game." At {wins_then}W-{losses_then}L, right before ending at {wins}W-{losses}L.
+🛑 It was all there: {wins_then}W-{losses_then}L after {stop}. Then greed kicked in. {wins}W-{losses}L.
+🛑 The best moment of the night was after {stop}. Everything after that goes in the bin.
+🛑 {wins_then}W-{losses_then}L turned into {wins}W-{losses}L. Knowing when to stop is a skill too.
+🛑 Should've stopped. After {stop}: {wins_then}W-{losses_then}L. Final: {wins}W-{losses}L. That's the whole story.
+🛑 {wins_then}W-{losses_then}L after {stop}. Bed was calling. Queue called louder. {wins}W-{losses}L.
+🛑 The best moment of the night lasted exactly as long as it took to requeue. {wins}W-{losses}L.
+🛑 "Just one more." The most expensive sentence in server history: {wins_then}W-{losses_then}L became {wins}W-{losses}L.
+🛑 At {wins_then}W-{losses_then}L, anyone sane logs off. This account chose to give it all back. {wins}W-{losses}L.
+🛑 After {stop}: {wins_then}W-{losses_then}L, smiles. After the rest: {wins}W-{losses}L, silence.
+🛑 They had us in the first half, not gonna lie. Then the second half happened. {wins_then}W-{losses_then}L to {wins}W-{losses}L.
+🛑 The night had a happy ending after {stop}. The director insisted on a sequel. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L, then {wins}W-{losses}L. The house thanks you for reinvesting your winnings.
+🛑 The cursor was on "Exit". It slipped onto "Play". Result: {wins}W-{losses}L.
+🛑 After {stop}, the night was won. All that was left was doing nothing. Even that was too hard. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L: early retirement was right there. Career ended at {wins}W-{losses}L instead.
+🛑 The golden rule: leave while winning. The rule applied: leave when there's nothing left to lose. {wins}W-{losses}L.
+🛑 At {wins_then}W-{losses_then}L the bot had a nice message ready. It went in the trash. {wins}W-{losses}L.
+🛑 Being positive after {stop} and finishing {wins}W-{losses}L takes real talent. Congrats, kind of.
+🛑 Tonight's replay: a good start, a bad idea, and {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L after {stop}. Every requeue from there was a mistake. Every single one. {wins}W-{losses}L.
+🛑 History will remember {wins}W-{losses}L. Only real ones remember {wins_then}W-{losses_then}L.
+🛑 LP earned, then returned with interest. {wins_then}W-{losses_then}L, then {wins}W-{losses}L. The bank says thanks.
+🛑 There was a time to leave: after {stop}. It was missed. By a little. By the entire night, actually.
+🛑 {wins_then}W-{losses_then}L, the night that could've been. {wins}W-{losses}L, the night that was.
+🛑 "I'm warmed up, one more." The warmth lasted one game. {wins}W-{losses}L.
+🛑 Peak of the night: after {stop}. Since then, a sled ride with no brakes. {wins}W-{losses}L.
+🛑 The server saw {wins_then}W-{losses_then}L. Then the server saw {wins}W-{losses}L. The server is laughing.
+🛑 At {wins_then}W-{losses_then}L you close the client. Not the day you read your recap at {wins}W-{losses}L.
+🛑 Should've stopped there. The bot says it, the server says it, the LP say it. {wins}W-{losses}L.
+🛑 After {stop}, everything was fine. Then greed grabbed the wheel. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L and wanting more. Result: less. Much less. {wins}W-{losses}L.
+🛑 Knowing when to stop is a skill. Tonight it stayed at level 0. {wins_then}W-{losses_then}L → {wins}W-{losses}L.
+🛑 A clean {wins_then}W-{losses_then}L turned into {wins}W-{losses}L. That's what we call a session-wide throw.
+🛑 A Baron throw, but for the whole evening: {wins_then}W-{losses_then}L after {stop}, {wins}W-{losses}L at the end.
+🛑 After {stop}, this could have been called a good night. We won't be calling it that. {wins}W-{losses}L.
+🛑 Tonight's LP were loaned, not given. The ladder took them back. {wins}W-{losses}L.
+🛑 Hit the jackpot, then put it all on red. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L: time for bed. Our hero said no. {wins}W-{losses}L.
+🛑 Everything was going great. Then everything was going. {wins}W-{losses}L.
+🛑 Should have stopped earlier. The recap has nothing else to add. Well, one thing: {wins}W-{losses}L.
+🛑 There was a save point after {stop}. It went unused. {wins}W-{losses}L.
+🛑 From {wins_then}W-{losses_then}L to {wins}W-{losses}L is like leaving the casino without bus fare.
+🛑 A night in two acts: glory ({wins_then}W-{losses_then}L), then the fall ({wins}W-{losses}L).
+🛑 After {stop}, all that was needed was to turn it off. No click, no queue, nothing. So simple. {wins}W-{losses}L.
+🛑 At {wins_then}W-{losses_then}L the ladder was trembling. At {wins}W-{losses}L it went back to sleep.
+🛑 Went double or nothing. Got nothing. Then less than nothing. {wins}W-{losses}L.
+🛑 This recap could have started with "great night". Should have stopped after {stop}.
+🛑 After {stop} the counter read {wins_then}W-{losses_then}L. It should've stayed frozen. It didn't. {wins}W-{losses}L.
+🛑 "One and done." One, then another, then another. {wins}W-{losses}L.
+🛑 After {stop}, the night was profitable. The rest of the night was spent fixing that. {wins}W-{losses}L.
+🛑 Somebody should have unplugged the PC at {wins_then}W-{losses_then}L. Nobody did. {wins}W-{losses}L.
+🛑 The difference between a good night and this recap: one requeue. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L and drunk on success. Then the hangover: {wins}W-{losses}L.
+🛑 The lead after {stop} melted like a minion under a tower. {wins}W-{losses}L.
+🛑 After {stop}: positive. End of night: {wins}W-{losses}L. In between: one very bad decision, repeated.
+🛑 {wins_then}W-{losses_then}L and the chance to leave a hero. Lived long enough to become the villain. {wins}W-{losses}L.
+🛑 The bot saw it coming. The server saw it coming. Only the account didn't. {wins}W-{losses}L.
+🛑 There was an exit. Lit up, with an arrow, right after {stop}. Ignored. {wins}W-{losses}L.
+🛑 We all know the song: "last one", then the second-to-last last one. {wins}W-{losses}L.
+🛑 The night was wrapped up after {stop}. Then unwrapped, crumpled and binned. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L after {stop}. Common sense went to bed. The player did not. {wins}W-{losses}L.
+🛑 Winnings reinvested, then lost, then mourned. {wins}W-{losses}L.
+🛑 It was {wins_then}W-{losses_then}L. It's not {wins_then}W-{losses_then}L anymore. It will never be {wins_then}W-{losses_then}L again.
+🛑 After {stop}, the server was clapping. After the last game, the server was wheezing. {wins}W-{losses}L.
+🛑 At {wins_then}W-{losses_then}L, one click on the X was enough. The click landed on "Play". {wins}W-{losses}L.
+🛑 A winning night turned into a losing one. The kind of magic nobody asked for. {wins}W-{losses}L.
+🛑 Ahead after {stop}. Then did what every solo queue team does with a lead: threw it.
+🛑 Good nights end early. This one ended late. {wins}W-{losses}L.
+🛑 Moment of clarity expected after {stop}. Moment of clarity delivered after the last loss. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L, and everything to gain by doing nothing. Something was done. {wins}W-{losses}L.
+🛑 The queue sang its siren song tonight. The ship sank. {wins}W-{losses}L.
+🛑 The {wins_then}W-{losses_then}L lead got thrown with the consistency of a pro. {wins}W-{losses}L.
+🛑 Best advice of the night would have been "go to bed after {stop}". Nobody gave it. Here it is, too late.
+🛑 Started with fireworks, ended with a wet fart. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
+🛑 Should have stopped. Should not have requeued. Really should not have requeued again. {wins}W-{losses}L.
+🛑 At {wins_then}W-{losses_then}L the night smelled great. At {wins}W-{losses}L it smells burnt.
+🛑 After {stop}, the bot got the confetti out. It's putting it back now. {wins}W-{losses}L.
+🛑 The session graph looks like a rollercoaster that forgot to build the second hill. {wins}W-{losses}L.
+🛑 "I'm on fire, keep going." The fire burned everything, LP included. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L after {stop}. Normally called "cashing out". Tonight called "paying back". {wins}W-{losses}L.
+🛑 Tonight's lesson in three words: should've stopped. The rest of the recap is optional. {wins}W-{losses}L.
+🛑 When you lead {wins_then}W-{losses_then}L, you don't play overtime. Overtime was played. {wins}W-{losses}L.
+🛑 The account chose to requeue. The account chose suffering. {wins}W-{losses}L.
+🛑 After {stop}, this was a night to brag about. Now it's a night to keep quiet about. {wins}W-{losses}L.
+🛑 Blew the lead like a team up 3-0 at halftime losing 4-3. {wins}W-{losses}L.
+🛑 The score after {stop} was treasure. It got traded for {wins}W-{losses}L. Terrible deal.
+🛑 At {wins_then}W-{losses_then}L, wisdom whispered "stop". The queue screamed "again". The queue won. {wins}W-{losses}L.
+🛑 The perfect moment to leave existed. It passed. It's not coming back. {wins}W-{losses}L.
+🛑 Should have stopped at {wins_then}W-{losses_then}L. The bot will repeat this every recap until it sinks in.
+🛑 The {wins_then}W-{losses_then}L version of this player would be ashamed of the {wins}W-{losses}L version.
+🛑 LP earned with sweat, lost with a shrug. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
+🛑 After {stop}, someone said "I feel it tonight". They don't feel anything anymore. {wins}W-{losses}L.
+🛑 Stonks after {stop}. Not stonks by the end. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L, then hubris. A Greek tragedy in {wins}W-{losses}L.
+🛑 Never go full degen. Went full degen. {wins_then}W-{losses_then}L → {wins}W-{losses}L.
+🛑 It's not about how you start, it's about knowing when to stop. Started {wins_then}W-{losses_then}L. Didn't stop. {wins}W-{losses}L.
+🛑 Winner's queue after {stop}, loser's queue ever since. The algorithm giveth and taketh. {wins}W-{losses}L.

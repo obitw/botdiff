@@ -1,0 +1,100 @@
+😎 Good night: {wins}W-{losses}L. Approved.
+😎 Finished in the green, {wins}W-{losses}L. Not perfect, but clean.
+😎 {wins}W-{losses}L. The ladder gave more than it took.
+😎 Stopped at the right time, on {wins}W-{losses}L. Rare, so we're writing it down.
+😎 Profitable session ({wins}W-{losses}L). The teammates were in a good mood.
+😎 {wins}W-{losses}L. The ladder lost tonight, and it's not happy about it.
+😎 In the green: {wins}W-{losses}L. The bot is looking for a joke and can't find one. Annoying.
+😎 {wins}W-{losses}L. Not Worlds, but not nothing.
+😎 Positive night, {wins}W-{losses}L. The LP came home. Not many, but they came home.
+😎 {wins}W-{losses}L. Smells like a promo. Or at least the rumour of one.
+😎 More wins than losses: {wins}W-{losses}L. The bare minimum, but around here the bare minimum is rare.
+😎 {wins}W-{losses}L. The teammates were fine. The account was fine. The server is shocked.
+😎 Profitable night. {wins}W-{losses}L, and zero flame. OK, maybe a little.
+😎 {wins}W-{losses}L. The jungler didn't get blamed tonight. A first.
+😎 Finished positive ({wins}W-{losses}L). Wisdom spoke, or maybe it was just tiredness.
+😎 {wins}W-{losses}L. Clean. Not pretty, but clean.
+😎 Good night: {wins}W-{losses}L. Tomorrow the game will want it all back. Good luck.
+😎 {wins}W-{losses}L. There was a gap, and for once it was on the right side.
+😎 Session approved by the bot: {wins}W-{losses}L. The bot approves almost nothing, enjoy it.
+😎 {wins}W-{losses}L. The inner smurf woke up for a few games.
+😎 Leaving richer than arriving. {wins}W-{losses}L. That's business, baby.
+😎 {wins}W-{losses}L. Nothing to throw a parade over, but enough to flex in the chat.
+😎 Positive session, {wins}W-{losses}L. The wins swept the losses under the rug.
+😎 {wins}W-{losses}L. We'd like more nights like this around here. Many more.
+😎 Not gonna lie: {wins}W-{losses}L is good. The bot is almost proud.
+😎 More Ws than Ls. {wins}W-{losses}L. The recipe for happiness, ranked edition.
+😎 {wins}W-{losses}L. The climb is slow, but it exists.
+😎 Positive ({wins}W-{losses}L). Left the table with extra chips. Rare and classy.
+😎 {wins}W-{losses}L. Faker isn't worried, but he glanced over.
+😎 In the green. {wins}W-{losses}L. We'd love one every night, but the game won't allow it.
+😎 {wins}W-{losses}L. Tilt dropped by to say hi and left empty-handed.
+😎 {wins}W-{losses}L. Not a 1v9, but an honest 1v4 every game.
+😎 Clean night: {wins}W-{losses}L. Opponents are kindly asked to go home.
+😎 {wins}W-{losses}L. That's called "playing at your rank". Maybe even slightly above.
+😎 Score: {wins}W-{losses}L. The ladder gave up a few rungs, reluctantly.
+😎 Positive tonight: {wins}W-{losses}L. LP don't fall from the sky, but tonight it drizzled.
+😎 {wins}W-{losses}L. The definition of a good night: ending higher than you started.
+😎 Nice, clean, {wins}W-{losses}L. Now go to bed before you ruin it.
+😎 {wins}W-{losses}L. We've seen worse. Lots worse. Every night, actually.
+😎 {wins}W-{losses}L. A few losses, but the night held its head high.
+😎 More wins than losses. {wins}W-{losses}L. Sounds easy when you say it like that. It isn't.
+😎 {wins}W-{losses}L. The ladder says thanks, the account says "told you so".
+😎 Positive night. {wins}W-{losses}L. The rest of the server can take notes, for once.
+😎 {wins}W-{losses}L. This one won't make the rage compilation.
+😎 Good night: {wins}W-{losses}L. The bot double-checked, it's the right account.
+😎 {wins}W-{losses}L. Not a masterpiece, but a solid Sunday-night movie.
+😎 Green session ({wins}W-{losses}L). Tonight's teammates are welcome back anytime.
+😎 {wins}W-{losses}L. Found winner's queue, then left it on time. Well played.
+😎 {wins}W-{losses}L. Small wins make big promotions.
+😎 {wins}W-{losses}L. Did the job. No overtime, just the job.
+😎 Wins > losses. {wins}W-{losses}L. The math checks out.
+😎 {wins}W-{losses}L. A quiet, profitable evening. Index fund energy.
+😎 Positive night. {wins}W-{losses}L. Nobody FF'd, unless it was the enemy.
+😎 {wins}W-{losses}L. The diff was real, and it wasn't the jungle this time.
+😎 A rung or two climbed. {wins}W-{losses}L. No vertigo.
+😎 {wins}W-{losses}L. The kind of score you post in the server pretending it's normal.
+😎 {wins}W-{losses}L. A few losses for humility, more wins for the ego.
+😎 {wins}W-{losses}L. Win some, lose some, win some more. Classic.
+😎 In the green, {wins}W-{losses}L. The rest of the server, deep in the red, watches with envy.
+😎 {wins}W-{losses}L. Enough wins to flex, enough losses to stay humble.
+😎 Lucky draw: {wins}W-{losses}L. The teammates were on the right side of the Force.
+😎 {wins}W-{losses}L. The PC worked hard, it deserves a break.
+😎 Winning night. {wins}W-{losses}L. See you tomorrow to lose it all, as usual.
+😎 {wins}W-{losses}L. Honest result, LP up, ego up too.
+😎 {wins}W-{losses}L. No comeback, no disaster, just a good night. Boring but profitable.
+😎 {wins}W-{losses}L. Tonight's forecast: sunny with scattered losses.
+😎 Positive: {wins}W-{losses}L. Opponents filed reports. For jealousy.
+😎 {wins}W-{losses}L. Won more than lost, which not everyone here can say.
+😎 A solid night: {wins}W-{losses}L. Rank going up, head size going up.
+😎 {wins}W-{losses}L. A few scary moments, but landed on its feet.
+😎 {wins}W-{losses}L. The enemy minions are still talking about it.
+😎 Approved: {wins}W-{losses}L. The Play button got used properly for once.
+😎 {wins}W-{losses}L. Exactly enough wins to be insufferable in the server tomorrow.
+😎 Mostly wins: {wins}W-{losses}L. Starting to look like actual skill.
+😎 {wins}W-{losses}L. Not perfect, but perfect is for smurfs.
+😎 Good night ({wins}W-{losses}L), and stopped at the right moment. Textbook.
+😎 {wins}W-{losses}L. The losses stayed in the locker room, the trophy came home.
+😎 {wins}W-{losses}L. The rank is finally moving the right way. We were getting worried.
+😎 Good night: {wins}W-{losses}L. Teammates did their part, and so did the account. Miracle.
+😎 {wins}W-{losses}L. A bit of luck, a bit of skill, a lot of LP.
+😎 {wins}W-{losses}L. The server claps politely.
+😎 {wins}W-{losses}L. Happy ending, like a good movie. Minus the explosions.
+😎 {wins}W-{losses}L. The throw was avoided. The bot had the message ready, too.
+😎 {wins}W-{losses}L. A normal night that ends well. Rare here.
+😎 {wins}W-{losses}L. The game was nice tonight. Don't get used to it.
+😎 Positive night: {wins}W-{losses}L. Not saying it was a 1v9, not saying it wasn't.
+😎 {wins}W-{losses}L. Nice to read, which is really inconvenient for us.
+😎 {wins}W-{losses}L. Good enough to brag tomorrow, not enough to think you're Challenger.
+😎 Positive night. {wins}W-{losses}L. The bot tips its hat. Slightly.
+😎 {wins}W-{losses}L. Stonks, moderately.
+😎 {wins}W-{losses}L. GG WP, and for once it was meant sincerely.
+😎 {wins}W-{losses}L. Main character for a night. Side character again tomorrow.
+😎 {wins}W-{losses}L. Big if true. It is true. Ugh.
+😎 {wins}W-{losses}L. Ranked was kind tonight. Don't ask it for anything else.
+😎 {wins}W-{losses}L. The grind paid off. A little. Don't let it go to your head.
+😎 {wins}W-{losses}L. Winning more than losing: revolutionary concept, try it more often.
+😎 {wins}W-{losses}L. Better than yesterday. Probably better than tomorrow.
+😎 {wins}W-{losses}L. Elo hell has an exit, and tonight it got used.
+😎 {wins}W-{losses}L. Positive, and nobody had to carry anybody. Weird.
+😎 {wins}W-{losses}L. Decent. The bot is legally required to say something nice once a week.

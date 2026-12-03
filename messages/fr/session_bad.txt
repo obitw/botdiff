@@ -1,0 +1,102 @@
+📉 Fin à {wins}V-{losses}D. Demain sera un autre jour (pire, sûrement).
+📉 Session dans le rouge : {wins}V-{losses}D. La faute au jungler, évidemment.
+📉 {wins}V-{losses}D. Les LP sont partis financer les vacances des adversaires.
+📉 {wins}V-{losses}D. Ce n'était pas la soirée, ni la semaine, ni peut-être le jeu.
+📉 Plus de LP donnés que reçus ({wins}V-{losses}D). Très généreux.
+📉 Soirée compliquée : {wins}V-{losses}D. On fera semblant de ne pas avoir vu.
+📉 {wins}V-{losses}D. Le classement descend, le moral aussi, et le salon se frotte les mains.
+📉 Dans le rouge : {wins}V-{losses}D. Le jungler a bon dos, mais il ne peut pas tout porter.
+📉 {wins}V-{losses}D. On en a gros.
+📉 {wins}V-{losses}D. Quelques victoires pour l'espoir, beaucoup de défaites pour la réalité.
+📉 Bilan négatif : {wins}V-{losses}D. Le ladder remercie pour le don.
+📉 {wins}V-{losses}D. C'est pas une saison blanche, mais c'est une soirée grisâtre.
+📉 {wins}V-{losses}D. Les LP sont partis en vacances et n'ont pas laissé d'adresse.
+📉 Soirée dans le rouge, {wins}V-{losses}D. Il fallait peut-être ne pas commencer.
+📉 {wins}V-{losses}D. Le gap était là, et il n'était pas du bon côté.
+📉 {wins}V-{losses}D. La file a été relancée avec confiance. La confiance a été mal placée.
+📉 Plus de défaites que de victoires ({wins}V-{losses}D). Le genre de maths qu'on n'aime pas.
+📉 {wins}V-{losses}D. Le classement a pris l'escalier, dans le sens de la descente.
+📉 {wins}V-{losses}D. On ne laissera pas faire, qu'ils disaient. Le ladder a laissé faire, lui.
+📉 Soirée négative : {wins}V-{losses}D. Le bot ne dira rien. Le salon, par contre…
+📉 {wins}V-{losses}D. Le tilt est passé, s'est installé et a mis ses pieds sur la table.
+📉 {wins}V-{losses}D. Les mates étaient mauvais, d'accord. Mais à ce point, sur toutes les parties ?
+📉 Dans le rouge à {wins}V-{losses}D. L'émission a commencé, et elle était ratée.
+📉 {wins}V-{losses}D. Le compte a fait des dons de LP à toute la file d'attente.
+📉 {wins}V-{losses}D. Demain, on recommence. Demain, on perd aussi, probablement.
+📉 Soirée compliquée. {wins}V-{losses}D. Jungle diff, top diff, mid diff, tout diff.
+📉 {wins}V-{losses}D. Pas une catastrophe totale, juste une catastrophe partielle.
+📉 {wins}V-{losses}D. Le rang du dessous prépare déjà la chambre d'amis.
+📉 Bilan : {wins}V-{losses}D. Il y a eu des victoires. Il y a surtout eu le reste.
+📉 {wins}V-{losses}D. Le skill issue de la soirée est documenté, archivé, partagé.
+📉 {wins}V-{losses}D. Les défaites ont gagné le match des défaites contre les victoires.
+📉 Dans le rouge. {wins}V-{losses}D. Le PC aurait dû surchauffer plus tôt, par charité.
+📉 {wins}V-{losses}D. Faker n'aurait pas fait mieux. Si, en fait, largement.
+📉 {wins}V-{losses}D. Une soirée à ranger dans le dossier « à ne pas rouvrir ».
+📉 {wins}V-{losses}D. Les adversaires ont tous passé une très bonne soirée, eux.
+📉 Négatif : {wins}V-{losses}D. On appelle ça financer la promo des autres.
+📉 {wins}V-{losses}D. C'est pas faux de dire que ça aurait pu être pire. Mais c'est pas bien non plus.
+📉 {wins}V-{losses}D. Le report de la soirée est envoyé au compte lui-même.
+📉 {wins}V-{losses}D. Le bouton « Jouer » mérite une pause. Le compte aussi.
+📉 Une soirée dans le rouge : {wins}V-{losses}D. Le classement fait la grimace.
+📉 {wins}V-{losses}D. On cherche le positif. On cherche encore. On abandonne.
+📉 {wins}V-{losses}D. La soirée a été perdue, la dignité un peu aussi.
+📉 {wins}V-{losses}D. Le ff15 aurait dû s'appliquer à la session entière.
+📉 Bilan négatif : {wins}V-{losses}D. Les sbires adverses se sont sentis forts ce soir.
+📉 {wins}V-{losses}D. Le compte a joué comme un compte qui aurait dû aller dormir.
+📉 {wins}V-{losses}D. Quelques victoires pour sauver l'honneur, pas assez pour sauver les LP.
+📉 {wins}V-{losses}D. Les défaites ont été plus nombreuses, et en plus elles étaient moches.
+📉 {wins}V-{losses}D. Le casino a gagné, comme d'habitude.
+📉 Session dans le rouge ({wins}V-{losses}D). L'excuse du ping est disponible, profitez-en.
+📉 {wins}V-{losses}D. Une petite chute, mais une chute quand même. Le genou est écorché.
+📉 {wins}V-{losses}D. La remontada était au programme. Elle a été déprogrammée.
+📉 {wins}V-{losses}D. Une soirée qu'on racontera en commençant par « c'est la faute de mon support ».
+📉 {wins}V-{losses}D. Les LP partis ce soir ont trouvé une meilleure maison.
+📉 Dans le rouge : {wins}V-{losses}D. Le jeu a dit non plus souvent que oui.
+📉 {wins}V-{losses}D. La seule chose qui a monté ce soir, c'est la tension.
+📉 {wins}V-{losses}D. Il y avait un plan. Le plan n'a pas survécu à la première partie.
+📉 {wins}V-{losses}D. Le classement descend tranquillement, comme une feuille morte.
+📉 Négatif ce soir : {wins}V-{losses}D. La soirée ne sera pas dans le best-of. Enfin si, celui des bêtisiers.
+📉 {wins}V-{losses}D. Le throw était discret, mais régulier.
+📉 {wins}V-{losses}D. Le mental a tenu. Le classement, non.
+📉 {wins}V-{losses}D. Des défaites de toutes les formes : serrées, écrasantes, et celles où on a ff.
+📉 {wins}V-{losses}D. Le bilan ressemble à un relevé bancaire en fin de mois.
+📉 Bilan : {wins}V-{losses}D. La loser's queue a été trouvée, et visitée de fond en comble.
+📉 {wins}V-{losses}D. Le classement a été mis en mode descente automatique.
+📉 {wins}V-{losses}D. Le genre de soirée qui fait relire ses runes à 2 h du matin.
+📉 {wins}V-{losses}D. On peut appeler ça de l'expérience. C'est ce qu'on dit quand on perd.
+📉 Soirée dans le rouge. {wins}V-{losses}D. Le bot a pris des notes, le salon aussi.
+📉 {wins}V-{losses}D. Les victoires ont fait de leur mieux, elles étaient en infériorité numérique.
+📉 {wins}V-{losses}D. La pente est descendante, et le compte a mis des patins.
+📉 {wins}V-{losses}D. Ce n'est pas un échec, c'est un apprentissage. Coûteux, l'apprentissage.
+📉 {wins}V-{losses}D. Le compte a cru en ses chances. Ses chances, moins.
+📉 Négatif : {wins}V-{losses}D. Le tableau des scores fait mal aux yeux du salon, de rire.
+📉 {wins}V-{losses}D. Les mates de ce soir seront cités dans le procès.
+📉 {wins}V-{losses}D. Tout ça pour descendre. Le ski, mais sans le plaisir.
+📉 {wins}V-{losses}D. La soirée avait du potentiel. Il a été gâché, méthodiquement.
+📉 {wins}V-{losses}D. Un bilan qui pique, comme une tourelle à niveau 1.
+📉 {wins}V-{losses}D. Quand ça ne veut pas, ça ne veut pas. Et ça n'a pas voulu souvent.
+📉 Dans le rouge : {wins}V-{losses}D. Il faudra expliquer ça au classement demain.
+📉 {wins}V-{losses}D. L'espoir faisait vivre. Il est mort vers la troisième défaite.
+📉 {wins}V-{losses}D. Le compte a sorti ses meilleures excuses, mais pas ses meilleures games.
+📉 {wins}V-{losses}D. Une soirée que même le bot hésite à chambrer. Il hésite peu.
+📉 {wins}V-{losses}D. Les adversaires ont fait des captures d'écran. Pas pour les bonnes raisons.
+📉 Bilan négatif. {wins}V-{losses}D. On appelle ça une soirée « formatrice ».
+📉 {wins}V-{losses}D. Le pire, c'est qu'il y a eu des moments d'espoir.
+📉 {wins}V-{losses}D. Le classement fait sa petite descente du soir, comme un rituel.
+📉 {wins}V-{losses}D. Les LP sont sortis par la petite porte, en file indienne.
+📉 {wins}V-{losses}D. La soirée a été jouée en mode difficile, avec les mates en mode facile.
+📉 {wins}V-{losses}D. Le compte a fait de son mieux. Son mieux était insuffisant.
+📉 Dans le rouge : {wins}V-{losses}D. Le bouton « Rejouer » est un menteur.
+📉 {wins}V-{losses}D. Un bilan à cacher sous le tapis. Le tapis est déjà plein.
+📉 {wins}V-{losses}D. Une soirée qui se termine comme elle a joué : mal.
+📉 {wins}V-{losses}D. Mais oui, c'est clair, la prochaine sera la bonne.
+📉 {wins}V-{losses}D. Le classement a reculé. Le compte, lui, ne recule devant rien, surtout pas la défaite.
+📉 Négatif : {wins}V-{losses}D. Les LP sont partis, le tilt est resté.
+📉 {wins}V-{losses}D. Même la météo du jeu annonçait des averses de défaites.
+📉 {wins}V-{losses}D. La faute aux mates, au ping, à la lune. Surtout à la lune.
+📉 {wins}V-{losses}D. Il y a des soirées où il vaut mieux regarder les autres jouer.
+📉 {wins}V-{losses}D. Une soirée négative, mais pas une soirée blanche. On prend ce qu'on peut.
+📉 {wins}V-{losses}D. Une soirée qui finit en négatif, comme les photos d'avant.
+📉 {wins}V-{losses}D. Le classement a vu passer le compte comme un sbire vers une tourelle : sans espoir.
+📉 {wins}V-{losses}D. On parlera de cette soirée au passé, et le plus tard possible.
+📉 {wins}V-{losses}D. La définition de l'acharnement : relancer à chaque défaite en espérant un miracle.

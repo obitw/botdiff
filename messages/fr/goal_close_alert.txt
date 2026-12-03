@@ -1,0 +1,102 @@
+🔥 {who} **{player}** n'est plus qu'à **{remaining} LP** de **{target}**, ne lâche rien !
+🔥 {who} **{target}** en ligne de mire : plus que **{remaining} LP** pour **{player}** !
+🔥 {who} **{player}**, plus que **{remaining} LP** avant **{target}**. Pas de dodge, pas de tilt !
+🔥 {who} **{remaining} LP**. C'est tout ce qui sépare **{player}** de **{target}**.
+🔥 {who} **{player}** sent déjà l'odeur du **{target}** : **{remaining} LP** restants !
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Le salon prépare les confettis… et les moqueries, au cas où.
+😰 {who} Plus que **{remaining} LP** entre **{player}** et **{target}**. C'est maintenant que tout bascule, d'habitude.
+🔥 {who} **{player}**, **{remaining} LP** avant **{target}**. On ne dit rien, on ne veut pas porter la poisse. Trop tard.
+🫣 {who} **{player}** n'est plus qu'à **{remaining} LP** de **{target}**. Le jungler adverse le sait déjà.
+🔥 {who} **{remaining} LP** ! **{player}** sent **{target}** à plein nez. Pas de faux pas.
+🎯 {who} **{target}** à **{remaining} LP** pour **{player}**. Pas de pick « pour rigoler », merci.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}** ! L'émission a commencé, et c'est le dernier épisode.
+😬 {who} **{remaining} LP** pour **{player}** avant **{target}**. Les dernières marches sont les plus glissantes.
+🔥 {who} **{player}**, **{target}** est à **{remaining} LP**. Mute all, focus, et prière.
+🍀 {who} **{player}** à **{remaining} LP** de **{target}**. On croise les doigts. Les orteils aussi.
+🔥 {who} **{remaining} LP** séparent **{player}** de **{target}**. Une bonne soirée suffit. Une mauvaise aussi, dans l'autre sens.
+⚽ {who} **{player}** est dans la surface ! **{remaining} LP** pour **{target}** ! Il faut conclure !
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. On ne laissera pas faire le throw !
+🙏 {who} **{remaining} LP** avant **{target}** pour **{player}**. On allume des bougies.
+🔥 {who} **{player}**, plus que **{remaining} LP** pour **{target}**. Le matchmaking a sûrement préparé un coéquipier spécial.
+💣 {who} **{player}** à **{remaining} LP** de **{target}**. Une game peut tout faire exploser. Dans un sens ou dans l'autre.
+🔥 {who} **{target}** est là, à **{remaining} LP**. **{player}**, pas de nouveau champion ce soir.
+👀 {who} Tout le serveur regarde **{player}** : **{remaining} LP** avant **{target}**. Pas de pression. Énormément de pression.
+🔥 {who} **{player}** est à **{remaining} LP** de **{target}**. Si ça rate maintenant, on en parlera à Noël.
+🧊 {who} Sang-froid, **{player}** : **{remaining} LP** avant **{target}**. Pas de chat all.
+🔥 {who} **{remaining} LP** ! **{player}** et **{target}**, c'est presque une histoire d'amour. Presque.
+🎰 {who} **{player}** à **{remaining} LP** de **{target}**. Le moment parfait pour tomber sur un jungler en plein tilt.
+🔥 {who} **{player}**, **{remaining} LP** pour **{target}**. Le salon a sorti le pop-corn. Fais-nous un beau spectacle.
+🏁 {who} Drapeau à damiers en vue pour **{player}** : **{target}** à **{remaining} LP** !
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Pas de dodge, pas de tilt, pas de « juste une ARAM avant ».
+😈 {who} **{player}** à **{remaining} LP** de **{target}**… ce serait dommage qu'une loose streak passe par là.
+🔥 {who} **{target}** à portée de flash : plus que **{remaining} LP** pour **{player}** !
+🥁 {who} Roulements de tambour : **{player}**, **{remaining} LP**, **{target}**.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Le plus dur, c'est de ne pas tout gâcher maintenant.
+📸 {who} **{remaining} LP** pour **{player}** avant **{target}**. La capture d'écran est prête. Laquelle, on verra.
+🔥 {who} **{player}**, **{target}** est à **{remaining} LP**. Mains moites ? C'est normal.
+🧨 {who} **{player}** à **{remaining} LP** de **{target}**. Ça passe ou ça casse.
+🔥 {who} **{remaining} LP** ! Allez **{player}**, **{target}** ! On ne lâche RIEN !
+🫀 {who} **{player}** à **{remaining} LP** de **{target}**. Le cœur bat plus fort qu'un baron steal.
+🔥 {who} **{player}**, **{remaining} LP**. **{target}** t'attend avec le tapis rouge. Ne trébuche pas dessus.
+🎬 {who} Scène finale pour **{player}** : **{remaining} LP** avant **{target}**. Attention au retournement de situation.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Faker n'a jamais tremblé, mais Faker n'est pas dans ta team.
+🤞 {who} **{player}**, **{target}** à **{remaining} LP**. Ne regarde pas qui est en jungle.
+🔥 {who} Le salon retient son souffle : **{player}** à **{remaining} LP** de **{target}**.
+⏱️ {who} **{remaining} LP** pour **{player}**. **{target}** n'a jamais été aussi proche. Ni aussi fragile.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Qu'est-ce qu'une saison blanche ? On n'en saura rien si tu gagnes.
+🏔️ {who} Le sommet **{target}** est à **{remaining} LP** pour **{player}**. Attention aux crevasses.
+🔥 {who} **{player}**, plus que **{remaining} LP** ! **{target}** fait déjà coucou.
+😤 {who} **{player}** à **{remaining} LP** de **{target}**. Mode tryhard ON, mode toxic OFF.
+🔥 {who} **{remaining} LP** pour **{player}**. **{target}** se mérite, et c'est maintenant.
+🫡 {who} **{player}** à **{remaining} LP** de **{target}**. Le serveur est derrière toi. Assez loin, mais derrière.
+🔥 {who} **{player}**, **{remaining} LP** avant **{target}**. Évite la game de trop, celle qui coûte deux divisions.
+🪤 {who} **{player}** à **{remaining} LP** de **{target}**. Le piège : « une dernière avant de dormir ».
+🔥 {who} **{target}** en approche pour **{player}** : **{remaining} LP**. Ceintures attachées.
+🙃 {who} **{player}** à **{remaining} LP** de **{target}**. Facile. Trop facile. C'est louche.
+🔥 {who} **{player}**, **{remaining} LP**. **{target}** ou un nouveau chapitre de souffrance. Choisis bien.
+🏟️ {who} Le public est debout ! **{player}** à **{remaining} LP** de **{target}** !
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Joue ce que tu maîtrises, pas ce que tu as vu sur un stream.
+🧘 {who} Respire, **{player}**. **{remaining} LP** avant **{target}**. Respire encore.
+🔥 {who} **{remaining} LP** entre **{player}** et la gloire **{target}**. Et une défaite entre **{player}** et la honte.
+🎢 {who} **{player}** à **{remaining} LP** de **{target}**. Dernière montée avant la gloire… ou la chute.
+🔥 {who} **{player}**, **{target}** à **{remaining} LP** ! Pas de remake, pas d'excuse.
+🫵 {who} **{player}**, c'est toi qui portes la game : **{remaining} LP** pour **{target}**.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Les pronostics du salon sont très partagés.
+🌪️ {who} **{player}** à **{remaining} LP** de **{target}**. Calme avant la tempête ?
+🔥 {who} **{player}**, **{remaining} LP** pour **{target}**. C'est pas faux : c'est presque fait.
+🚦 {who} Feu orange pour **{player}** : **{remaining} LP** avant **{target}**. On accélère ?
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Le ladder a mis le jingle de fin. Ne le coupe pas.
+😵 {who} **{player}**, **{remaining} LP** avant **{target}**. Chaque death recap fera deux fois plus mal.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Ce serait bête de finir sur un int.
+🍿 {who} **{remaining} LP** pour **{player}** avant **{target}**. Le salon a son pop-corn, dans les deux cas.
+🔥 {who} **{player}**, **{remaining} LP** pour **{target}**. Le 1v9 de la dernière chance.
+🏆 {who} Le trophée **{target}** est poli, **{player}** : **{remaining} LP** pour le soulever.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Et là, c'est le drame… ou la gloire.
+🎻 {who} **{player}** à **{remaining} LP** de **{target}**. Musique épique ou violon triste ? Réponse ce soir.
+🔥 {who} **{player}**, **{remaining} LP**. **{target}** n'attend que toi. Les défaites aussi.
+🐍 {who} **{player}** à **{remaining} LP** de **{target}**. Méfie-toi de la game qui a l'air gagnée.
+🔥 {who} **{remaining} LP** ! **{player}** voit **{target}** d'ici. Ne cligne pas des yeux.
+🧲 {who} **{player}** à **{remaining} LP** de **{target}**. L'objectif attire. Les défaites aussi.
+🔥 {who} **{player}**, **{target}** est à **{remaining} LP**. Ce soir, on devient légende ou meme.
+📣 {who} Allez **{player}** ! **{remaining} LP** et c'est **{target}** !
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Le smurf intérieur doit se réveiller maintenant.
+🎲 {who} **{player}** à **{remaining} LP** de **{target}**. Les dés sont jetés. Ils roulent encore.
+🔥 {who} **{player}**, **{remaining} LP** avant **{target}**. Hydratation, concentration, pas de chat all.
+🌙 {who} **{player}** à **{remaining} LP** de **{target}**. Une bonne soirée et c'est fini.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}** ! Le gâteau est au four. Ne fais pas brûler le gâteau.
+🧱 {who} Dernier mur pour **{player}** : **{remaining} LP** avant **{target}**.
+🔥 {who} **{player}**, plus que **{remaining} LP** pour **{target}**. Pas d'expérimentation de build, pitié.
+🔔 {who} Dernier round pour **{player}** : **{remaining} LP**, **{target}** en jeu.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Les promos du cœur ont commencé.
+😇 {who} **{player}** à **{remaining} LP** de **{target}**. On croit en toi. On a aussi préparé un plan B.
+🔥 {who} **{remaining} LP** pour **{player}** ! **{target}** est à une bonne game. Ou deux. Ou dix si ça tilte.
+🧭 {who} **{player}**, cap sur **{target}** : **{remaining} LP**. Pas de détour par l'ARAM.
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Si proche que ça en devient gênant.
+🎤 {who} Mesdames et messieurs, **{player}** à **{remaining} LP** de **{target}** ! Le suspense est total.
+🔥 {who} **{player}**, **{remaining} LP**. **{target}** ou une soirée à expliquer au salon. À toi de voir.
+🥶 {who} **{player}** à **{remaining} LP** de **{target}**. Les mains tremblent déjà ?
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Le jungle diff doit être dans le bon sens ce soir.
+🍷 {who} **{player}** à **{remaining} LP** de **{target}**. Et ça, ce serait une belle soirée. Si ça passe.
+🔥 {who} **{player}**, **{remaining} LP** pour **{target}**. Le ladder chuchote : « ff15 ». Ne l'écoute pas.
+🏃 {who} Sprint final pour **{player}** : **{remaining} LP** et **{target}** tombe !
+🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Le salon a déjà écrit deux messages : un pour la victoire, un pour le throw.

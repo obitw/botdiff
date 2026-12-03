@@ -1,0 +1,104 @@
+👍 {target}, ~{wins} : objectif raisonnable, on valide.
+💪 ~{wins} jusqu'à {target}. Faisable, à condition de ne pas tilter.
+🎯 {target} : un vrai objectif, ni trop facile ni trop fou.
+👌 Objectif propre : {target} en ~{wins}. Au boulot.
+📋 {target} noté. ~{wins}, quelques soirées et c'est réglé.
+👍 {target} en ~{wins}. Raisonnable. Presque suspect, venant de toi.
+🧮 ~{wins} pour {target} : le genre d'objectif qu'un conseiller d'orientation validerait.
+📈 {target}, ~{wins}. Une courbe saine, à condition de ne pas lancer de game après minuit.
+🤝 {target} en ~{wins}. Ça nous semble honnête, comme deal.
+🗺️ ~{wins} pour {target}. Le chemin est tracé, reste à ne pas se perdre dans la jungle.
+😐 {target}. Objectif sage. Trop sage. On attendait du drama.
+🧘 ~{wins} pour {target}. Zen, régulier, sans tilt. Bref, tout l'inverse de tes soirées ranked.
+🔧 {target} en ~{wins} : du travail d'artisan, une game après l'autre.
+📅 ~{wins} pour {target}. Deux ou trois soirées sérieuses, et surtout pas de « encore une dernière ».
+🎯 {target}, c'est atteignable. Et quand c'est atteignable, en général, tu trouves un moyen de rater.
+🚦 ~{wins} pour {target}. Feu vert. Roule doucement.
+🥗 {target} en ~{wins}. Objectif équilibré, comme un bon repas : un peu de farm, un peu de vision.
+⚖️ {target} : ni trop facile ni délirant. Le juste milieu, comme le mid.
+🧱 ~{wins} pour {target}. Brique par brique, LP par LP.
+🐢 {target} en ~{wins}. Rien ne sert de courir, il faut partir à point.
+🏗️ ~{wins} pour {target}. Le chantier est raisonnable, évite juste les malfaçons en draft.
+💼 {target} en ~{wins}. Un objectif de gestionnaire de patrimoine : prudent mais rentable.
+🔭 ~{wins} pour {target}. On voit l'arrivée d'ici. En plissant un peu les yeux.
+🤔 {target}. Réaliste. Tout va bien ? Pas de fièvre ?
+🧭 ~{wins} pour {target}. Le cap est bon. Le capitaine, on surveille.
+🎒 {target} en ~{wins}. Belle rando : prévois de l'eau et un mute all.
+📋 ~{wins} pour {target}. Validé par le comité. À l'unanimité moins une voix : ton historique.
+🏋️ {target} en ~{wins}. Juste ce qu'il faut de sueur.
+🛠️ ~{wins} pour {target}. Faisable. Le seul obstacle, c'est toi à 2 h du matin.
+🍝 {target} en ~{wins}. Objectif cuit al dente : ni trop mou ni trop dur.
+😇 ~{wins} pour {target}. Un objectif raisonnable. On ne te reconnaît plus.
+🔒 {target} verrouillé. Maintenant, joue comme si ta grand-mère regardait le stream.
+📊 ~{wins} pour {target}. Les stats disent oui. Ton historique de tilt dit « on verra ».
+🗓️ {target} en ~{wins}. Avec un peu de rigueur, c'est plié pour le week-end.
+🚴 ~{wins} pour {target}. Une étape de plat. Attention aux bordures quand même.
+🌡️ {target} en ~{wins}. Température idéale, aucun délire détecté.
+🫡 ~{wins} pour {target}. Objectif reçu. On ne laissera pas faire le tilt.
+🎲 {target}. Pas besoin de dés, juste de la régularité.
+🔋 ~{wins} pour {target}. Il faudra recharger les batteries entre deux sessions.
+🧑‍🍳 {target} en ~{wins}. La recette est simple : farm, vision, pas de flame.
+📚 ~{wins} pour {target}. C'est pas le bac, mais faudra réviser les matchups.
+🛤️ ~{wins} pour {target}. Les rails sont posés, ne déraille pas.
+🏃 {target} en ~{wins}. Un 10 km, pas un marathon. Mais un 10 km quand même.
+🤓 ~{wins} pour {target}. Objectif SMART : spécifique, mesurable, atteignable… sauf si tu last pick Yasuo.
+🦉 {target} en ~{wins}. Sage décision. La chouette approuve.
+📐 ~{wins} pour {target}. Bien dosé, bien calibré. Tout le contraire de tes builds.
+🙂 {target}. On aime quand c'est réaliste. Ça nous laisse le temps de rire quand ça rate.
+🧩 ~{wins} pour {target}. Les pièces sont là, il faut juste ne pas les jeter par la fenêtre.
+🎻 {target} en ~{wins}. Une partition simple. Évite les fausses notes en teamfight.
+🛎️ ~{wins} pour {target}. Le room service ne livre pas les LP, faut aller les chercher.
+🍀 {target}. Pas besoin de trèfle à quatre feuilles. Un jungler correct suffira.
+🪴 ~{wins} pour {target}. Faut arroser un peu tous les soirs.
+🎯 {target} en ~{wins} : ni la lune, ni le paillasson. Pile entre les deux.
+🚂 ~{wins} pour {target}. Le train est à l'heure, ne le retarde pas en lançant des games en plein tilt.
+🧗 {target} en ~{wins}. Une petite falaise, avec des prises partout.
+🔨 ~{wins} pour {target}. Au boulot. Pas de « juste une ARAM pour se détendre ».
+💡 {target}. Bonne idée. Rare, mais bonne.
+🎤 ~{wins} pour {target}. C'est pas faux.
+🥖 {target} en ~{wins}. Un objectif à la française : du sérieux, mais avec une pause goûter.
+🐝 ~{wins} pour {target}. Faut butiner les LP, une fleur à la fois.
+📞 {target} en ~{wins}. On a appelé ton historique : il a ri, mais il a dit « possible ».
+🧯 ~{wins} pour {target}. Garde l'extincteur à portée pour le premier tilt.
+⏳ {target}. Faisable avant la fin du split, si tu ne t'endors pas au volant.
+🤖 ~{wins} pour {target}. Analyse : objectif cohérent. Ton historique : sous surveillance.
+🎳 {target} en ~{wins}. Pas besoin de strike, une série de spares suffira.
+🏰 ~{wins} pour {target}. Une tourelle à prendre, pas le Nexus.
+🌄 {target}. On voit le sommet. Pas de quoi en faire un documentaire.
+🛡️ ~{wins} pour {target}. Joue safe, pose des wards, et arrête de facecheck les buissons.
+🍫 {target} en ~{wins}. Récompense : un carré de chocolat par victoire. Pas plus.
+📺 ~{wins} pour {target}. L'émission a commencé. Épisode 1 : la régularité.
+🧑‍🏫 {target}. Leçon du jour : on ne joue pas en tilt. Répète après moi.
+🔁 {target} en ~{wins}. Queue, win, repeat. Surtout « repeat ».
+🌙 ~{wins} pour {target}. Quelques soirées. Des soirées, pas des nuits blanches.
+🥅 {target} en ~{wins}. Le but est grand ouvert, faut juste ne pas tirer dans les tribunes.
+🫖 {target} en ~{wins}. Objectif à infuser tranquillement, sans ébouillanter les mates.
+🧠 {target}. Un objectif réfléchi. C'est nouveau, ça.
+🐎 ~{wins} pour {target}. Au trot, pas besoin de galoper.
+📦 {target} en ~{wins}. Colis standard, livraison sous quelques jours.
+🥋 ~{wins} pour {target}. Discipline, patience, et zéro all chat.
+🔦 {target} en ~{wins}. La lumière est au bout du tunnel, et le tunnel est court.
+🎢 ~{wins} pour {target}. Il y aura des lose streaks. Garde les mains sur la barre.
+😏 {target}. Raisonnable. Comme ça, si tu le rates, ça fera encore plus mal.
+🍽️ ~{wins} pour {target}. Une portion normale. Pas de quoi s'étouffer.
+🔍 {target} en ~{wins}. On a cherché la faille dans le plan. C'est toi.
+🗻 ~{wins} pour {target}. Une colline, pas une montagne. Mais une colline quand même.
+💪 {target} en ~{wins}. Il faut y croire. Et surtout, il faut farmer.
+📣 ~{wins} pour {target}. Allez, on y va, on y croit, on ne flame pas.
+🤞 {target}. Raisonnable sur le papier. Sur la Faille, on en reparle.
+🧾 ~{wins} pour {target}. Devis accepté. Paiement en LP.
+🎮 {target} en ~{wins}. Faut juste que tes mates arrêtent de jouer avec les pieds.
+🏹 ~{wins} pour {target}. La cible est à portée. Ne rate pas le skillshot.
+🛋️ {target}. Faisable sans renoncer à ta vie sociale. Enfin, à la moitié.
+🧃 ~{wins} pour {target}. Un objectif de mi-saison. Ni tutoriel, ni boss final.
+🔔 {target} en ~{wins}. La cloche sonne, la session commence.
+🦺 ~{wins} pour {target}. Casque obligatoire : les teamfights, ça tombe d'en haut.
+🧑‍⚖️ {target}. Verdict : recevable. Le tribunal reste attentif aux inting.
+🌱 ~{wins} pour {target}. Ça pousse doucement. Pas de pesticide dans le chat.
+😁 {target} en ~{wins}. Ça, c'est un objectif sérieux. On a hâte de voir comment tu vas le saboter.
+🏟️ ~{wins} pour {target}. Pas une finale des Worlds, plutôt une phase de groupes. Faut quand même se présenter.
+📸 {target} en ~{wins}. On garde une capture, pour comparer quand ça partira en vrille.
+🌊 ~{wins} pour {target}. Surfe la vague, et descends avant qu'elle se brise.
+🎧 {target} en ~{wins}. Playlist lo-fi, chaise confortable, et pas de dodge rageux.
+🥱 ~{wins} pour {target}. Raisonnable. Un peu ennuyeux. On respecte.
+🫵 {target}. Tu peux le faire. Probablement. Statistiquement.

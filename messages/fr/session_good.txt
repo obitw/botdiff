@@ -1,0 +1,102 @@
+😎 Bonne soirée : {wins}V-{losses}D. On valide.
+😎 Fin dans le vert, {wins}V-{losses}D. Pas parfait, mais propre.
+😎 {wins}V-{losses}D. Le ladder a reçu plus qu'il n'a donné.
+😎 Arrêt au bon moment, sur un {wins}V-{losses}D. Rare, donc on le note.
+😎 Session rentable ({wins}V-{losses}D). Les mates étaient de bonne humeur.
+😎 {wins}V-{losses}D. Le ladder a perdu ce soir, et il n'aime pas ça.
+😎 Soirée dans le vert : {wins}V-{losses}D. Le bot cherche une blague, il n'en trouve pas. Agaçant.
+😎 {wins}V-{losses}D. C'est pas Worlds, mais c'est pas rien.
+😎 Bilan positif, {wins}V-{losses}D. Les LP rentrent à la maison, en petit nombre mais ils rentrent.
+😎 {wins}V-{losses}D. Une soirée qui sent bon la promo… ou au moins la promesse d'une promo.
+😎 Plus de victoires que de défaites : {wins}V-{losses}D. Le minimum, mais le minimum, c'est déjà beaucoup ici.
+😎 {wins}V-{losses}D. Les mates étaient corrects. Le compte aussi. Le salon est surpris.
+😎 Soirée rentable. {wins}V-{losses}D, et pas une ligne de flame. Enfin, peut-être une ou deux.
+😎 {wins}V-{losses}D. Le jungler n'a pas été blâmé ce soir, et c'est une première.
+😎 Fin de soirée dans le positif ({wins}V-{losses}D). La sagesse a parlé, ou alors c'était la fatigue.
+😎 {wins}V-{losses}D. C'est carré. On ne dit pas que c'est beau, on dit que c'est carré.
+😎 Une bonne soirée : {wins}V-{losses}D. Demain, le jeu va vouloir récupérer tout ça. Bon courage.
+😎 {wins}V-{losses}D. Le gap était là, et il était du bon côté pour une fois.
+😎 Session validée par le bot : {wins}V-{losses}D. Le bot ne valide presque rien, profite.
+😎 {wins}V-{losses}D. Le smurf intérieur s'est réveillé quelques parties.
+😎 Le compte repart plus riche qu'il n'est arrivé. {wins}V-{losses}D. C'est ça, le business.
+😎 {wins}V-{losses}D. Pas de quoi pavoiser, mais de quoi frimer un peu dans le salon.
+😎 Soirée positive, {wins}V-{losses}D. Les défaites ont été rangées sous le tapis par les victoires.
+😎 {wins}V-{losses}D. Le genre de soirée qu'on aimerait voir plus souvent ici. Beaucoup plus souvent.
+😎 On ne va pas se mentir : {wins}V-{losses}D, c'est bien. Le bot est presque fier.
+😎 {wins}V-{losses}D. Mais oui, c'est clair, c'était une bonne soirée.
+😎 Plus de V que de D. {wins}V-{losses}D. La recette du bonheur, version ranked.
+😎 {wins}V-{losses}D. La remontée au classement est lente, mais elle existe.
+😎 Bilan positif ({wins}V-{losses}D). Le compte quitte la table avec des jetons en plus. Rare, et classe.
+😎 {wins}V-{losses}D. Faker ne tremble pas, mais il a jeté un œil.
+😎 Soirée dans le vert. {wins}V-{losses}D. On en voudrait des comme ça tous les soirs, mais le jeu ne voudra pas.
+😎 {wins}V-{losses}D. Le tilt est passé dire bonjour, et il est reparti les mains vides.
+😎 {wins}V-{losses}D. Pas un 1v9, mais un honnête 1v4 à chaque partie.
+😎 Une soirée propre : {wins}V-{losses}D. Les adversaires sont priés de rentrer chez eux.
+😎 {wins}V-{losses}D. On appelle ça « avoir le niveau de son rang ». Voire un peu au-dessus.
+😎 Bilan : {wins}V-{losses}D. Le ladder a cédé quelques marches, à contrecœur.
+😎 {wins}V-{losses}D. Une soirée sans saison blanche à l'horizon.
+😎 Positif ce soir : {wins}V-{losses}D. Les LP ne tombent pas du ciel, mais ce soir ils ont plu un peu.
+😎 {wins}V-{losses}D. La définition d'une soirée réussie : finir plus haut qu'on a commencé.
+😎 C'est bien, c'est propre, c'est {wins}V-{losses}D. Allez, au lit avant de tout gâcher.
+😎 {wins}V-{losses}D. On en a vu des moins bien. Beaucoup. Tous les soirs, en fait.
+😎 La soirée se termine dans le vert : {wins}V-{losses}D. L'émission a commencé, et elle était bonne.
+😎 {wins}V-{losses}D. Quelques défaites, mais la soirée a gardé la tête haute.
+😎 Plus de victoires que de défaites. {wins}V-{losses}D. Ça paraît simple dit comme ça. Ça ne l'est pas.
+😎 {wins}V-{losses}D. Le classement dit merci, le compte dit « je l'avais dit ».
+😎 Soirée en positif. {wins}V-{losses}D. Le reste du serveur peut prendre exemple, pour une fois.
+😎 {wins}V-{losses}D. Une soirée qui ne finira pas dans le best-of des rageux.
+😎 Bonne soirée : {wins}V-{losses}D. Le bot vérifie, c'est bien le bon compte.
+😎 {wins}V-{losses}D. Pas un chef-d'œuvre, mais un bon film du dimanche soir.
+😎 Session dans le vert ({wins}V-{losses}D). Les mates de ce soir sont invités à revenir.
+😎 {wins}V-{losses}D. La winner's queue a été trouvée, puis quittée à temps. Bien joué.
+😎 Fin de soirée à {wins}V-{losses}D. Ce sont les petites victoires qui font les grandes promotions.
+😎 {wins}V-{losses}D. Le compte a fait le travail. Pas les heures sup, juste le travail.
+😎 Victoires > défaites. {wins}V-{losses}D. Les maths de la soirée sont bonnes.
+😎 {wins}V-{losses}D. Une petite soirée tranquille qui rapporte. Le placement pépère.
+😎 Soirée positive. {wins}V-{losses}D. Personne n'a fait ff, ou alors c'était l'adversaire.
+😎 {wins}V-{losses}D. Le diff était là, et ce n'était pas en jungle cette fois.
+😎 Le ladder a été grimpé d'un ou deux barreaux. {wins}V-{losses}D. Pas de vertige.
+😎 {wins}V-{losses}D. Le genre de bilan qu'on montre au salon en faisant semblant que c'est normal.
+😎 Bilan positif : {wins}V-{losses}D. Le bot range son stylo rouge, mais garde le crayon à papier.
+😎 {wins}V-{losses}D. Quelques défaites pour l'humilité, plus de victoires pour l'ego.
+😎 Soirée réussie. {wins}V-{losses}D. On ne laissera pas faire, ont dit les adversaires. Ils ont laissé faire.
+😎 {wins}V-{losses}D. C'est pas faux de dire que c'était une bonne soirée.
+😎 {wins}V-{losses}D. Une soirée comme on les aime : on gagne, on perd un peu, on gagne plus.
+😎 Dans le vert, {wins}V-{losses}D. Le reste du serveur, dans le rouge, regarde ça avec envie.
+😎 {wins}V-{losses}D. Assez de victoires pour frimer, assez de défaites pour rester humble.
+😎 Bonne pioche : {wins}V-{losses}D. Les mates étaient du bon côté de la force.
+😎 {wins}V-{losses}D. Le PC a bien travaillé, il mérite une petite pause.
+😎 Soirée gagnante. {wins}V-{losses}D. On attend la soirée suivante pour tout reperdre, comme d'habitude.
+😎 {wins}V-{losses}D. Bilan honnête, LP en hausse, ego en hausse aussi.
+😎 Une soirée dans le vert, {wins}V-{losses}D. La seule couleur qu'on aime voir ici.
+😎 {wins}V-{losses}D. Pas une remontada, pas une catastrophe : juste une bonne soirée. Ennuyeux, mais rentable.
+😎 {wins}V-{losses}D. La météo de la soirée : ensoleillée avec quelques averses de défaites.
+😎 Positif : {wins}V-{losses}D. Les adversaires ont fait des reports. Pour jalousie.
+😎 {wins}V-{losses}D. Le compte a gagné plus qu'il n'a perdu, ce qui n'est pas donné à tout le monde ici.
+😎 Une soirée pleine : {wins}V-{losses}D. Le classement monte, le melon aussi.
+😎 {wins}V-{losses}D. On a eu peur sur certaines, mais le compte retombe sur ses pattes.
+😎 Bilan dans le vert : {wins}V-{losses}D. C'est la base de la base, mais ce soir la base était là.
+😎 {wins}V-{losses}D. Les sbires adverses en parlent encore.
+😎 Soirée validée : {wins}V-{losses}D. Le bouton « Jouer » a bien été utilisé, pour une fois.
+😎 {wins}V-{losses}D. Une victoire de plus que nécessaire pour être insupportable dans le salon demain.
+😎 Victoires majoritaires : {wins}V-{losses}D. Ça commence à ressembler à du niveau.
+😎 {wins}V-{losses}D. Pas parfait, mais le parfait, c'est pour les smurfs.
+😎 Une bonne soirée ({wins}V-{losses}D). On s'arrête là, et c'est exactement ce qu'il fallait faire.
+😎 {wins}V-{losses}D. Le compte a rangé ses défaites au vestiaire et a gardé le trophée.
+😎 {wins}V-{losses}D. Le classement bouge enfin dans le bon sens. On commençait à s'inquiéter.
+😎 Soirée réussie : {wins}V-{losses}D. Les mates ont fait leur part, et le compte aussi. Miracle.
+😎 {wins}V-{losses}D. Un peu de chance, un peu de skill, beaucoup de LP.
+😎 Plus de victoires que de défaites. {wins}V-{losses}D. Le salon applaudit poliment.
+😎 {wins}V-{losses}D. Une soirée qui finit bien, comme un bon film. Sans les explosions.
+😎 {wins}V-{losses}D. Le throw a été évité. Le bot avait pourtant préparé le message.
+😎 {wins}V-{losses}D. C'est l'histoire d'une soirée normale, qui finit bien. Rare ici.
+😎 Bilan : {wins}V-{losses}D. On appelle ça être dans le game.
+😎 {wins}V-{losses}D. Une soirée où le jeu a été gentil. Ne t'y habitue pas.
+😎 Soirée en positif : {wins}V-{losses}D. On ne dira pas que c'était du 1v9, mais on ne dira pas le contraire non plus.
+😎 {wins}V-{losses}D. Un bilan qui fait plaisir à lire, ce qui ne nous arrange pas du tout.
+😎 Des victoires, quelques défaites, et un bilan à {wins}V-{losses}D. La définition d'une soirée normale chez les gens normaux.
+😎 {wins}V-{losses}D. Assez bien pour se vanter demain, pas assez pour se croire Challenger.
+😎 Soirée positive. {wins}V-{losses}D. Le bot s'incline, légèrement, du bout du chapeau.
+😎 {wins}V-{losses}D. Le salon voulait du drame, le salon aura des statistiques correctes. Dommage.
+😎 {wins}V-{losses}D. Une soirée où le compte a joué comme son op.gg prétend qu'il joue.
+😎 {wins}V-{losses}D. Une soirée en positif, et même pas besoin d'une remontada pour ça.

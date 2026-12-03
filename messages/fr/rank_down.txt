@@ -1,0 +1,103 @@
+📉 {name} a rank down ! ({old} ➔ **{new}**) Décidément, LoL c'est pas fait pour tout le monde 🥶
+📉 {name} recule d'un cran : **{new}**.
+📉 {old} ➔ **{new}**. {name}, une petite pause s'impose ?
+📉 Oups, {name} redescend en **{new}**.
+📉 {name} perd une division ({old} ➔ **{new}**). Le ladder est cruel.
+📉 **{new}** pour {name}. On a connu des jours meilleurs.
+📉 {name} redescend en **{new}**. Qu'est-ce qu'une saison blanche ? On commence à comprendre.
+📉 {old} ➔ **{new}**. {name}, le ladder a un sens, et ce n'est pas celui-là.
+📉 {name} perd une division : **{new}**. On ne va pas se mentir, on l'avait senti venir.
+📉 {name} chute en **{new}**. Les LP sont partis sans laisser d'adresse.
+📉 {name} redescend en **{new}**. Les mates ont bon dos, hein ?
+📉 {name} retourne en **{new}**. Pas de panique : enfin si, un peu.
+📉 {old} ➔ **{new}** pour {name}. C'est ce qu'on appelle une marche arrière.
+📉 {name} glisse en **{new}**. Attention, sol mouillé.
+📉 **{new}** pour {name}. Vous voyez {old} ? Non ? {name} non plus, désormais.
+📉 {name} perd une division ({old} ➔ **{new}**). Le gap était réel, et dans le mauvais sens.
+📉 {name} rétrograde en **{new}**. Ce n'est pas une chute, c'est un repli stratégique. Bien sûr.
+📉 {name} redescend en **{new}**. Le jungler adverse remercie pour les LP.
+📉 {name} est en **{new}**. Il fallait s'arrêter une game avant. Toujours une game avant.
+📉 {old} ➔ **{new}**. {name} a confondu le bouton « jouer » et le bouton « perdre ».
+📉 {name} perd une division : **{new}**. Les wards, c'était en option ?
+📉 {name} redescend en **{new}**. Tout le monde a vu, désolé.
+📉 {name} recule en **{new}**. L'escalier, ça se monte aussi.
+📉 {name} est de retour en **{new}**. Les habitants te saluent, ils t'attendaient.
+📉 {name} retombe en **{new}**. La gravité, ça marche aussi sur la Faille.
+📉 {old} ➔ **{new}** : {name} fait du ski. Une belle descente.
+📉 {name} perd une division : **{new}**. Encore un effort et c'est le tier en dessous.
+📉 {name} chute en **{new}**. L'émission a commencé, et c'est une émission de télé-réalité.
+📉 {name} redescend en **{new}**. « Ce sont les mates » est une explication, pas une excuse.
+📉 {name} passe en **{new}**. Pas dans le bon sens, mais passe quand même.
+📉 {name} perd {old}, récupère **{new}**. Échange défavorable.
+📉 {name} rétrograde en **{new}**. Les LP, c'est comme les clés : ça se perd.
+📉 {old} ➔ **{new}**. {name}, ce n'est pas un ladder, c'est un toboggan.
+📉 {name} est en **{new}**. Une division de perdue, dix de retrouvées ? Non, ça ne marche pas comme ça.
+📉 {name} redescend en **{new}**. Le salon compatit. Le salon rigole aussi.
+📉 {name} chute en **{new}**. Quelqu'un a vu les mains de {name} ? Elles ont disparu ce soir.
+📉 {name} perd une division ({old} ➔ **{new}**). Mais c'est une catastrophe !
+📉 {name} retombe en **{new}**. Les adversaires ont pris plus que des tours, apparemment.
+📉 {name} redescend en **{new}**. À ce rythme-là, le ladder va te mettre un loyer.
+📉 {old} ➔ **{new}**. {name} explore les profondeurs du classement. Bon courage, spéléologue.
+📉 {name} perd **{old}**, et avec, un peu de dignité. Bienvenue en **{new}**.
+📉 {name} recule en **{new}**. On ne laissera pas faire. Ah, trop tard.
+📉 {name} redescend en **{new}**. Tu vois le bouton « Arrêter de jouer » ? Il existe.
+📉 {name} chute en **{new}**. Le vrai jungle diff, c'était ta soirée.
+📉 {name} retourne en **{new}**. On appelle ça « consolider ses bases ».
+📉 {old} ➔ **{new}** : {name} a pris l'ascenseur. Celui qui descend.
+📉 {name} perd une division. **{new}**, c'est moins joli dans le profil, hein ?
+📉 {name} redescend en **{new}**. Les LP ne sont qu'un prêt, et la banque est passée.
+📉 {name} glisse en **{new}**. On sent que la soirée a été longue.
+📉 {name} chute en **{new}**. On a les mains moites rien qu'à regarder.
+📉 {name} est en **{new}**. Le matchmaking était contre toi ? Le matchmaking a gagné.
+📉 {name} perd une division : **{new}**. Un ff15 aurait coûté moins cher.
+📉 {name} redescend en **{new}**. On espère que les skins valaient le coup.
+📉 {old} ➔ **{new}**. {name}, même ton historique détourne le regard.
+📉 {name} recule en **{new}**. La remontada, c'est pour quand ?
+📉 {name} retombe en **{new}**. L'important, c'est de participer. Et de perdre, visiblement.
+📉 {name} perd une division ({old} ➔ **{new}**). Tout le monde vous regarde, le ladder aussi.
+📉 {name} chute en **{new}**. Les promos de {old} avaient-elles un sens ? Non.
+📉 {name} redescend en **{new}**. « C'était le ping » : refusé, trouve mieux.
+📉 {name} rétrograde en **{new}**. On fera une minute de silence pour {old}.
+📉 {name} est en **{new}**. C'est pas faux… c'est juste en dessous.
+📉 {name} perd une division : **{new}**. Il paraît que ça forge le caractère.
+📉 {old} ➔ **{new}** pour {name}. Le ladder a mis un coup de frein.
+📉 {name} chute en **{new}**. Un 1v9 ? Plutôt un 0v5.
+📉 {name} redescend en **{new}**. Petite visite chez les voisins du dessous.
+📉 {name} recule en **{new}**. Prochaine étape : dire que le jeu est mal équilibré.
+📉 {name} perd **{old}**. **{new}**, c'est presque pareil, non ? Non.
+📉 {name} retombe en **{new}**. Allez, va boire un verre d'eau et reviens… demain.
+📉 {name} glisse en **{new}**. Ce n'était pas un tremplin, {old}, c'était une trappe.
+📉 {old} ➔ **{new}**. {name}, tu fais tomber les LP comme d'autres font tomber les feuilles.
+📉 {name} redescend en **{new}**. On a retrouvé les LP : ils sont chez les adversaires.
+📉 {name} chute en **{new}**. Dans le doute, accuser le ping.
+📉 {name} perd une division ({old} ➔ **{new}**). Désinstaller, c'est aussi une stratégie.
+📉 {name} rétrograde en **{new}**. Les mains tremblent, la souris aussi.
+📉 {name} est de retour en **{new}**. Comme un retour aux sources, mais en moins glorieux.
+📉 {name} redescend en **{new}**. Rien ne va plus. Faites vos jeux, ah non, c'est déjà joué.
+📉 {name} recule en **{new}**. Le salon propose un coaching. Le salon rigole en le proposant.
+📉 {name} perd une division : **{new}**. Encore une ou deux comme ça et on parlera de tradition.
+📉 {name} chute en **{new}**. Le ladder est cruel, mais là il a raison.
+📉 {old} ➔ **{new}** : {name} a fait un pas en avant. Dans le vide.
+📉 {name} redescend en **{new}**. C'est une saison, pas un sprint. Mais pas une chute libre non plus.
+📉 {name} perd une division. **{new}**, la maison de retraite des espoirs.
+📉 {name} retombe en **{new}**. On évite de parler de {old} devant {name}, merci.
+📉 {name} glisse en **{new}**. Il fallait poser une ward sur ses LP.
+📉 {name} recule en **{new}**. Rien de grave, juste toute la soirée.
+📉 {name} est en **{new}**. Les adversaires écrivent déjà « ez » dans le chat.
+📉 {name} redescend en **{new}**. Le smurf adverse transmet ses amitiés.
+📉 {name} chute en **{new}**. Ça va, ça va, on ne dit rien. On pense très fort, c'est tout.
+📉 {old} ➔ **{new}**. {name} a mis les LP en mode avion.
+📉 {name} redescend en **{new}**. Le KDA a porté plainte.
+📉 {name} rétrograde en **{new}**. Parfois on gagne, parfois on apprend. Ce soir, on a beaucoup appris.
+📉 {name} perd une division : **{new}**. Les copains, on ne rit pas. Bon, si, un peu.
+📉 {name} retombe en **{new}**. On voit le tier en dessous d'ici, il fait coucou.
+📉 {name} recule en **{new}**. Ce n'est pas la fin du monde. C'est juste la fin de {old}.
+📉 {name} chute en **{new}**. Les mates ont cherché, mais personne n'a trouvé les mains de {name}.
+📉 {name} est en **{new}**. Le prochain qui dit « juste une dernière » paie sa tournée.
+📉 {name} redescend en **{new}**. Rendez-vous en {old} dans… on ne s'engage pas.
+📉 {name} perd une division ({old} ➔ **{new}**). C'est une bonne situation, ça, **{new}** ? Non.
+🫠 {name} fond doucement vers **{new}**. Comme une glace au soleil.
+📉 {name} redescend en **{new}**. Ne pas hésiter à rappeler le service client de Riot. Ça ne sert à rien.
+📉 {old} ➔ **{new}**. {name} a trouvé le mode « difficile » de la vie.
+🧭 {name} a perdu le nord, et {old} avec. Direction **{new}**.
+📉 {name} chute en **{new}**. Petit rappel : les LP ne se rendent pas en SAV.

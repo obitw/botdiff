@@ -1,0 +1,103 @@
+💀 Date limite dépassée : {target} raté. Il reste les regrets.
+💀 Le temps est écoulé, {target} attendra. Une autre fois peut-être.
+💀 {target} ? Ce sera pour la prochaine fois.
+💀 Rideau : {target} n'est pas venu. On en reparle au prochain `/goal set`.
+💀 Objectif {target} : raté. Mais on a passé de bons moments… non ?
+💀 {target} : raté. Qu'est-ce qu'une saison blanche ? On a la réponse sous les yeux.
+⚰️ Date limite passée. {target} est parti sans laisser d'adresse.
+🪦 Ici repose l'objectif {target}. Il n'a jamais vraiment eu sa chance.
+💀 {target} ? Non. Le ladder a dit non.
+🕯️ Une bougie pour {target}. On ne l'a pas connu, mais on l'a beaucoup espéré.
+💀 Temps écoulé. {target} restera un joli rêve.
+🎻 Petit air de violon pour {target}. Ce sera pour une autre vie.
+🫥 Objectif {target} : statut « légende urbaine ».
+📉 {target} raté. Le chrono, lui, a fait son objectif.
+💀 {target} : c'était pas loin. Si ? Non, c'était loin.
+🫠 L'objectif {target} a fondu au soleil de la date limite.
+💀 L'émission est terminée, et {target} n'est pas venu sur le plateau.
+😶 {target}. Raté. On n'a même pas de blague, juste du respect pour la tentative.
+😔 Game over pour {target}. Insert coin pour réessayer : `/goal set`.
+🧾 Facture finale : objectif {target} non livré.
+💀 La date est passée, {target} aussi, mais dans l'autre sens.
+🗓️ Le calendrier a gagné. {target} a perdu.
+💀 {target} : ff15 accepté.
+🥀 {target}, l'objectif qui avait tout pour plaire, sauf les victoires.
+🧱 Raté pour {target}. Le ladder garde un souvenir ému de la tentative.
+🎬 Fin du film : {target} n'apparaît pas au générique.
+💀 Objectif {target} : mission échouée. Le QG ne commente pas.
+🚪 {target} a fermé la porte. Il reste la fenêtre : `/goal set`.
+💀 {target}. On ne laissera pas faire… c'est ce qu'on disait.
+⏰ Sonnerie de fin : {target} non atteint. Posez les claviers.
+📉 {target} ? Il faudra repasser.
+🧊 Objectif {target} : mis au congélateur.
+💀 C'était {target} ou rien. Ce fut rien.
+😮‍💨 {target} raté. On souffle, on pleure un peu, on recommence.
+💀 Le plan pour {target} était parfait. L'exécution, moins.
+📦 Commande {target} : annulée, faute de stock de victoires.
+🥀 Délai expiré. {target} n'a pas attendu.
+🏳️ Drapeau blanc sur {target}.
+💀 {target} : le genre d'objectif qu'on raconte en disant « j'étais pas loin ».
+🫡 Respect pour l'essai. {target} reste invaincu.
+💀 {target} n'est pas venu. Il paraît qu'il était occupé.
+🌧️ Pluie de défaites sur la route de {target}. Route fermée.
+🙈 {target} : 0. Calendrier : 1.
+🎰 La roue a tourné, {target} n'est pas sorti.
+💀 Objectif {target} : raté avec panache. Enfin, raté surtout.
+🪫 Batterie vide avant {target}.
+💀 Le chemin vers {target} s'arrête ici. Panneau « sans issue ».
+🤡 On visait {target}, on a visé le décor.
+🕳️ {target}. Ce n'est pas un échec, c'est une expérience. Une expérience ratée.
+😬 {target} raté. Le salon a des captures d'écran.
+💀 Rideau. {target} reste en coulisses.
+🧯 L'objectif {target} est parti en fumée.
+💀 {target} : on en parlera au passé.
+🏁 Ligne d'arrivée franchie… par le chrono. Pas par {target}.
+⚰️ {target}. Raté. Mais avec des bons moments, dont aucun en classée.
+🛑 Fin de partie pour {target}. Pas de remake.
+💀 {target} s'éloigne au ralenti, avec une musique triste.
+📜 Dans les archives : « {target}, tenté, raté ».
+💀 {target} ? Pas cette fois. Ni la précédente, probablement.
+🥲 On y a cru pour {target}. Un peu. Au début.
+🫥 L'objectif {target} a quitté la partie.
+🎯 {target} : cible manquée. Le tir est parti dans les tribunes.
+💀 Deadline atteinte, {target} non. Dans cet ordre-là, c'est dommage.
+🙃 {target}. On aurait dû viser plus bas. Ou jouer mieux. Au choix.
+💀 {target} : abandonné en cours de route, comme un jungler après le premier gank raté.
+🧳 {target} est reparti avec ses valises. Il ne reviendra pas ce mois-ci.
+😔 {target} ? Ça ne s'est pas fait. C'est pas faux.
+🎭 Tragédie en un acte : la quête de {target}.
+💀 {target} : en attente indéfinie.
+😴 {target} a fini par s'endormir à force d'attendre.
+💀 Objectif {target} : expiré. À consommer de préférence avant la date limite.
+🔒 {target} verrouillé. La clé est quelque part dans la prochaine saison.
+🧱 {target} : on ne compte plus les défaites, on compte les jours depuis la date limite.
+🍂 La saison de {target} est passée.
+💀 Bilan : {target} raté. Personne n'est surpris, mais tout le monde est poli.
+📉 Objectif {target} : liquidé.
+💀 Le jungle diff a coûté {target}. Officiellement, c'est sa faute.
+🌅 Le soleil s'est couché sur {target}. Il se lèvera sur un autre objectif.
+📉 {target}. Non. Juste non.
+🗑️ L'objectif {target} est dans la corbeille. Restaurer ? `/goal set`.
+💀 {target} raté. Il reste les regrets, et le salon pour les rappeler.
+😵 La date est passée si vite que {target} n'a rien vu venir. Nous non plus.
+💀 {target} : rendez-vous manqué.
+🥖 {target} ? C'était une promesse de boulangerie : fraîche le matin, oubliée le soir.
+🥀 Tentative {target} terminée. Résultat : bof.
+🛌 {target} part se coucher. Il ne viendra pas.
+💀 {target} est resté sur la ligne d'arrivée à attendre. En vain.
+🧨 Objectif {target} : explosé. Par le calendrier.
+💀 {target} : on s'en souviendra. Surtout le salon.
+🎈 Le ballon {target} s'est envolé. Sans toi.
+🙈 {target} ne sera pas atteint. Mais on a gagné des anecdotes.
+🦴 Il ne reste de {target} que des os et des défaites.
+💀 {target} raté. Et là, c'est le drame.
+🏟️ C'est fini ! L'arbitre siffle la fin, {target} n'a pas été marqué !
+💀 {target} ? Mais qui a eu cette idée folle, un jour, d'y croire ?
+🍷 {target} raté. Ça, c'est une belle soirée pour le salon.
+🕳️ Objectif {target} : il fallait gagner, il fallait juste gagner.
+🗿 {target} n'a pas bougé. Le chrono, si.
+💀 {target} : le ladder a mis un « vu » et n'a jamais répondu.
+🌫️ {target} disparaît dans le brouillard de guerre. Pas de ward, pas d'objectif.
+💀 {target}. Un objectif, c'est fait pour être atteint. Ou pour faire rire le salon.
+🧩 Il manquait des pièces au puzzle {target}. Surtout des victoires.
+⚰️ {target} : pas atteint, mais on a vu de l'envie. Beaucoup d'envie. Pas de LP.

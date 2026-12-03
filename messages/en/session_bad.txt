@@ -1,0 +1,100 @@
+📉 Ended at {wins}W-{losses}L. Tomorrow is another day (probably worse).
+📉 Session in the red: {wins}W-{losses}L. The jungler's fault, obviously.
+📉 {wins}W-{losses}L. Those LP went to fund the enemy team's holidays.
+📉 {wins}W-{losses}L. Wrong night, wrong week, maybe wrong game.
+📉 Gave away more LP than taken ({wins}W-{losses}L). Very generous.
+📉 Rough night: {wins}W-{losses}L. We'll pretend we didn't see it.
+📉 {wins}W-{losses}L. Rank going down, mood going down, server going "lmao".
+📉 In the red: {wins}W-{losses}L. The jungler takes a lot of blame, but even they can't carry all of this.
+📉 {wins}W-{losses}L. A few wins for hope, a lot of losses for reality.
+📉 Negative night: {wins}W-{losses}L. The ladder thanks you for your donation.
+📉 {wins}W-{losses}L. The LP went on holiday and didn't leave a forwarding address.
+📉 In the red, {wins}W-{losses}L. Maybe not starting was the play.
+📉 {wins}W-{losses}L. There was a gap, and it was on the wrong side.
+📉 {wins}W-{losses}L. Queued with confidence. The confidence was misplaced.
+📉 More losses than wins ({wins}W-{losses}L). The kind of math nobody likes.
+📉 {wins}W-{losses}L. The rank took the stairs. Down.
+📉 Negative: {wins}W-{losses}L. The bot won't say anything. The server, however...
+📉 {wins}W-{losses}L. Tilt came in, sat down, and put its feet on the table.
+📉 {wins}W-{losses}L. The teammates were bad, sure. Every game though? Hmm.
+📉 {wins}W-{losses}L. This account donated LP to the entire queue.
+📉 {wins}W-{losses}L. Tomorrow we go again. Tomorrow we probably lose again.
+📉 Rough night. {wins}W-{losses}L. Jungle diff, top diff, mid diff, every diff.
+📉 {wins}W-{losses}L. Not a total disaster. Just a partial one.
+📉 {wins}W-{losses}L. The division below is already preparing the guest room.
+📉 {wins}W-{losses}L. Skill issue, documented and archived.
+📉 {wins}W-{losses}L. Faker couldn't have done better. Actually yes, by a lot.
+📉 {wins}W-{losses}L. File under "do not reopen".
+📉 {wins}W-{losses}L. All the opponents had a lovely evening, at least.
+📉 Negative: {wins}W-{losses}L. Also known as funding other people's promos.
+📉 {wins}W-{losses}L. Tonight's report has been filed against the account itself.
+📉 {wins}W-{losses}L. The Play button needs a break. So does the account.
+📉 {wins}W-{losses}L. Looking for the positives. Still looking. Gave up.
+📉 {wins}W-{losses}L. Should've surrendered the whole session at 15.
+📉 Negative night: {wins}W-{losses}L. Even the enemy minions felt strong.
+📉 {wins}W-{losses}L. Played like someone who should have gone to bed.
+📉 {wins}W-{losses}L. A few wins to save face, not enough to save the LP.
+📉 {wins}W-{losses}L. The house always wins.
+📉 In the red ({wins}W-{losses}L). The ping excuse is available, help yourself.
+📉 {wins}W-{losses}L. The comeback was scheduled. It got cancelled.
+📉 {wins}W-{losses}L. A night that'll be told starting with "so my support...".
+📉 {wins}W-{losses}L. Tonight's LP found a better home.
+📉 {wins}W-{losses}L. The only thing that climbed tonight was blood pressure.
+📉 {wins}W-{losses}L. There was a plan. The plan didn't survive game one.
+📉 {wins}W-{losses}L. The rank floating down like a dead leaf.
+📉 {wins}W-{losses}L. The throw was subtle, but consistent.
+📉 {wins}W-{losses}L. Mental held. Rank didn't.
+📉 {wins}W-{losses}L. Losses of every flavour: close ones, stomps, and the ones that got FF'd.
+📉 {wins}W-{losses}L. Looks like a bank statement at the end of the month.
+📉 {wins}W-{losses}L. Loser's queue found, explored, fully mapped.
+📉 {wins}W-{losses}L. The kind of night that has you rereading your runes at 2 AM.
+📉 {wins}W-{losses}L. Call it experience. That's what people say when they lose.
+📉 {wins}W-{losses}L. The wins tried their best, but they were outnumbered.
+📉 {wins}W-{losses}L. It's not failure, it's learning. Expensive learning.
+📉 {wins}W-{losses}L. The account believed. The odds didn't.
+📉 {wins}W-{losses}L. Tonight's teammates will be named in the lawsuit.
+📉 {wins}W-{losses}L. All that to go downhill. Skiing without the fun.
+📉 {wins}W-{losses}L. The night had potential. It got inted.
+📉 {wins}W-{losses}L. A score that stings like a level 1 tower dive.
+📉 {wins}W-{losses}L. Hope was alive. It died around the third loss.
+📉 {wins}W-{losses}L. Brought the best excuses, not the best games.
+📉 {wins}W-{losses}L. The enemy team took screenshots. Not for the right reasons.
+📉 {wins}W-{losses}L. A "character-building" night, as they say.
+📉 {wins}W-{losses}L. Worst part: there were moments of hope.
+📉 {wins}W-{losses}L. The LP left single file through the back door.
+📉 {wins}W-{losses}L. Played on hard mode, with teammates on easy mode.
+📉 {wins}W-{losses}L. Did their best. Their best was not enough.
+📉 In the red: {wins}W-{losses}L. The Play Again button is a liar.
+📉 {wins}W-{losses}L. Sweep it under the rug. The rug is already full.
+📉 {wins}W-{losses}L. The night ended the way it was played: badly.
+📉 {wins}W-{losses}L. Next one will be the one. Surely. Any day now.
+📉 {wins}W-{losses}L. LP gone, tilt stayed.
+📉 {wins}W-{losses}L. Teammates, ping, the moon. Mostly the moon.
+📉 {wins}W-{losses}L. Some nights it's better to just spectate.
+📉 {wins}W-{losses}L. Negative, but not winless. Take what you can get.
+📉 {wins}W-{losses}L. Not stonks.
+📉 {wins}W-{losses}L. This is fine. Everything is fine. The rank is on fire.
+📉 {wins}W-{losses}L. Emotional damage: significant. LP damage: also significant.
+📉 {wins}W-{losses}L. They had us in the first half. And the second half. And overtime.
+📉 {wins}W-{losses}L. Elo hell sends its regards.
+📉 {wins}W-{losses}L. Diff. Just diff. You know which one.
+📉 {wins}W-{losses}L. GG go next, until there was no next left.
+📉 {wins}W-{losses}L. "Just a bad night." Three bad nights this week, but sure.
+📉 {wins}W-{losses}L. The VOD review would take longer than the session. Skip it.
+📉 {wins}W-{losses}L. Built different. Downhill, specifically.
+📉 {wins}W-{losses}L. The enemy team's MVP was on our side.
+📉 {wins}W-{losses}L. Copium reserves running low.
+📉 {wins}W-{losses}L. Big L energy, with a sprinkle of W to keep it interesting.
+📉 {wins}W-{losses}L. The MMR is reviewing its life choices.
+📉 {wins}W-{losses}L. Every loss was "winnable". That's the sad part.
+📉 {wins}W-{losses}L. Ranked asked for a tribute and got a generous one.
+📉 {wins}W-{losses}L. Ah shit, here we go again, tomorrow.
+📉 {wins}W-{losses}L. Achievement unlocked: net negative.
+📉 {wins}W-{losses}L. The account played its heart out. The heart was in Iron.
+📉 {wins}W-{losses}L. "I'm not tilted." Narrator: they were tilted.
+📉 {wins}W-{losses}L. Report: team. Real report: mirror.
+📉 {wins}W-{losses}L. A bad night in solo queue is just called "a night in solo queue".
+📉 {wins}W-{losses}L. The NPC enemies had main character energy tonight.
+📉 {wins}W-{losses}L. Somewhere, a smurf thanks you for the free LP.
+📉 {wins}W-{losses}L. Missed every skillshot and also most of the games.
+📉 {wins}W-{losses}L. Not the worst night. Not far off either.

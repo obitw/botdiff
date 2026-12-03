@@ -1,0 +1,102 @@
+🔥 {who} **{player}** is only **{remaining} LP** away from **{target}**, keep going!
+🔥 {who} **{target}** in sight: only **{remaining} LP** left for **{player}**!
+🔥 {who} **{player}**, only **{remaining} LP** before **{target}**. No dodge, no tilt!
+🔥 {who} **{remaining} LP**. That's all that separates **{player}** from **{target}**.
+🔥 {who} **{player}** can already smell **{target}**: **{remaining} LP** left!
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Confetti ready… roasts too, just in case.
+😰 {who} Only **{remaining} LP** between **{player}** and **{target}**. This is usually where it all goes wrong.
+🔥 {who} **{player}**, **{remaining} LP** to **{target}**. We won't say anything, don't want to jinx it. Oops.
+🫣 {who} **{player}** is **{remaining} LP** from **{target}**. The enemy jungler already knows.
+🎯 {who} **{target}** is **{remaining} LP** away for **{player}**. No "for fun" picks, please.
+😬 {who} **{remaining} LP** for **{player}** before **{target}**. The last steps are the slipperiest.
+🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. /mute all, focus, pray.
+🍀 {who} **{player}** is **{remaining} LP** from **{target}**. Fingers crossed. Toes too.
+⚽ {who} **{player}** is in the box! **{remaining} LP** to **{target}**! Just finish it!
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Don't. You. Dare. Throw.
+🙏 {who} **{remaining} LP** before **{target}** for **{player}**. Lighting candles.
+💣 {who} **{player}** is **{remaining} LP** from **{target}**. One game can blow it all up. Either direction.
+👀 {who} The whole server is watching **{player}**: **{remaining} LP** before **{target}**. No pressure. All the pressure.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Throw now and it comes up at every family dinner.
+🧊 {who} Ice in the veins, **{player}**: **{remaining} LP** before **{target}**. No all chat.
+🎰 {who} **{player}** is **{remaining} LP** from **{target}**. Perfect time for matchmaking to send a fully tilted jungler.
+🔥 {who} **{player}**, **{remaining} LP** to **{target}**. Popcorn's out. Give us a good show.
+🏁 {who} Checkered flag in sight for **{player}**: **{target}** in **{remaining} LP**!
+😈 {who} **{player}** is **{remaining} LP** from **{target}**… would be a shame if a loss streak showed up.
+🔥 {who} **{target}** within flash range: just **{remaining} LP** for **{player}**!
+🥁 {who} Drumroll: **{player}**, **{remaining} LP**, **{target}**.
+📸 {who} **{remaining} LP** for **{player}** before **{target}**. Screenshot ready. Which one, we'll see.
+🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. Sweaty palms? Normal.
+🧨 {who} **{player}** is **{remaining} LP** from **{target}**. Clutch or choke.
+🫀 {who} **{player}** is **{remaining} LP** from **{target}**. Heart pounding harder than a baron steal.
+🎬 {who} Final scene for **{player}**: **{remaining} LP** before **{target}**. Beware the plot twist.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Faker never shakes, but Faker isn't on your team.
+🤞 {who} **{player}**, **{target}** in **{remaining} LP**. Don't check who your jungler is.
+🔥 {who} The channel holds its breath: **{player}** is **{remaining} LP** from **{target}**.
+⏱️ {who} **{remaining} LP** for **{player}**. **{target}** has never been this close. Or this fragile.
+🏔️ {who} The **{target}** summit is **{remaining} LP** away for **{player}**. Mind the crevasses.
+😤 {who} **{player}** is **{remaining} LP** from **{target}**. Tryhard ON, toxic OFF.
+🫡 {who} **{player}** is **{remaining} LP** from **{target}**. The server is behind you. Pretty far behind, but behind.
+🪤 {who} **{player}** is **{remaining} LP** from **{target}**. The trap: "one more before bed".
+🔥 {who} **{target}** incoming for **{player}**: **{remaining} LP**. Seatbelts on.
+🙃 {who} **{player}** is **{remaining} LP** from **{target}**. Easy. Too easy. Suspicious.
+🏟️ {who} The crowd is on its feet! **{player}** is **{remaining} LP** from **{target}**!
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Play what you main, not what you saw in a YouTube short.
+🧘 {who} Breathe, **{player}**. **{remaining} LP** before **{target}**. Breathe again.
+🎢 {who} **{player}** is **{remaining} LP** from **{target}**. Last climb before glory… or the drop.
+🫵 {who} **{player}**, you're the carry: **{remaining} LP** for **{target}**.
+🌪️ {who} **{player}** is **{remaining} LP** from **{target}**. Calm before the storm?
+🚦 {who} Yellow light for **{player}**: **{remaining} LP** before **{target}**. Floor it?
+😵 {who} **{player}**, **{remaining} LP** before **{target}**. Every death recap hurts double now.
+🍿 {who} **{remaining} LP** for **{player}** before **{target}**. The channel wins either way.
+🔥 {who} **{player}**, **{remaining} LP** for **{target}**. The last-chance 1v9.
+🏆 {who} The **{target}** trophy is polished, **{player}**: **{remaining} LP** to lift it.
+🎻 {who} **{player}** is **{remaining} LP** from **{target}**. Epic soundtrack or sad violin? Tonight we find out.
+🐍 {who} **{player}** is **{remaining} LP** from **{target}**. Beware the game that looks won at 15.
+🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. Tonight you become a legend or a meme.
+📣 {who} Let's go **{player}**! **{remaining} LP** and it's **{target}**!
+🎲 {who} **{player}** is **{remaining} LP** from **{target}**. Dice are rolling. Still rolling.
+🌙 {who} **{player}** is **{remaining} LP** from **{target}**. One good night and it's done.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**! The cake is in the oven. Don't burn the cake.
+🧱 {who} Final wall for **{player}**: **{remaining} LP** before **{target}**.
+🔔 {who} Final round for **{player}**: **{remaining} LP**, **{target}** on the line.
+😇 {who} **{player}** is **{remaining} LP** from **{target}**. We believe in you. We also have a backup roast.
+🧭 {who} **{player}**, heading for **{target}**: **{remaining} LP**. No detour through ARAM.
+🎤 {who} Ladies and gentlemen, **{player}** is **{remaining} LP** from **{target}**! The suspense!
+🥶 {who} **{player}** is **{remaining} LP** from **{target}**. Hands shaking yet?
+🔥 {who} **{player}**, **{remaining} LP** to **{target}**. It's free real estate. Unless you throw.
+😏 {who} **{player}** is **{remaining} LP** from **{target}**. Would be a shame if someone… dodged.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. "Trust me, I've got this" – famous last words.
+⚠️ {who} **{player}** has entered the throw zone: **{remaining} LP** from **{target}**.
+🔥 {who} **{player}**, **{remaining} LP** to **{target}**. Don't let your dreams be dreams.
+🫨 {who} **{player}** is **{remaining} LP** from **{target}**. It's giving "about to choke".
+🔥 {who} **{player}**, **{remaining} LP**. **{target}** or a long explanation in this channel. Your call.
+🐐 {who} **{player}** is **{remaining} LP** from **{target}**. GOAT arc or goat-simulator arc?
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Lock in. Like, actually.
+🎮 {who} Final boss phase for **{player}**: **{remaining} LP** before **{target}**. Remember the mechanics.
+🔥 {who} **{player}**, **{remaining} LP** from **{target}**. Main character moment. Don't make it a blooper.
+😳 {who} **{player}** is **{remaining} LP** from **{target}** and the whole server just turned on notifications.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Somewhere, a Yasuo instalock is waiting for you.
+🧃 {who} **{player}**, **{remaining} LP** before **{target}**. Hydrate. Focus. No all chat.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. You've come too far to go full Leeroy Jenkins.
+🤐 {who} **{player}** is **{remaining} LP** from **{target}**. We're not saying anything. Just watching. Closely.
+🔥 {who} **{player}**, **{remaining} LP** for **{target}**. "I'm built different" – prove it.
+💀 {who} **{player}** is **{remaining} LP** from **{target}**. The channel already wrote two messages: one for the win, one for the throw.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. It's not over until the Nexus explodes.
+🏃 {who} Final sprint for **{player}**: **{remaining} LP** and **{target}** falls!
+🔥 {who} **{player}**, **{remaining} LP**. Stop reading this and queue up for **{target}**.
+🧠 {who} **{player}** is **{remaining} LP** from **{target}**. Big brain time. Not galaxy brain. Big brain.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. If you throw this, it's going in the highlights.
+😎 {who} **{player}**, **{remaining} LP** to **{target}**. Win lane, win game, win goal. Easy, right?
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. The ladder whispers "ff15". Don't listen.
+🎊 {who} **{player}** is **{remaining} LP** from **{target}**. Confetti cannon loaded. Safety still on.
+🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. Almost. The cruellest word on the ladder.
+🚨 {who} Throw alert level: maximum. **{player}** is **{remaining} LP** from **{target}**.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. You can do it! (The channel has money on the other side.)
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Don't open the "mid or feed" debate now.
+🍀 {who} **{player}**, **{remaining} LP** to **{target}**. We would knock on wood but the desk is plastic.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Keep the 0/10 games for normals.
+😬 {who} **{remaining} LP**. That's all between **{player}** and **{target}**. And the jungler. Mostly the jungler.
+🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. Do it for the plot.
+🎯 {who} **{player}** is **{remaining} LP** from **{target}**. One more good night. Just one. Please.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Don't dodge, don't tilt, don't type.
+🌊 {who} **{player}** is riding the wave: **{remaining} LP** to **{target}**. Don't wipe out.

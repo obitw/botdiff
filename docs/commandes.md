@@ -175,7 +175,7 @@ $goal set gold II Faker#T1       → pour un autre compte lié (gestionnaires)
 - **Date limite** facultative : `31/12`, `31/12/2026` ou `2026-12-31`.
 - Sans pseudo, l'objectif concerne ton compte lié (s'il y en a plusieurs, précise lequel). Un gestionnaire peut fixer l'objectif de n'importe quel compte, à condition qu'il soit lié à un membre.
 - Refusé si le joueur a déjà atteint ce rang. Un nouvel objectif remplace l'ancien.
-- Le bot commente l'objectif, de plus en plus moqueur avec la distance : formalité (moins d'une division), raisonnable, ambitieux, « l'espoir fait vivre », fou, délirant (Iron → Master). Un joueur non classé qui vise Diamond ou plus se fait traiter de fou, et une date limite intenable (plus de 8 victoires par jour) a son propre commentaire. Plusieurs formulations par niveau.
+- Le bot commente l'objectif, de plus en plus moqueur avec la distance : formalité (moins d'une division), raisonnable, ambitieux, « l'espoir fait vivre », fou, délirant (Iron → Master). Un joueur non classé qui vise Diamond ou plus se fait traiter de fou, et une date limite intenable (plus de 8 victoires par jour) a son propre commentaire. Une centaine de formulations par niveau.
 
 ### Voir un objectif
 

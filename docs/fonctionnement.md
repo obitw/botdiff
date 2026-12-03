@@ -76,7 +76,7 @@ Comme le classement, le récap ne compte que les classées et les normales : une
 
 ## Des messages qui changent
 
-Les messages qui reviennent souvent ont plusieurs formulations (5 à 6 chacun, en français et en anglais), pour ne pas lire la même phrase à chaque fois :
+Les messages qui reviennent souvent ont une centaine de formulations chacun, en français et en anglais, pour ne pas lire deux fois la même phrase de la semaine. Le ton est moqueur, avec des memes et des répliques cultes glissées dans les messages :
 
 - l'annonce de fin de partie (un joueur ou plusieurs dans la même partie) ;
 - les montées et descentes de division et de tier ;
@@ -84,7 +84,7 @@ Les messages qui reviennent souvent ont plusieurs formulations (5 à 6 chacun, e
 - les messages des objectifs de rang ;
 - les verdicts du récap de session.
 
-La formulation est **tirée au hasard** à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les textes sont dans `MESSAGE_VARIANTS` (`i18n.py`) : pour en ajouter, il suffit de compléter une liste. Le tirage est fait par `VariantPicker`.
+La formulation est **tirée au hasard** à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les textes sont dans `messages/<langue>/<situation>.txt`, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans [messages/README.md](../messages/README.md)). Le tirage est fait par `VariantPicker` (`i18n.py`).
 
 ## Classement de la semaine
 
