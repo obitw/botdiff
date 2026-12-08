@@ -17,6 +17,7 @@ DDRAGON_VERSION_URL = "https://ddragon.leagueoflegends.com/api/versions.json"
 DDRAGON_CHAMPIONS_URL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_US/champion.json"
 DDRAGON_CHAMPION_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/champion/{champion}.png"
 DDRAGON_PROFILE_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/profileicon/{icon_id}.png"
+DDRAGON_ITEMS_URL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_US/item.json"
 DDRAGON_ITEM_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/item/{item_id}.png"
 DDRAGON_SPELL_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/spell/{spell}.png"
 CD_RANK_ICON = "https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-{tier}.png"
@@ -173,3 +174,16 @@ def champion_choices(query: str, champions: dict[int, Champion], limit: int) -> 
     wanted = _normalize(query)
     found = sorted((c for c in champions.values() if wanted in _normalize(c.name)), key=lambda c: c.name)
     return found[:limit]
+
+
+async def get_item_ids(version: str) -> list[int]:
+    """Identifiants de tous les objets d'une version (préchargement des icônes). Liste vide en cas d'échec."""
+    try:
+        async with get_session().get(DDRAGON_ITEMS_URL.format(version=version)) as resp:
+            if resp.status != 200:
+                return []
+            data = (await resp.json()).get("data", {})
+    except Exception as exc:
+        logger.warning("Impossible de récupérer la liste des objets : %s", exc)
+        return []
+    return sorted(int(key) for key in data if key.isdigit())

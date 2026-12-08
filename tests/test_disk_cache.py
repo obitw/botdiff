@@ -142,7 +142,7 @@ async def test_icone_non_versionnee_rafraichie(image_disk, monkeypatch) -> None:
     assert image_disk.urls == [url, url]
 
 
-async def test_prechargement_des_champions(image_disk, monkeypatch) -> None:
+async def test_prechargement_champions_objets_sorts(image_disk, monkeypatch) -> None:
     from embeds.utils import Champion
 
     async def champions():
@@ -151,11 +151,49 @@ async def test_prechargement_des_champions(image_disk, monkeypatch) -> None:
     async def version():
         return "14.6.1"
 
+    async def items(v):
+        assert v == "14.6.1"
+        return [1001, 3031]
+
     monkeypatch.setattr(images.utils, "get_champions", champions)
     monkeypatch.setattr(images.utils, "get_ddragon_version", version)
-    assert await images.prefetch_champion_icons() == 2
-    assert await images.prefetch_champion_icons() == 0  # déjà sur disque
-    assert len(image_disk.urls) == 2
+    monkeypatch.setattr(images.utils, "get_item_ids", items)
+    spells = len(images.SUMMONER_SPELL_DDRAGON)
+    assert await images.prefetch_icons() == 2 + 2 + spells
+    assert await images.prefetch_icons() == 0  # déjà sur disque
+    urls = image_disk.urls
+    assert len(urls) == 4 + spells
+    assert any(u.endswith("/14.6.1/img/item/3031.png") for u in urls)
+    assert any(u.endswith("/14.6.1/img/spell/SummonerFlash.png") for u in urls)
+
+    # Une carte de partie qui affiche ces objets ne télécharge plus rien
+    monkeypatch.setattr(images, "_image_cache", type(images._image_cache)())
+    await images.download_image("https://ddragon.leagueoflegends.com/cdn/14.6.1/img/item/3031.png")
+    assert len(image_disk.urls) == 4 + spells
+
+
+async def test_liste_des_objets(monkeypatch) -> None:
+    from embeds import utils
+
+    class Resp:
+        status = 200
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+        async def json(self):
+            return {"data": {"3031": {}, "1001": {}, "bizarre": {}}}
+
+    class Session:
+        def get(self, url):
+            assert url.endswith("/14.6.1/data/en_US/item.json")
+            return Resp()
+
+    monkeypatch.setattr(utils, "get_session", lambda: Session())
+    assert await utils.get_item_ids("14.6.1") == [1001, 3031]
 
 
 def test_vieilles_icones_supprimees(tmp_path) -> None:
