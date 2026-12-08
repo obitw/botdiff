@@ -90,7 +90,6 @@ def build_champion_embed(
     tier: str | None,
     position: str | None,
     scanned: int,
-    queue: str = "ranked",
     lang: str = DEFAULT_LANGUAGE,
 ) -> discord.Embed:
     tier_label = tier.title() if tier else t(lang, "champ_all_tiers")
@@ -100,14 +99,7 @@ def build_champion_embed(
         reference_line += t(lang, "champ_sample", games=f"{reference.games:,}")
     lines = [
         reference_line,
-        t(
-            lang,
-            "champ_yours",
-            games=plural(lang, mine.games, "game"),
-            champion=champion,
-            count=scanned,
-            queue=t(lang, f"champ_queue_{queue}"),
-        ),
+        t(lang, "champ_yours", games=plural(lang, mine.games, "game"), champion=champion, count=scanned),
         "",
     ]
     better = 0

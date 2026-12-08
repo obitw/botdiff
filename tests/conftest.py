@@ -124,7 +124,6 @@ class FakeRiot(RiotAPI):
         self.ranks: dict[str, tuple[str, str]] = {PA: ("GOLD", "I"), PB: ("SILVER", "II")}
         self.lps: dict[str, int] = {}
         self.fail_match_ids: dict[str, Exception] = {}
-        self.match_id_queues: list[int | None] = []  # files demandées à get_match_ids
         self.accounts = {PA: ("Alice", "EUW"), PB: ("Bob", "EUW")}
         self.calls: Counter[str] = Counter()
         self.live_games: dict[str, dict[str, Any]] = {}  # puuid → partie en cours (Spectator-V5)
@@ -132,13 +131,9 @@ class FakeRiot(RiotAPI):
 
     async def get_match_ids(self, puuid: str, count: int = 5, start: int = 0, queue: int | None = None):
         self.calls["match_ids"] += 1
-        self.match_id_queues.append(queue)
         if puuid in self.fail_match_ids:
             raise self.fail_match_ids[puuid]
-        ids = list(self.match_ids.get(puuid, []))
-        if queue is not None:  # comme Riot : seulement les parties de cette file
-            ids = [mid for mid in ids if mid not in MATCHES or MATCHES[mid]["info"]["queueId"] == queue]
-        return ids[start : start + count]
+        return list(self.match_ids.get(puuid, []))[:count]
 
     async def get_match_detail(self, match_id: str):
         self.calls["match_detail"] += 1
