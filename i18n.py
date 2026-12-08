@@ -400,6 +400,8 @@ MESSAGES: dict[str, dict[str, str]] = {
     # ── Files de jeu ───────────────────────────────────────
     "queue_420": {"fr": "Classée Solo/Duo", "en": "Ranked Solo/Duo"},
     "queue_440": {"fr": "Classée Flex", "en": "Ranked Flex"},
+    "queue_1750": {"fr": "Arène", "en": "Arena"},
+    "queue_2400": {"fr": "ARAM du chaos", "en": "ARAM: Mayhem"},
 }
 
 
