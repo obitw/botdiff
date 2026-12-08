@@ -28,6 +28,9 @@ concurrency:
 jobs:
   docs:
     runs-on: ubuntu-latest
+    env:
+      # Masque l'avertissement de fin de vie de Material for MkDocs (déjà pris en compte).
+      NO_MKDOCS_2_WARNING: "1"
     steps:
       - uses: actions/checkout@v7
         with:
