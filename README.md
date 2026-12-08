@@ -4,7 +4,7 @@
 
 Discord bot that follows League of Legends accounts. It tells you when a player starts a game, and at the end of every game it posts an alert in a channel: champion, KDA, CS, damage, items and LP gained or lost. It also announces rank changes, win and lose streaks and tilts, tells the story of everyone's session when they stop playing, keeps a weekly leaderboard of the tracked players and tracks everyone's rank goals.
 
-**[➕ Add BotDiff to your Discord server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147503104&integration_type=0&scope=bot+applications.commands)** · [📖 Documentation](https://obitw.github.io/botdiff/) · [🇫🇷 Documentation en français](https://obitw.github.io/botdiff/fr/)
+**[➕ Add BotDiff to your Discord server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands)** · [📖 Documentation](https://obitw.github.io/botdiff/) · [🇫🇷 Documentation en français](https://obitw.github.io/botdiff/fr/)
 
 Commands work as slash commands (`/history`) or with the `$` prefix, like Mudae (`$history Faker#T1`). The bot speaks French (default) or English (`/language en`).
 
@@ -39,7 +39,7 @@ Commands work as slash commands (`/history`) or with the `$` prefix, like Mudae 
 
 ## Quick start
 
-The easiest way: [invite the bot](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147503104&integration_type=0&scope=bot+applications.commands), then `/setup_channel` in the alert channel and `/add Faker T1` for each player to follow.
+The easiest way: [invite the bot](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands), then `/setup_channel` in the alert channel and `/add Faker T1` for each player to follow.
 
 To host your own instance:
 

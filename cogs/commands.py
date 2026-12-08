@@ -59,6 +59,8 @@ logger = logging.getLogger("botdiff.commands")
 
 AUTOCOMPLETE_LIMIT = 25  # maximum imposé par Discord
 TEST_SESSION_MATCHES = 10  # parties lues chez Riot pour /test_alert alert:Session recap
+# Ce qu'il faut au bot pour poster les alertes (texte, embeds, cartes en image).
+ALERT_PERMISSIONS = ("view_channel", "send_messages", "embed_links", "attach_files")
 
 # Textes des commandes : en anglais, traduits pour les clients Discord en français (i18n.CommandTranslator).
 RIOT_ID_DESC = _("Riot name of the player (e.g. Faker)")
@@ -237,10 +239,18 @@ class CommandsCog(commands.Cog):
     @app_commands.default_permissions(manage_guild=True)
     async def setup_channel(self, interaction: discord.Interaction) -> None:
         assert interaction.guild_id is not None and interaction.channel_id is not None
+        lang = self.lang(interaction)
+        # Les réponses aux commandes slash s'affichent même dans un salon que le bot ne voit pas :
+        # on vérifie qu'il pourra y poster lui-même les alertes.
+        perms = interaction.app_permissions
+        missing = [t(lang, f"perm_{name}") for name in ALERT_PERMISSIONS if not getattr(perms, name)]
+        if missing:
+            await interaction.response.send_message(
+                t(lang, "channel_missing_perms", perms=", ".join(missing)), ephemeral=True
+            )
+            return
         self.bot.db.set_channel(interaction.guild_id, interaction.channel_id)
-        await interaction.response.send_message(
-            t(self.lang(interaction), "channel_set", channel=interaction.channel_id)
-        )
+        await interaction.response.send_message(t(lang, "channel_set", channel=interaction.channel_id))
 
     @app_commands.guild_only()
     @app_commands.command(name="language", description=_("Change the bot's language on this server."))

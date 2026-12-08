@@ -10,7 +10,7 @@ hide:
 <p align="center"><strong>Le bot Discord qui suit les parties League of Legends de vos amis.</strong></p>
 
 <p align="center" markdown>
-[:fontawesome-brands-discord: Ajouter BotDiff à mon serveur](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147503104&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
+[:fontawesome-brands-discord: Ajouter BotDiff à mon serveur](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
 [Voir les commandes](commands.md){ .md-button }
 </p>
 
@@ -76,18 +76,25 @@ BotDiff prévient quand un joueur lance une partie, puis, à la fin de chaque pa
 
 ## Démarrer en 3 étapes
 
-1. [**Invitez BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147503104&integration_type=0&scope=bot+applications.commands) sur votre serveur (il faut la permission « Gérer le serveur »).
+1. [**Invitez BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands) sur votre serveur (il faut la permission « Gérer le serveur »).
 2. Dans le salon où vous voulez les alertes, tapez **`/setup_channel`**.
 3. Ajoutez chaque joueur à suivre avec **`/add`**, par exemple `/add riot_id:Faker tag:T1`.
 
 C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le salon.
+
+!!! warning "Salon privé : ajoutez le rôle BotDiff"
+    Si le salon des alertes est privé (cadenas à côté du nom), ajoutez le rôle **BotDiff** à ses membres :
+    *Modifier le salon → Permissions → Ajouter des membres ou des rôles → BotDiff*, avec « Voir le salon »,
+    « Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
+    Sans ça, les commandes `/` répondent quand même (Discord les affiche sans vérifier l'accès du bot),
+    mais les alertes et les commandes `$` n'arrivent jamais. Pour vérifier : tapez `$list` dans le salon, le bot doit répondre.
 
 !!! tip "Slash ou `$`, au choix"
     Toutes les commandes marchent en slash (`/history`) ou avec le préfixe `$`, comme Mudae (`$history Faker#T1`).
     Le bot parle français ou anglais : `/language`.
 
 <p align="center" markdown>
-[:fontawesome-brands-discord: Ajouter BotDiff à mon serveur](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147503104&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
+[:fontawesome-brands-discord: Ajouter BotDiff à mon serveur](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
 </p>
 
 ## Pour aller plus loin

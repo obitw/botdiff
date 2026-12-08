@@ -10,7 +10,7 @@ hide:
 <p align="center"><strong>The Discord bot that follows your friends' League of Legends games.</strong></p>
 
 <p align="center" markdown>
-[:fontawesome-brands-discord: Add BotDiff to my server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147503104&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
+[:fontawesome-brands-discord: Add BotDiff to my server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
 [See the commands](commands.md){ .md-button }
 </p>
 
@@ -78,18 +78,25 @@ The bot speaks French by default: switch it to English with `/language en`.
 
 ## Get started in 3 steps
 
-1. [**Invite BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147503104&integration_type=0&scope=bot+applications.commands) to your server (you need the "Manage Server" permission).
+1. [**Invite BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands) to your server (you need the "Manage Server" permission).
 2. In the channel where you want the alerts, type **`/setup_channel`**.
 3. Add each player to follow with **`/add`**, for example `/add riot_id:Faker tag:T1`.
 
 That's it: the next game finished by a tracked player will show up in the channel.
+
+!!! warning "Private channel: add the BotDiff role"
+    If the alert channel is private (padlock next to its name), add the **BotDiff** role to its members:
+    *Edit Channel → Permissions → Add members or roles → BotDiff*, with "View Channel",
+    "Send Messages", "Embed Links" and "Attach Files".
+    Without it, `/` commands still reply (Discord shows them without checking the bot's access),
+    but alerts and `$` commands never arrive. To check: type `$list` in the channel, the bot should reply.
 
 !!! tip "Slash or `$`, your choice"
     Every command works as a slash command (`/history`) or with the `$` prefix, like Mudae (`$history Faker#T1`).
     The bot speaks English or French: `/language`.
 
 <p align="center" markdown>
-[:fontawesome-brands-discord: Add BotDiff to my server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147503104&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
+[:fontawesome-brands-discord: Add BotDiff to my server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
 </p>
 
 ## Learn more
