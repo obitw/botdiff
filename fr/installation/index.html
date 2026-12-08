@@ -809,7 +809,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <tr>
 <td><code>BOTDIFF_DATA_DIR</code></td>
 <td><code>/app/data</code></td>
-<td>Dossier de la base SQLite</td>
+<td>Dossier de la base SQLite et du cache (<code>cache.db</code>, <code>cache/images/</code>)</td>
 </tr>
 <tr>
 <td><code>BOTDIFF_TIMEZONE</code></td>
@@ -830,7 +830,7 @@ git<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp
 </code></pre></div>
 <p>La base SQLite est dans le volume <code>botdiff_data</code>. Le bot tourne sous un utilisateur sans droits root et redémarre tout seul s'il plante (<code>restart: unless-stopped</code>).</p>
 <h2 id="sauvegardes-de-la-base">Sauvegardes de la base<a class="headerlink" href="#sauvegardes-de-la-base" title="Permanent link">&para;</a></h2>
-<p>Toute la mémoire du bot est dans un fichier SQLite (<code>botdiff.db</code>, volume <code>botdiff_data</code>) : joueurs suivis, liaisons Discord, salons, langue, historique du classement, objectifs. Pour ne pas la perdre (volume supprimé, panne du VPS, migration ratée), le bot l'envoie dans un <strong>salon Discord privé</strong> (#saves sur le serveur de dev) :</p>
+<p>Toute la mémoire du bot est dans un fichier SQLite (<code>botdiff.db</code>, volume <code>botdiff_data</code>) : joueurs suivis, liaisons Discord, salons, langue, historique du classement, objectifs. Le cache (<code>cache.db</code> et <code>cache/images/</code>, dans le même volume) n'est pas sauvegardé : il peut être supprimé à tout moment, le bot le reconstruit. Pour ne pas la perdre (volume supprimé, panne du VPS, migration ratée), le bot l'envoie dans un <strong>salon Discord privé</strong> (#saves sur le serveur de dev) :</p>
 <ul>
 <li><strong>chaque nuit à 4 h</strong>, et <strong>à chaque démarrage</strong> (donc après chaque déploiement) ;</li>
 <li>copie cohérente (API de sauvegarde de SQLite, même pendant que le bot écrit), compressée : <code>botdiff-AAAA-MM-JJ-HHMM.db.gz</code> ;</li>

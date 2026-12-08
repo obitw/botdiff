@@ -809,7 +809,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <tr>
 <td><code>BOTDIFF_DATA_DIR</code></td>
 <td><code>/app/data</code></td>
-<td>Folder of the SQLite database</td>
+<td>Folder of the SQLite database and the cache (<code>cache.db</code>, <code>cache/images/</code>)</td>
 </tr>
 <tr>
 <td><code>BOTDIFF_TIMEZONE</code></td>
@@ -830,7 +830,7 @@ git<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp
 </code></pre></div>
 <p>The SQLite database lives in the <code>botdiff_data</code> volume. The bot runs as a non-root user and restarts on its own if it crashes (<code>restart: unless-stopped</code>).</p>
 <h2 id="database-backups">Database backups<a class="headerlink" href="#database-backups" title="Permanent link">&para;</a></h2>
-<p>All of the bot's memory is in one SQLite file (<code>botdiff.db</code>, <code>botdiff_data</code> volume): tracked players, Discord links, channels, language, leaderboard history, goals. So as not to lose it (deleted volume, VPS failure, failed migration), the bot sends it to a <strong>private Discord channel</strong> (#saves on the dev server):</p>
+<p>All of the bot's memory is in one SQLite file (<code>botdiff.db</code>, <code>botdiff_data</code> volume): tracked players, Discord links, channels, language, leaderboard history, goals. The cache (<code>cache.db</code> and <code>cache/images/</code>, in the same volume) is not backed up: it can be deleted at any time, the bot rebuilds it. So as not to lose it (deleted volume, VPS failure, failed migration), the bot sends it to a <strong>private Discord channel</strong> (#saves on the dev server):</p>
 <ul>
 <li><strong>every night at 4:00</strong>, and <strong>on every start</strong> (so after every deployment);</li>
 <li>consistent copy (SQLite backup API, even while the bot is writing), compressed: <code>botdiff-YYYY-MM-DD-HHMM.db.gz</code>;</li>

@@ -904,7 +904,8 @@
 <h2 id="limites-de-lapi-riot">Limites de l'API Riot<a class="headerlink" href="#limites-de-lapi-riot" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Les requêtes respectent les limites de débit de la clé (<code>RIOT_RATE_LIMITS</code>). Si Riot renvoie quand même une erreur 429, le bot attend le délai demandé (<code>Retry-After</code>).</li>
-<li>Un joueur suivi sur plusieurs serveurs Discord n'est interrogé qu'une fois par cycle, et les parties terminées sont gardées en cache.</li>
+<li>Un joueur suivi sur plusieurs serveurs Discord n'est interrogé qu'une fois par cycle.</li>
+<li>Les parties terminées ne changent plus : elles sont gardées <strong>sur disque</strong> (<code>cache.db</code>, à côté de la base) et ne sont jamais redemandées, même après un redémarrage. <code>/champion</code>, <code>/profile</code> et <code>/history</code> ne demandent à Riot que les parties encore inconnues. Les Riot ID (gardés un jour), les moyennes lolalytics (6 h) et les icônes Data Dragon sont aussi gardés sur disque ; les icônes de tous les champions sont téléchargées au démarrage.</li>
 <li>Chaque cycle fait <strong>2 requêtes par joueur suivi</strong> (partie en cours, dernières parties), plus le détail des parties terminées et les rangs. Un joueur en partie depuis plus de 10 minutes ne peut pas avoir fini de nouvelle partie : ses dernières parties ne sont pas redemandées (1 requête au lieu de 2). Les 10 premières minutes, elles le sont encore, car Riot met quelques minutes à publier la partie précédente.</li>
 <li>Avec une clé de développement (100 requêtes par 2 minutes), au-delà d'une quarantaine de joueurs qui ne jouent pas, le limiteur étale les requêtes et les alertes arrivent un peu plus tard.</li>
 <li>Les détails des parties terminées sont demandés en même temps, pas l'un après l'autre.</li>
