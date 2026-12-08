@@ -12,7 +12,7 @@ from .utils import COLOR_INFO
 
 COLOR_AWARDS = 0xFFD700
 
-MAX_LINES = 10
+MAX_LINES = 3  # podium seulement
 MEDALS = ("🥇", "🥈", "🥉")
 
 
