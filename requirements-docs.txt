@@ -1,2 +1,6 @@
-mkdocs-material>=9.5
-mkdocs-static-i18n>=1.2
+# Material for MkDocs n'est plus maintenu après le 5 mai 2027 (successeur : Zensical,
+# qui ne gère pas encore mkdocs-static-i18n). On fige les versions majeures pour
+# qu'une future version (MkDocs 2, Material 10…) ne casse pas le build.
+mkdocs>=1.6,<2
+mkdocs-material>=9.5,<10
+mkdocs-static-i18n>=1.2,<2
