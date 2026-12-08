@@ -933,6 +933,9 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 <li><code>status</code>: response codes (<code>429</code>: quota exceeded, <code>401</code>/<code>403</code>: invalid or expired key, <code>0</code>: network error).</li>
 <li><code>limiter_wait_s</code>: time spent waiting for the local limiter, <code>rate_limited</code>: 429s by type (<code>application</code>, <code>method</code>, <code>service</code>).</li>
 </ul>
+<p>Every 10 minutes (and one minute after startup), a <code>STORAGE {json}</code> line gives the disk space used by the bot, in bytes: each SQLite database with its WAL files, each folder of the data directory, and the space of the disk that holds it.</p>
+<div class="highlight"><pre><span></span><code>STORAGE {"files":{"botdiff.db":1048576,"cache.db":52428800,"cache/":5242880},"disk_total":42949672960,"disk_free":21474836480}
+</code></pre></div>
 <p>These lines are used to monitor the bot's activity (command history, errors, response times) from a monitoring tool.</p>
 
 
