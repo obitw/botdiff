@@ -173,6 +173,7 @@ RIOT {"window_s":60,"requests":42,"status":{"200":40,"404":2},"endpoints":{"matc
 - `app_limit` / `app_count` : quotas de la clé et consommation renvoyés par Riot (en-têtes `X-App-Rate-Limit*`), par fenêtre « requêtes:secondes ».
 - `status` : codes de réponse (`429` : quota dépassé, `401`/`403` : clé invalide ou expirée, `0` : erreur réseau).
 - `limiter_wait_s` : temps passé à attendre le limiteur local, `rate_limited` : 429 par type (`application`, `method`, `service`).
+- `cache_saved` : requêtes Riot évitées grâce aux caches ; `cache_by` les détaille : `match_memory` / `match_disk` (partie déjà connue, en mémoire ou sur disque), `match_shared` (même partie demandée en même temps), `account` (Riot ID déjà cherché), `recent` (liste de parties, rang ou profil réutilisés par une commande).
 
 Toutes les 10 minutes (et une minute après le démarrage), une ligne `STORAGE {json}` donne la place occupée par le bot sur le disque, en octets : chaque base SQLite avec ses fichiers WAL, chaque dossier du répertoire de données, et l'espace du disque qui le contient.
 

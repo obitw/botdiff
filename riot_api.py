@@ -100,7 +100,16 @@ class RiotStats:
         self.limiter_wait_s = 0.0
         self.retry_after_s = 0
         self.limit_types: dict[str, int] = {}
-        self.cache_saved = 0  # requêtes évitées grâce au cache disque
+        # Requêtes Riot évitées grâce aux caches, en tout et par origine :
+        # match_memory / match_disk (détail d'une partie), match_shared (demande simultanée de la même
+        # partie), account (Riot ID → PUUID), recent (liste de parties, rang ou profil réutilisés).
+        self.cache_saved = 0
+        self.cache_by: dict[str, int] = {}
+
+    def saved(self, kind: str) -> None:
+        """Une requête Riot évitée par un cache."""
+        self.cache_saved += 1
+        self.cache_by[kind] = self.cache_by.get(kind, 0) + 1
 
     def record(self, endpoint: str, status: int, ms: float, headers: Any = None) -> None:
         self.requests += 1
@@ -146,6 +155,7 @@ class RiotStats:
             "retry_after_s": self.retry_after_s,
             "rate_limited": self.limit_types,
             "cache_saved": self.cache_saved,
+            "cache_by": self.cache_by,
         }
         self._reset()
         return payload
@@ -290,7 +300,7 @@ class RiotAPI:
     # ── Account-V1 ──────────────────────────────────────────
     async def get_puuid(self, game_name: str, tag_line: str) -> str:
         if self.disk and (puuid := self.disk.get_puuid(game_name, tag_line, self.ACCOUNT_CACHE_S)):
-            self.stats.cache_saved += 1
+            self.stats.saved("account")
             return puuid
         url = ACCOUNT_V1_URL.format(
             region=self.account_region,
@@ -328,11 +338,14 @@ class RiotAPI:
         """
         if (match := self._match_cache.get(match_id)) is not None:
             self._match_cache.move_to_end(match_id)
+            self.stats.saved("match_memory")
             return match
         pending = self._match_pending.get(match_id)
         if pending is None:
             pending = asyncio.ensure_future(self._fetch_match(match_id))
             self._match_pending[match_id] = pending
+        else:
+            self.stats.saved("match_shared")
         return await asyncio.shield(pending)
 
     async def _fetch_match(self, match_id: str) -> Match:
@@ -357,7 +370,7 @@ class RiotAPI:
             match = Match.from_api(data)
         except (KeyError, TypeError, ValueError):
             return None  # entrée illisible : on la redemande à Riot (elle sera remplacée)
-        self.stats.cache_saved += 1
+        self.stats.saved("match_disk")
         return match
 
     # ── Données récentes en cache ───────────────────────────
@@ -369,6 +382,7 @@ class RiotAPI:
         now = time.monotonic()
         hit = self._ids_cache.get(puuid)
         if max_age and hit and now - hit[0] <= max_age and hit[2] >= count:
+            self.stats.saved("recent")
             return hit[1][:count]
         ids = await self.get_match_ids(puuid, count=count)
         # Moins de matchs que demandé : la liste est complète, elle répond à toute demande
@@ -385,6 +399,7 @@ class RiotAPI:
     async def _cached(self, key: tuple[str, ...], max_age: float, fetch: Callable[[], Awaitable[Any]]) -> Any:
         hit = self._ttl_cache.get(key)
         if max_age and hit and time.monotonic() - hit[0] <= max_age:
+            self.stats.saved("recent")
             return hit[1]
         value = await fetch()
         self._ttl_cache[key] = (time.monotonic(), value)
