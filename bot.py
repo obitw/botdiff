@@ -65,12 +65,12 @@ class BotDiff(commands.Bot):
         self._storage_task = asyncio.create_task(self._publish_storage())
 
     async def _warm_caches(self) -> None:
-        """Au démarrage, en tâche de fond : icônes de champions sur disque, valeurs expirées purgées."""
+        """Au démarrage, en tâche de fond : icônes (champions, objets, sorts) sur disque, valeurs expirées purgées."""
         try:
             if self.disk is not None:
                 self.disk.prune_expired()
                 logger.info("Cache disque : %d parties connues.", self.disk.match_count())
-            await images.prefetch_champion_icons()
+            await images.prefetch_icons()
         except Exception:  # un cache froid n'empêche rien de fonctionner
             logger.exception("Préchauffage des caches en échec")
 

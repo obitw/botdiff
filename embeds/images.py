@@ -160,16 +160,21 @@ async def download_image(url: str) -> Image.Image | None:
     return img
 
 
-async def prefetch_champion_icons() -> int:
-    """Met sur disque les icônes de tous les champions de la version actuelle. Renvoie le nombre téléchargé.
+async def prefetch_icons() -> int:
+    """Met sur disque les icônes de la version actuelle : champions, objets, sorts d'invocateur.
 
-    Lancé en tâche de fond au démarrage : les commandes n'attendent plus Data Dragon.
+    Lancé en tâche de fond au démarrage : les commandes et les alertes n'attendent plus Data Dragon,
+    même juste après un patch. Renvoie le nombre d'icônes téléchargées (celles déjà sur disque sont sautées).
     """
     if _disk_dir is None:
         return 0
     version = await utils.get_ddragon_version()
-    champions = await utils.get_champions()
-    urls = [DDRAGON_CHAMPION_ICON.format(version=version, champion=c.key) for c in champions.values()]
+    champions, item_ids = await asyncio.gather(utils.get_champions(), utils.get_item_ids(version))
+    urls = (
+        [DDRAGON_CHAMPION_ICON.format(version=version, champion=c.key) for c in champions.values()]
+        + [DDRAGON_ITEM_ICON.format(version=version, item_id=i) for i in item_ids]
+        + [DDRAGON_SPELL_ICON.format(version=version, spell=n) for n in SUMMONER_SPELL_DDRAGON.values()]
+    )
     missing = [u for u in urls if not (p := _disk_path(u)) or not p.exists()]
     gate = asyncio.Semaphore(PREFETCH_CONCURRENCY)
 
@@ -186,7 +191,7 @@ async def prefetch_champion_icons() -> int:
 
     done = sum(await asyncio.gather(*(fetch(u) for u in missing)))
     if done:
-        logger.info("Icônes de champions mises en cache : %d (version %s).", done, version)
+        logger.info("Icônes mises en cache : %d sur %d (version %s).", done, len(urls), version)
     return done
 
 
