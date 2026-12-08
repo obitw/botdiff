@@ -139,20 +139,16 @@ Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the la
 ### `/champion` — your stats on a champion against the average at your rank
 
 ```
-/champion champion:Ahri [riot_id:Faker] [tag:T1] [queue:Normal]
+/champion champion:Ahri [riot_id:Faker] [tag:T1]
 $champion Ahri
-$champion Ahri normal
 $champion Lee Sin
 $champion Ahri Faker#T1
-$champion Ahri Faker#T1 normal
-$champion "Lee Sin" normal
 $champion "Lee Sin" "Hide on bush#KR1"
 ```
 
 Compares your per-game averages on the champion with those of players at your Solo/Duo rank, in the role where you play it the most. The averages come from [lolalytics](https://lolalytics.com) (current patch, Solo/Duo).
 
 - **Your games**: those on this champion among your **last 20 Ranked Solo/Duo games** (remakes don't count).
-- **Normal games**: `queue:Normal` (or `normal` at the end with `$`) looks at your last 20 Summoner's Rift normal games instead (Draft, Quickplay, Swiftplay). ARAM and Flex don't count. With `$`, put a two-word champion in quotes: `$champion "Lee Sin" normal`. They are still compared with the Solo/Duo averages of your rank.
 - **Compared stats**: KDA, kills, deaths, assists, CS, damage to champions, gold. 🟢 better than average, 🔴 worse, ⚪ within 5% (for deaths, lower is better).
 - **Unranked**: compared with all ranks.
 - No vision: lolalytics doesn't provide it.
