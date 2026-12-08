@@ -587,6 +587,7 @@ ruff<span class="w"> </span>check<span class="w"> </span>.<span class="w"> </spa
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>main.py               point d'entrée : lit le .env, lance le bot
 bot.py                classe BotDiff : charge les cogs, boutons persistants, traduction des commandes
+command_sync.py       commandes slash envoyées à Discord seulement quand elles changent (empreinte dans data/commands.sha256)
 i18n.py               textes du bot (fr / en), tirage des variantes, traduction des commandes slash
 messages/             messages à variantes : une centaine de formulations par situation et par langue
 cogs/commands.py      commandes slash
@@ -633,6 +634,7 @@ tests/                tests pytest
 <li>Les messages envoyés passent par <code>t(lang, "clé")</code> (voir ci-dessous), avec <code>lang = self.lang(interaction)</code>.</li>
 <li>Pour une commande réservée : <code>@app_commands.default_permissions(manage_guild=True)</code>. La version <code>$</code> vérifie la même permission.</li>
 <li>Ajoute son nom dans <code>tests/test_startup.py</code>, des tests dans <code>tests/</code>, et une ligne dans <a href="../commands/">Commandes</a> (pages anglaise et française).</li>
+<li>Rien à faire côté Discord : au démarrage, le bot voit que les commandes ont changé (nouvelle commande, option, description ou traduction) et les envoie. Sinon, il ne les renvoie pas.</li>
 </ol>
 <h2 id="textes-et-traductions">Textes et traductions<a class="headerlink" href="#textes-et-traductions" title="Permanent link">&para;</a></h2>
 <p>Aucun texte destiné aux utilisateurs n'est écrit en dur : tout est dans <code>MESSAGES</code>, dans <code>i18n.py</code>.</p>

@@ -587,6 +587,7 @@ ruff<span class="w"> </span>check<span class="w"> </span>.<span class="w"> </spa
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>main.py               entry point: reads the .env, starts the bot
 bot.py                BotDiff class: loads the cogs, persistent buttons, command translation
+command_sync.py       slash commands sent to Discord only when they change (fingerprint in data/commands.sha256)
 i18n.py               bot texts (fr / en), variant picking, slash command translation
 messages/             variant messages: about a hundred phrasings per situation and language
 cogs/commands.py      slash commands
@@ -633,6 +634,7 @@ tests/                pytest tests
 <li>Messages sent go through <code>t(lang, "key")</code> (see below), with <code>lang = self.lang(interaction)</code>.</li>
 <li>For a restricted command: <code>@app_commands.default_permissions(manage_guild=True)</code>. The <code>$</code> version checks the same permission.</li>
 <li>Add its name in <code>tests/test_startup.py</code>, tests in <code>tests/</code>, and a line in <a href="../commands/">Commands</a> (English and French pages).</li>
+<li>Nothing to do for Discord: at startup, the bot sees that the commands changed (new command, option, description or translation) and sends them. Otherwise it doesn't resend them.</li>
 </ol>
 <h2 id="texts-and-translations">Texts and translations<a class="headerlink" href="#texts-and-translations" title="Permanent link">&para;</a></h2>
 <p>No user-facing text is hard-coded: everything is in <code>MESSAGES</code>, in <code>i18n.py</code>.</p>
