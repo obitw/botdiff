@@ -124,3 +124,13 @@ def test_noms_des_files_arene_et_aram_du_chaos() -> None:
     assert queue_name(1750, "fr") == "Arène"
     assert queue_name(1750, "en") == "Arena"
     assert queue_name(9999, "fr") == "Queue 9999"
+
+
+def test_noms_des_autres_files() -> None:
+    from embeds.utils import queue_name
+
+    assert queue_name(480, "fr") == "Swiftplay"
+    assert queue_name(1710, "fr") == "Arène"
+    assert queue_name(880, "fr") == "Coop vs IA"
+    assert queue_name(880, "en") == "Co-op vs AI"
+    assert queue_name(1830, "en") == "Swarm"
