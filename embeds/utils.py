@@ -44,18 +44,27 @@ RANK_COLORS = {
     "UNRANKED": 0x34495E,
 }
 
-# Les files classées (420, 440) sont traduites dans i18n.
+# Noms des files (liste officielle : queues.json de Riot). Celles dont le nom change en français
+# (classées, Coop vs IA, Arène, ARAM du chaos) sont traduites dans i18n.
 QUEUE_NAMES = {
     400: "Normal Draft",
     430: "Normal Blind",
     450: "ARAM",
+    480: "Swiftplay",
     490: "Normal (Quickplay)",
     700: "Clash",
     720: "ARAM Clash",
     900: "URF",
     1020: "One for All",
     1300: "Nexus Blitz",
+    1400: "Ultimate Spellbook",
     1700: "Arena",
+    1810: "Swarm",
+    1820: "Swarm",
+    1830: "Swarm",
+    1840: "Swarm",
+    1900: "URF",
+    2300: "Brawl",
 }
 
 TEAM_CONFIG = {
