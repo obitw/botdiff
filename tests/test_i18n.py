@@ -114,3 +114,13 @@ def test_les_cles_utilisees_existent() -> None:
             if key not in MESSAGE_VARIANTS:
                 missing.append(f"{path.relative_to(root)}: variant {key}")
     assert missing == []
+
+
+def test_noms_des_files_arene_et_aram_du_chaos() -> None:
+    from embeds.utils import queue_name
+
+    assert queue_name(2400, "fr") == "ARAM du chaos"
+    assert queue_name(2400, "en") == "ARAM: Mayhem"
+    assert queue_name(1750, "fr") == "Arène"
+    assert queue_name(1750, "en") == "Arena"
+    assert queue_name(9999, "fr") == "Queue 9999"
