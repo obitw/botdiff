@@ -78,3 +78,7 @@ Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for
 - [How it works](docs/how-it-works.md): alerts, ranks, tilt, session recap, leaderboard, rank goals, linked accounts, language
 - [Installation and deployment](docs/installation.md): configuration, Docker, CI/CD, secrets, #github announcements
 - [Development](docs/development.md): architecture, tests, adding a command, translations, migrations, contributing
+
+## Legal
+
+BotDiff isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
