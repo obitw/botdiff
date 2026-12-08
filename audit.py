@@ -171,5 +171,10 @@ def log_riot(payload: dict[str, Any]) -> None:
     logger.info("RIOT %s", json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=str))
 
 
+def log_storage(payload: dict[str, Any]) -> None:
+    """Place occupée sur le disque (ligne STORAGE {json}, toutes les 10 minutes)."""
+    logger.info("STORAGE %s", json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=str))
+
+
 def command_name(command: Any) -> str:
     return getattr(command, "qualified_name", None) or getattr(command, "name", None) or "?"
