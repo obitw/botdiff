@@ -11,6 +11,9 @@ copyright: >-
   or anyone officially involved in producing or managing Riot Games properties. Riot Games,
   and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
 
+extra_css:
+  - stylesheets/extra.css
+
 theme:
   name: material
   language: en
