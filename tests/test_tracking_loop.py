@@ -273,3 +273,16 @@ async def test_deux_alertes_de_suite_ont_des_phrases_differentes(
     first, second = (m["content"] for m in channel.sent if m.get("view") is not None)
     assert first != second
     assert {first, second} <= variants_of("game_lost", names="**Bob#EUW**")
+
+
+async def test_aram_alerte_sans_toucher_a_la_serie(tracked_bot, tracking, riot, db, channel) -> None:
+    await tracking.run_cycle()
+    db.update_streak(PA, GUILD_ID, -3)
+    riot.match_ids[PA] = ["EUW1_402", "EUW1_100"]
+
+    await tracking.run_cycle()
+
+    # La carte de fin de partie est envoyée, sans série ni alerte tilt.
+    (alert,) = channel.sent
+    assert "d'affilée" not in embeds_of(alert)[0].description
+    assert players_by_puuid(tracked_bot)[PA].streak == -3

@@ -69,6 +69,8 @@ On the **4th loss in a row**, the bot posts a tilt alert ("someone take their ke
 
 Remakes (under 4 minutes) are ignored: no alert, and they count neither for streaks nor for tilt.
 
+Streaks and tilt only count ranked and normal games, like the leaderboard. ARAM, Arena and special modes still get their alerts, but leave streaks untouched.
+
 ## Session recap
 
 When a player stops playing, the bot tells the story of their evening. A **session** is a run of games with less than **2 h** between the end of one and the start of the next. Two hours after the last game, the bot posts a recap, **even for a single game**:

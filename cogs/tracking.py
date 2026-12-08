@@ -411,28 +411,31 @@ class TrackingCog(commands.Cog):
         ]
         if not players:
             return
+        # ARAM, Arène et modes spéciaux : alerte seule, sans toucher aux stats ni aux séries.
+        counted = counts_for_leaderboard(match)
         tilted: list[TrackedPlayer] = []
         for player in players:
             participant = match.participant(player.puuid)
             assert participant is not None
-            if counts_for_leaderboard(match):
-                self.bot.db.record_match_result(
-                    player.puuid,
-                    player.guild_id,
-                    match.match_id,
-                    participant.win,
-                    match.ended_at or int(time.time()),
-                    stats=GameStats(
-                        kills=participant.kills,
-                        deaths=participant.deaths,
-                        assists=participant.assists,
-                        vision=participant.vision,
-                        champion=participant.champion,
-                        team_id=participant.team_id,
-                    ),
-                    lp_delta=lp_deltas.get(player.puuid),
-                    duration=match.duration,
-                )
+            if not counted:
+                continue
+            self.bot.db.record_match_result(
+                player.puuid,
+                player.guild_id,
+                match.match_id,
+                participant.win,
+                match.ended_at or int(time.time()),
+                stats=GameStats(
+                    kills=participant.kills,
+                    deaths=participant.deaths,
+                    assists=participant.assists,
+                    vision=participant.vision,
+                    champion=participant.champion,
+                    team_id=participant.team_id,
+                ),
+                lp_delta=lp_deltas.get(player.puuid),
+                duration=match.duration,
+            )
             if participant.win:
                 player.streak = player.streak + 1 if player.streak > 0 else 1
             else:
@@ -443,7 +446,7 @@ class TrackingCog(commands.Cog):
 
         refs = [p.ref for p in players]
         embeds, files, view = await build_match_embed(
-            match, refs, streaks={p.puuid: p.streak for p in players}, lp_lines=lp_lines, lang=lang
+            match, refs, streaks={p.puuid: p.streak for p in players} if counted else {}, lp_lines=lp_lines, lang=lang
         )
         names = ", ".join(f"**{r.display}**" for r in refs)
         key = intro_key(match, [p.puuid for p in players])

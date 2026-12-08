@@ -67,6 +67,8 @@ Les LP sont comparés en cumulé, donc une montée de division compte bien comme
 
 ![Alerte tilt](images/tilt.png){ width="560" } Les remakes (moins de 4 minutes) sont ignorés : pas d'alerte, et ils ne comptent ni dans les séries ni dans le tilt.
 
+Les séries et le tilt ne comptent que les parties classées et normales, comme le classement. L'ARAM, l'Arène et les modes spéciaux gardent leurs alertes, mais ne touchent pas aux séries.
+
 ## Récap de session
 
 Quand un joueur arrête de jouer, le bot raconte sa soirée. Une **session**, ce sont des parties enchaînées avec moins de **2 h** de pause entre la fin de l'une et le début de la suivante. Deux heures après la dernière partie, le bot poste un récap, **même pour une seule partie** :
