@@ -1227,15 +1227,19 @@ $profile Faker#T1
 <p>Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et 3 champions les plus joués. Mêmes règles que <code>/history</code> pour le pseudo.</p>
 <p><img alt="/profile" src="../images/profile.png" width="520" /></p>
 <h3 id="champion-tes-stats-sur-un-champion-face-a-la-moyenne-de-ton-rang"><code>/champion</code> — tes stats sur un champion face à la moyenne de ton rang<a class="headerlink" href="#champion-tes-stats-sur-un-champion-face-a-la-moyenne-de-ton-rang" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1]
+<div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1] [file:Normale]
 $champion Ahri
+$champion Ahri normal
 $champion Lee Sin
 $champion Ahri Faker#T1
+$champion Ahri Faker#T1 normal
+$champion "Lee Sin" normal
 $champion "Lee Sin" "Hide on bush#KR1"
 </code></pre></div>
 <p>Compare tes moyennes par partie sur le champion à celles des joueurs de ton rang Solo/Duo, au poste où tu le joues le plus. Les moyennes viennent de <a href="https://lolalytics.com">lolalytics</a> (patch actuel, Solo/Duo).</p>
 <ul>
 <li><strong>Tes parties</strong> : celles sur ce champion parmi tes <strong>20 dernières classées Solo/Duo</strong> (les remakes ne comptent pas).</li>
+<li><strong>Parties normales</strong> : <code>file:Normale</code> (ou <code>normal</code> à la fin avec <code>$</code>) regarde plutôt tes 20 dernières normales de la Faille (Draft, Quickplay, Swiftplay). L'ARAM et la Flex ne comptent pas. Avec <code>$</code>, mets entre guillemets un champion en deux mots : <code>$champion "Lee Sin" normal</code>. La comparaison reste faite avec les moyennes Solo/Duo de ton rang.</li>
 <li><strong>Stats comparées</strong> : KDA, kills, morts, assists, CS, dégâts aux champions, or. 🟢 mieux que la moyenne, 🔴 moins bien, ⚪ à moins de 5 % (pour les morts, moins c'est mieux).</li>
 <li><strong>Non classé</strong> : comparaison avec tous les rangs.</li>
 <li>Pas de vision : lolalytics ne la donne pas.</li>
