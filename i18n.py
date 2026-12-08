@@ -333,8 +333,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "Unknown champion: **{champion}**.",
     },
     "champion_no_games": {
-        "fr": "Aucune partie de **{champion}** dans les {count} dernières classées Solo/Duo de **{player}**.",
-        "en": "No **{champion}** game in **{player}**'s last {count} Ranked Solo/Duo games.",
+        "fr": "Aucune partie de **{champion}** dans les {count} dernières {queue} de **{player}**.",
+        "en": "No **{champion}** game in **{player}**'s last {count} {queue} games.",
     },
     "lolalytics_unavailable": {
         "fr": "Impossible de récupérer les moyennes sur lolalytics pour le moment. Réessaie plus tard.",
@@ -347,9 +347,11 @@ MESSAGES: dict[str, dict[str, str]] = {
     },
     "champ_sample": {"fr": " ({games} parties sur lolalytics)", "en": " ({games} games on lolalytics)"},
     "champ_yours": {
-        "fr": "**{games}** sur {champion} parmi les {count} dernières classées Solo/Duo",
-        "en": "**{games}** on {champion} in the last {count} Ranked Solo/Duo games",
+        "fr": "**{games}** sur {champion} parmi les {count} dernières {queue}",
+        "en": "**{games}** on {champion} in the last {count} {queue} games",
     },
+    "champ_queue_ranked": {"fr": "classées Solo/Duo", "en": "Ranked Solo/Duo"},
+    "champ_queue_normal": {"fr": "normales", "en": "normal"},
     "champ_all_tiers": {"fr": "tous rangs", "en": "all ranks"},
     "champ_main_lane": {"fr": "poste principal", "en": "main role"},
     "champ_line": {
@@ -539,6 +541,12 @@ COMMAND_TEXTS_FR = {
         "Tes stats sur un champion comparées à la moyenne de ton rang (lolalytics)."
     ),
     "Champion (e.g. Ahri)": "Champion (ex : Ahri)",
+    "queue": "file",
+    "Games to look at: Ranked Solo/Duo (default) or normal": (
+        "Parties à analyser : classées Solo/Duo (par défaut) ou normales"
+    ),
+    "Ranked Solo/Duo": "Classée Solo/Duo",
+    "Normal": "Normale",
     "Tagline (optional if the name is tracked and unique on the server)": (
         "Tagline (facultatif si le pseudo est suivi et unique sur le serveur)"
     ),

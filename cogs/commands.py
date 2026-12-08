@@ -40,6 +40,8 @@ from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
 from models import PlayerRef
 from ranks import APEX_TIERS, Rank, find_solo_queue
 from services import (
+    CHAMPION_QUEUE_NORMAL,
+    CHAMPION_QUEUE_RANKED,
     COMMAND_CACHE_S,
     UserFacingError,
     load_champion_comparison,
@@ -66,6 +68,15 @@ TAG_DESC = _("Tagline (e.g. T1)")
 RIOT_ID_OR_SELF_DESC = _("Riot name of the player (empty: your linked account)")
 TAG_OPTIONAL_DESC = _("Tagline (optional if the name is tracked and unique on the server)")
 MEMBER_DESC = _("Discord member to link (defaults to you)")
+
+# « $champion Ahri normal » : mots acceptés à la place du pseudo pour choisir la file.
+CHAMPION_QUEUE_WORDS = {
+    "ranked": CHAMPION_QUEUE_RANKED,
+    "classée": CHAMPION_QUEUE_RANKED,
+    "classee": CHAMPION_QUEUE_RANKED,
+    "normal": CHAMPION_QUEUE_NORMAL,
+    "normale": CHAMPION_QUEUE_NORMAL,
+}
 
 # Les messages citent des membres sans les notifier.
 NO_PING = discord.AllowedMentions.none()
@@ -343,8 +354,18 @@ class CommandsCog(commands.Cog):
         name="champion",
         description=_("Your stats on a champion compared to the average at your rank (lolalytics)."),
     )
+    @app_commands.rename(queue=_("queue"))
     @app_commands.describe(
-        champion=_("Champion (e.g. Ahri)"), riot_id=RIOT_ID_OR_SELF_DESC, tag=TAG_OPTIONAL_DESC
+        champion=_("Champion (e.g. Ahri)"),
+        riot_id=RIOT_ID_OR_SELF_DESC,
+        tag=TAG_OPTIONAL_DESC,
+        queue=_("Games to look at: Ranked Solo/Duo (default) or normal"),
+    )
+    @app_commands.choices(
+        queue=[
+            app_commands.Choice(name=_("Ranked Solo/Duo"), value=CHAMPION_QUEUE_RANKED),
+            app_commands.Choice(name=_("Normal"), value=CHAMPION_QUEUE_NORMAL),
+        ]
     )
     async def champion(
         self,
@@ -352,8 +373,13 @@ class CommandsCog(commands.Cog):
         champion: str,
         riot_id: str | None = None,
         tag: str | None = None,
+        queue: app_commands.Choice[str] | None = None,
     ) -> None:
         champions = await embed_utils.get_champions()
+        if queue is None and riot_id and not tag and riot_id.lower() in CHAMPION_QUEUE_WORDS:
+            # « $champion Ahri normal » : pas de pseudo, juste la file.
+            value = CHAMPION_QUEUE_WORDS[riot_id.lower()]
+            queue, riot_id = app_commands.Choice(name=riot_id, value=value), None
         if riot_id and not tag and (both := find_champion(f"{champion} {riot_id}", champions)):
             # « $champion Lee Sin » : les deux mots forment le nom du champion.
             champion, riot_id = both.name, None
@@ -365,7 +391,13 @@ class CommandsCog(commands.Cog):
         player = own or await self._player(interaction, riot_id or "", tag or "")
         with timed("build"):
             embed = await load_champion_comparison(
-                self.bot.riot, self.bot.lolalytics, self.bot.platform, player, found, self.lang(interaction)
+                self.bot.riot,
+                self.bot.lolalytics,
+                self.bot.platform,
+                player,
+                found,
+                self.lang(interaction),
+                queue=queue.value if queue else CHAMPION_QUEUE_RANKED,
             )
         with timed("send"):
             await interaction.followup.send(embed=embed)

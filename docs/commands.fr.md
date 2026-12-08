@@ -139,16 +139,20 @@ Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur 
 ### `/champion` — tes stats sur un champion face à la moyenne de ton rang
 
 ```
-/champion champion:Ahri [riot_id:Faker] [tag:T1]
+/champion champion:Ahri [riot_id:Faker] [tag:T1] [file:Normale]
 $champion Ahri
+$champion Ahri normal
 $champion Lee Sin
 $champion Ahri Faker#T1
+$champion Ahri Faker#T1 normal
+$champion "Lee Sin" normal
 $champion "Lee Sin" "Hide on bush#KR1"
 ```
 
 Compare tes moyennes par partie sur le champion à celles des joueurs de ton rang Solo/Duo, au poste où tu le joues le plus. Les moyennes viennent de [lolalytics](https://lolalytics.com) (patch actuel, Solo/Duo).
 
 - **Tes parties** : celles sur ce champion parmi tes **20 dernières classées Solo/Duo** (les remakes ne comptent pas).
+- **Parties normales** : `file:Normale` (ou `normal` à la fin avec `$`) regarde plutôt tes 20 dernières normales de la Faille (Draft, Quickplay, Swiftplay). L'ARAM et la Flex ne comptent pas. Avec `$`, mets entre guillemets un champion en deux mots : `$champion "Lee Sin" normal`. La comparaison reste faite avec les moyennes Solo/Duo de ton rang.
 - **Stats comparées** : KDA, kills, morts, assists, CS, dégâts aux champions, or. 🟢 mieux que la moyenne, 🔴 moins bien, ⚪ à moins de 5 % (pour les morts, moins c'est mieux).
 - **Non classé** : comparaison avec tous les rangs.
 - Pas de vision : lolalytics ne la donne pas.

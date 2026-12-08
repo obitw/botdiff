@@ -8,6 +8,8 @@ from typing import Any
 # Une partie de moins de 4 minutes est considérée comme un remake.
 REMAKE_MAX_DURATION = 240
 QUEUE_RANKED_SOLO = 420
+# Normales de la Faille : Draft, Blind, Swiftplay, Quickplay (le type Riot « normal » compte aussi l'ARAM).
+NORMAL_SR_QUEUES = frozenset({400, 430, 480, 490})
 
 
 @dataclass(frozen=True)
