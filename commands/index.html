@@ -1227,19 +1227,15 @@ $profile Faker#T1
 <p>Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the last 10 games (KDA, CS/min, damage) and the 3 most played champions. Same rules as <code>/history</code> for the name.</p>
 <p><img alt="/profile" src="../images/profile.png" width="520" /></p>
 <h3 id="champion-your-stats-on-a-champion-against-the-average-at-your-rank"><code>/champion</code> — your stats on a champion against the average at your rank<a class="headerlink" href="#champion-your-stats-on-a-champion-against-the-average-at-your-rank" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1] [queue:Normal]
+<div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1]
 $champion Ahri
-$champion Ahri normal
 $champion Lee Sin
 $champion Ahri Faker#T1
-$champion Ahri Faker#T1 normal
-$champion "Lee Sin" normal
 $champion "Lee Sin" "Hide on bush#KR1"
 </code></pre></div>
 <p>Compares your per-game averages on the champion with those of players at your Solo/Duo rank, in the role where you play it the most. The averages come from <a href="https://lolalytics.com">lolalytics</a> (current patch, Solo/Duo).</p>
 <ul>
 <li><strong>Your games</strong>: those on this champion among your <strong>last 20 Ranked Solo/Duo games</strong> (remakes don't count).</li>
-<li><strong>Normal games</strong>: <code>queue:Normal</code> (or <code>normal</code> at the end with <code>$</code>) looks at your last 20 Summoner's Rift normal games instead (Draft, Quickplay, Swiftplay). ARAM and Flex don't count. With <code>$</code>, put a two-word champion in quotes: <code>$champion "Lee Sin" normal</code>. They are still compared with the Solo/Duo averages of your rank.</li>
 <li><strong>Compared stats</strong>: KDA, kills, deaths, assists, CS, damage to champions, gold. 🟢 better than average, 🔴 worse, ⚪ within 5% (for deaths, lower is better).</li>
 <li><strong>Unranked</strong>: compared with all ranks.</li>
 <li>No vision: lolalytics doesn't provide it.</li>
