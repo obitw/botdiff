@@ -108,7 +108,7 @@ The bot records the result of every detected game that counts for the leaderboar
 - **counted**: Ranked Solo/Duo and Flex, normals (Draft, Blind, Quickplay, Swiftplay);
 - **not counted**: ARAM, Arena, special modes, remakes, `/test_alert`.
 
-`/leaderboard` shows two rankings (top 10): most games played, and most wins (ties broken by win rate).
+`/leaderboard` shows two rankings (top 3): most games played, and most wins (ties broken by win rate).
 
 A week runs from **Monday 00:00 to Sunday 23:59**, in the `BOTDIFF_TIMEZONE` time zone (Paris by default). Every **Monday at 10:00**, the bot posts the past week's leaderboard in the alert channel, on servers where someone played.
 

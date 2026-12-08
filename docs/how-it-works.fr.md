@@ -106,7 +106,7 @@ Le bot enregistre le résultat de chaque partie détectée qui compte pour le cl
 - **comptent** : classée Solo/Duo et Flex, normales (Draft, Blind, Quickplay, Swiftplay) ;
 - **ne comptent pas** : ARAM, Arena, modes spéciaux, remakes, `/test_alert`.
 
-`/leaderboard` montre deux classements (top 10) : le plus de parties jouées, et le plus de victoires (à égalité, le meilleur winrate).
+`/leaderboard` montre deux classements (top 3) : le plus de parties jouées, et le plus de victoires (à égalité, le meilleur winrate).
 
 Une semaine va du **lundi 0 h au dimanche 23 h 59**, dans le fuseau `BOTDIFF_TIMEZONE` (Paris par défaut). Chaque **lundi à 10 h**, le bot poste le classement de la semaine écoulée dans le salon d'alerte, sur les serveurs où quelqu'un a joué.
 

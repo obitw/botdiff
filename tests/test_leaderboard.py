@@ -145,7 +145,6 @@ def test_embed_classement() -> None:
         "🥇 **Chloé#EUW** — 5 parties (1V / 4D)",
         "🥈 **Alice#EUW** — 4 parties (3V / 1D)",
         "🥉 **Dan#EUW** — 2 parties (1V / 1D)",
-        "`4.` **Bob#EUW** — 1 partie (0V / 1D)",
     ]
     assert wins.value.split("\n") == [
         "🥇 **Alice#EUW** — 3 victoires (75% de victoires)",
