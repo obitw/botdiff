@@ -174,4 +174,10 @@ RIOT {"window_s":60,"requests":42,"status":{"200":40,"404":2},"endpoints":{"matc
 - `status` : codes de réponse (`429` : quota dépassé, `401`/`403` : clé invalide ou expirée, `0` : erreur réseau).
 - `limiter_wait_s` : temps passé à attendre le limiteur local, `rate_limited` : 429 par type (`application`, `method`, `service`).
 
+Toutes les 10 minutes (et une minute après le démarrage), une ligne `STORAGE {json}` donne la place occupée par le bot sur le disque, en octets : chaque base SQLite avec ses fichiers WAL, chaque dossier du répertoire de données, et l'espace du disque qui le contient.
+
+```
+STORAGE {"files":{"botdiff.db":1048576,"cache.db":52428800,"cache/":5242880},"disk_total":42949672960,"disk_free":21474836480}
+```
+
 Ces lignes servent à suivre l'activité du bot (historique des commandes, erreurs, temps de réponse) depuis un outil de supervision.

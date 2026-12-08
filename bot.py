@@ -10,8 +10,8 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from audit import command_name, log_command, log_riot, mark_received
-from database import Database
+from audit import command_name, log_command, log_riot, log_storage, mark_received
+from database import DATA_DIR, Database
 from disk_cache import DiskCache
 from embeds import images
 from embeds import utils as embed_utils
@@ -19,11 +19,13 @@ from embeds.views import MatchDetailsButton, ProfileButton
 from i18n import CommandTranslator, VariantPicker
 from lolalytics import Lolalytics
 from riot_api import RiotAPI
+from storage import storage_report
 
 logger = logging.getLogger("botdiff.bot")
 
 EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.prefix", "cogs.backup")
 RIOT_STATS_INTERVAL_S = 60
+STORAGE_INTERVAL_S = 600
 
 
 class BotDiff(commands.Bot):
@@ -60,6 +62,7 @@ class BotDiff(commands.Bot):
         logger.info("Commandes slash synchronisées.")
         self._riot_stats_task = asyncio.create_task(self._publish_riot_stats())
         self._warm_task = asyncio.create_task(self._warm_caches())
+        self._storage_task = asyncio.create_task(self._publish_storage())
 
     async def _warm_caches(self) -> None:
         """Au démarrage, en tâche de fond : icônes de champions sur disque, valeurs expirées purgées."""
@@ -70,6 +73,16 @@ class BotDiff(commands.Bot):
             await images.prefetch_champion_icons()
         except Exception:  # un cache froid n'empêche rien de fonctionner
             logger.exception("Préchauffage des caches en échec")
+
+    async def _publish_storage(self) -> None:
+        """Toutes les 10 minutes (et une minute après le démarrage) : une ligne STORAGE {json}."""
+        await asyncio.sleep(60)
+        while True:
+            try:
+                log_storage(await asyncio.to_thread(storage_report, DATA_DIR))
+            except Exception:  # la publication ne doit jamais arrêter le bot
+                logger.exception("Place sur le disque non publiée")
+            await asyncio.sleep(STORAGE_INTERVAL_S)
 
     async def _publish_riot_stats(self) -> None:
         """Toutes les minutes : une ligne RIOT {json} (utilisation de l'API et quotas de la clé)."""
@@ -96,7 +109,7 @@ class BotDiff(commands.Bot):
         logger.info("Connecté en tant que %s (ID: %s)", self.user, self.user and self.user.id)
 
     async def close(self) -> None:
-        for name in ("_riot_stats_task", "_warm_task"):
+        for name in ("_riot_stats_task", "_warm_task", "_storage_task"):
             task = getattr(self, name, None)
             if task is not None:
                 task.cancel()

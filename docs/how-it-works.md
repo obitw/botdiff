@@ -176,4 +176,10 @@ RIOT {"window_s":60,"requests":42,"status":{"200":40,"404":2},"endpoints":{"matc
 - `status`: response codes (`429`: quota exceeded, `401`/`403`: invalid or expired key, `0`: network error).
 - `limiter_wait_s`: time spent waiting for the local limiter, `rate_limited`: 429s by type (`application`, `method`, `service`).
 
+Every 10 minutes (and one minute after startup), a `STORAGE {json}` line gives the disk space used by the bot, in bytes: each SQLite database with its WAL files, each folder of the data directory, and the space of the disk that holds it.
+
+```
+STORAGE {"files":{"botdiff.db":1048576,"cache.db":52428800,"cache/":5242880},"disk_total":42949672960,"disk_free":21474836480}
+```
+
 These lines are used to monitor the bot's activity (command history, errors, response times) from a monitoring tool.
