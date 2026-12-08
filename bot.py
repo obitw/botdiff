@@ -11,6 +11,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from audit import command_name, log_command, log_riot, log_storage, mark_received
+from command_sync import sync_if_changed
 from database import DATA_DIR, Database
 from disk_cache import DiskCache
 from embeds import images
@@ -58,8 +59,7 @@ class BotDiff(commands.Bot):
         self.add_dynamic_items(ProfileButton, MatchDetailsButton)
         await self.tree.set_translator(CommandTranslator())
         self.tree.interaction_check = self._mark_received  # type: ignore[method-assign]
-        await self.tree.sync()
-        logger.info("Commandes slash synchronisées.")
+        await sync_if_changed(self.tree, DATA_DIR / "commands.sha256")
         self._riot_stats_task = asyncio.create_task(self._publish_riot_stats())
         self._warm_task = asyncio.create_task(self._warm_caches())
         self._storage_task = asyncio.create_task(self._publish_storage())

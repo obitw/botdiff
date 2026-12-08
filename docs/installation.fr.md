@@ -34,6 +34,7 @@ Ensuite, sur le serveur Discord : `/setup_channel` dans le salon des alertes, pu
 | `RIOT_RATE_LIMITS` | `20:1,100:120` | Limites de débit de la clé (`requêtes:secondes`, séparées par des virgules) |
 | `BOTDIFF_DATA_DIR` | `/app/data` | Dossier de la base SQLite et du cache (`cache.db`, `cache/images/`) |
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Fuseau des semaines du classement et de l'heure du récap du lundi |
+| `BOTDIFF_FORCE_SYNC` | | `1` pour envoyer les commandes slash à Discord au démarrage même si elles n'ont pas changé (normalement fait seulement quand elles changent) |
 | `BACKUP_WEBHOOK` | | URL d'un webhook Discord pour les sauvegardes de la base (facultatif, voir plus bas) |
 
 ## Docker

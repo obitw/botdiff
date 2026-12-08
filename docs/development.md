@@ -23,6 +23,7 @@ No test touches the network: the Riot API, Discord and Data Dragon are mocked (`
 ```
 main.py               entry point: reads the .env, starts the bot
 bot.py                BotDiff class: loads the cogs, persistent buttons, command translation
+command_sync.py       slash commands sent to Discord only when they change (fingerprint in data/commands.sha256)
 i18n.py               bot texts (fr / en), variant picking, slash command translation
 messages/             variant messages: about a hundred phrasings per situation and language
 cogs/commands.py      slash commands
@@ -75,6 +76,7 @@ Each screenshot is made in English (`images/x.png`, used by the English pages an
 3. Messages sent go through `t(lang, "key")` (see below), with `lang = self.lang(interaction)`.
 4. For a restricted command: `@app_commands.default_permissions(manage_guild=True)`. The `$` version checks the same permission.
 5. Add its name in `tests/test_startup.py`, tests in `tests/`, and a line in [Commands](commands.md) (English and French pages).
+6. Nothing to do for Discord: at startup, the bot sees that the commands changed (new command, option, description or translation) and sends them. Otherwise it doesn't resend them.
 
 ## Texts and translations
 

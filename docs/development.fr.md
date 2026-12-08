@@ -23,6 +23,7 @@ Aucun test ne touche au réseau : l'API Riot, Discord et Data Dragon sont simul�
 ```
 main.py               point d'entrée : lit le .env, lance le bot
 bot.py                classe BotDiff : charge les cogs, boutons persistants, traduction des commandes
+command_sync.py       commandes slash envoyées à Discord seulement quand elles changent (empreinte dans data/commands.sha256)
 i18n.py               textes du bot (fr / en), tirage des variantes, traduction des commandes slash
 messages/             messages à variantes : une centaine de formulations par situation et par langue
 cogs/commands.py      commandes slash
@@ -75,6 +76,7 @@ Chaque capture existe en anglais (`images/x.png`, pour les pages anglaises et le
 3. Les messages envoyés passent par `t(lang, "clé")` (voir ci-dessous), avec `lang = self.lang(interaction)`.
 4. Pour une commande réservée : `@app_commands.default_permissions(manage_guild=True)`. La version `$` vérifie la même permission.
 5. Ajoute son nom dans `tests/test_startup.py`, des tests dans `tests/`, et une ligne dans [Commandes](commands.md) (pages anglaise et française).
+6. Rien à faire côté Discord : au démarrage, le bot voit que les commandes ont changé (nouvelle commande, option, description ou traduction) et les envoie. Sinon, il ne les renvoie pas.
 
 ## Textes et traductions
 

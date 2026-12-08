@@ -34,6 +34,7 @@ Then, on the Discord server: `/setup_channel` in the alert channel, then `/add` 
 | `RIOT_RATE_LIMITS` | `20:1,100:120` | Key rate limits (`requests:seconds`, comma-separated) |
 | `BOTDIFF_DATA_DIR` | `/app/data` | Folder of the SQLite database and the cache (`cache.db`, `cache/images/`) |
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Time zone for the leaderboard weeks and the Monday recap time |
+| `BOTDIFF_FORCE_SYNC` | | `1` to send the slash commands to Discord at startup even if they haven't changed (normally only done when they change) |
 | `BACKUP_WEBHOOK` | | URL of a Discord webhook for database backups (optional, see below) |
 
 ## Docker
