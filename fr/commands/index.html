@@ -1330,7 +1330,16 @@ $goal all
 <div class="highlight"><pre><span></span><code>/setup_channel
 $setup_channel
 </code></pre></div>
-<p>À lancer <strong>dans le salon</strong> qui doit recevoir les alertes de fin de partie, les changements de rang et le récap du lundi. Sans salon configuré, le bot ne suit personne sur le serveur.</p>
+<p>À lancer <strong>dans le salon</strong> qui doit recevoir les alertes de fin de partie, les changements de rang et le récap du lundi. Sans salon configuré, le bot ne suit personne sur le serveur.
+Le bot vérifie qu'il peut poster dans le salon : s'il lui manque une permission, il refuse et dit laquelle.</p>
+<div class="admonition warning">
+<p class="admonition-title">Salon privé : ajoutez le rôle BotDiff</p>
+<p>Si le salon des alertes est privé (cadenas à côté du nom), ajoutez le rôle <strong>BotDiff</strong> à ses membres :
+<em>Modifier le salon → Permissions → Ajouter des membres ou des rôles → BotDiff</em>, avec « Voir le salon »,
+« Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
+Sans ça, les commandes <code>/</code> répondent quand même (Discord les affiche sans vérifier l'accès du bot),
+mais les alertes et les commandes <code>$</code> n'arrivent jamais. Pour vérifier : tapez <code>$list</code> dans le salon, le bot doit répondre.</p>
+</div>
 <h3 id="language-langue-du-bot"><code>/language</code> — langue du bot<a class="headerlink" href="#language-langue-du-bot" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/language language:English
 $language en          $language English

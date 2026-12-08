@@ -755,14 +755,14 @@
 <h1 id="installation-et-deploiement">Installation et déploiement<a class="headerlink" href="#installation-et-deploiement" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Pas besoin d'héberger le bot pour l'utiliser</p>
-<p>Pour simplement utiliser BotDiff, <a href="https://discord.com/oauth2/authorize?client_id=1483480810429485146&amp;permissions=2147503104&amp;integration_type=0&amp;scope=bot+applications.commands">invitez le bot public</a> sur votre serveur. Cette page explique comment faire tourner <strong>votre propre instance</strong>.</p>
+<p>Pour simplement utiliser BotDiff, <a href="https://discord.com/oauth2/authorize?client_id=1483480810429485146&amp;permissions=2147535872&amp;integration_type=0&amp;scope=bot+applications.commands">invitez le bot public</a> sur votre serveur. Cette page explique comment faire tourner <strong>votre propre instance</strong>.</p>
 </div>
 <h2 id="prerequis">Prérequis<a class="headerlink" href="#prerequis" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Docker et Docker Compose ;</li>
 <li>un bot Discord, créé sur le <a href="https://discord.com/developers/applications">portail développeur</a> :</li>
 <li>scopes <code>bot</code> et <code>applications.commands</code> ;</li>
-<li>permissions <code>Send Messages</code>, <code>Embed Links</code>, <code>Use Application Commands</code> ;</li>
+<li>permissions <code>Send Messages</code>, <code>Embed Links</code>, <code>Attach Files</code>, <code>Use Application Commands</code> ;</li>
 <li>intent <strong>Message Content</strong> activé (<em>Bot → Privileged Gateway Intents</em>), pour les commandes <code>$</code>. Sans lui, le bot démarre quand même, mais seules les commandes slash marchent (un message le signale dans les logs) ;</li>
 <li>une clé API Riot (<a href="https://developer.riotgames.com/">portail développeur Riot</a>).</li>
 </ul>

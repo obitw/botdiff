@@ -1330,7 +1330,16 @@ $goal all
 <div class="highlight"><pre><span></span><code>/setup_channel
 $setup_channel
 </code></pre></div>
-<p>Run it <strong>in the channel</strong> that should receive the game alerts, rank changes and the Monday recap. Without a channel set up, the bot doesn't track anyone on the server.</p>
+<p>Run it <strong>in the channel</strong> that should receive the game alerts, rank changes and the Monday recap. Without a channel set up, the bot doesn't track anyone on the server.
+The bot checks that it can post in the channel: if a permission is missing, it refuses and says which one.</p>
+<div class="admonition warning">
+<p class="admonition-title">Private channel: add the BotDiff role</p>
+<p>If the alert channel is private (padlock next to its name), add the <strong>BotDiff</strong> role to its members:
+<em>Edit Channel → Permissions → Add members or roles → BotDiff</em>, with "View Channel",
+"Send Messages", "Embed Links" and "Attach Files".
+Without it, <code>/</code> commands still reply (Discord shows them without checking the bot's access),
+but alerts and <code>$</code> commands never arrive. To check: type <code>$list</code> in the channel, the bot should reply.</p>
+</div>
 <h3 id="language-bot-language"><code>/language</code> — bot language<a class="headerlink" href="#language-bot-language" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/language language:English
 $language en          $language English
