@@ -17,6 +17,7 @@ class FakeGuild:
     def __init__(self, members: dict[int, Any] | None = None) -> None:
         self.id = GUILD_ID
         self.members = members or {}
+        self.me = types.SimpleNamespace(id=0)
 
     def get_member(self, member_id: int) -> Any:
         return self.members.get(member_id)
@@ -50,6 +51,10 @@ def message(content: str, author: Any = None, guild: Any = None) -> Any:
 class PrefixChannel(FakeChannel):
     def __init__(self) -> None:
         super().__init__(CHANNEL_ID)
+        self.bot_permissions = discord.Permissions.all()
+
+    def permissions_for(self, _member: Any) -> discord.Permissions:
+        return self.bot_permissions
 
     async def typing(self) -> None:
         pass
@@ -106,6 +111,21 @@ async def test_commande_reservee_aux_gestionnaires(prefix, db) -> None:
     (reply,) = await send(prefix, "$language English", author=member(USER_ID, manage_guild=True))
     assert reply["content"] == "🌐 The bot now speaks English."
     assert db.get_language(GUILD_ID) == "en"
+
+
+async def test_setup_channel_verifie_les_permissions_du_bot(prefix, db) -> None:
+    admin = member(USER_ID, manage_guild=True)
+    db.set_channel(GUILD_ID, 999)
+    msg = message("$setup_channel", author=admin)
+    msg.channel.bot_permissions = discord.Permissions(view_channel=True, send_messages=True)
+    await prefix.on_message(msg)
+    (reply,) = msg.channel.sent
+    assert "« Intégrer des liens », « Joindre des fichiers »" in reply["content"]
+    assert db.get_channel(GUILD_ID) == 999  # salon précédent conservé
+
+    (reply,) = await send(prefix, "$setup_channel", author=admin)
+    assert reply["content"].startswith("📢")
+    assert db.get_channel(GUILD_ID) == CHANNEL_ID
 
 
 async def test_argument_manquant_affiche_l_usage(prefix) -> None:

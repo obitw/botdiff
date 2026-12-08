@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import discord
 import pytest
 from discord import app_commands
 from PIL import Image
@@ -204,6 +205,7 @@ class FakeInteraction:
         self.channel_id = CHANNEL_ID
         self.user = types.SimpleNamespace(id=user_id, mention=f"<@{user_id}>")
         self.permissions = types.SimpleNamespace(manage_guild=manage_guild)
+        self.app_permissions = discord.Permissions.all()
         self.command = None
         self.namespace = types.SimpleNamespace(**namespace)
         self.deferred = False

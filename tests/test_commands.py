@@ -150,6 +150,18 @@ async def test_setup_channel(bot, cmds, db) -> None:
     assert db.get_channel(GUILD_ID) == it.channel_id
 
 
+async def test_setup_channel_refuses_channel_the_bot_cannot_see(bot, cmds, db) -> None:
+    # Salon privé sans le rôle du bot : la réponse slash passerait, mais pas les alertes.
+    it = FakeInteraction(bot)
+    it.app_permissions = discord.Permissions(send_messages=True, embed_links=True, attach_files=True)
+    await invoke(cmds, cmds.setup_channel, it)
+    assert db.get_channel(GUILD_ID) is None
+    (msg,) = it.sent
+    assert msg["ephemeral"] is True
+    assert "« Voir le salon »" in msg["content"]
+    assert "Envoyer des messages" not in msg["content"]
+
+
 async def test_history(bot, cmds, riot) -> None:
     riot.match_ids[PA] = ["EUW1_200", "EUW1_100"]
     it = FakeInteraction(bot)

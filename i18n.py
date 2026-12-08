@@ -91,6 +91,20 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "📢 Les alertes de fin de partie seront envoyées dans <#{channel}>.",
         "en": "📢 End-of-game alerts will be posted in <#{channel}>.",
     },
+    "channel_missing_perms": {
+        "fr": (
+            "⚠️ Je ne peux pas poster les alertes dans ce salon : il me manque {perms}. "
+            "Si le salon est privé, ajoute le rôle **BotDiff** à ses permissions, puis relance `/setup_channel`."
+        ),
+        "en": (
+            "⚠️ I can't post alerts in this channel: I'm missing {perms}. "
+            "If the channel is private, add the **BotDiff** role to its permissions, then run `/setup_channel` again."
+        ),
+    },
+    "perm_view_channel": {"fr": "« Voir le salon »", "en": "\"View Channel\""},
+    "perm_send_messages": {"fr": "« Envoyer des messages »", "en": "\"Send Messages\""},
+    "perm_embed_links": {"fr": "« Intégrer des liens »", "en": "\"Embed Links\""},
+    "perm_attach_files": {"fr": "« Joindre des fichiers »", "en": "\"Attach Files\""},
     "language_set": {
         "fr": "🌐 Le bot parle maintenant français.",
         "en": "🌐 The bot now speaks English.",

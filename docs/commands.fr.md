@@ -242,6 +242,14 @@ $setup_channel
 ```
 
 À lancer **dans le salon** qui doit recevoir les alertes de fin de partie, les changements de rang et le récap du lundi. Sans salon configuré, le bot ne suit personne sur le serveur.
+Le bot vérifie qu'il peut poster dans le salon : s'il lui manque une permission, il refuse et dit laquelle.
+
+!!! warning "Salon privé : ajoutez le rôle BotDiff"
+    Si le salon des alertes est privé (cadenas à côté du nom), ajoutez le rôle **BotDiff** à ses membres :
+    *Modifier le salon → Permissions → Ajouter des membres ou des rôles → BotDiff*, avec « Voir le salon »,
+    « Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
+    Sans ça, les commandes `/` répondent quand même (Discord les affiche sans vérifier l'accès du bot),
+    mais les alertes et les commandes `$` n'arrivent jamais. Pour vérifier : tapez `$list` dans le salon, le bot doit répondre.
 
 ### `/language` — langue du bot
 

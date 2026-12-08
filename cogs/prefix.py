@@ -63,6 +63,11 @@ class MessageInteraction:
         self.response = _Response(self)
         self.followup = _Followup(self)
 
+    @property
+    def app_permissions(self) -> discord.Permissions:
+        """Permissions du bot dans le salon du message (comme Interaction.app_permissions)."""
+        return self.channel.permissions_for(self.guild.me)
+
     async def send(self, content: str | None = None, **kwargs: Any) -> None:
         kwargs.pop("ephemeral", None)  # pas d'éphémère hors des commandes slash
         kwargs.setdefault("reference", self.message)

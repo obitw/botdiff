@@ -242,6 +242,14 @@ $setup_channel
 ```
 
 Run it **in the channel** that should receive the game alerts, rank changes and the Monday recap. Without a channel set up, the bot doesn't track anyone on the server.
+The bot checks that it can post in the channel: if a permission is missing, it refuses and says which one.
+
+!!! warning "Private channel: add the BotDiff role"
+    If the alert channel is private (padlock next to its name), add the **BotDiff** role to its members:
+    *Edit Channel → Permissions → Add members or roles → BotDiff*, with "View Channel",
+    "Send Messages", "Embed Links" and "Attach Files".
+    Without it, `/` commands still reply (Discord shows them without checking the bot's access),
+    but alerts and `$` commands never arrive. To check: type `$list` in the channel, the bot should reply.
 
 ### `/language` — bot language
 
