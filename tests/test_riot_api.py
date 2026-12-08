@@ -311,3 +311,21 @@ async def test_appels_riot_comptes_dans_la_commande_en_cours(server, client) -> 
     _phases.set(phases)
     await client._request(server["base"] + "/ok")
     assert phases["riot_calls"] == 1 and phases["riot_ms"] >= 0 and "limiter_ms" in phases
+
+
+# ── Compteur des requêtes évitées ───────────────────────────
+async def test_requetes_evitees_comptees_par_origine() -> None:
+    riot = FakeRiot()
+    await riot.get_match("EUW1_200")  # demandée à Riot : pas comptée
+    await riot.get_match("EUW1_200")  # mémoire
+    await asyncio.gather(riot.get_match("EUW1_100"), riot.get_match("EUW1_100"))  # 1 requête partagée
+    await riot.recent_match_ids("puuid-A", 1)
+    await riot.recent_match_ids("puuid-A", 1, max_age=60)  # liste réutilisée
+    await riot.league_entries("euw1", "puuid-A", 60)
+    await riot.league_entries("euw1", "puuid-A", 60)  # rang réutilisé
+    await riot.league_entries("euw1", "puuid-A")  # boucle de suivi : toujours redemandé, pas compté
+
+    snap = riot.stats.snapshot()
+    assert snap["cache_by"] == {"match_memory": 1, "match_shared": 1, "recent": 2}
+    assert snap["cache_saved"] == 4
+    assert riot.stats.snapshot()["cache_saved"] == 0  # remis à zéro à chaque ligne RIOT

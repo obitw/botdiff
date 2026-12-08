@@ -175,6 +175,7 @@ RIOT {"window_s":60,"requests":42,"status":{"200":40,"404":2},"endpoints":{"matc
 - `app_limit` / `app_count`: key quotas and usage returned by Riot (`X-App-Rate-Limit*` headers), per "requests:seconds" window.
 - `status`: response codes (`429`: quota exceeded, `401`/`403`: invalid or expired key, `0`: network error).
 - `limiter_wait_s`: time spent waiting for the local limiter, `rate_limited`: 429s by type (`application`, `method`, `service`).
+- `cache_saved`: Riot requests avoided thanks to the caches; `cache_by` breaks them down: `match_memory` / `match_disk` (game already known, in memory or on disk), `match_shared` (same game requested at the same time), `account` (Riot ID already looked up), `recent` (game list, rank or profile reused by a command).
 
 Every 10 minutes (and one minute after startup), a `STORAGE {json}` line gives the disk space used by the bot, in bytes: each SQLite database with its WAL files, each folder of the data directory, and the space of the disk that holds it.
 
