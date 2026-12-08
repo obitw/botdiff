@@ -96,6 +96,8 @@ MATCHES: dict[str, dict[str, Any]] = {
     "EUW1_301": make_match("EUW1_301", [make_participant(PB, 100, False, "Lux")]),
     # ARAM (ne doit pas déclencher de vérification du rang).
     "EUW1_400": make_match("EUW1_400", [make_participant(PA, 100, True)], queue=450),
+    # ARAM perdue (ne compte pas dans les séries).
+    "EUW1_402": make_match("EUW1_402", [make_participant(PA, 100, False)], queue=450),
 }
 
 
