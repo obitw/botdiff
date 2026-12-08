@@ -265,7 +265,8 @@ async def invoke(cog: Any, command: app_commands.Command, interaction: FakeInter
 # ── Fixtures ────────────────────────────────────────────────
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Images et version Data Dragon factices."""
+    """Images et version Data Dragon factices, sans cache disque d'images."""
+    monkeypatch.setattr(embeds.images, "_disk_dir", None)
 
     async def fake_download(url: str) -> Image.Image:
         return Image.new("RGBA", (64, 64), (200, 50, 50, 255))

@@ -12,6 +12,8 @@ from discord.ext import commands
 
 from audit import command_name, log_command, log_riot, mark_received
 from database import Database
+from disk_cache import DiskCache
+from embeds import images
 from embeds import utils as embed_utils
 from embeds.views import MatchDetailsButton, ProfileButton
 from i18n import CommandTranslator, VariantPicker
@@ -31,6 +33,7 @@ class BotDiff(commands.Bot):
         db: Database,
         platform: str = "euw1",
         message_content: bool = True,
+        disk: DiskCache | None = None,
         **kwargs: Any,
     ) -> None:
         intents = discord.Intents.default()
@@ -41,7 +44,8 @@ class BotDiff(commands.Bot):
         self.db = db
         self.platform = platform
         # Moyennes par champion et par rang (commande /champion).
-        self.lolalytics = Lolalytics()
+        self.disk = disk
+        self.lolalytics = Lolalytics(disk)
         # Formulations des messages : tirées au hasard, sans répéter les dernières (par serveur).
         self.variants = VariantPicker()
 
@@ -55,6 +59,17 @@ class BotDiff(commands.Bot):
         await self.tree.sync()
         logger.info("Commandes slash synchronisées.")
         self._riot_stats_task = asyncio.create_task(self._publish_riot_stats())
+        self._warm_task = asyncio.create_task(self._warm_caches())
+
+    async def _warm_caches(self) -> None:
+        """Au démarrage, en tâche de fond : icônes de champions sur disque, valeurs expirées purgées."""
+        try:
+            if self.disk is not None:
+                self.disk.prune_expired()
+                logger.info("Cache disque : %d parties connues.", self.disk.match_count())
+            await images.prefetch_champion_icons()
+        except Exception:  # un cache froid n'empêche rien de fonctionner
+            logger.exception("Préchauffage des caches en échec")
 
     async def _publish_riot_stats(self) -> None:
         """Toutes les minutes : une ligne RIOT {json} (utilisation de l'API et quotas de la clé)."""
@@ -81,11 +96,14 @@ class BotDiff(commands.Bot):
         logger.info("Connecté en tant que %s (ID: %s)", self.user, self.user and self.user.id)
 
     async def close(self) -> None:
-        task = getattr(self, "_riot_stats_task", None)
-        if task is not None:
-            task.cancel()
+        for name in ("_riot_stats_task", "_warm_task"):
+            task = getattr(self, name, None)
+            if task is not None:
+                task.cancel()
         await super().close()  # décharge les cogs (arrête la boucle de suivi)
         await self.riot.close()
         await self.lolalytics.close()
         await embed_utils.close_session()
         self.db.close()
+        if self.disk is not None:
+            self.disk.close()

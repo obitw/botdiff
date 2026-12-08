@@ -32,7 +32,7 @@ Ensuite, sur le serveur Discord : `/setup_channel` dans le salon des alertes, pu
 | `RIOT_PLATFORM` | `euw1` | Serveur de jeu des joueurs suivis (`euw1`, `eun1`, `na1`, `kr`…) |
 | `RIOT_REGION` | déduite | Région de routage, déduite du serveur (`euw1` → `europe`) |
 | `RIOT_RATE_LIMITS` | `20:1,100:120` | Limites de débit de la clé (`requêtes:secondes`, séparées par des virgules) |
-| `BOTDIFF_DATA_DIR` | `/app/data` | Dossier de la base SQLite |
+| `BOTDIFF_DATA_DIR` | `/app/data` | Dossier de la base SQLite et du cache (`cache.db`, `cache/images/`) |
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Fuseau des semaines du classement et de l'heure du récap du lundi |
 | `BACKUP_WEBHOOK` | | URL d'un webhook Discord pour les sauvegardes de la base (facultatif, voir plus bas) |
 
@@ -48,7 +48,7 @@ La base SQLite est dans le volume `botdiff_data`. Le bot tourne sous un utilisat
 
 ## Sauvegardes de la base
 
-Toute la mémoire du bot est dans un fichier SQLite (`botdiff.db`, volume `botdiff_data`) : joueurs suivis, liaisons Discord, salons, langue, historique du classement, objectifs. Pour ne pas la perdre (volume supprimé, panne du VPS, migration ratée), le bot l'envoie dans un **salon Discord privé** (#saves sur le serveur de dev) :
+Toute la mémoire du bot est dans un fichier SQLite (`botdiff.db`, volume `botdiff_data`) : joueurs suivis, liaisons Discord, salons, langue, historique du classement, objectifs. Le cache (`cache.db` et `cache/images/`, dans le même volume) n'est pas sauvegardé : il peut être supprimé à tout moment, le bot le reconstruit. Pour ne pas la perdre (volume supprimé, panne du VPS, migration ratée), le bot l'envoie dans un **salon Discord privé** (#saves sur le serveur de dev) :
 
 - **chaque nuit à 4 h**, et **à chaque démarrage** (donc après chaque déploiement) ;
 - copie cohérente (API de sauvegarde de SQLite, même pendant que le bot écrit), compressée : `botdiff-AAAA-MM-JJ-HHMM.db.gz` ;

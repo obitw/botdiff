@@ -32,7 +32,7 @@ Then, on the Discord server: `/setup_channel` in the alert channel, then `/add` 
 | `RIOT_PLATFORM` | `euw1` | Game server of the tracked players (`euw1`, `eun1`, `na1`, `kr`…) |
 | `RIOT_REGION` | derived | Routing region, derived from the server (`euw1` → `europe`) |
 | `RIOT_RATE_LIMITS` | `20:1,100:120` | Key rate limits (`requests:seconds`, comma-separated) |
-| `BOTDIFF_DATA_DIR` | `/app/data` | Folder of the SQLite database |
+| `BOTDIFF_DATA_DIR` | `/app/data` | Folder of the SQLite database and the cache (`cache.db`, `cache/images/`) |
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Time zone for the leaderboard weeks and the Monday recap time |
 | `BACKUP_WEBHOOK` | | URL of a Discord webhook for database backups (optional, see below) |
 
@@ -48,7 +48,7 @@ The SQLite database lives in the `botdiff_data` volume. The bot runs as a non-ro
 
 ## Database backups
 
-All of the bot's memory is in one SQLite file (`botdiff.db`, `botdiff_data` volume): tracked players, Discord links, channels, language, leaderboard history, goals. So as not to lose it (deleted volume, VPS failure, failed migration), the bot sends it to a **private Discord channel** (#saves on the dev server):
+All of the bot's memory is in one SQLite file (`botdiff.db`, `botdiff_data` volume): tracked players, Discord links, channels, language, leaderboard history, goals. The cache (`cache.db` and `cache/images/`, in the same volume) is not backed up: it can be deleted at any time, the bot rebuilds it. So as not to lose it (deleted volume, VPS failure, failed migration), the bot sends it to a **private Discord channel** (#saves on the dev server):
 
 - **every night at 4:00**, and **on every start** (so after every deployment);
 - consistent copy (SQLite backup API, even while the bot is writing), compressed: `botdiff-YYYY-MM-DD-HHMM.db.gz`;

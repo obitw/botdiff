@@ -18,6 +18,7 @@ from urllib.parse import quote
 import aiohttp
 
 import audit
+from disk_cache import DiskCache
 from models import LiveGame, Match
 
 logger = logging.getLogger("botdiff.riot_api")
@@ -99,6 +100,7 @@ class RiotStats:
         self.limiter_wait_s = 0.0
         self.retry_after_s = 0
         self.limit_types: dict[str, int] = {}
+        self.cache_saved = 0  # requêtes évitées grâce au cache disque
 
     def record(self, endpoint: str, status: int, ms: float, headers: Any = None) -> None:
         self.requests += 1
@@ -143,6 +145,7 @@ class RiotStats:
             "limiter_wait_s": round(self.limiter_wait_s, 1),
             "retry_after_s": self.retry_after_s,
             "rate_limited": self.limit_types,
+            "cache_saved": self.cache_saved,
         }
         self._reset()
         return payload
@@ -201,16 +204,20 @@ class RiotAPI:
 
     MAX_RETRIES = 3
     TIMEOUT = aiohttp.ClientTimeout(total=15)
-    # Une partie terminée ne change plus : on garde les plus récentes en mémoire.
+    # Une partie terminée ne change plus : les plus récentes en mémoire, toutes sur disque (DiskCache).
     MATCH_CACHE_SIZE = 512
+    # Riot ID → PUUID gardé un jour : un pseudo changé puis repris par un autre joueur reste possible.
+    ACCOUNT_CACHE_S = 24 * 3600
 
     def __init__(
         self,
         api_key: str,
         region: str = "europe",
         rate_limits: list[tuple[int, float]] | None = None,
+        disk: DiskCache | None = None,
     ) -> None:
         self.api_key = api_key
+        self.disk = disk
         self.region = region
         self.account_region = ACCOUNT_REGIONS.get(region, region)
         self.limiter = RateLimiter(DEFAULT_RATE_LIMITS if rate_limits is None else rate_limits)
@@ -282,12 +289,17 @@ class RiotAPI:
 
     # ── Account-V1 ──────────────────────────────────────────
     async def get_puuid(self, game_name: str, tag_line: str) -> str:
+        if self.disk and (puuid := self.disk.get_puuid(game_name, tag_line, self.ACCOUNT_CACHE_S)):
+            self.stats.cache_saved += 1
+            return puuid
         url = ACCOUNT_V1_URL.format(
             region=self.account_region,
             game_name=quote(game_name, safe=""),
             tag_line=quote(tag_line, safe=""),
         )
         data = await self._request(url)
+        if self.disk:
+            self.disk.put_puuid(game_name, tag_line, data["puuid"])
         return data["puuid"]
 
     async def get_account_by_puuid(self, puuid: str) -> dict[str, Any]:
@@ -325,12 +337,27 @@ class RiotAPI:
 
     async def _fetch_match(self, match_id: str) -> Match:
         try:
-            match = Match.from_api(await self.get_match_detail(match_id))
+            match = self._match_from_disk(match_id)
+            if match is None:
+                data = await self.get_match_detail(match_id)
+                match = Match.from_api(data)
+                if self.disk:
+                    self.disk.put_match(match_id, data)
         finally:
             self._match_pending.pop(match_id, None)
         self._match_cache[match_id] = match
         if len(self._match_cache) > self.MATCH_CACHE_SIZE:
             self._match_cache.popitem(last=False)
+        return match
+
+    def _match_from_disk(self, match_id: str) -> Match | None:
+        if self.disk is None or (data := self.disk.get_match(match_id)) is None:
+            return None
+        try:
+            match = Match.from_api(data)
+        except (KeyError, TypeError, ValueError):
+            return None  # entrée illisible : on la redemande à Riot (elle sera remplacée)
+        self.stats.cache_saved += 1
         return match
 
     # ── Données récentes en cache ───────────────────────────

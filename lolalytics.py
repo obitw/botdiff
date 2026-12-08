@@ -12,9 +12,11 @@ from __future__ import annotations
 import logging
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 import aiohttp
+
+from disk_cache import DiskCache
 
 logger = logging.getLogger("botdiff.lolalytics")
 
@@ -103,7 +105,8 @@ def parse_averages(html: str) -> ChampionAverages:
 
 
 class Lolalytics:
-    def __init__(self) -> None:
+    def __init__(self, disk: DiskCache | None = None) -> None:
+        self.disk = disk  # moyennes gardées aussi sur disque : conservées après un redémarrage
         self._session: aiohttp.ClientSession | None = None
         self._cache: dict[tuple[str, str, str], tuple[float, ChampionAverages]] = {}
 
@@ -127,6 +130,15 @@ class Lolalytics:
         hit = self._cache.get(key)
         if hit and time.monotonic() - hit[0] <= CACHE_TTL_S:
             return hit[1]
+        disk_key = "lolalytics:" + ":".join(key)
+        if self.disk and (stored := self.disk.get(disk_key)):
+            try:
+                result = ChampionAverages(**stored)
+            except TypeError:
+                pass  # format d'une ancienne version : on relit la page
+            else:
+                self._cache[key] = (time.monotonic(), result)
+                return result
         html = await self._fetch(BUILD_URL.format(slug=champion_slug(champion_key)), params)
         try:
             result = parse_averages(html)
@@ -134,6 +146,8 @@ class Lolalytics:
             logger.error("Page lolalytics illisible pour %s %s", champion_key, params)
             raise
         self._cache[key] = (time.monotonic(), result)
+        if self.disk:
+            self.disk.put(disk_key, asdict(result), CACHE_TTL_S)
         return result
 
     async def close(self) -> None:
