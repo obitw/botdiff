@@ -101,7 +101,7 @@ async def test_streak_affiche_a_partir_de_3(tracked_bot, tracking, riot, db, cha
 
     await tracking.run_cycle()
 
-    assert "🥶 Lose streak : 3" in embeds_of(channel.sent[0])[0].description
+    assert "🥶 3 défaites d'affilée" in embeds_of(channel.sent[0])[0].description
 
 
 async def test_rang_verifie_seulement_apres_une_classee_solo(tracked_bot, tracking, riot, channel) -> None:

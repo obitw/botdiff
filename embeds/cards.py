@@ -13,12 +13,13 @@ from .utils import COLOR_LOSS, COLOR_REMAKE, COLOR_WIN, DDRAGON_CHAMPION_ICON
 STREAK_DISPLAY_MIN = 3
 
 
-def _streak_line(streak: int) -> str:
+def streak_text(streak: int, lang: str = DEFAULT_LANGUAGE) -> str | None:
+    """« 🔥 4 victoires d'affilée », à partir de 3 parties ; None en dessous."""
     if streak >= STREAK_DISPLAY_MIN:
-        return f"🔥 Win streak : {streak}\n"
+        return t(lang, "win_streak", count=streak)
     if streak <= -STREAK_DISPLAY_MIN:
-        return f"🥶 Lose streak : {-streak}\n"
-    return ""
+        return t(lang, "lose_streak", count=-streak)
+    return None
 
 
 async def build_game_card(
@@ -45,15 +46,13 @@ async def build_game_card(
         stats.append(t(lang, "damage", damage=f"{p.damage:,}"))
     stats.append(f"👁 {p.vision}")
 
-    embed = discord.Embed(
-        color=color,
-        description=(
-            f"### {emoji} {p.champion} — {result}\n"
-            f"{lp_line}"
-            f"{_streak_line(streak)}"
-            f"**{p.kills} / {p.deaths} / {p.assists}**  ({p.kda:.2f} KDA)\n" + "  •  ".join(stats)
-        ),
-    )
+    lines = [f"### {emoji} {p.champion} — {result}"]
+    if lp_line:
+        lines.append(lp_line.rstrip("\n"))
+    if streak_line := streak_text(streak, lang):
+        lines.append(streak_line)
+    lines += [f"**{p.kills} / {p.deaths} / {p.assists}**  ({p.kda:.2f} KDA)", "  •  ".join(stats)]
+    embed = discord.Embed(color=color, description="\n".join(lines))
     version = await utils.get_ddragon_version()
     embed.set_thumbnail(url=DDRAGON_CHAMPION_ICON.format(version=version, champion=p.champion))
     embed.set_footer(

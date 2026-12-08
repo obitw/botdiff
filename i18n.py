@@ -158,6 +158,9 @@ MESSAGES: dict[str, dict[str, str]] = {
     },
     "error_internal": {"fr": "❌ Une erreur interne est survenue.", "en": "❌ An internal error occurred."},
     # ── Cartes de partie ───────────────────────────────────
+    # Série en cours (carte de fin de partie, alerte en game)
+    "win_streak": {"fr": "🔥 {count} victoires d'affilée", "en": "🔥 {count}-game win streak"},
+    "lose_streak": {"fr": "🥶 {count} défaites d'affilée", "en": "🥶 {count}-game losing streak"},
     "victory": {"fr": "Victoire", "en": "Victory"},
     "defeat": {"fr": "Défaite", "en": "Defeat"},
     "damage": {"fr": "{damage} dégâts", "en": "{damage} damage"},
@@ -379,8 +382,6 @@ MESSAGES: dict[str, dict[str, str]] = {
     # ── Alerte « en game » ─────────────────────────────────
     "live_title": {"fr": "🎮  Partie en cours", "en": "🎮  Game in progress"},
     "live_unranked": {"fr": "Non classé", "en": "Unranked"},
-    "live_win_streak": {"fr": "🔥 {count} victoires d'affilée", "en": "🔥 {count}-game win streak"},
-    "live_lose_streak": {"fr": "🥶 {count} défaites d'affilée", "en": "🥶 {count}-game losing streak"},
     "live_opposite_teams": {"fr": "⚔️ Dans des équipes opposées", "en": "⚔️ On opposite teams"},
     # ── Files de jeu ───────────────────────────────────────
     "queue_420": {"fr": "Classée Solo/Duo", "en": "Ranked Solo/Duo"},

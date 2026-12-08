@@ -32,7 +32,7 @@ Each card contains:
 
 - the champion and the result (🏆 Victory, 💀 Defeat), with the matching color;
 - in **Ranked Solo/Duo**: the LP gained or lost and the current rank (📈 **+21 LP** • Gold II (54 LP));
-- a current streak from 3 games (🔥 Win streak: 4, 🥶 Lose streak: 3);
+- a current streak from 3 games (🔥 4-game win streak, 🥶 3-game losing streak);
 - the KDA, CS (and CS/min), damage and vision score;
 - an image with the items and summoner spells;
 - the queue and the duration.

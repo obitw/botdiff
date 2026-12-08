@@ -123,3 +123,11 @@ def test_partie_en_cours_depuis_l_api() -> None:
     assert game.game_id == 7 and game.queue_id == 420 and game.started_at is None
     assert game.participant(PA).champion_id == AHRI
     assert game.worth_an_alert
+
+
+def test_texte_de_serie_traduit() -> None:
+    from embeds.cards import streak_text
+
+    assert streak_text(4, "fr") == "🔥 4 victoires d'affilée"
+    assert streak_text(-3, "en") == "🥶 3-game losing streak"
+    assert streak_text(2, "fr") is None and streak_text(-2, "en") is None

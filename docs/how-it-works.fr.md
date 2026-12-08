@@ -32,7 +32,7 @@ Chaque carte contient :
 
 - le champion et le résultat (🏆 Victoire, 💀 Défaite), avec la couleur assortie ;
 - en **classée Solo/Duo** : les LP gagnés ou perdus et le rang actuel (📈 **+21 LP** • Gold II (54 LP)) ;
-- une série en cours à partir de 3 parties (🔥 Win streak : 4, 🥶 Lose streak : 3) ;
+- une série en cours à partir de 3 parties (🔥 4 victoires d'affilée, 🥶 3 défaites d'affilée) ;
 - le KDA, les CS (et CS/min), les dégâts et le score de vision ;
 - une image avec les objets et les sorts d'invocateur ;
 - la file de jeu et la durée.

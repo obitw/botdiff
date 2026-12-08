@@ -12,7 +12,7 @@ from models import LiveGame
 from ranks import Rank
 
 from . import utils
-from .cards import STREAK_DISPLAY_MIN
+from .cards import streak_text
 from .utils import COLOR_INFO, DDRAGON_CHAMPION_ICON, TEAM_CONFIG
 
 
@@ -23,10 +23,8 @@ def _player_line(player: TrackedPlayer, champion: str, team_id: int, lang: str) 
     else:
         rank = t(lang, "live_unranked")
     parts = [f"{icon} **{player.ref.display}** — {champion}", rank]
-    if player.streak >= STREAK_DISPLAY_MIN:
-        parts.append(t(lang, "live_win_streak", count=player.streak))
-    elif player.streak <= -STREAK_DISPLAY_MIN:
-        parts.append(t(lang, "live_lose_streak", count=-player.streak))
+    if streak := streak_text(player.streak, lang):
+        parts.append(streak)
     return "  •  ".join(parts)
 
 
