@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import math
 import time
 from collections import defaultdict
 from collections.abc import Awaitable, Callable
@@ -44,6 +45,12 @@ RESTART_DELAY_SECONDS = 30
 # pas l'historique. Avant, on le demande encore : Riot met quelques minutes à publier la partie
 # précédente (joueur qui relance tout de suite).
 MID_GAME_SKIP_SECONDS = 10 * 60
+# Joueur pas en partie : son historique n'est redemandé que s'il vient de jouer (Riot met quelques
+# minutes à publier la partie), et sinon au plus toutes les IDLE_RECHECK_SECONDS, au cas où une partie
+# aurait échappé à Spectator (partie très courte, Spectator en panne). Environ deux fois moins de
+# requêtes pour les joueurs qui ne jouent pas, qui sont la majorité à chaque cycle.
+RECENT_GAME_WINDOW_SECONDS = 15 * 60
+IDLE_RECHECK_SECONDS = 10 * 60
 RANK_BANNER_COLOR = 0xFFD700
 # Nombre de défaites d'affilée qui déclenche l'alerte tilt.
 TILT_STREAK = 4
@@ -53,6 +60,24 @@ WEEKLY_RECAP_TIME = dtime(hour=10, tzinfo=TIMEZONE)
 GOAL_REMINDER_TIME = dtime(hour=19, tzinfo=TIMEZONE)
 
 
+class PlayerActivity:
+    """Ce que la boucle sait de chaque joueur d'un cycle à l'autre (en mémoire : perdu au redémarrage,
+    ce qui revient juste à tout redemander au premier cycle)."""
+
+    def __init__(self) -> None:
+        self.last_in_game: dict[str, float] = {}
+        self.ids_checked: dict[str, float] = {}
+
+    def should_check_ids(self, puuid: str, now: float) -> bool:
+        recently_played = now - self.last_in_game.get(puuid, -math.inf) < RECENT_GAME_WINDOW_SECONDS
+        stale = now - self.ids_checked.get(puuid, -math.inf) >= IDLE_RECHECK_SECONDS
+        return recently_played or stale
+
+    def game_found(self, puuid: str) -> None:
+        """Nouvelle partie trouvée : plus besoin de guetter sa publication."""
+        self.last_in_game.pop(puuid, None)
+
+
 class CycleCache:
     """Mémorise les réponses Riot pendant un cycle.
 
@@ -60,9 +85,12 @@ class CycleCache:
     serveurs, n'est demandé qu'une seule fois. Les erreurs sont aussi mémorisées.
     """
 
-    def __init__(self, bot: BotDiff, now: float | None = None) -> None:
+    def __init__(
+        self, bot: BotDiff, now: float | None = None, activity: PlayerActivity | None = None
+    ) -> None:
         self.bot = bot
         self.now = time.time() if now is None else now
+        self.activity = activity or PlayerActivity()
         self._results: dict[tuple[str, str], asyncio.Future[Any]] = {}
 
     async def _get(self, key: tuple[str, str], fetch: Callable[[], Awaitable[Any]]) -> Any:
@@ -74,22 +102,23 @@ class CycleCache:
         """Derniers matchs du joueur ; liste vide (sans requête) s'il est en pleine partie."""
 
         async def fetch() -> list[str]:
-            if await self._mid_game(puuid):
-                return []
-            return await self.bot.riot.recent_match_ids(puuid, RECENT_MATCH_COUNT)
+            try:
+                game = await self.active_game(puuid)
+            except RiotAPIError:
+                game, known = None, False  # on ne sait pas : on demande l'historique
+            else:
+                known = True
+            if game is not None:
+                self.activity.last_in_game[puuid] = self.now
+                if game.started_at is not None and self.now - game.started_at >= MID_GAME_SKIP_SECONDS:
+                    return []  # en pleine partie : pas de nouvelle partie terminée possible
+            elif known and not self.activity.should_check_ids(puuid, self.now):
+                return []  # ne joue pas et n'a pas joué récemment : vérifié il y a peu
+            ids = await self.bot.riot.recent_match_ids(puuid, RECENT_MATCH_COUNT)
+            self.activity.ids_checked[puuid] = self.now
+            return ids
 
         return await self._get(("ids", puuid), fetch)
-
-    async def _mid_game(self, puuid: str) -> bool:
-        try:
-            game = await self.active_game(puuid)
-        except RiotAPIError:
-            return False  # on ne sait pas : on demande l'historique
-        return (
-            game is not None
-            and game.started_at is not None
-            and self.now - game.started_at >= MID_GAME_SKIP_SECONDS
-        )
 
     async def match(self, match_id: str) -> Match:
         return await self._get(("match", match_id), lambda: self.bot.riot.get_match(match_id))
@@ -120,6 +149,7 @@ class CycleCache:
 class TrackingCog(commands.Cog):
     def __init__(self, bot: BotDiff) -> None:
         self.bot = bot
+        self.activity = PlayerActivity()
 
     async def cog_load(self) -> None:
         self.check_matches.start()
@@ -232,7 +262,7 @@ class TrackingCog(commands.Cog):
         for player in players:
             by_guild[player.guild_id].append(player)
 
-        cache = CycleCache(self.bot, now)
+        cache = CycleCache(self.bot, now, self.activity)
         channels = {gid: self._alert_channel(gid) for gid in by_guild}
         active = {p.puuid for p in players if channels[p.guild_id] is not None}
         await cache.prefetch(active)
@@ -346,6 +376,7 @@ class TrackingCog(commands.Cog):
 
         new = list(takewhile(lambda mid: mid != player.last_match_id, match_ids))
         if new:
+            self.activity.game_found(player.puuid)
             db.update_last_match_id(player.puuid, player.guild_id, match_ids[0])
             player.last_match_id = match_ids[0]
         return new

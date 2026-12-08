@@ -6,7 +6,7 @@ import asyncio
 
 import pytest
 
-from cogs.tracking import MID_GAME_SKIP_SECONDS
+from cogs.tracking import IDLE_RECHECK_SECONDS, MID_GAME_SKIP_SECONDS, RECENT_GAME_WINDOW_SECONDS
 from riot_api import RiotAPIError
 
 from .conftest import PA, PB, make_live_game
@@ -86,3 +86,48 @@ def _match_id(view) -> str:
     """Partie d'une alerte, d'après son bouton « Détails » (custom_id details:<match_id>)."""
     ids = [getattr(child, "item", child).custom_id or "" for child in view.children]
     return next(cid for cid in ids if cid.startswith("details:")).removeprefix("details:")
+
+
+# ── Joueurs qui ne jouent pas : historique redemandé au plus toutes les 10 min ──
+@pytest.fixture
+def idle_skip(monkeypatch) -> None:
+    monkeypatch.setattr("cogs.tracking.IDLE_RECHECK_SECONDS", IDLE_RECHECK_SECONDS)
+
+
+async def test_joueurs_inactifs_verifies_toutes_les_10_min(tracked_bot, tracking, riot, idle_skip) -> None:
+    assert await ids_requested(tracking, riot, START_S) == 2  # premier cycle : tout le monde
+    assert await ids_requested(tracking, riot, START_S + 120) == 0
+    assert await ids_requested(tracking, riot, START_S + IDLE_RECHECK_SECONDS - 1) == 0
+    assert await ids_requested(tracking, riot, START_S + IDLE_RECHECK_SECONDS) == 2  # secours
+
+
+async def test_historique_guette_apres_une_partie(tracked_bot, tracking, riot, idle_skip) -> None:
+    await ids_requested(tracking, riot, START_S)
+    in_game(riot, PA)
+    assert await ids_requested(tracking, riot, START_S + 120) == 1  # début de partie : Alice seulement
+    del riot.live_games[PA]
+    # Partie finie : Alice est vérifiée à chaque cycle tant que Riot n'a pas publié la partie.
+    assert await ids_requested(tracking, riot, START_S + 240) == 1
+    assert await ids_requested(tracking, riot, START_S + 360) == 1
+    assert await ids_requested(tracking, riot, START_S + 120 + RECENT_GAME_WINDOW_SECONDS) == 2  # secours
+
+
+async def test_guet_arrete_quand_la_partie_est_publiee(
+    tracked_bot, tracking, riot, idle_skip, channel
+) -> None:
+    await ids_requested(tracking, riot, START_S)
+    in_game(riot, PA)
+    await ids_requested(tracking, riot, START_S + 120)
+    del riot.live_games[PA]
+    riot.match_ids[PA] = ["EUW1_200", *riot.match_ids[PA]]
+    assert await ids_requested(tracking, riot, START_S + 240) == 1
+    assert any(m.get("view") for m in channel.sent)  # partie annoncée
+    assert await ids_requested(tracking, riot, START_S + 360) == 0  # plus besoin de guetter
+
+
+async def test_spectator_en_erreur_historique_toujours_demande(
+    tracked_bot, tracking, riot, idle_skip
+) -> None:
+    await ids_requested(tracking, riot, START_S)
+    riot.fail_live[PA] = RiotAPIError(503, "down")
+    assert await ids_requested(tracking, riot, START_S + 120) == 1

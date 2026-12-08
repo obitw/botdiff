@@ -322,7 +322,10 @@ def tracked_bot(bot: BotDiff, db: Database) -> BotDiff:
 
 
 @pytest.fixture
-def tracking(bot: BotDiff) -> TrackingCog:
+def tracking(bot: BotDiff, monkeypatch: pytest.MonkeyPatch) -> TrackingCog:
+    # Historique demandé à chaque cycle, comme si une partie venait de finir : les tests enchaînent
+    # des cycles sans passer par Spectator. Le saut des joueurs inactifs a ses propres tests.
+    monkeypatch.setattr("cogs.tracking.IDLE_RECHECK_SECONDS", 0)
     return TrackingCog(bot)
 
 
