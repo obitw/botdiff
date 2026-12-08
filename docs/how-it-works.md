@@ -143,7 +143,8 @@ Command names (`/add`, `/history`…) are the same in both languages.
 ## Riot API limits
 
 - Requests respect the key's rate limits (`RIOT_RATE_LIMITS`). If Riot still returns a 429 error, the bot waits for the requested delay (`Retry-After`).
-- A player tracked on several Discord servers is only queried once per cycle, and finished games are kept in cache.
+- A player tracked on several Discord servers is only queried once per cycle.
+- Finished games never change: they are kept **on disk** (`cache.db`, next to the database) and never requested again, even after a restart. `/champion`, `/profile` and `/history` only ask Riot for games not seen yet. Riot IDs (kept one day), lolalytics averages (6 h) and Data Dragon icons are also kept on disk; the icons of every champion are downloaded at startup.
 - Each cycle makes **2 requests per tracked player** (current game, last games), plus the details of finished games and the ranks. A player who has been in a game for more than 10 minutes can't have finished a new one: their last games aren't requested again (1 request instead of 2). During the first 10 minutes they still are, because Riot takes a few minutes to publish the previous game.
 - With a development key (100 requests per 2 minutes), beyond about forty players who aren't playing, the limiter spreads out the requests and alerts arrive a bit later.
 - The details of finished games are requested at the same time, not one after the other.

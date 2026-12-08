@@ -31,6 +31,7 @@ cogs/backup.py        sauvegarde de la base dans un salon Discord (4 h et au dé
 cogs/tracking.py      boucle de suivi (toutes les 2 min), alertes, rangs, tilt, récap du lundi, point objectifs de 19 h, récaps de session
 services.py           chargement profil / historique, erreurs montrées à l'utilisateur
 riot_api.py           client de l'API Riot : limiteur de débit, cache des parties
+disk_cache.py         cache disque (cache.db) : parties, Riot ID → PUUID, moyennes lolalytics
 lolalytics.py         moyennes par champion, rang et poste lues sur lolalytics.com (/champion)
 models.py             données d'un match (Match, Participant, PlayerRef, LiveGame)
 ranks.py              comparaison des rangs, LP, messages de montée / descente

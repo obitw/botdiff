@@ -1,14 +1,17 @@
 """Génération d'images (bandeaux d'objets, champions, bannière de rang).
 
-Les icônes téléchargées sont gardées en cache mémoire et récupérées en parallèle.
+Les icônes téléchargées sont gardées en mémoire (LRU) et sur disque (après un redémarrage, plus
+besoin de les retélécharger), et récupérées en parallèle.
 """
 
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import io
 import logging
 import pathlib
+import time
 from collections import OrderedDict
 from typing import TYPE_CHECKING
 
@@ -59,28 +62,132 @@ STRIP_BACKGROUND = (47, 49, 54, 255)
 IMAGE_CACHE_SIZE = 512
 _image_cache: OrderedDict[str, Image.Image] = OrderedDict()
 
+# Cache disque : désactivé tant que configure_disk_cache() n'a pas été appelé (tests).
+_disk_dir: pathlib.Path | None = None
+# Les URL Data Dragon contiennent la version du jeu (/cdn/14.6.1/) : leur contenu ne change jamais.
+# Les autres (CommunityDragon « latest ») sont rafraîchies au bout d'une semaine.
+UNVERSIONED_MAX_AGE_S = 7 * 24 * 3600
+DISK_MAX_AGE_S = 90 * 24 * 3600  # icônes d'anciennes versions du jeu supprimées au démarrage
+PREFETCH_CONCURRENCY = 8
+
+
+def configure_disk_cache(directory: pathlib.Path | None) -> None:
+    """Active le cache disque des images dans `directory` et supprime les fichiers très anciens."""
+    global _disk_dir
+    _disk_dir = directory
+    if directory is None:
+        return
+    directory.mkdir(parents=True, exist_ok=True)
+    limit = time.time() - DISK_MAX_AGE_S
+    for path in directory.glob("*.img"):
+        try:
+            if path.stat().st_mtime < limit:
+                path.unlink()
+        except OSError:
+            pass
+
+
+def _disk_path(url: str) -> pathlib.Path | None:
+    if _disk_dir is None:
+        return None
+    return _disk_dir / (hashlib.sha256(url.encode()).hexdigest()[:32] + ".img")
+
+
+def _read_disk(url: str) -> bytes | None:
+    path = _disk_path(url)
+    if path is None:
+        return None
+    try:
+        if "/cdn/" not in url and time.time() - path.stat().st_mtime > UNVERSIONED_MAX_AGE_S:
+            return None
+        return path.read_bytes()
+    except OSError:
+        return None
+
+
+def _write_disk(url: str, data: bytes) -> None:
+    path = _disk_path(url)
+    if path is None:
+        return
+    try:
+        tmp = path.with_suffix(".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(path)  # écriture atomique : jamais de fichier à moitié écrit
+    except OSError as exc:
+        logger.warning("Image non gardée sur disque (%s) : %s", url, exc)
+
+
+def _remember(url: str, img: Image.Image) -> None:
+    _image_cache[url] = img
+    if len(_image_cache) > IMAGE_CACHE_SIZE:
+        _image_cache.popitem(last=False)
+
+
+async def _fetch_bytes(url: str) -> bytes | None:
+    with audit.waiting("ddragon"):
+        async with utils.get_session().get(url) as resp:
+            if resp.status != 200:
+                logger.warning("Image introuvable (%s) : %s", resp.status, url)
+                return None
+            return await resp.read()
+
 
 async def download_image(url: str) -> Image.Image | None:
-    """Télécharge une image (RGBA). Les succès sont mis en cache (LRU)."""
+    """Image en RGBA : mémoire, sinon disque, sinon téléchargement. Les succès sont gardés."""
     cached = _image_cache.get(url)
     if cached is not None:
         _image_cache.move_to_end(url)
         return cached
+    data = _read_disk(url)
+    if data is not None:
+        try:
+            img = Image.open(io.BytesIO(data)).convert("RGBA")
+        except Exception:
+            img = None  # fichier abîmé : on le retélécharge
+        if img is not None:
+            _remember(url, img)
+            return img
     try:
-        with audit.waiting("ddragon"):
-            async with utils.get_session().get(url) as resp:
-                if resp.status != 200:
-                    logger.warning("Image introuvable (%s) : %s", resp.status, url)
-                    return None
-                data = await resp.read()
+        data = await _fetch_bytes(url)
+        if data is None:
+            return None
         img = Image.open(io.BytesIO(data)).convert("RGBA")
     except Exception as exc:
         logger.warning("Impossible de télécharger l'image %s : %s", url, exc)
         return None
-    _image_cache[url] = img
-    if len(_image_cache) > IMAGE_CACHE_SIZE:
-        _image_cache.popitem(last=False)
+    _write_disk(url, data)
+    _remember(url, img)
     return img
+
+
+async def prefetch_champion_icons() -> int:
+    """Met sur disque les icônes de tous les champions de la version actuelle. Renvoie le nombre téléchargé.
+
+    Lancé en tâche de fond au démarrage : les commandes n'attendent plus Data Dragon.
+    """
+    if _disk_dir is None:
+        return 0
+    version = await utils.get_ddragon_version()
+    champions = await utils.get_champions()
+    urls = [DDRAGON_CHAMPION_ICON.format(version=version, champion=c.key) for c in champions.values()]
+    missing = [u for u in urls if not (p := _disk_path(u)) or not p.exists()]
+    gate = asyncio.Semaphore(PREFETCH_CONCURRENCY)
+
+    async def fetch(url: str) -> bool:
+        async with gate:
+            try:
+                data = await _fetch_bytes(url)
+            except Exception as exc:
+                logger.debug("Préchargement de %s impossible : %s", url, exc)
+                return False
+            if data:
+                _write_disk(url, data)
+            return bool(data)
+
+    done = sum(await asyncio.gather(*(fetch(u) for u in missing)))
+    if done:
+        logger.info("Icônes de champions mises en cache : %d (version %s).", done, version)
+    return done
 
 
 async def download_icons(urls: list[str], size: int) -> list[Image.Image]:

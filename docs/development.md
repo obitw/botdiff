@@ -31,6 +31,7 @@ cogs/backup.py        database backup to a Discord channel (4:00 and on startup)
 cogs/tracking.py      tracking loop (every 2 min), alerts, ranks, tilt, Monday recap, 19:00 goal check, session recaps
 services.py           profile / history loading, errors shown to the user
 riot_api.py           Riot API client: rate limiter, game cache
+disk_cache.py         disk cache (cache.db): games, Riot ID → PUUID, lolalytics averages
 lolalytics.py         per champion, rank and role averages read from lolalytics.com (/champion)
 models.py             game data (Match, Participant, PlayerRef, LiveGame)
 ranks.py              rank comparison, LP, rank up / down messages

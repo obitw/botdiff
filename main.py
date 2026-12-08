@@ -10,7 +10,9 @@ import discord
 from dotenv import load_dotenv
 
 from bot import BotDiff
-from database import Database
+from database import DATA_DIR, Database
+from disk_cache import DiskCache
+from embeds import images
 from riot_api import DEFAULT_RATE_LIMITS, RiotAPI, parse_rate_limits, region_for_platform
 
 
@@ -45,13 +47,20 @@ def main() -> None:
         datefmt="%H:%M:%S",
     )
 
+    # Cache disque (parties, comptes, moyennes, icônes) : à part de botdiff.db, peut être supprimé sans risque.
+    images.configure_disk_cache(DATA_DIR / "cache" / "images")
+
     def run(message_content: bool) -> None:
+        disk = DiskCache(DATA_DIR / "cache.db")
         riot = RiotAPI(
             api_key=riot_api_key,
             region=region,
             rate_limits=rate_limits,
+            disk=disk,
         )
-        bot = BotDiff(riot_api=riot, db=Database(), platform=platform, message_content=message_content)
+        bot = BotDiff(
+            riot_api=riot, db=Database(), platform=platform, message_content=message_content, disk=disk
+        )
         bot.run(discord_token, log_handler=None)
 
     logging.info("Démarrage de BotDiff (serveur %s, région %s)…", platform, region)
