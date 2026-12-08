@@ -931,6 +931,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 <li><code>app_limit</code> / <code>app_count</code> : quotas de la clé et consommation renvoyés par Riot (en-têtes <code>X-App-Rate-Limit*</code>), par fenêtre « requêtes:secondes ».</li>
 <li><code>status</code> : codes de réponse (<code>429</code> : quota dépassé, <code>401</code>/<code>403</code> : clé invalide ou expirée, <code>0</code> : erreur réseau).</li>
 <li><code>limiter_wait_s</code> : temps passé à attendre le limiteur local, <code>rate_limited</code> : 429 par type (<code>application</code>, <code>method</code>, <code>service</code>).</li>
+<li><code>cache_saved</code> : requêtes Riot évitées grâce aux caches ; <code>cache_by</code> les détaille : <code>match_memory</code> / <code>match_disk</code> (partie déjà connue, en mémoire ou sur disque), <code>match_shared</code> (même partie demandée en même temps), <code>account</code> (Riot ID déjà cherché), <code>recent</code> (liste de parties, rang ou profil réutilisés par une commande).</li>
 </ul>
 <p>Toutes les 10 minutes (et une minute après le démarrage), une ligne <code>STORAGE {json}</code> donne la place occupée par le bot sur le disque, en octets : chaque base SQLite avec ses fichiers WAL, chaque dossier du répertoire de données, et l'espace du disque qui le contient.</p>
 <div class="highlight"><pre><span></span><code>STORAGE {"files":{"botdiff.db":1048576,"cache.db":52428800,"cache/":5242880},"disk_total":42949672960,"disk_free":21474836480}

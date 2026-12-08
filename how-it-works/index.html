@@ -932,6 +932,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 <li><code>app_limit</code> / <code>app_count</code>: key quotas and usage returned by Riot (<code>X-App-Rate-Limit*</code> headers), per "requests:seconds" window.</li>
 <li><code>status</code>: response codes (<code>429</code>: quota exceeded, <code>401</code>/<code>403</code>: invalid or expired key, <code>0</code>: network error).</li>
 <li><code>limiter_wait_s</code>: time spent waiting for the local limiter, <code>rate_limited</code>: 429s by type (<code>application</code>, <code>method</code>, <code>service</code>).</li>
+<li><code>cache_saved</code>: Riot requests avoided thanks to the caches; <code>cache_by</code> breaks them down: <code>match_memory</code> / <code>match_disk</code> (game already known, in memory or on disk), <code>match_shared</code> (same game requested at the same time), <code>account</code> (Riot ID already looked up), <code>recent</code> (game list, rank or profile reused by a command).</li>
 </ul>
 <p>Every 10 minutes (and one minute after startup), a <code>STORAGE {json}</code> line gives the disk space used by the bot, in bytes: each SQLite database with its WAL files, each folder of the data directory, and the space of the disk that holds it.</p>
 <div class="highlight"><pre><span></span><code>STORAGE {"files":{"botdiff.db":1048576,"cache.db":52428800,"cache/":5242880},"disk_total":42949672960,"disk_free":21474836480}
