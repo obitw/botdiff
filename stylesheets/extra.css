@@ -1,0 +1,4 @@
+/* Boutons de l'accueil : espacés aussi quand ils passent sur deux lignes (téléphone). */
+.md-typeset .md-button {
+  margin: 0.3rem 0.2rem;
+}
