@@ -1,12 +1,33 @@
-<p align="center"><img src="docs/images/avatar.png" alt="BotDiff" width="120"></p>
+<div align="center">
+
+<img src="docs/images/avatar.png" alt="BotDiff" width="120">
 
 # BotDiff
 
-Discord bot that follows League of Legends accounts. It tells you when a player starts a game, and at the end of every game it posts an alert in a channel: champion, KDA, CS, damage, items and LP gained or lost. It also announces rank changes, win and lose streaks and tilts, tells the story of everyone's session when they stop playing, keeps a weekly leaderboard of the tracked players and tracks everyone's rank goals.
+**A Discord bot that follows League of Legends accounts and posts every game, rank change and tilt in your server.**
 
-**[➕ Add BotDiff to your Discord server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands)** · [📖 Documentation](https://obitw.github.io/botdiff/) · [🇫🇷 Documentation en français](https://obitw.github.io/botdiff/fr/)
+[![CI](https://img.shields.io/github/actions/workflow/status/obitw/botdiff/deploy.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/obitw/botdiff/actions/workflows/deploy.yml)
+[![Docs](https://img.shields.io/github/actions/workflow/status/obitw/botdiff/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white)](https://obitw.github.io/botdiff/)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+![discord.py 2.7](https://img.shields.io/badge/discord.py-2.7-5865F2?logo=discord&logoColor=white)
+![Riot API](https://img.shields.io/badge/Riot%20API-League%20of%20Legends-D32936?logo=riotgames&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
+[![Ruff](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)](https://github.com/astral-sh/ruff)
+![Languages: FR · EN](https://img.shields.io/badge/lang-FR%20%C2%B7%20EN-informational)
+[![Last commit](https://img.shields.io/github/last-commit/obitw/botdiff)](https://github.com/obitw/botdiff/commits/main)
 
-Commands work as slash commands (`/history`) or with the `$` prefix, like Mudae (`$history Faker#T1`). The bot speaks French (default) or English (`/language en`).
+[![Add to Discord](https://img.shields.io/badge/➕%20Add%20to%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands)
+[![Documentation](https://img.shields.io/badge/📖%20Documentation-526CFE?style=for-the-badge)](https://obitw.github.io/botdiff/)
+[![Documentation FR](https://img.shields.io/badge/🇫🇷%20En%20français-0055A4?style=for-the-badge)](https://obitw.github.io/botdiff/fr/)
+
+[Preview](#preview) · [Features](#features) · [Quick start](#quick-start) · [Commands](#commands) · [Documentation](#documentation)
+
+</div>
+
+It tells you when a player starts a game, and at the end of every game it posts an alert in a channel: champion, KDA, CS, damage, items and LP gained or lost. It also announces rank changes, win and lose streaks and tilts, tells the story of everyone's session when they stop playing, keeps a weekly leaderboard of the tracked players and tracks everyone's rank goals.
+
+> [!TIP]
+> Commands work as slash commands (`/history`) or with the `$` prefix, like Mudae (`$history Faker#T1`). The bot speaks French (default) or English (`/language en`).
 
 ## Preview
 
@@ -36,6 +57,19 @@ Commands work as slash commands (`/history`) or with the `$` prefix, like Mudae 
 </table>
 
 <sub>Rendered by the bot's own code with fictional players (<code>python -m tools.apercus</code>).</sub>
+
+## Features
+
+| | |
+| --- | --- |
+| 🎮 **Live games** | An alert as soon as a tracked player starts a game |
+| 📊 **End-of-game alerts** | Champion, KDA, CS, damage, items, LP gained or lost, and a 📊 Details button |
+| 🏅 **Ranks** | Promotions and demotions announced in the channel |
+| 🔥 **Streaks & tilt** | Win and lose streaks, and a warning when someone is tilting |
+| 📖 **Session recap** | The story of everyone's session once they stop playing |
+| 🏆 **Leaderboard** | Weekly podium of the tracked players, with a Monday recap |
+| 🎯 **Rank goals** | Set a target rank and a deadline, follow everyone's progress |
+| 🧪 **Champion stats** | Your stats on a champion against the average at your rank (lolalytics) |
 
 ## Quick start
 
@@ -81,4 +115,5 @@ Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for
 
 ## Legal
 
-BotDiff isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+> [!NOTE]
+> BotDiff isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
