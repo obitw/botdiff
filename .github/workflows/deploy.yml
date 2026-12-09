@@ -29,7 +29,18 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: write # tag et release de la version
     steps:
+      # Historique complet et tags : pour calculer la version et lister les changements.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Calculer la version
+        id: version
+        run: python3 .github/scripts/release.py --notes "$RUNNER_TEMP/notes.md"
+
       - name: Configurer SSH
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
@@ -46,20 +57,25 @@ jobs:
           USER: ${{ secrets.VPS_USER }}
           PORT: ${{ secrets.VPS_PORT || '22' }}
           APP_DIR: ${{ secrets.VPS_APP_DIR }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o StrictHostKeyChecking=yes "$USER@$HOST" \
             "set -e
              cd '$APP_DIR'
              git pull --ff-only origin main
+             printf '%s\\n' '$VERSION' > VERSION
              docker compose up -d --build --remove-orphans
              docker image prune -f"
 
-      # Annonce dans le salon #github (webhook Discord) ; un échec ici ne fait pas échouer le déploiement.
-      - uses: actions/checkout@v7
-        if: github.event_name == 'push'
-        with:
-          fetch-depth: 0
+      # Le tag vX.Y.Z et la release GitHub, une fois le déploiement réussi.
+      - name: Publier la release
+        if: steps.version.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
 
+      # Annonce dans le salon #github (webhook Discord) ; un échec ici ne fait pas échouer le déploiement.
       - name: Annoncer la mise à jour dans #github
         if: github.event_name == 'push'
         continue-on-error: true
@@ -67,4 +83,5 @@ jobs:
           DISCORD_NEWS_WEBHOOK: ${{ secrets.DISCORD_NEWS_WEBHOOK }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+          BOTDIFF_VERSION: ${{ steps.version.outputs.version }}
         run: python3 .github/scripts/announce.py "$BEFORE" "$AFTER"

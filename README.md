@@ -6,6 +6,7 @@
 
 **A Discord bot that follows League of Legends accounts and posts every game, rank change and tilt in your server.**
 
+[![Version](https://img.shields.io/github/v/release/obitw/botdiff?label=version&color=C89B3C&logo=leagueoflegends&logoColor=white)](https://github.com/obitw/botdiff/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/obitw/botdiff/deploy.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/obitw/botdiff/actions/workflows/deploy.yml)
 [![Docs](https://img.shields.io/github/actions/workflow/status/obitw/botdiff/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white)](https://obitw.github.io/botdiff/)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)

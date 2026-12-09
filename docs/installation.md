@@ -81,8 +81,8 @@ File permissions are restored at startup. If the backup comes from an older vers
 The `.github/workflows/deploy.yml` workflow:
 
 1. on every **pull request**: runs `ruff` and `pytest`;
-2. on every **push to `main`** (so every merge): runs the tests, then, if they pass, connects to the VPS over SSH to run `git pull` and `docker compose up -d --build`;
-3. after a successful deployment: announces the changes in the **#github** channel (see below).
+2. on every **push to `main`** (so every merge): runs the tests, then, if they pass, computes the new version (see below), connects to the VPS over SSH to run `git pull` and `docker compose up -d --build`;
+3. after a successful deployment: publishes the GitHub release of the new version, and announces the changes in the **#github** channel (see below).
 
 You can also re-run a deployment by hand: *Actions* tab → *CI / Déploiement* → *Run workflow*, or `gh workflow run deploy.yml`. It restarts the bot (useful after changing a setting on the Discord portal), without a new announcement.
 
@@ -99,6 +99,21 @@ To create in the GitHub `production` environment (*Settings → Environments*), 
 | `VPS_SSH_KEY` | private key dedicated to deployment |
 | `VPS_KNOWN_HOSTS` | output of `ssh-keyscan -p <port> <host>`, run from your machine |
 | `DISCORD_NEWS_WEBHOOK` | URL of the #github channel webhook (optional) |
+
+### Versions
+
+Versions are git tags `vX.Y.Z`, each with a [GitHub release](https://github.com/obitw/botdiff/releases) listing its changes. Nothing to do by hand: at each deployment, `.github/scripts/release.py` reads the titles merged since the last tag and picks the next number from their prefix:
+
+| Titles since the last version | New version |
+| --- | --- |
+| a `!` after the prefix (`feat!:`, `fix!:`…): breaking change | `2.0.0` |
+| at least one `feat:` | `1.5.0` |
+| at least one `fix:`, `perf:`, `refactor:` or a title without prefix | `1.4.3` |
+| only `docs:`, `test:`, `ci:`, `chore:` | none, the bot keeps `1.4.2` |
+
+The deployment writes the version to a `VERSION` file on the VPS (ignored by git), copied into the image. The bot shows it as its Discord status (`v1.4.2`) and in its startup log; without this file (locally), it's `dev`. The #github announcement shows it in its footer.
+
+To see the version the next deployment will publish: `python3 .github/scripts/release.py`.
 
 ### Announcements in #github
 

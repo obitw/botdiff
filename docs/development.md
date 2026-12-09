@@ -40,6 +40,7 @@ leaderboard.py        weekly leaderboard: week boundaries, sorting
 goals.py              rank goals: distance, progress, state, deadlines
 sessions.py           play sessions: splitting, verdict ("should have stopped"…)
 database.py           SQLite storage and migrations
+version.py            bot version, read from the VERSION file written by the deployment
 embeds/               Discord rendering
   cards.py            card of one game (alert)
   match.py            full alert, "Details" table
@@ -54,7 +55,7 @@ embeds/               Discord rendering
   images.py           images (items, champions, rank banner)
   utils.py            colors, queue names, HTTP session, Data Dragon version and champions
 .github/workflows/    CI and deployment
-.github/scripts/      update announcements in #github
+.github/scripts/      version computation and update announcements in #github
 tools/apercus.py      screenshots of the messages for the docs (docs/images/)
 tests/                pytest tests
 ```
@@ -127,7 +128,7 @@ Migrations apply on their own at startup. **Watch out for conflicts**: if two PR
 ## Contributing
 
 1. Create a branch from `main`: `git switch -c feat/my-feature`.
-2. Open a PR. Its **title** will appear in the #github announcement: give it a prefix (`feat:`, `fix:`, `perf:`…) and a clear description, for example `feat: weekly awards`.
+2. Open a PR. Its **title** will appear in the #github announcement and the release notes: give it a prefix (`feat:`, `fix:`, `perf:`…) and a clear description, for example `feat: weekly awards`. The prefix also decides the next version number ([Versions](installation.md#versions)).
 3. When the `tests` check is green, merge it yourself (no approval required). The bot is deployed automatically.
 4. If `main` moved in the meantime (conflict), run `git merge origin/main` in your branch and resolve the conflicts; mind the migration numbers and the new texts to put in `i18n.py`.
 

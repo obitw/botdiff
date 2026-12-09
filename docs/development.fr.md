@@ -40,6 +40,7 @@ leaderboard.py        classement hebdomadaire : bornes de la semaine, tri
 goals.py              objectifs de rang : distance, progression, état, dates limites
 sessions.py           sessions de jeu : découpage, verdict (« il fallait s'arrêter »…)
 database.py           stockage SQLite et migrations
+version.py            version du bot, lue dans le fichier VERSION écrit par le déploiement
 embeds/               rendu Discord
   cards.py            carte d'une partie (alerte)
   match.py            alerte complète, tableau « Détails »
@@ -54,7 +55,7 @@ embeds/               rendu Discord
   images.py           images (objets, champions, bannière de rang)
   utils.py            couleurs, noms des files, session HTTP, version et champions Data Dragon
 .github/workflows/    CI et déploiement
-.github/scripts/      annonce des mises à jour dans #github
+.github/scripts/      calcul de la version et annonce des mises à jour dans #github
 tools/apercus.py      captures des messages pour la doc (docs/images/)
 tests/                tests pytest
 ```
@@ -127,7 +128,7 @@ Les migrations s'appliquent toutes seules au démarrage. **Attention aux conflit
 ## Contribuer
 
 1. Crée une branche depuis `main` : `git switch -c feat/ma-fonctionnalite`.
-2. Ouvre une PR. Son **titre** apparaîtra dans l'annonce #github : donne-lui un préfixe (`feat:`, `fix:`, `perf:`…) et une description claire, par exemple `feat: awards de la semaine`.
+2. Ouvre une PR. Son **titre** apparaîtra dans l'annonce #github et les notes de la release : donne-lui un préfixe (`feat:`, `fix:`, `perf:`…) et une description claire, par exemple `feat: awards de la semaine`. Le préfixe décide aussi du numéro de la prochaine version ([Versions](installation.md#versions)).
 3. Quand le check `tests` est vert, merge-la toi-même (aucune approbation n'est requise). Le bot est déployé automatiquement.
 4. Si `main` a bougé entre-temps (conflit), fais `git merge origin/main` dans ta branche et règle les conflits ; pense aux numéros de migration et aux nouveaux textes à mettre dans `i18n.py`.
 

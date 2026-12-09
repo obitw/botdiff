@@ -9,6 +9,7 @@ pull request mergée, ou le message de chaque commit poussé directement.
 Variables d'environnement :
     DISCORD_NEWS_WEBHOOK  URL du webhook du salon (sans elle, rien n'est envoyé)
     GITHUB_REPOSITORY     owner/dépôt, pour les liens (fourni par GitHub Actions)
+    BOTDIFF_VERSION       version déployée (« 1.4.2 », voir release.py) ; à défaut, le hash du commit
     ANNOUNCE_DRY_RUN=1        affiche le message au lieu de l'envoyer
 """
 
@@ -72,7 +73,7 @@ def format_line(title: str, number: int | None, repo: str) -> str:
     return f"{emoji} {title}"
 
 
-def build_payload(lines: list[str], after: str) -> dict:
+def build_payload(lines: list[str], after: str, version: str | None = None) -> dict:
     description = ""
     for i, line in enumerate(lines):
         if len(description) + len(line) + 1 > MAX_DESCRIPTION:
@@ -86,7 +87,7 @@ def build_payload(lines: list[str], after: str) -> dict:
                 "title": "🆕 Mise à jour du bot",
                 "description": description.strip(),
                 "color": EMBED_COLOR,
-                "footer": {"text": f"Version {after[:7]}"},
+                "footer": {"text": f"Version {version or after[:7]}"},
             }
         ],
     }
@@ -98,7 +99,7 @@ def main(before: str, after: str) -> None:
     if not lines:
         print("Aucun changement à annoncer.")
         return
-    payload = build_payload(lines, after)
+    payload = build_payload(lines, after, os.environ.get("BOTDIFF_VERSION"))
     if os.environ.get("ANNOUNCE_DRY_RUN"):
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return
