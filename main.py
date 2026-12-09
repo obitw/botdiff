@@ -14,6 +14,7 @@ from database import DATA_DIR, Database
 from disk_cache import DiskCache
 from embeds import images
 from riot_api import DEFAULT_RATE_LIMITS, RiotAPI, parse_rate_limits, region_for_platform
+from version import DEV, read_version
 
 
 def main() -> None:
@@ -50,6 +51,10 @@ def main() -> None:
     # Cache disque (parties, comptes, moyennes, icônes) : à part de botdiff.db, peut être supprimé sans risque.
     images.configure_disk_cache(DATA_DIR / "cache" / "images")
 
+    version = read_version()
+    # Statut du bot sur Discord : sa version (« v1.4.2 »), sauf hors déploiement.
+    activity = discord.CustomActivity(name=f"v{version}") if version != DEV else None
+
     def run(message_content: bool) -> None:
         disk = DiskCache(DATA_DIR / "cache.db")
         riot = RiotAPI(
@@ -59,11 +64,16 @@ def main() -> None:
             disk=disk,
         )
         bot = BotDiff(
-            riot_api=riot, db=Database(), platform=platform, message_content=message_content, disk=disk
+            riot_api=riot,
+            db=Database(),
+            platform=platform,
+            message_content=message_content,
+            disk=disk,
+            activity=activity,
         )
         bot.run(discord_token, log_handler=None)
 
-    logging.info("Démarrage de BotDiff (serveur %s, région %s)…", platform, region)
+    logging.info("Démarrage de BotDiff %s (serveur %s, région %s)…", version, platform, region)
     try:
         run(message_content=True)
     except discord.PrivilegedIntentsRequired:

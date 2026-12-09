@@ -81,8 +81,8 @@ Les droits du fichier sont remis en place au démarrage. Si la sauvegarde vient 
 Le workflow `.github/workflows/deploy.yml` :
 
 1. sur chaque **pull request** : lance `ruff` et `pytest` ;
-2. sur chaque **push sur `main`** (donc chaque merge) : lance les tests, puis, s'ils passent, se connecte en SSH au VPS pour faire `git pull` et `docker compose up -d --build` ;
-3. après un déploiement réussi : annonce les changements dans le salon **#github** (voir plus bas).
+2. sur chaque **push sur `main`** (donc chaque merge) : lance les tests, puis, s'ils passent, calcule la nouvelle version (voir plus bas) et se connecte en SSH au VPS pour faire `git pull` et `docker compose up -d --build` ;
+3. après un déploiement réussi : publie la release GitHub de la nouvelle version et annonce les changements dans le salon **#github** (voir plus bas).
 
 On peut aussi relancer un déploiement à la main : onglet *Actions* → *CI / Déploiement* → *Run workflow*, ou `gh workflow run deploy.yml`. Ça redémarre le bot (utile après avoir changé un réglage sur le portail Discord), sans nouvelle annonce.
 
@@ -99,6 +99,21 @@ On peut aussi relancer un déploiement à la main : onglet *Actions* → *CI / D
 | `VPS_SSH_KEY` | clé privée dédiée au déploiement |
 | `VPS_KNOWN_HOSTS` | sortie de `ssh-keyscan -p <port> <host>`, lancée depuis ta machine |
 | `DISCORD_NEWS_WEBHOOK` | URL du webhook du salon #github (facultatif) |
+
+### Versions
+
+Les versions sont les tags git `vX.Y.Z`, chacun avec sa [release GitHub](https://github.com/obitw/botdiff/releases) qui liste ses changements. Rien à faire à la main : à chaque déploiement, `.github/scripts/release.py` lit les titres mergés depuis le dernier tag et choisit le numéro suivant d'après leur préfixe :
+
+| Titres depuis la dernière version | Nouvelle version |
+| --- | --- |
+| un `!` après le préfixe (`feat!:`, `fix!:`…) : changement incompatible | `2.0.0` |
+| au moins un `feat:` | `1.5.0` |
+| au moins un `fix:`, `perf:`, `refactor:` ou un titre sans préfixe | `1.4.3` |
+| seulement des `docs:`, `test:`, `ci:`, `chore:` | aucune, le bot reste en `1.4.2` |
+
+Le déploiement écrit la version dans un fichier `VERSION` sur le VPS (ignoré par git), copié dans l'image. Le bot l'affiche en statut Discord (`v1.4.2`) et dans son log de démarrage ; sans ce fichier (en local), c'est `dev`. L'annonce #github l'affiche en pied de message.
+
+Pour voir la version que publiera le prochain déploiement : `python3 .github/scripts/release.py`.
 
 ### Annonces dans #github
 
