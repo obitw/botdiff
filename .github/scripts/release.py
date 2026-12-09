@@ -73,7 +73,9 @@ def main() -> None:
     parser.add_argument("--notes", help="fichier où écrire les notes de la release")
     args = parser.parse_args()
 
-    head = subprocess.run(["git", "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
     tag = last_tag()
     if tag is None:
         version, entries = FIRST_VERSION, [("Première version versionnée de BotDiff", None)]
