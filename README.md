@@ -117,7 +117,7 @@ Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for
 
 ## License
 
-Copyright © 2026 Ilias Ouchman and the [BotDiff contributors](https://github.com/obitw/botdiff/graphs/contributors). BotDiff is free software under the [GNU Affero General Public License v3.0](LICENSE): you can use, modify and host it, including your own modified version. If you make a modified version available to others (for example, a bot that runs on Discord servers), you must share its source code under the same license.
+Copyright © 2026 Ilias Ouchman, Charley Bignon, Mateo Gayrard and the [BotDiff contributors](https://github.com/obitw/botdiff/graphs/contributors). BotDiff is free software under the [GNU Affero General Public License v3.0](LICENSE): you can use, modify and host it, including your own modified version. If you make a modified version available to others (for example, a bot that runs on Discord servers), you must share its source code under the same license.
 
 ## Legal
 
