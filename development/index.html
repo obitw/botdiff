@@ -606,6 +606,7 @@ leaderboard.py        weekly leaderboard: week boundaries, sorting
 goals.py              rank goals: distance, progress, state, deadlines
 sessions.py           play sessions: splitting, verdict ("should have stopped"…)
 database.py           SQLite storage and migrations
+version.py            bot version, read from the VERSION file written by the deployment
 embeds/               Discord rendering
   cards.py            card of one game (alert)
   match.py            full alert, "Details" table
@@ -620,7 +621,7 @@ embeds/               Discord rendering
   images.py           images (items, champions, rank banner)
   utils.py            colors, queue names, HTTP session, Data Dragon version and champions
 .github/workflows/    CI and deployment
-.github/scripts/      update announcements in #github
+.github/scripts/      version computation and update announcements in #github
 tools/apercus.py      screenshots of the messages for the docs (docs/images/)
 tests/                pytest tests
 </code></pre></div>
@@ -699,7 +700,7 @@ tests/                pytest tests
 <h2 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Create a branch from <code>main</code>: <code>git switch -c feat/my-feature</code>.</li>
-<li>Open a PR. Its <strong>title</strong> will appear in the #github announcement: give it a prefix (<code>feat:</code>, <code>fix:</code>, <code>perf:</code>…) and a clear description, for example <code>feat: weekly awards</code>.</li>
+<li>Open a PR. Its <strong>title</strong> will appear in the #github announcement and the release notes: give it a prefix (<code>feat:</code>, <code>fix:</code>, <code>perf:</code>…) and a clear description, for example <code>feat: weekly awards</code>. The prefix also decides the next version number (<a href="../installation/#versions">Versions</a>).</li>
 <li>When the <code>tests</code> check is green, merge it yourself (no approval required). The bot is deployed automatically.</li>
 <li>If <code>main</code> moved in the meantime (conflict), run <code>git merge origin/main</code> in your branch and resolve the conflicts; mind the migration numbers and the new texts to put in <code>i18n.py</code>.</li>
 </ol>

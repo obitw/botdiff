@@ -550,6 +550,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#annonces-dans-github" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -699,6 +710,17 @@
     <span class="md-ellipsis">
       
         Secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
       
     </span>
   </a>
@@ -859,8 +881,8 @@ docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w
 <p>Le workflow <code>.github/workflows/deploy.yml</code> :</p>
 <ol>
 <li>sur chaque <strong>pull request</strong> : lance <code>ruff</code> et <code>pytest</code> ;</li>
-<li>sur chaque <strong>push sur <code>main</code></strong> (donc chaque merge) : lance les tests, puis, s'ils passent, se connecte en SSH au VPS pour faire <code>git pull</code> et <code>docker compose up -d --build</code> ;</li>
-<li>après un déploiement réussi : annonce les changements dans le salon <strong>#github</strong> (voir plus bas).</li>
+<li>sur chaque <strong>push sur <code>main</code></strong> (donc chaque merge) : lance les tests, puis, s'ils passent, calcule la nouvelle version (voir plus bas) et se connecte en SSH au VPS pour faire <code>git pull</code> et <code>docker compose up -d --build</code> ;</li>
+<li>après un déploiement réussi : publie la release GitHub de la nouvelle version et annonce les changements dans le salon <strong>#github</strong> (voir plus bas).</li>
 </ol>
 <p>On peut aussi relancer un déploiement à la main : onglet <em>Actions</em> → <em>CI / Déploiement</em> → <em>Run workflow</em>, ou <code>gh workflow run deploy.yml</code>. Ça redémarre le bot (utile après avoir changé un réglage sur le portail Discord), sans nouvelle annonce.</p>
 <h3 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h3>
@@ -903,6 +925,36 @@ docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w
 </tr>
 </tbody>
 </table>
+<h3 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h3>
+<p>Les versions sont les tags git <code>vX.Y.Z</code>, chacun avec sa <a href="https://github.com/obitw/botdiff/releases">release GitHub</a> qui liste ses changements. Rien à faire à la main : à chaque déploiement, <code>.github/scripts/release.py</code> lit les titres mergés depuis le dernier tag et choisit le numéro suivant d'après leur préfixe :</p>
+<table>
+<thead>
+<tr>
+<th>Titres depuis la dernière version</th>
+<th>Nouvelle version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>un <code>!</code> après le préfixe (<code>feat!:</code>, <code>fix!:</code>…) : changement incompatible</td>
+<td><code>2.0.0</code></td>
+</tr>
+<tr>
+<td>au moins un <code>feat:</code></td>
+<td><code>1.5.0</code></td>
+</tr>
+<tr>
+<td>au moins un <code>fix:</code>, <code>perf:</code>, <code>refactor:</code> ou un titre sans préfixe</td>
+<td><code>1.4.3</code></td>
+</tr>
+<tr>
+<td>seulement des <code>docs:</code>, <code>test:</code>, <code>ci:</code>, <code>chore:</code></td>
+<td>aucune, le bot reste en <code>1.4.2</code></td>
+</tr>
+</tbody>
+</table>
+<p>Le déploiement écrit la version dans un fichier <code>VERSION</code> sur le VPS (ignoré par git), copié dans l'image. Le bot l'affiche en statut Discord (<code>v1.4.2</code>) et dans son log de démarrage ; sans ce fichier (en local), c'est <code>dev</code>. L'annonce #github l'affiche en pied de message.</p>
+<p>Pour voir la version que publiera le prochain déploiement : <code>python3 .github/scripts/release.py</code>.</p>
 <h3 id="annonces-dans-github">Annonces dans #github<a class="headerlink" href="#annonces-dans-github" title="Permanent link">&para;</a></h3>
 <p>Après chaque déploiement, <code>.github/scripts/announce.py</code> poste dans #github la liste des changements déployés :</p>
 <ul>

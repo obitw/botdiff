@@ -550,6 +550,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#announcements-in-github" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -699,6 +710,17 @@
     <span class="md-ellipsis">
       
         Secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions
       
     </span>
   </a>
@@ -859,8 +881,8 @@ docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w
 <p>The <code>.github/workflows/deploy.yml</code> workflow:</p>
 <ol>
 <li>on every <strong>pull request</strong>: runs <code>ruff</code> and <code>pytest</code>;</li>
-<li>on every <strong>push to <code>main</code></strong> (so every merge): runs the tests, then, if they pass, connects to the VPS over SSH to run <code>git pull</code> and <code>docker compose up -d --build</code>;</li>
-<li>after a successful deployment: announces the changes in the <strong>#github</strong> channel (see below).</li>
+<li>on every <strong>push to <code>main</code></strong> (so every merge): runs the tests, then, if they pass, computes the new version (see below), connects to the VPS over SSH to run <code>git pull</code> and <code>docker compose up -d --build</code>;</li>
+<li>after a successful deployment: publishes the GitHub release of the new version, and announces the changes in the <strong>#github</strong> channel (see below).</li>
 </ol>
 <p>You can also re-run a deployment by hand: <em>Actions</em> tab → <em>CI / Déploiement</em> → <em>Run workflow</em>, or <code>gh workflow run deploy.yml</code>. It restarts the bot (useful after changing a setting on the Discord portal), without a new announcement.</p>
 <h3 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h3>
@@ -903,6 +925,36 @@ docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w
 </tr>
 </tbody>
 </table>
+<h3 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h3>
+<p>Versions are git tags <code>vX.Y.Z</code>, each with a <a href="https://github.com/obitw/botdiff/releases">GitHub release</a> listing its changes. Nothing to do by hand: at each deployment, <code>.github/scripts/release.py</code> reads the titles merged since the last tag and picks the next number from their prefix:</p>
+<table>
+<thead>
+<tr>
+<th>Titles since the last version</th>
+<th>New version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a <code>!</code> after the prefix (<code>feat!:</code>, <code>fix!:</code>…): breaking change</td>
+<td><code>2.0.0</code></td>
+</tr>
+<tr>
+<td>at least one <code>feat:</code></td>
+<td><code>1.5.0</code></td>
+</tr>
+<tr>
+<td>at least one <code>fix:</code>, <code>perf:</code>, <code>refactor:</code> or a title without prefix</td>
+<td><code>1.4.3</code></td>
+</tr>
+<tr>
+<td>only <code>docs:</code>, <code>test:</code>, <code>ci:</code>, <code>chore:</code></td>
+<td>none, the bot keeps <code>1.4.2</code></td>
+</tr>
+</tbody>
+</table>
+<p>The deployment writes the version to a <code>VERSION</code> file on the VPS (ignored by git), copied into the image. The bot shows it as its Discord status (<code>v1.4.2</code>) and in its startup log; without this file (locally), it's <code>dev</code>. The #github announcement shows it in its footer.</p>
+<p>To see the version the next deployment will publish: <code>python3 .github/scripts/release.py</code>.</p>
 <h3 id="announcements-in-github">Announcements in #github<a class="headerlink" href="#announcements-in-github" title="Permanent link">&para;</a></h3>
 <p>After each deployment, <code>.github/scripts/announce.py</code> posts the list of deployed changes in #github:</p>
 <ul>
