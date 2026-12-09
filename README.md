@@ -7,6 +7,7 @@
 **A Discord bot that follows League of Legends accounts and posts every game, rank change and tilt in your server.**
 
 [![Version](https://img.shields.io/github/v/release/obitw/botdiff?label=version&color=C89B3C&logo=leagueoflegends&logoColor=white)](https://github.com/obitw/botdiff/releases)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-A42E2B?logo=gnu&logoColor=white)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/obitw/botdiff/deploy.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/obitw/botdiff/actions/workflows/deploy.yml)
 [![Docs](https://img.shields.io/github/actions/workflow/status/obitw/botdiff/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white)](https://obitw.github.io/botdiff/)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
@@ -113,6 +114,10 @@ Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for
 - [How it works](docs/how-it-works.md): alerts, ranks, tilt, session recap, leaderboard, rank goals, linked accounts, language
 - [Installation and deployment](docs/installation.md): configuration, Docker, CI/CD, secrets, #github announcements
 - [Development](docs/development.md): architecture, tests, adding a command, translations, migrations, contributing
+
+## License
+
+Copyright © 2026 Ilias Ouchman. BotDiff is free software under the [GNU Affero General Public License v3.0](LICENSE): you can use, modify and host it, including your own modified version. If you make a modified version available to others (for example, a bot that runs on Discord servers), you must share its source code under the same license.
 
 ## Legal
 
