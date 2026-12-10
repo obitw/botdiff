@@ -92,6 +92,8 @@ class CycleCache:
         self.now = time.time() if now is None else now
         self.activity = activity or PlayerActivity()
         self._results: dict[tuple[str, str], asyncio.Future[Any]] = {}
+        # Panne côté Riot (5xx, réseau) sur Spectator : un seul log par cycle, pas un par joueur.
+        self.live_outages: dict[str, int] = {}
 
     async def _get(self, key: tuple[str, str], fetch: Callable[[], Awaitable[Any]]) -> Any:
         if key not in self._results:
@@ -283,6 +285,13 @@ class TrackingCog(commands.Cog):
                 await self._post_session_recaps(guild_id, guild_players, channel, now or time.time())
             except Exception:
                 logger.exception("Erreur inattendue (récap de session) pour le serveur %s", guild_id)
+
+        if cache.live_outages:
+            logger.warning(
+                "Spectator indisponible côté Riot (statut %s) : partie en cours inconnue pour %d joueur(s).",
+                ", ".join(str(s) for s in sorted(set(cache.live_outages.values()))),
+                len(cache.live_outages),
+            )
 
     def _alert_channel(self, guild_id: int) -> Any:
         channel_id = self.bot.db.get_channel(guild_id)
@@ -486,7 +495,10 @@ class TrackingCog(commands.Cog):
             try:
                 game = await cache.active_game(player.puuid)
             except RiotAPIError as exc:
-                logger.error("Erreur API (partie en cours) pour %s : %s", player.ref.display, exc)
+                if exc.status == 0 or exc.status >= 500:
+                    cache.live_outages[player.puuid] = exc.status
+                else:
+                    logger.error("Erreur API (partie en cours) pour %s : %s", player.ref.display, exc)
                 continue
             if game is None or game.game_id == player.live_game_id:
                 continue

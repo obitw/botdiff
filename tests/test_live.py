@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 import pytest
 
 from cogs.tracking import TrackingCog
@@ -88,6 +90,24 @@ async def test_erreur_spectator_n_empeche_pas_les_autres(tracked_bot, tracking, 
     await tracking.run_cycle()
     (alert,) = channel.sent
     assert alert["content"] in variants_of("game_started", names="**Bob#EUW**")
+
+
+async def test_panne_spectator_un_seul_avertissement_par_cycle(bot, db, riot, tracking, caplog) -> None:
+    for guild, chan in ((GUILD_ID, CHANNEL_ID), (GUILD_2, CHANNEL_2)):
+        db.add_player("Alice", "EUW", PA, guild)
+        db.add_player("Bob", "EUW", PB, guild)
+        db.set_channel(guild, chan)
+    riot.fail_live[PA] = RiotAPIError(503, "Service Unavailable")
+    riot.fail_live[PB] = RiotAPIError(503, "Service Unavailable")
+
+    await tracking.run_cycle()
+
+    logs = [r for r in caplog.records if r.name.startswith("botdiff") and r.levelno >= logging.WARNING]
+    (warning,) = logs
+    assert warning.levelno == logging.WARNING
+    assert warning.getMessage() == (
+        "Spectator indisponible côté Riot (statut 503) : partie en cours inconnue pour 2 joueur(s)."
+    )
 
 
 async def test_un_appel_spectator_par_joueur_et_par_cycle(bot, db, riot, tracking) -> None:
