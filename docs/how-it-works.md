@@ -14,7 +14,7 @@ Every **2 minutes**, the bot looks at the last 5 games of each tracked player (R
 
 ## Game started alert
 
-When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, Solo/Duo rank and current streak from 3 games. The footer shows the queue and the start time.
+When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, Solo/Duo rank (in Ranked Solo/Duo only) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue and the start time.
 
 - If several tracked players are in **the same game**, there's only one alert. If they're on opposite teams, it says so (⚔️).
 - Each game is announced only once, even if the bot restarts while it's being played.
@@ -100,7 +100,7 @@ Messages that come back often have about a hundred phrasings each, in French and
 - the rank goal messages;
 - the session recap verdicts.
 
-The phrasing is **picked at random** for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. The texts live in `messages/<language>/<situation>.txt`, one phrasing per line: to add one, just add a line (rules and list of situations in [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). The draw is done by `VariantPicker` (`i18n.py`).
+The phrasing is **picked at random** for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. Phrasings that talk about LP or climbing only come up after a ranked game (Solo/Duo or Flex), never in ARAM or Swiftplay. The texts live in `messages/<language>/<situation>.txt`, one phrasing per line: to add one, just add a line (rules and list of situations in [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). The draw is done by `VariantPicker` (`i18n.py`).
 
 ## Weekly leaderboard
 

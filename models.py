@@ -8,6 +8,8 @@ from typing import Any
 # Une partie de moins de 4 minutes est considérée comme un remake.
 REMAKE_MAX_DURATION = 240
 QUEUE_RANKED_SOLO = 420
+QUEUE_RANKED_FLEX = 440
+RANKED_QUEUES = frozenset({QUEUE_RANKED_SOLO, QUEUE_RANKED_FLEX})
 
 
 @dataclass(frozen=True)
@@ -99,6 +101,11 @@ class Match:
     def is_ranked_solo(self) -> bool:
         return self.queue_id == QUEUE_RANKED_SOLO
 
+    @property
+    def is_ranked(self) -> bool:
+        """Partie classée (Solo/Duo ou Flex) : les messages peuvent parler de LP et de climb."""
+        return self.queue_id in RANKED_QUEUES
+
 
 # Parties en cours sans alerte : personnalisées, outil d'entraînement, tutoriels.
 LIVE_IGNORED_GAME_TYPES = frozenset({"CUSTOM_GAME", "TUTORIAL_GAME"})
@@ -144,6 +151,14 @@ class LiveGame:
 
     def participant(self, puuid: str) -> LiveParticipant | None:
         return next((p for p in self.participants if p.puuid == puuid), None)
+
+    @property
+    def is_ranked(self) -> bool:
+        return self.queue_id in RANKED_QUEUES
+
+    @property
+    def is_ranked_solo(self) -> bool:
+        return self.queue_id == QUEUE_RANKED_SOLO
 
     @property
     def worth_an_alert(self) -> bool:

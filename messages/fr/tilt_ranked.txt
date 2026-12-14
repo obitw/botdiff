@@ -1,0 +1,15 @@
+🚨 {count} défaites de suite pour **{player}**. Le ladder n'en peut plus, toi non plus.
+🚨 {count} défaites d'affilée : **{player}**, la file classée te dit d'aller dormir 😴
+🚨 **{player}** : {count} défaites d'affilée. Qu'est-ce qu'une saison blanche ? On est en train de le découvrir.
+🚨 {count} défaites de suite pour **{player}**. Le ladder envoie ses condoléances.
+🚨 **Alerte tilt** : {count} défaites pour **{player}**. La file classée a lancé un appel aux dons.
+📉 **{player}** : {count} défaites d'affilée. Les LP s'évaporent, l'espoir aussi.
+🚨 **{player}** a perdu {count} games de suite. La file classée devrait te bloquer. Pire : elle te laisse jouer.
+🚨 {count} défaites d'affilée. **{player}**, ce n'est pas un ladder, c'est un toboggan.
+🚨 {count} défaites de suite pour **{player}**. Le ladder se demande si c'est personnel.
+🚨 **{player}** : {count} défaites. Le ladder a besoin de tes LP, et tu donnes sans compter.
+🚨 **{player}** en est à {count} défaites. Tu ne perds pas, tu fais de la redistribution de LP.
+🚨 {count} défaites d'affilée pour **{player}**. La file classée n'a aucune pitié. Toi non plus, pour tes mates.
+🚨 **{player}** a perdu {count} fois de suite. Le ladder appelle ça « un don régulier ».
+🌧️ **{player}** : {count} défaites consécutives. Il pleut des LP, mais chez les adversaires.
+🚨 **{player}** : {count} défaites. C'est une bonne situation, ça, la file classée ? Visiblement non.

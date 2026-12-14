@@ -13,7 +13,6 @@
 🎮 {names} est en jeu. Pensez à ses coéquipiers, ils vont en avoir besoin.
 🎮 {names} repart au charbon.
 🎮 {names} est en partie. On se retrouve à l'alerte de fin.
-🎮 {names} lance une game. Le LP, ça ne se gagne pas tout seul.
 🎮 Ça y est, {names} est en jeu. Silence dans le salon.
 🎮 {names} vient d'entrer sur la Faille. Pas de panique.
 🎮 {names} est en game. Faites vos jeux, rien ne va plus.
@@ -36,7 +35,6 @@
 🎮 {names} lance une partie. Plus qu'à espérer un bon jungler.
 🎮 {names} est en partie. Rendez-vous au prochain message.
 🎮 {names} est en game. Le chrono est lancé.
-🎮 {names} vient de lancer une partie. Il paraît que c'est la game du climb.
 🎮 {names} est en jeu. Le salon passe en mode spectateur.
 🎮 {names} relance une partie. La définition même de la persévérance.
 🎮 {names} est en game. Un grand pouvoir implique de grandes responsabilités.
@@ -68,7 +66,6 @@
 🎮 {names} est en game. On espère un bon draft.
 🎮 {names} lance une partie. Ne pas déranger, concentration maximale.
 🎮 {names} est en jeu. Ce soir, on écrit l'histoire. Ou pas.
-🎮 {names} vient d'entrer en partie. Ses LP sont nerveux.
 🎮 {names} est en game. Ce n'est qu'un jeu, qu'on se le dise.
 🎮 {names} lance une game. Il faut bien que quelqu'un le fasse.
 🎮 {names} est en partie. Les sbires ne sont pas prêts.
@@ -87,7 +84,6 @@
 🎮 {names} est en jeu. Que la Faille lui soit douce.
 🎮 {names} est en game. Ce soir, pas de « ff 15 » s'il vous plaît.
 🎮 {names} lance une partie. On verra bien qui portera qui.
-🎮 {names} est en jeu. Un pas de plus vers le Challenger. Ou vers Iron.
 🎮 {names} est en partie. La suite au prochain épisode.
 🎮 {names} lance une game. Le salon passe en direct.
 🎮 {names} est en jeu. Rien ne sera plus jamais comme avant.
@@ -99,3 +95,9 @@
 🎮 {names} lance une nouvelle game. Encore une.
 🎮 {names} est en game. Le salon envoie toutes ses ondes positives.
 🎮 {names} vient de lancer une partie. Ça commence fort.
+🎮 {names} lance une partie. Les paris sont ouverts.
+🎮 {names} est en game. On garde un œil sur la mini-map.
+🎮 {names} vient de cliquer sur « Accepter ». Pas de retour en arrière.
+🎮 {names} est en partie. Silence, ça joue.
+🎮 {names} entre en jeu. Que la force soit avec ses mates.
+🎮 {names} lance une game. Rendez-vous dans une demi-heure pour le verdict.

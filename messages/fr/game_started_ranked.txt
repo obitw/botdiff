@@ -1,0 +1,4 @@
+🎮 {names} lance une game. Le LP, ça ne se gagne pas tout seul.
+🎮 {names} vient de lancer une partie. Il paraît que c'est la game du climb.
+🎮 {names} vient d'entrer en partie. Ses LP sont nerveux.
+🎮 {names} est en jeu. Un pas de plus vers le Challenger. Ou vers Iron.

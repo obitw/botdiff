@@ -7,7 +7,6 @@
 🏆 {names} brings the victory home.
 🏆 W for {names}. The teammates must have played well.
 🏆 {names} won. Carry or passenger? The stats will tell:
-🏆 {names} wins, and the LP finally goes the right way.
 🏆 {names} just won. Don't panic, it happens sometimes.
 🏆 A win for {names}! Someone check if the enemy team was AFK.
 🏆 {names} wins a game. Round of applause, chat.
@@ -34,7 +33,6 @@
 🏆 {names} won. Totally unfair. Or completely fair, actually.
 🏆 {names} wins. The enemy team surrendered at 15.
 🏆 {names} won. Time for bed. No? One more?
-🏆 {names} brings home LP. That's new.
 🏆 Victory for {names}! Nobody saw it coming, not even {names}.
 🏆 {names} wins and saves the evening. For now.
 🏆 Now that's how you play! {names} takes the game.
@@ -49,7 +47,6 @@
 🏆 Victory! {names} touched grass. Rift grass, but still.
 🏆 {names} won. Screenshot-worthy.
 🏆 {names} leaves the game smiling.
-🏆 One more win for {names}. Only 400 more to escape elo hell.
 🏆 {names} won. So it IS possible.
 🏆 Victory for {names}. Everything went according to plan.
 🏆 {names} wins. "My team is holding me back" won't work tonight.
@@ -61,7 +58,6 @@
 🏆 W! {names} did what needed doing. What exactly? Let's look:
 🏆 {names} won a game. Put it in the history books.
 🏆 {names} wins. Faker, watch your back.
-🏆 Victory! {names} climbs, slowly but surely.
 🏆 {names} won. Stay humble, okay?
 🏆 {names} takes the game. Is the comeback arc starting?
 🏆 GG to {names}, a well-deserved win. Probably.
@@ -73,13 +69,10 @@
 🏆 Victory! {names} didn't give up at 20 minutes.
 🏆 {names} won, without an FF vote. Respect.
 🏆 {names} wins the game. I love it when a plan comes together.
-🏆 One more win for {names}. The road to Challenger is long.
-🏆 {names} won. The climb starts now.
 🏆 {names} just won. You should always quit on a win…
 🏆 Victory for {names}. The mental is sunny.
 🏆 {names} took the W. The enemy took notes.
 🏆 {names} wins. Winner winner, chicken dinner.
-🏆 {names} won, the LP is on its way.
 🏆 Victory! {names} showed everyone who's boss.
 🏆 {names} won. That deserves a little message.
 🏆 It's a win! {names} is allowed to brag now.
@@ -87,20 +80,23 @@
 🏆 {names} just took a game. The enemies are asking for a remake.
 🏆 Victory for {names}. Nothing to say. Well, let's see.
 🏆 {names} won. What a time to be alive.
-🏆 {names} wins and leaves with the LP. Thanks, bye.
 🏆 Victory for {names}! The game is fair after all.
 🏆 {names} won, and it's good for everyone.
-🏆 {names} won. Victory tastes like LP.
 🏆 W! {names} won't be tilting today.
 🏆 {names} just won. Another one? Fine, one last one.
 🏆 Victory for {names}. The score speaks for itself:
 🏆 {names} won. That's what teamwork looks like.
 🏆 {names} wins the game. The world is at peace.
 🏆 GG {names}, the Rift is yours.
-🏆 {names} won. The enemy went back to bronze, mentally.
 🏆 Victory! {names} is on it.
 🏆 {names} won without breaking a sweat. Almost.
 🏆 {names} just won. That'll shut the critics up.
 🏆 Victory for {names}. The grind pays off.
 🏆 {names} won. Stonks.
 🏆 {names} won. EZ. Probably not EZ, but we'll allow it.
+🏆 {names} won. Frame that scoreboard.
+🏆 Victory for {names}. The enemy team is asking for a rematch.
+🏆 {names} wins. Good start to the evening.
+🏆 {names} won, and not too messily either.
+🏆 {names} takes the game. The enemy nexus never saw it coming.
+🏆 Win for {names}. Chat, you may applaud.

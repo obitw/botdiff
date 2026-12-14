@@ -51,7 +51,7 @@ async def test_premade_un_seul_message_et_changements_de_rang(tracked_bot, track
     await tracking.run_cycle()
 
     alert, tier_up, division_up = channel.sent
-    assert alert["content"] in variants_of("game_won_many", names="**Alice#EUW**, **Bob#EUW**")
+    assert alert["content"] in variants_of("game_won_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
     assert len(embeds_of(alert)) == 2
     assert files_of(alert) == ["match_0.png", "match_1.png"]
     assert button_labels(alert["view"]) == ["Profil", "Profil", "Détails", "DPM.LOL", "DPM.LOL"]
@@ -260,7 +260,7 @@ async def test_alerte_tilt_a_4_defaites(tracked_bot, tracking, riot, db, channel
 
     alert, tilt = channel.sent
     assert alert.get("view") is not None
-    assert tilt["content"] in variants_of("tilt", player="Bob#EUW", count=4)
+    assert tilt["content"] in variants_of("tilt_ranked", player="Bob#EUW", count=4)
 
 
 async def test_alerte_tilt_une_seule_fois_par_serie(tracked_bot, tracking, riot, db, channel) -> None:
@@ -270,7 +270,7 @@ async def test_alerte_tilt_une_seule_fois_par_serie(tracked_bot, tracking, riot,
 
     await tracking.run_cycle()
 
-    tilts = variants_of("tilt", player="Bob#EUW", count=4)
+    tilts = variants_of("tilt_ranked", player="Bob#EUW", count=4)
     assert not any(m["content"] in tilts for m in channel.sent)
     assert players_by_puuid(tracked_bot)[PB].streak == -5
 
@@ -285,7 +285,7 @@ async def test_deux_alertes_de_suite_ont_des_phrases_differentes(
 
     first, second = (m["content"] for m in channel.sent if m.get("view") is not None)
     assert first != second
-    assert {first, second} <= variants_of("game_lost", names="**Bob#EUW**")
+    assert {first, second} <= variants_of("game_lost_ranked", names="**Bob#EUW**")
 
 
 async def test_aram_alerte_sans_toucher_a_la_serie(tracked_bot, tracking, riot, db, channel) -> None:
@@ -309,7 +309,7 @@ async def test_riot_id_change_lu_dans_la_partie(tracked_bot, tracking, riot, cha
 
     await tracking.run_cycle()
 
-    assert channel.sent[0]["content"] in variants_of("game_won", names="**Alicia#FR1**")
+    assert channel.sent[0]["content"] in variants_of("game_won_ranked", names="**Alicia#FR1**")
     player = players_by_puuid(tracked_bot)[PA]
     assert (player.riot_id, player.tag) == ("Alicia", "FR1")
 

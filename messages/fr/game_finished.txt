@@ -27,7 +27,6 @@
 🎮 {names} quitte la partie. Le nexus est tombé. Lequel ? Suspense.
 🤞 {names} sort de game. On croise les doigts… pour qui, on ne sait pas encore.
 🎮 {names} a fini sa game. Le KDA va-t-il nécessiter un psychologue ?
-📢 Mesdames et messieurs, {names} sort d'une partie classée.
 🎮 Fin de game pour {names}. On fait les comptes, et ça risque de piquer.
 🎮 {names} sort de la Faille. Encore une partie à raconter à ses petits-enfants (ou à cacher).
 🎮 {names} a terminé. Les inhibiteurs se souviennent de tout.
@@ -69,7 +68,6 @@
 🎮 {names} sort de partie. Qu'on se le dise : les chiffres ne mentent jamais.
 🎮 Partie terminée pour {names}. Le support adverse prend des nouvelles.
 🎮 {names} a fini sa game. Vous la sentez venir, l'analyse ?
-🎮 {names} sort d'une game classée. Le LP a bougé, reste à savoir dans quel sens.
 🎮 {names} est de retour au lobby. Tout le monde garde son calme.
 🎮 {names} vient de finir. On récapitule pour ceux qui ont suivi de loin.
 🎮 Partie terminée pour {names}. Les mates ont-ils déjà report ? Affaire à suivre.
@@ -100,3 +98,5 @@
 🎮 {names} sort de game. Allez, on ne se moque pas avant d'avoir vu. Après, si.
 🎮 {names} a terminé sa partie. Mais qui est vraiment le problème dans cette team ?
 🎮 Fin de partie pour {names}, et début des excuses ou des fanfaronnades.
+🎮 {names} a fini sa partie. Verdict ci-dessous.
+🎮 {names} sort de game. Les chiffres parlent d'eux-mêmes.

@@ -53,7 +53,6 @@
 🎮 {names} ont terminé une partie à plusieurs. Le carry a le droit de fanfaronner.
 🎮 {names} sortent de game. Qui était le 1v9, et qui était dans les 9 ?
 🎮 Fin de partie pour {names}. Petit rappel : on peut changer d'amis.
-🎮 {names} sortent de la même game. Il va falloir trancher, et ça va saigner (des LP).
 🎮 {names} viennent de finir une partie. On se serre la main ou on se bloque ?
 🎮 {names} ont joué ensemble. La synergie, on l'a vue ? On va voir.
 🎮 Partie terminée pour {names}. Les chiffres vont départager les ego.
@@ -83,7 +82,6 @@
 🎮 {names} ont partagé une partie. Ça mérite un débat télévisé.
 🎮 {names} sortent de game. Tout le monde va dire avoir carry. Vérifions.
 🎮 Partie terminée pour {names}. Le duo infernal frappe encore. Mais qui ?
-🎮 {names} ont fini leur partie. Les excuses sont-elles acceptées en LP ?
 🎮 {names} sortent de la même game. Le mot « gap » va beaucoup circuler.
 🎮 {names} viennent de terminer. Toute ressemblance avec une vraie stratégie serait fortuite.
 🎮 Fin de game pour {names}. Le pacte d'amitié est-il rompu ?

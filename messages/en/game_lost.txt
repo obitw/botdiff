@@ -4,7 +4,6 @@
 💀 Ouch. {names} lost.
 💀 {names} lost. Jungle's fault, obviously.
 💀 And it's a loss for {names}.
-💀 {names} just donated LP to complete strangers.
 💀 Defeat for {names}. The nexus fell, and so did the mental.
 💀 {names} lost. Let's find out who fed:
 💀 An L for {names}. Deep breaths.
@@ -19,7 +18,6 @@
 💀 {names} takes an L. No judgment. Well, a little.
 💀 {names} just lost. Did anyone think to ward?
 💀 Defeat for {names}. The enemy had a smurf, obviously.
-💀 {names} lost. The LP left without saying goodbye.
 💀 {names} lost, and the team probably voted FF at 15.
 💀 L for {names}. One more to make up for it?
 💀 {names} just lost. Time to touch grass.
@@ -31,7 +29,6 @@
 💀 Defeat! {names} definitely typed "jgl diff" in chat.
 💀 {names} lost. The nexus didn't make it.
 💀 {names} just lost. Sending emotional support.
-💀 Defeat for {names}. The climb will have to wait.
 💀 {names} lost. Must have been the ping.
 💀 {names} lost, but it's the taking part that counts. Right?
 💀 Defeat for {names}. The enemies typed GG, and they meant it.
@@ -56,8 +53,6 @@
 💀 Defeat for {names}. The "Play Again" button is waiting.
 💀 {names} lost. There were five of them, that's not fair.
 💀 {names} is coming off a loss. Time to uninstall. Or not.
-💀 Defeat for {names}. Elo hell is real, here's the proof.
-💀 {names} lost. The LP is gone, and the dignity is following.
 💀 {names} just lost. The server sends its condolences.
 💀 It's an L for {names}. Press F to pay respects.
 💀 {names} lost. What a beautiful 0/10, presumably.
@@ -70,20 +65,17 @@
 💀 {names} lost the game. Next one: same fate?
 💀 Defeat for {names}. There was a plan. It didn't work.
 💀 {names} lost. Blame the patch.
-💀 {names} just lost. The enemies thank them for the LP.
 💀 Defeat! {names} did their best. We assume.
 💀 {names} lost, but with style. Maybe.
 💀 {names} takes a loss. That stings.
 💀 Defeat for {names}. We've seen better days.
 💀 {names} lost. The teammates were bots, apparently.
-💀 {names} lost. It's just pixels. And LP.
 💀 {names} just lost. Can't win them all.
 💀 Defeat for {names}. The enemy nexus is still standing, at least.
 💀 {names} lost. But what a game, huh? No?
 💀 {names} lost. The report on the support is already in.
 💀 Defeat for {names}. Tomorrow will be better.
 💀 {names} lost. Breathe, don't break the keyboard.
-💀 {names} just lost. Should've dodged.
 💀 Defeat! {names} should have trusted their gut and gone to bed.
 💀 {names} lost. The comeback will have to wait.
 💀 {names} lost. The enemy team had a good laugh.
@@ -93,7 +85,6 @@
 💀 {names} just lost. Chat must have been lively.
 💀 Defeat for {names}. Everyone's allowed to lose. Even often.
 💀 {names} lost. The Elder Dragon picked a side.
-💀 {names} lost. Fewer LP, more experience.
 💀 Defeat! The team betrayed {names}. Official version.
 💀 {names} lost. Third time's the charm?
 💀 {names} just lost. We won't be watching the replay.
@@ -104,3 +95,8 @@
 💀 {names} lost. That's life, that's League.
 💀 {names} just lost. Is anyone surprised? Nobody.
 💀 {names} lost. Emotional damage.
+💀 {names} lost. We won't be watching the replay.
+💀 Defeat for {names}. Next one's the one. Maybe.
+💀 {names} lost. The nexus fell, and so did morale.
+💀 {names} just lost. Anyone got a tissue?
+💀 {names} lost. At least it was quick. Or not.

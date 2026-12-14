@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import string
 
 import pytest
@@ -44,3 +45,24 @@ def test_format_des_fichiers(tmp_path) -> None:
     )
     assert load_variants(tmp_path) == {"tilt": {"fr": ("🚨 {player} : {count} défaites", "Deuxième")}}
     assert (MESSAGES_DIR / "README.md").exists()
+
+
+def test_formulations_de_classee_ajoutees_aux_autres(tmp_path) -> None:
+    (tmp_path / "fr").mkdir()
+    (tmp_path / "fr" / "tilt.txt").write_text("A\nB\n", encoding="utf-8")
+    (tmp_path / "fr" / "tilt_ranked.txt").write_text("C\n", encoding="utf-8")
+    variants = load_variants(tmp_path)
+    assert variants["tilt"]["fr"] == ("A", "B")
+    assert variants["tilt_ranked"]["fr"] == ("A", "B", "C")
+
+
+@pytest.mark.parametrize("key", sorted(k for k in MESSAGE_VARIANTS if not k.endswith("_ranked")))
+def test_pas_de_classee_hors_fichiers_ranked(key: str) -> None:
+    """Les formulations générales sortent aussi en ARAM ou en Swiftplay : pas de LP."""
+    if f"{key}_ranked" not in MESSAGE_VARIANTS:
+        return
+    for lang, options in MESSAGE_VARIANTS[key].items():
+        for text in options:
+            assert not re.search(r"\bLP\b|ranked|class[ée]e|ladder|elo hell|climb", text, re.I), (
+                f"messages/{lang}/{key}.txt : « {text} » → {key}_ranked.txt"
+            )

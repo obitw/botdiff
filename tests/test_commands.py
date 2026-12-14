@@ -204,7 +204,7 @@ async def test_test_alert(bot, cmds, riot) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.test_alert, it, "Alice", "EUW")
     msg = it.sent[0]
-    assert msg["content"] in variants_of("game_won", names="**Alice#EUW**")
+    assert msg["content"] in variants_of("game_won_ranked", names="**Alice#EUW**")
     assert button_labels(msg["view"]) == ["Profil", "Détails", "DPM.LOL"]
 
 

@@ -8,6 +8,7 @@ import discord
 
 from database import TrackedPlayer
 from i18n import DEFAULT_LANGUAGE, t
+from leaderboard import COUNTED_QUEUES
 from models import LiveGame
 from ranks import Rank
 
@@ -16,14 +17,16 @@ from .cards import streak_text
 from .utils import COLOR_INFO, DDRAGON_CHAMPION_ICON, TEAM_CONFIG
 
 
-def _player_line(player: TrackedPlayer, champion: str, team_id: int, lang: str) -> str:
+def _player_line(player: TrackedPlayer, champion: str, team_id: int, game: LiveGame, lang: str) -> str:
+    """Pseudo et champion ; rang Solo/Duo en Solo/Duo seulement, série dans les files qui la comptent."""
     icon = TEAM_CONFIG.get(team_id, TEAM_CONFIG[0])["icon"]
-    if player.solo_tier and player.solo_rank:
-        rank = Rank(player.solo_tier, player.solo_rank, player.solo_lp).label
-    else:
-        rank = t(lang, "live_unranked")
-    parts = [f"{icon} **{player.ref.display}** — {champion}", rank]
-    if streak := streak_text(player.streak, lang):
+    parts = [f"{icon} **{player.ref.display}** — {champion}"]
+    if game.is_ranked_solo:
+        if player.solo_tier and player.solo_rank:
+            parts.append(Rank(player.solo_tier, player.solo_rank, player.solo_lp).label)
+        else:
+            parts.append(t(lang, "live_unranked"))
+    if game.queue_id in COUNTED_QUEUES and (streak := streak_text(player.streak, lang)):
         parts.append(streak)
     return "  •  ".join(parts)
 
@@ -31,7 +34,7 @@ def _player_line(player: TrackedPlayer, champion: str, team_id: int, lang: str) 
 async def build_live_embed(
     game: LiveGame, players: list[TrackedPlayer], lang: str = DEFAULT_LANGUAGE
 ) -> discord.Embed:
-    """Une ligne par joueur suivi dans la partie : champion, rang Solo/Duo, série en cours."""
+    """Une ligne par joueur suivi dans la partie : champion, rang Solo/Duo (en Solo/Duo), série en cours."""
     champions = await utils.get_champions()
     present = [(pl, part) for pl in players if (part := game.participant(pl.puuid)) is not None]
     present.sort(key=lambda item: item[1].team_id)
@@ -41,7 +44,7 @@ async def build_live_embed(
         champion = champions.get(part.champion_id)
         first_key = first_key or (champion.key if champion else None)
         name = champion.name if champion else f"#{part.champion_id}"
-        lines.append(_player_line(player, name, part.team_id, lang))
+        lines.append(_player_line(player, name, part.team_id, game, lang))
     if len({part.team_id for _, part in present}) > 1:
         lines += ["", t(lang, "live_opposite_teams")]
 
