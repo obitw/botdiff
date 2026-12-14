@@ -808,7 +808,7 @@
 <li>A player is tracked by their PUUID, not their name: if they change their name or tag, tracking goes on. The new Riot ID is picked up from their next game, and the next day at the latest (read again once a day). From then on, <code>/remove</code>, <code>/link</code>, <code>/list</code> and the alerts use the new name.</li>
 </ul>
 <h2 id="game-started-alert">Game started alert<a class="headerlink" href="#game-started-alert" title="Permanent link">&para;</a></h2>
-<p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, Solo/Duo rank (in Ranked Solo/Duo only) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue and the start time.</p>
+<p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue and the start time.</p>
 <ul>
 <li>If several tracked players are in <strong>the same game</strong>, there's only one alert. If they're on opposite teams, it says so (⚔️).</li>
 <li>Each game is announced only once, even if the bot restarts while it's being played.</li>
@@ -817,12 +817,12 @@
 </ul>
 <p><img alt="Game started alert" src="../images/live.png" width="560" /></p>
 <h2 id="end-of-game-alert">End-of-game alert<a class="headerlink" href="#end-of-game-alert" title="Permanent link">&para;</a></h2>
-<p>For each finished game, an alert is posted in the alert channel. The sentence above the cards depends on the result: "🏆 GG <strong>Faker#T1</strong>, another one in the bag!" after a win, "💀 <strong>Faker#T1</strong> lost. Jungle's fault, obviously." after a loss. If tracked players were on opposite teams, the sentence stays neutral. Remakes don't get an alert.</p>
+<p>For each finished game, an alert is posted in the alert channel. The sentence above the cards depends on the result: "🏆 GG <strong>Faker#T1</strong>, another one in the bag!" after a win, "💀 <strong>Faker#T1</strong> lost. Jungle's fault, obviously." after a loss. If tracked players were on opposite teams, the sentence stays neutral. Some sentences only show up in their mode: LP and climbing in ranked, the bridge and rerolls in ARAM, the top 4 in Arena. Remakes don't get an alert.</p>
 <p>If several tracked players were in <strong>the same game</strong>, there's only one message, with one card per player.</p>
 <p>Each card contains:</p>
 <ul>
-<li>the champion and the result (🏆 Victory, 💀 Defeat), with the matching color;</li>
-<li>in <strong>Ranked Solo/Duo</strong>: the LP gained or lost and the current rank (📈 <strong>+21 LP</strong> • Gold II (54 LP));</li>
+<li>the champion and the result (🏆 Victory, 💀 Defeat), with the matching color; in <strong>Arena</strong>, the final placement (🥈 2nd place), a top 4 counting as a win;</li>
+<li>in <strong>ranked</strong> (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (📈 <strong>+21 LP</strong> • Gold II (54 LP));</li>
 <li>a current streak from 3 games (🔥 4-game win streak, 🥶 3-game losing streak);</li>
 <li>the KDA, CS (and CS/min), damage and vision score;</li>
 <li>an image with the items and summoner spells;</li>
@@ -838,14 +838,14 @@
 <p>The buttons keep working after the bot restarts.</p>
 <p><img alt="Details button" src="../images/details.png" width="520" /></p>
 <h2 id="ranks">Ranks<a class="headerlink" href="#ranks" title="Permanent link">&para;</a></h2>
-<p>The Solo/Duo rank is only checked after a <strong>Ranked Solo/Duo game</strong>. When it changes, a message follows the alert:</p>
+<p>The Solo/Duo and Flex ranks are tracked separately, and each one is only checked after a game in its queue. When one changes, a message follows the alert (the Flex rank is labelled: Gold II (Flex)):</p>
 <ul>
 <li>📈 rank up within the same tier (Gold II → Gold I);</li>
 <li>🏆 tier up (Gold I → Platinum IV), with an image banner;</li>
 <li>📉 rank down, 💀 tier down, with a few words of support.</li>
 </ul>
 <p><img alt="Tier change" src="../images/rang.png" width="520" /></p>
-<p>LP are compared cumulatively, so a division up does count as a gain (Gold II 90 LP → Gold I 10 LP = +20 LP).</p>
+<p>LP are compared cumulatively, so a division up does count as a gain (Gold II 90 LP → Gold I 10 LP = +20 LP). The LP kept for the session recap and the weekly leaderboard are the Solo/Duo ones; rank goals also use the Solo/Duo rank.</p>
 <h2 id="tilt-alert">Tilt alert<a class="headerlink" href="#tilt-alert" title="Permanent link">&para;</a></h2>
 <p>On the <strong>4th loss in a row</strong>, the bot posts a tilt alert ("someone take their keyboard away", "put the mouse down, go drink some water"…). Only once per streak: no new alert on the 5th, 6th…</p>
 <p><img alt="Tilt alert" src="../images/tilt.png" width="560" /></p>
@@ -864,6 +864,7 @@
 <li>the number of games, wins and losses, and the sequence of results (✅✅❌❌❌❌);</li>
 <li>the LP gained or lost in Ranked Solo/Duo, the time spent in game, the most played champion.</li>
 </ul>
+<p>The verdict only talks about LP or the ladder when the whole session was ranked games.</p>
 <p><img alt="Session recap" src="../images/session.png" width="520" /></p>
 <p>Like the leaderboard, the recap only counts ranked and normal games: an ARAM doesn't extend a session. A session that ended more than 12 h ago (bot down overnight, for example) gets no recap, and neither do games played before the feature was set up.</p>
 <h2 id="messages-that-change">Messages that change<a class="headerlink" href="#messages-that-change" title="Permanent link">&para;</a></h2>
@@ -875,7 +876,7 @@
 <li>the rank goal messages;</li>
 <li>the session recap verdicts.</li>
 </ul>
-<p>The phrasing is <strong>picked at random</strong> for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. Phrasings that talk about LP or climbing only come up after a ranked game (Solo/Duo or Flex), never in ARAM or Swiftplay. The texts live in <code>messages/&lt;language&gt;/&lt;situation&gt;.txt</code>, one phrasing per line: to add one, just add a line (rules and list of situations in <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>). The draw is done by <code>VariantPicker</code> (<code>i18n.py</code>).</p>
+<p>The phrasing is <strong>picked at random</strong> for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. Phrasings that talk about LP or climbing only come up after a ranked game (Solo/Duo or Flex), never in ARAM or Swiftplay; ARAM and Arena have their own extra phrasings. The texts live in <code>messages/&lt;language&gt;/&lt;situation&gt;.txt</code>, one phrasing per line: to add one, just add a line (rules and list of situations in <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>). The draw is done by <code>VariantPicker</code> (<code>i18n.py</code>).</p>
 <h2 id="weekly-leaderboard">Weekly leaderboard<a class="headerlink" href="#weekly-leaderboard" title="Permanent link">&para;</a></h2>
 <p>The bot records the result of every detected game that counts for the leaderboard:</p>
 <ul>
