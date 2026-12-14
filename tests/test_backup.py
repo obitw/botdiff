@@ -41,6 +41,8 @@ def webhook(monkeypatch) -> FakeWebhook:
         return hook
 
     monkeypatch.setattr(backup_module.discord.Webhook, "from_url", from_url)
+    # Le faux webhook n'utilise pas la session HTTP : pas de vraie session aiohttp laissée ouverte.
+    monkeypatch.setattr(backup_module.embed_utils, "get_session", lambda: None)
     hook.urls = urls  # type: ignore[attr-defined]
     return hook
 

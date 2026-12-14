@@ -16,7 +16,7 @@ pytest                                # all tests, offline
 ruff check . && ruff format --check .
 ```
 
-No test touches the network: the Riot API, Discord and Data Dragon are mocked (`tests/conftest.py`). CI runs `ruff check .` and `pytest` on every PR.
+No test touches the network: the Riot API, Discord and Data Dragon are mocked (`tests/conftest.py`). CI runs `ruff check .`, `ruff format --check .` and `pytest` on every PR.
 
 ## Architecture
 
