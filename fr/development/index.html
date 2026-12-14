@@ -585,7 +585,7 @@
 <div class="highlight"><pre><span></span><code>pytest<span class="w">                                </span><span class="c1"># tous les tests, hors ligne</span>
 ruff<span class="w"> </span>check<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
 </code></pre></div>
-<p>Aucun test ne touche au réseau : l'API Riot, Discord et Data Dragon sont simulés (<code>tests/conftest.py</code>). La CI lance <code>ruff check .</code> et <code>pytest</code> sur chaque PR.</p>
+<p>Aucun test ne touche au réseau : l'API Riot, Discord et Data Dragon sont simulés (<code>tests/conftest.py</code>). La CI lance <code>ruff check .</code>, <code>ruff format --check .</code> et <code>pytest</code> sur chaque PR.</p>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>main.py               point d'entrée : lit le .env, lance le bot
 bot.py                classe BotDiff : charge les cogs, boutons persistants, traduction des commandes
