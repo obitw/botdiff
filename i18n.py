@@ -101,10 +101,10 @@ MESSAGES: dict[str, dict[str, str]] = {
             "If the channel is private, add the **BotDiff** role to its permissions, then run `/setup_channel` again."
         ),
     },
-    "perm_view_channel": {"fr": "« Voir le salon »", "en": "\"View Channel\""},
-    "perm_send_messages": {"fr": "« Envoyer des messages »", "en": "\"Send Messages\""},
-    "perm_embed_links": {"fr": "« Intégrer des liens »", "en": "\"Embed Links\""},
-    "perm_attach_files": {"fr": "« Joindre des fichiers »", "en": "\"Attach Files\""},
+    "perm_view_channel": {"fr": "« Voir le salon »", "en": '"View Channel"'},
+    "perm_send_messages": {"fr": "« Envoyer des messages »", "en": '"Send Messages"'},
+    "perm_embed_links": {"fr": "« Intégrer des liens »", "en": '"Embed Links"'},
+    "perm_attach_files": {"fr": "« Joindre des fichiers »", "en": '"Attach Files"'},
     "language_set": {
         "fr": "🌐 Le bot parle maintenant français.",
         "en": "🌐 The bot now speaks English.",

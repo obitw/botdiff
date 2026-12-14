@@ -16,7 +16,7 @@ pytest                                # tous les tests, hors ligne
 ruff check . && ruff format --check .
 ```
 
-Aucun test ne touche au réseau : l'API Riot, Discord et Data Dragon sont simulés (`tests/conftest.py`). La CI lance `ruff check .` et `pytest` sur chaque PR.
+Aucun test ne touche au réseau : l'API Riot, Discord et Data Dragon sont simulés (`tests/conftest.py`). La CI lance `ruff check .`, `ruff format --check .` et `pytest` sur chaque PR.
 
 ## Architecture
 
