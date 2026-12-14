@@ -10,7 +10,12 @@ Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont
 - Markdown Discord permis : `**gras**`, `*italique*`, `` `code` ``. Pas d'accolades en dehors des paramètres.
 - Une ligne de 250 caractères au plus. Pas de doublon.
 
-**Classée ou pas.** Une formulation qui parle de LP, de climb, de ladder ou de file classée n'a pas de sens en ARAM ou en Swiftplay : elle va dans `<clé>_ranked.txt` (ex. `game_won_ranked.txt`). Après une classée (Solo/Duo ou Flex), le bot tire dans `<clé>.txt` **et** `<clé>_ranked.txt` ; sinon dans `<clé>.txt` seulement. Existe pour `game_*` et `tilt`. Le fichier `_ranked` n'a pas de minimum, c'est `<clé>.txt` qui doit garder ses 100 formulations.
+**Selon le mode de jeu.** Une formulation qui parle de LP, de climb, de ladder ou de file classée n'a pas de sens en ARAM ou en Swiftplay : elle va dans `<clé>_ranked.txt` (ex. `game_won_ranked.txt`). De même, `<clé>_aram.txt` et `<clé>_arena.txt` ajoutent des formulations propres à l'ARAM (pont, reroll…) et à l'Arène (top 4, augments…). Dans ce mode, le bot tire dans `<clé>.txt` **et** `<clé>_<mode>.txt` ; sinon dans `<clé>.txt` seulement.
+
+- `_ranked` : `game_*`, `tilt` (si la 4ᵉ défaite est une classée), `session_*` (si toute la session est en classée).
+- `_aram`, `_arena` : `game_started`, `game_won`, `game_lost` et leurs versions `_many`. En Arène, « gagné » veut dire top 4.
+
+Les fichiers de mode n'ont pas de minimum, c'est `<clé>.txt` qui doit garder ses 100 formulations. `pytest` refuse les mots de classée (LP, ladder…) partout sauf dans les fichiers `_ranked`.
 
 Pour ajouter une formulation, il suffit d'ajouter une ligne. `pytest` vérifie tout ça (`tests/test_messages.py`).
 

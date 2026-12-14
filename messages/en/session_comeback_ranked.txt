@@ -1,0 +1,8 @@
+🔄 From rock bottom to {wins}W-{losses}L. Someone found a ladder. The other kind of ladder.
+🔄 The ladder won the first half. The second half, not so much. {wins}W-{losses}L.
+🔄 The ladder thought it had won after {stop}. The ladder just learned what a comeback is.
+🔄 The comeback is real. The ladder demands a recount. {wins}W-{losses}L.
+🔄 The fall stopped at {wins_then}W-{losses_then}L. The climb didn't. {wins}W-{losses}L.
+🔄 The ladder thought it had this account pinned at {wins_then}W-{losses_then}L. It escaped. {wins}W-{losses}L.
+🔄 Elo hell tried to keep this one at {wins_then}W-{losses_then}L. Prison break successful. {wins}W-{losses}L.
+🔄 The ladder wanted a winless night. It got a comeback to the face. {wins}W-{losses}L.

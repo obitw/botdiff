@@ -1,0 +1,6 @@
+🛑 LP earned, then returned with interest. {wins_then}W-{losses_then}L, then {wins}W-{losses}L. The bank says thanks.
+🛑 Should've stopped there. The bot says it, the server says it, the LP say it. {wins}W-{losses}L.
+🛑 Tonight's LP were loaned, not given. The ladder took them back. {wins}W-{losses}L.
+🛑 At {wins_then}W-{losses_then}L the ladder was trembling. At {wins}W-{losses}L it went back to sleep.
+🛑 "I'm on fire, keep going." The fire burned everything, LP included. {wins}W-{losses}L.
+🛑 LP earned with sweat, lost with a shrug. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.

@@ -15,7 +15,7 @@ from collections import Counter
 from collections.abc import Container
 from dataclasses import dataclass
 
-from models import Match
+from models import RANKED_QUEUES, Match
 
 SESSION_GAP = 2 * 60 * 60  # 2 h sans partie : la session est finie
 MIN_GAMES = 1  # en dessous, pas de récap
@@ -38,6 +38,7 @@ class SessionGame:
     deaths: int | None = None
     assists: int | None = None
     lp_delta: int | None = None
+    queue_id: int | None = None  # None pour les parties enregistrées avant qu'on garde la file
 
     @property
     def started_at(self) -> int:
@@ -93,6 +94,11 @@ class Session:
         """LP gagnés ou perdus sur les parties dont on connaît la variation (None : aucune)."""
         known = [g.lp_delta for g in self.games if g.lp_delta is not None]
         return sum(known) if known else None
+
+    @property
+    def is_ranked(self) -> bool:
+        """Que des classées : le récap peut parler de LP et de climb."""
+        return all(g.queue_id in RANKED_QUEUES for g in self.games)
 
     @property
     def results(self) -> str:
@@ -197,6 +203,7 @@ def games_from_matches(matches: list[Match], puuid: str, counted_queues: Contain
                 kills=p.kills,
                 deaths=p.deaths,
                 assists=p.assists,
+                queue_id=match.queue_id,
             )
         )
     return games

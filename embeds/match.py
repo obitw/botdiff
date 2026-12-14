@@ -17,8 +17,8 @@ def intro_key(match: Match, puuids: list[str]) -> str:
     """Clé de la phrase au-dessus de l'alerte, d'après le résultat des joueurs suivis.
 
     Victoire ou défaite si tous ont le même résultat ; phrase neutre sinon (joueurs dans
-    des équipes opposées, ou remake affiché par /test_alert). Les phrases qui parlent de LP
-    ou de climb ne sortent qu'en partie classée.
+    des équipes opposées, ou remake affiché par /test_alert). Les phrases propres à un mode
+    (LP en classée, pont en ARAM, Arène…) ne sortent que dans ce mode.
     """
     parts = [part for puuid in puuids if (part := match.participant(puuid)) is not None]
     suffix = "_many" if len(parts) > 1 else ""
@@ -26,7 +26,7 @@ def intro_key(match: Match, puuids: list[str]) -> str:
         key = f"game_finished{suffix}"
     else:
         key = f"{'game_won' if parts[0].win else 'game_lost'}{suffix}"
-    return variant_key(key, match.is_ranked)
+    return variant_key(key, match.mode)
 
 
 async def build_match_embed(

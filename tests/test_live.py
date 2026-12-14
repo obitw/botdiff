@@ -60,8 +60,18 @@ async def test_joueurs_suivis_dans_la_meme_partie(tracked_bot, tracking, riot, c
     )
 
 
-@pytest.mark.parametrize("queue", [450, 480, 440])  # ARAM, Swiftplay, Flex
-async def test_rang_solo_seulement_en_solo_duo(tracked_bot, tracking, riot, channel, db, queue) -> None:
+async def test_rang_flex_en_flex(tracked_bot, tracking, riot, channel, db) -> None:
+    db.update_rank(PA, GUILD_ID, "GOLD", "I", 50)
+    db.update_flex_rank(PA, GUILD_ID, "SILVER", "III", 20)
+    riot.live_games[PA] = make_live_game(1, [(PA, AHRI, 100)], queue=440)
+
+    await tracking.run_cycle()
+
+    assert embeds_of(channel.sent[0])[0].description == "🔹 **Alice#EUW** — Ahri  •  Silver III"
+
+
+@pytest.mark.parametrize("queue", [450, 480])  # ARAM, Swiftplay
+async def test_rang_seulement_en_classee(tracked_bot, tracking, riot, channel, db, queue) -> None:
     db.update_rank(PA, GUILD_ID, "GOLD", "I", 50)
     riot.live_games[PA] = make_live_game(1, [(PA, AHRI, 100)], queue=queue)
 
@@ -80,7 +90,7 @@ async def test_aram_ni_serie_ni_phrase_de_classee(tracked_bot, tracking, riot, c
     await tracking.run_cycle()
 
     (alert,) = channel.sent
-    assert alert["content"] in variants_of("game_started", names="**Alice#EUW**")
+    assert alert["content"] in variants_of("game_started_aram", names="**Alice#EUW**")
     assert embeds_of(alert)[0].description == "🔹 **Alice#EUW** — Ahri"
 
 

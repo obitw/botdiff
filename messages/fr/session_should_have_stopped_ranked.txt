@@ -1,0 +1,7 @@
+🛑 Des LP gagnés, puis rendus avec les intérêts. {wins_then}V-{losses_then}D, puis {wins}V-{losses}D. La banque dit merci.
+🛑 Il fallait s'arrêter là. Le bot le dit, le salon le dit, les LP le disent. {wins}V-{losses}D.
+🛑 Les LP de la soirée ont été prêtés, pas donnés. Le ladder les a repris. {wins}V-{losses}D.
+🛑 À {wins_then}V-{losses_then}D, le ladder tremblait. À {wins}V-{losses}D, le ladder s'est rendormi.
+🛑 Le compte était en avance après {stop}. Il a ensuite fait ce que fait toute équipe en avance en soloQ : throw.
+🛑 « Je suis en feu, je continue. » Le feu a tout brûlé, LP compris. {wins}V-{losses}D.
+🛑 Des LP gagnés à la sueur, perdus à la légère. {wins_then}V-{losses_then}D, puis {wins}V-{losses}D.

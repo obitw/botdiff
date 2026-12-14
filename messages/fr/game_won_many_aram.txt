@@ -1,0 +1,10 @@
+🏆 {names} gagnent leur ARAM ensemble. Le pont leur appartient.
+🏆 Victoire sur l'Abîme hurlant pour {names}. Les rerolls étaient bons.
+🏆 {names} remportent l'ARAM. Les poros font la fête.
+🏆 ARAM gagnée pour {names}. Le hasard a bien distribué les champions.
+🏆 {names} gagnent sur le pont. Le teamfight final était beau à voir.
+🏆 {names} ont gagné en ARAM. L'échange de champions a payé.
+🏆 Victoire en ARAM pour {names}. Les boules de neige ont trouvé leur cible.
+🏆 {names} remportent l'ARAM. Personne n'a volé le soin de personne. Enfin, presque.
+🏆 {names} ont gagné sur l'Abîme hurlant. Le froid, ça soude une équipe.
+🏆 ARAM gagnée par {names}. Champions imposés, victoire choisie.

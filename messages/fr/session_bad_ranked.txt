@@ -1,0 +1,21 @@
+📉 {wins}V-{losses}D. Les LP sont partis financer les vacances des adversaires.
+📉 Plus de LP donnés que reçus ({wins}V-{losses}D). Très généreux.
+📉 {wins}V-{losses}D. Le classement descend, le moral aussi, et le salon se frotte les mains.
+📉 Bilan négatif : {wins}V-{losses}D. Le ladder remercie pour le don.
+📉 {wins}V-{losses}D. Les LP sont partis en vacances et n'ont pas laissé d'adresse.
+📉 {wins}V-{losses}D. Le classement a pris l'escalier, dans le sens de la descente.
+📉 {wins}V-{losses}D. On ne laissera pas faire, qu'ils disaient. Le ladder a laissé faire, lui.
+📉 {wins}V-{losses}D. Le compte a fait des dons de LP à toute la file d'attente.
+📉 Négatif : {wins}V-{losses}D. On appelle ça financer la promo des autres.
+📉 Une soirée dans le rouge : {wins}V-{losses}D. Le classement fait la grimace.
+📉 {wins}V-{losses}D. Quelques victoires pour sauver l'honneur, pas assez pour sauver les LP.
+📉 {wins}V-{losses}D. Les LP partis ce soir ont trouvé une meilleure maison.
+📉 {wins}V-{losses}D. Le classement descend tranquillement, comme une feuille morte.
+📉 {wins}V-{losses}D. Le mental a tenu. Le classement, non.
+📉 {wins}V-{losses}D. Le classement a été mis en mode descente automatique.
+📉 Dans le rouge : {wins}V-{losses}D. Il faudra expliquer ça au classement demain.
+📉 {wins}V-{losses}D. Le classement fait sa petite descente du soir, comme un rituel.
+📉 {wins}V-{losses}D. Les LP sont sortis par la petite porte, en file indienne.
+📉 {wins}V-{losses}D. Le classement a reculé. Le compte, lui, ne recule devant rien, surtout pas la défaite.
+📉 Négatif : {wins}V-{losses}D. Les LP sont partis, le tilt est resté.
+📉 {wins}V-{losses}D. Le classement a vu passer le compte comme un sbire vers une tourelle : sans espoir.

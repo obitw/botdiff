@@ -235,7 +235,7 @@ async def test_test_alert_recap_de_session(bot, cmds, riot, monkeypatch) -> None
     embed = embeds_of(it.sent[0])[0]
     assert embed.title == "🌙  Fin de session pour Alice#EUW"
     assert embed.description.split("\n")[0] in variants_of(
-        "session_bad", player="Alice#EUW", wins=1, losses=2
+        "session_bad_ranked", player="Alice#EUW", wins=1, losses=2
     )
     details = "\n".join(embed.description.split("\n")[1:])  # la phrase d'accroche peut citer les LP
     assert "✅❌❌" in details and "LP" not in details

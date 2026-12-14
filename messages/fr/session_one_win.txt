@@ -2,11 +2,9 @@
 🎯 Une seule partie, gagnée, et rideau. Personne ne fait ça. Respect.
 🎯 Une victoire et on éteint : quelqu'un a compris ce que le serveur ignore.
 🎯 1 game, 1 win. Le ratio parfait, à encadrer.
-🎯 Les LP pris, la fuite assurée. Le braquage parfait.
 🎯 Une partie, une victoire, déconnexion. Le hit and run parfait.
 🎯 Venu, vu, vaincu, reparti. Une seule game et déjà au lit.
 🎯 Un seul match et 100 % de winrate. Statistiquement, c'est Faker.
-🎯 Une victoire, puis plus rien. Le ladder cherche encore qui est passé.
 🎯 1-0, balle au centre… ah non, le PC est éteint.
 🎯 Une game gagnée et on ne relance pas. Le reste du serveur devrait prendre des notes.
 🎯 La soirée la plus courte et la plus rentable du serveur. Chapeau.
@@ -20,7 +18,6 @@
 🎯 Une game, une win, zéro risque. Le meilleur placement financier de la soirée.
 🎯 Une victoire et s'arrêter là ? C'est pas faux.
 🎯 Une partie, gagnée. Le reste de la soirée est réservé à se la raconter.
-🎯 Une victoire, et on rend les clés. Les LP sont au chaud.
 🎯 Une game gagnée, client fermé. Le jungler adverse ne s'en remettra pas.
 🎯 L'art de la guerre, chapitre 1 : gagner une partie, puis ne plus jamais rejouer.
 🎯 Une victoire en une partie : la seule soirée de l'année sans aucun regret.
@@ -33,11 +30,9 @@
 🎯 Une game et une victoire : le bot vérifie si le compte n'a pas été piraté.
 🎯 L'émission a commencé… et l'émission est déjà finie. Une victoire, rideau.
 🎯 Gagné, éteint. Le genre de soirée qui énerve tout le monde dans le salon.
-🎯 Une seule game, et c'est une victoire. La chance du débutant, version ranked.
 🎯 Une victoire, puis déconnexion. Les adversaires attendent encore leur revanche.
 🎯 Une partie, une victoire. Le reste du serveur joue encore, et perd.
 🎯 Une game gagnée, pas une de plus. La sobriété, c'est classe.
-🎯 Un passage éclair, une victoire, et le mystère reste entier. Le Zorro de la ranked.
 🎯 Une partie, gagnée, et le PC éteint dans la foulée. Même les pros n'ont pas ce self-control.
 🎯 Une seule game, une seule win. On appelle ça un échantillon non représentatif.
 🎯 La victoire, et pas de « double ou rien ». Le casino est fermé ce soir.
@@ -53,8 +48,6 @@
 🎯 Une game gagnée. Le démon du « encore une » a été vaincu ce soir. Il reviendra.
 🎯 Une victoire, et on n'insiste pas. La sagesse, à moins que ce soit juste l'heure du dîner.
 🎯 Gagné, et au lit dans la foulée. L'efficacité à l'état pur.
-🎯 Une partie gagnée. Les LP rentrent, personne ne sort blessé.
-🎯 Une seule game, mais elle compte. Le ladder a pris une petite claque.
 🎯 Un match, un succès, une déconnexion. Un CV parfait.
 🎯 Une victoire et terminé : la file d'attente ne l'a même pas vu passer.
 🎯 Une game, une win. On dira que c'était prévu depuis le début.
@@ -65,7 +58,6 @@
 🎯 Une victoire et on éteint. Ce n'est pas de la chance, c'est du talent (non, c'est de la chance).
 🎯 1 partie, 1 victoire. On sent quelqu'un qui sait que la deuxième aurait été perdue.
 🎯 Une partie, une victoire. C'est carré, c'est net, c'est sans bavure.
-🎯 Une victoire, puis plus personne. Le ladder a eu peur, et le ladder avait raison.
 🎯 Gagné du premier coup et rideau. Le one-shot de la soirée.
 🎯 Une game gagnée, zéro tilt. Le jeu ne sait pas comment réagir.
 🎯 Une victoire, et c'est tout. Le niveau de self-control d'un moine tibétain.
@@ -74,7 +66,6 @@
 🎯 Une victoire, et la soirée est pliée. Le PC a à peine eu le temps de chauffer.
 🎯 Une game, une win, zéro excuse à inventer. Le luxe.
 🎯 Une partie gagnée, et stop. Les autres membres du salon ne comprennent pas ce concept.
-🎯 Victoire et déconnexion immédiate. Le ninja de la ranked.
 🎯 Une partie, une victoire, un sourire. Demain on redevient normal.
 🎯 Une victoire et au revoir. Le reste du serveur peut aller perdre à sa place.
 🎯 1/1. Note parfaite. Le bot range son stylo rouge.
@@ -82,7 +73,6 @@
 🎯 Une seule victoire, et le mythe du « juste une » existe donc vraiment.
 🎯 Une partie, gagnée, éteint. Voilà. C'est tout. Il n'y a rien de plus à dire.
 🎯 Une victoire et terminé. Le bot avait préparé des blagues sur le tilt, elles resteront au placard.
-🎯 Une partie gagnée et pas de rab. Le régime sans LP perdus.
 🎯 Le combo parfait : une file, une victoire, un lit.
 🎯 Une victoire, et le clavier rangé. La sagesse a frappé, et fort.
 🎯 Une game, une win : même pas le temps de mute qui que ce soit.
@@ -100,3 +90,12 @@
 🎯 Une victoire, puis plus rien : l'inverse exact d'une saison blanche.
 🎯 Partie gagnée, client fermé. Rendez-vous demain pour tout reperdre.
 🎯 Une seule game, gagnée. Il y a des soirées où on ne demande rien de plus.
+🎯 Une partie gagnée et terminé. Partir sur une victoire, c'est un art.
+🎯 Une game, une win, et le PC s'éteint. Le timing parfait.
+🎯 Une seule partie, gagnée. Pas besoin d'en faire plus.
+🎯 Venu, joué, gagné, parti. Rapide et efficace.
+🎯 Une victoire et on s'arrête. Le salon salue la retenue.
+🎯 Une game gagnée. Le reste de la soirée peut commencer.
+🎯 Une partie, une victoire. La session la plus rentable de la semaine.
+🎯 Gagné du premier coup et rangé tout de suite. Du grand art.
+🎯 Une win et au revoir. Le genre de discipline qu'on ne voit pas souvent ici.

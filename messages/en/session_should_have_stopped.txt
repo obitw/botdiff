@@ -22,21 +22,18 @@
 🛑 Tonight's replay: a good start, a bad idea, and {wins}W-{losses}L.
 🛑 {wins_then}W-{losses_then}L after {stop}. Every requeue from there was a mistake. Every single one. {wins}W-{losses}L.
 🛑 History will remember {wins}W-{losses}L. Only real ones remember {wins_then}W-{losses_then}L.
-🛑 LP earned, then returned with interest. {wins_then}W-{losses_then}L, then {wins}W-{losses}L. The bank says thanks.
 🛑 There was a time to leave: after {stop}. It was missed. By a little. By the entire night, actually.
 🛑 {wins_then}W-{losses_then}L, the night that could've been. {wins}W-{losses}L, the night that was.
 🛑 "I'm warmed up, one more." The warmth lasted one game. {wins}W-{losses}L.
 🛑 Peak of the night: after {stop}. Since then, a sled ride with no brakes. {wins}W-{losses}L.
 🛑 The server saw {wins_then}W-{losses_then}L. Then the server saw {wins}W-{losses}L. The server is laughing.
 🛑 At {wins_then}W-{losses_then}L you close the client. Not the day you read your recap at {wins}W-{losses}L.
-🛑 Should've stopped there. The bot says it, the server says it, the LP say it. {wins}W-{losses}L.
 🛑 After {stop}, everything was fine. Then greed grabbed the wheel. {wins}W-{losses}L.
 🛑 {wins_then}W-{losses_then}L and wanting more. Result: less. Much less. {wins}W-{losses}L.
 🛑 Knowing when to stop is a skill. Tonight it stayed at level 0. {wins_then}W-{losses_then}L → {wins}W-{losses}L.
 🛑 A clean {wins_then}W-{losses_then}L turned into {wins}W-{losses}L. That's what we call a session-wide throw.
 🛑 A Baron throw, but for the whole evening: {wins_then}W-{losses_then}L after {stop}, {wins}W-{losses}L at the end.
 🛑 After {stop}, this could have been called a good night. We won't be calling it that. {wins}W-{losses}L.
-🛑 Tonight's LP were loaned, not given. The ladder took them back. {wins}W-{losses}L.
 🛑 Hit the jackpot, then put it all on red. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
 🛑 {wins_then}W-{losses_then}L: time for bed. Our hero said no. {wins}W-{losses}L.
 🛑 Everything was going great. Then everything was going. {wins}W-{losses}L.
@@ -45,7 +42,6 @@
 🛑 From {wins_then}W-{losses_then}L to {wins}W-{losses}L is like leaving the casino without bus fare.
 🛑 A night in two acts: glory ({wins_then}W-{losses_then}L), then the fall ({wins}W-{losses}L).
 🛑 After {stop}, all that was needed was to turn it off. No click, no queue, nothing. So simple. {wins}W-{losses}L.
-🛑 At {wins_then}W-{losses_then}L the ladder was trembling. At {wins}W-{losses}L it went back to sleep.
 🛑 Went double or nothing. Got nothing. Then less than nothing. {wins}W-{losses}L.
 🛑 This recap could have started with "great night". Should have stopped after {stop}.
 🛑 After {stop} the counter read {wins_then}W-{losses_then}L. It should've stayed frozen. It didn't. {wins}W-{losses}L.
@@ -79,7 +75,6 @@
 🛑 At {wins_then}W-{losses_then}L the night smelled great. At {wins}W-{losses}L it smells burnt.
 🛑 After {stop}, the bot got the confetti out. It's putting it back now. {wins}W-{losses}L.
 🛑 The session graph looks like a rollercoaster that forgot to build the second hill. {wins}W-{losses}L.
-🛑 "I'm on fire, keep going." The fire burned everything, LP included. {wins}W-{losses}L.
 🛑 {wins_then}W-{losses_then}L after {stop}. Normally called "cashing out". Tonight called "paying back". {wins}W-{losses}L.
 🛑 Tonight's lesson in three words: should've stopped. The rest of the recap is optional. {wins}W-{losses}L.
 🛑 When you lead {wins_then}W-{losses_then}L, you don't play overtime. Overtime was played. {wins}W-{losses}L.
@@ -91,10 +86,16 @@
 🛑 The perfect moment to leave existed. It passed. It's not coming back. {wins}W-{losses}L.
 🛑 Should have stopped at {wins_then}W-{losses_then}L. The bot will repeat this every recap until it sinks in.
 🛑 The {wins_then}W-{losses_then}L version of this player would be ashamed of the {wins}W-{losses}L version.
-🛑 LP earned with sweat, lost with a shrug. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
 🛑 After {stop}, someone said "I feel it tonight". They don't feel anything anymore. {wins}W-{losses}L.
 🛑 Stonks after {stop}. Not stonks by the end. {wins}W-{losses}L.
 🛑 {wins_then}W-{losses_then}L, then hubris. A Greek tragedy in {wins}W-{losses}L.
 🛑 Never go full degen. Went full degen. {wins_then}W-{losses_then}L → {wins}W-{losses}L.
 🛑 It's not about how you start, it's about knowing when to stop. Started {wins_then}W-{losses_then}L. Didn't stop. {wins}W-{losses}L.
 🛑 Winner's queue after {stop}, loser's queue ever since. The algorithm giveth and taketh. {wins}W-{losses}L.
+🛑 After {stop} it was perfect: {wins_then}W-{losses_then}L. The rest, not so much: {wins}W-{losses}L.
+🛑 The Quit button was right there after {stop}. {wins}W-{losses}L.
+🛑 {wins_then}W-{losses_then}L, a lovely night. Then 'one more'. {wins}W-{losses}L.
+🛑 Peak of the night: {wins_then}W-{losses_then}L after {stop}. Then a long slide. {wins}W-{losses}L.
+🛑 There was an exit after {stop}. It wasn't taken. {wins}W-{losses}L.
+🛑 'Last one, I swear.' Several last ones later: {wins}W-{losses}L.
+🛑 At {wins_then}W-{losses_then}L, the screen should have gone off. At {wins}W-{losses}L, it's a bit late.

@@ -1,0 +1,10 @@
+💀 {names} perdent leur ARAM ensemble. Le pont ne pardonne pas.
+💀 Défaite sur l'Abîme hurlant pour {names}. Les rerolls n'ont pas suffi.
+💀 {names} ont perdu l'ARAM. Les poros font semblant de ne pas les connaître.
+💀 ARAM perdue pour {names}. Le hasard a mal distribué les champions.
+💀 {names} perdent sur le pont. Le teamfight final était… un teamfight.
+💀 {names} ont perdu en ARAM. L'échange de champions était une erreur.
+💀 Défaite en ARAM pour {names}. Les boules de neige ont visé à côté.
+💀 {names} perdent l'ARAM. Le soin a été volé, et pas par l'adversaire.
+💀 {names} ont perdu sur l'Abîme hurlant. Le froid, ça fige aussi les mains.
+💀 ARAM perdue par {names}. Champions imposés, défaite assumée.

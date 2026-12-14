@@ -5,7 +5,8 @@ from __future__ import annotations
 import discord
 
 from database import TrackedPlayer
-from i18n import VariantPicker, plural, t
+from i18n import VariantPicker, plural, t, variant_key
+from models import MODE_RANKED
 from sessions import MARATHON_GAMES, Session
 
 from .utils import COLOR_LOSS, COLOR_NEUTRAL, COLOR_WIN
@@ -20,10 +21,11 @@ def format_playtime(lang: str, seconds: int) -> str:
 
 def verdict_text(player: TrackedPlayer, session: Session, lang: str, picker: VariantPicker) -> str:
     verdict = session.verdict()
+    mode = MODE_RANKED if session.is_ranked else None
     text = picker.pick(
         player.guild_id,
         lang,
-        verdict.key,
+        variant_key(verdict.key, mode),
         games=plural(lang, session.count, "game"),
         wins=session.wins,
         losses=session.losses,
@@ -35,7 +37,7 @@ def verdict_text(player: TrackedPlayer, session: Session, lang: str, picker: Var
         marathon = picker.pick(
             player.guild_id,
             lang,
-            "session_marathon",
+            variant_key("session_marathon", mode),
             games=plural(lang, session.count, "game"),
             time=format_playtime(lang, session.playtime),
         )
