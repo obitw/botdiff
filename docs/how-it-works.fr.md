@@ -148,7 +148,7 @@ Les noms des commandes (`/add`, `/history`…) restent les mêmes dans les deux 
 - Chaque cycle demande si chaque joueur suivi est **en partie** (1 requête). Ses dernières parties ne sont redemandées que s'il est en début de partie (Riot met quelques minutes à publier la précédente), s'il vient de jouer (jusqu'à ce que la partie soit publiée, 15 min au plus), ou au plus toutes les **10 minutes** sinon. Un joueur qui ne joue pas coûte donc 1 requête par cycle au lieu de 2. Une partie qui aurait échappé à la détection (Spectator en panne, partie très courte) est annoncée au plus 10 minutes plus tard.
 - Avec une clé de développement (100 requêtes par 2 minutes), au-delà de 70 à 80 joueurs qui ne jouent pas, le limiteur étale les requêtes et les alertes arrivent un peu plus tard.
 - Les détails des parties terminées sont demandés en même temps, pas l'un après l'autre.
-- Tous les joueurs suivis doivent être sur le même serveur de jeu (`RIOT_PLATFORM`). Un joueur d'un autre serveur de la même région (EUNE avec EUW, par exemple) aura ses parties détectées, mais pas son rang ni l'alerte en game.
+- Les joueurs suivis peuvent être sur des serveurs de jeu différents (EUW, NA, KR…), même sur un seul serveur Discord. Le serveur de chaque compte est demandé à Riot (1 requête par compte et par jour, gardée sur disque) ; un compte qui change de serveur est suivi sur le nouveau le lendemain au plus tard. Si Riot ne le donne pas, le bot prend `RIOT_PLATFORM` et redemande 10 minutes plus tard.
 - Une clé API **de développement** expire toutes les 24 h. Pour un usage permanent, il faut une clé personnelle ou de production.
 
 ## Journal des commandes et des événements

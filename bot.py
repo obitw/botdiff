@@ -34,7 +34,6 @@ class BotDiff(commands.Bot):
         self,
         riot_api: RiotAPI,
         db: Database,
-        platform: str = "euw1",
         message_content: bool = True,
         disk: DiskCache | None = None,
         **kwargs: Any,
@@ -45,7 +44,6 @@ class BotDiff(commands.Bot):
         super().__init__(command_prefix=commands.when_mentioned, intents=intents, **kwargs)
         self.riot = riot_api
         self.db = db
-        self.platform = platform
         # Moyennes par champion et par rang (commande /champion).
         self.disk = disk
         self.lolalytics = Lolalytics(disk)

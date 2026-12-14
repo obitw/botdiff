@@ -127,7 +127,7 @@ class CycleCache:
 
     async def solo_rank(self, puuid: str) -> Rank | None:
         async def fetch() -> Rank | None:
-            entries = await self.bot.riot.league_entries(self.bot.platform, puuid)
+            entries = await self.bot.riot.league_entries(puuid)
             solo = find_solo_queue(entries)
             if solo is None:
                 return None
@@ -136,9 +136,7 @@ class CycleCache:
         return await self._get(("rank", puuid), fetch)
 
     async def active_game(self, puuid: str) -> LiveGame | None:
-        return await self._get(
-            ("live", puuid), lambda: self.bot.riot.get_active_game(self.bot.platform, puuid)
-        )
+        return await self._get(("live", puuid), lambda: self.bot.riot.active_game(puuid))
 
     async def prefetch(self, puuids: set[str]) -> None:
         await asyncio.gather(

@@ -342,9 +342,7 @@ class CommandsCog(commands.Cog):
         await interaction.response.defer(thinking=True)
         player = own or await self._player(interaction, riot_id or "", tag or "")
         with timed("build"):
-            embeds, files, view = await load_profile(
-                self.bot.riot, self.bot.platform, player, self.lang(interaction)
-            )
+            embeds, files, view = await load_profile(self.bot.riot, player, self.lang(interaction))
         with timed("send"):
             await interaction.followup.send(embeds=embeds, files=files, view=view)
 
@@ -375,7 +373,7 @@ class CommandsCog(commands.Cog):
         player = own or await self._player(interaction, riot_id or "", tag or "")
         with timed("build"):
             embed = await load_champion_comparison(
-                self.bot.riot, self.bot.lolalytics, self.bot.platform, player, found, self.lang(interaction)
+                self.bot.riot, self.bot.lolalytics, player, found, self.lang(interaction)
             )
         with timed("send"):
             await interaction.followup.send(embed=embed)
@@ -461,7 +459,7 @@ class CommandsCog(commands.Cog):
         target = target_label(tier, target_division)
 
         await interaction.response.defer(thinking=True)
-        entries = await self.bot.riot.league_entries(self.bot.platform, player.puuid, COMMAND_CACHE_S)
+        entries = await self.bot.riot.league_entries(player.puuid, COMMAND_CACHE_S)
         solo = find_solo_queue(entries)
         current = Rank(solo["tier"], solo["rank"], solo.get("leaguePoints")) if solo else None
         if current is not None:

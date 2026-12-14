@@ -150,7 +150,7 @@ Command names (`/add`, `/history`…) are the same in both languages.
 - Each cycle asks whether each tracked player is **in a game** (1 request). Their last games are only requested again at the start of a game (Riot takes a few minutes to publish the previous one), right after a game (until it is published, 15 min at most), or otherwise at most every **10 minutes**. A player who isn't playing therefore costs 1 request per cycle instead of 2. A game that escaped detection (Spectator down, very short game) is announced at most 10 minutes later.
 - With a development key (100 requests per 2 minutes), beyond 70 to 80 players who aren't playing, the limiter spreads out the requests and alerts arrive a bit later.
 - The details of finished games are requested at the same time, not one after the other.
-- All tracked players must be on the same game server (`RIOT_PLATFORM`). A player from another server in the same region (EUNE with EUW, for example) will have their games detected, but not their rank nor the game started alert.
+- Tracked players can be on different game servers (EUW, NA, KR…), even on a single Discord server. Each account's server is asked from Riot (1 request per account per day, kept on disk); an account that moves to another server is followed there the next day at the latest. If Riot doesn't give it, the bot uses `RIOT_PLATFORM` and asks again 10 minutes later.
 - A **development** API key expires every 24 h. For permanent use, you need a personal or production key.
 
 ## Command and event log

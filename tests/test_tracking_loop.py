@@ -286,3 +286,16 @@ async def test_aram_alerte_sans_toucher_a_la_serie(tracked_bot, tracking, riot, 
     (alert,) = channel.sent
     assert "d'affilée" not in embeds_of(alert)[0].description
     assert players_by_puuid(tracked_bot)[PA].streak == -3
+
+
+async def test_joueurs_de_serveurs_differents(tracked_bot, tracking, riot, channel) -> None:
+    riot.platforms[PB] = "kr"  # Alice sur EUW, Bob sur KR
+
+    await tracking.run_cycle()
+
+    calls = set(riot.platform_calls)
+    assert {("live", "euw1"), ("ids", "europe"), ("league", "euw1")} <= calls
+    assert {("live", "kr"), ("ids", "asia"), ("league", "kr")} <= calls
+    assert riot.calls["active_region"] == 2  # une fois par compte, gardé ensuite
+    await tracking.run_cycle()
+    assert riot.calls["active_region"] == 2
