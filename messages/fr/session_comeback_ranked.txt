@@ -1,0 +1,9 @@
+🔄 Le ladder avait gagné la première mi-temps. La seconde, beaucoup moins. {wins}V-{losses}D.
+🔄 Le ladder pensait avoir gagné après {stop}. Le ladder vient d'apprendre ce qu'est une remontada.
+🔄 Le phénix de la ranked. Cendres à {wins_then}V-{losses_then}D, flammes à {wins}V-{losses}D.
+🔄 {wins_then}V-{losses_then}D, puis un réveil brutal… pour le ladder. {wins}V-{losses}D.
+🔄 Le comeback est réel. Le ladder demande un recomptage. {wins}V-{losses}D.
+🔄 L'élastique a été tendu jusqu'à {wins_then}V-{losses_then}D. Puis il a claqué dans la tête du ladder. {wins}V-{losses}D.
+🔄 Le ladder a cru tenir le compte à {wins_then}V-{losses_then}D. Le compte s'est échappé. {wins}V-{losses}D.
+🔄 Le compte a fait ce que fait toute équipe en retard en soloQ : rien de logique. Et ça a marché. {wins}V-{losses}D.
+🔄 Le ladder voulait une soirée blanche. Il a eu une remontada en pleine face. {wins}V-{losses}D.

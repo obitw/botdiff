@@ -14,7 +14,7 @@ Toutes les **2 minutes**, le bot regarde les 5 dernières parties de chaque joue
 
 ## Alerte en game
 
-Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase au-dessus, puis une ligne par joueur suivi dans la partie : champion, rang Solo/Duo (en classée Solo/Duo seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). Le pied de l'alerte donne la file de jeu et l'heure de début.
+Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase au-dessus, puis une ligne par joueur suivi dans la partie : champion, rang de la file (Solo/Duo ou Flex, en classée seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). Le pied de l'alerte donne la file de jeu et l'heure de début.
 
 - Si plusieurs joueurs suivis sont dans **la même partie**, il n'y a qu'une alerte. S'ils sont dans des équipes opposées, elle le précise (⚔️).
 - Chaque partie n'est annoncée qu'une fois, même si le bot redémarre pendant qu'elle se joue.
@@ -25,14 +25,14 @@ Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte
 
 ## Alerte de fin de partie
 
-Pour chaque partie terminée, une alerte est postée dans le salon d'alerte. La phrase au-dessus des cartes dépend du résultat : « 🏆 GG **Faker#T1**, une de plus dans la poche ! » après une victoire, « 💀 **Faker#T1** a perdu. C'est la faute de la jungle, évidemment. » après une défaite. Si des joueurs suivis étaient dans des équipes opposées, la phrase reste neutre. Les remakes ne donnent pas d'alerte.
+Pour chaque partie terminée, une alerte est postée dans le salon d'alerte. La phrase au-dessus des cartes dépend du résultat : « 🏆 GG **Faker#T1**, une de plus dans la poche ! » après une victoire, « 💀 **Faker#T1** a perdu. C'est la faute de la jungle, évidemment. » après une défaite. Si des joueurs suivis étaient dans des équipes opposées, la phrase reste neutre. Certaines phrases ne sortent que dans leur mode : LP et climb en classée, pont et reroll en ARAM, top 4 en Arène. Les remakes ne donnent pas d'alerte.
 
 Si plusieurs joueurs suivis étaient dans **la même partie**, il n'y a qu'un message, avec une carte par joueur.
 
 Chaque carte contient :
 
-- le champion et le résultat (🏆 Victoire, 💀 Défaite), avec la couleur assortie ;
-- en **classée Solo/Duo** : les LP gagnés ou perdus et le rang actuel (📈 **+21 LP** • Gold II (54 LP)) ;
+- le champion et le résultat (🏆 Victoire, 💀 Défaite), avec la couleur assortie ; en **Arène**, la place finale (🥈 2ᵉ place), un top 4 comptant comme une victoire ;
+- en **classée** (Solo/Duo ou Flex) : les LP gagnés ou perdus et le rang actuel dans cette file (📈 **+21 LP** • Gold II (54 LP)) ;
 - une série en cours à partir de 3 parties (🔥 4 victoires d'affilée, 🥶 3 défaites d'affilée) ;
 - le KDA, les CS (et CS/min), les dégâts et le score de vision ;
 - une image avec les objets et les sorts d'invocateur ;
@@ -52,7 +52,7 @@ Les boutons marchent encore après un redémarrage du bot.
 
 ## Rangs
 
-Le rang Solo/Duo n'est vérifié qu'après une **partie classée Solo/Duo**. Quand il change, un message suit l'alerte :
+Les rangs Solo/Duo et Flex sont suivis séparément, et chacun n'est vérifié qu'après une partie dans sa file. Quand l'un change, un message suit l'alerte (le rang Flex est précisé : Gold II (Flex)) :
 
 - 📈 rank up dans le même tier (Gold II → Gold I) ;
 - 🏆 changement de tier vers le haut (Gold I → Platinum IV), avec une bannière image ;
@@ -60,7 +60,7 @@ Le rang Solo/Duo n'est vérifié qu'après une **partie classée Solo/Duo**. Qua
 
 ![Changement de tier](images/rang.png){ width="520" }
 
-Les LP sont comparés en cumulé, donc une montée de division compte bien comme un gain (Gold II 90 LP → Gold I 10 LP = +20 LP).
+Les LP sont comparés en cumulé, donc une montée de division compte bien comme un gain (Gold II 90 LP → Gold I 10 LP = +20 LP). Les LP gardés pour le récap de session et le classement de la semaine sont ceux du Solo/Duo ; les objectifs de rang portent aussi sur le rang Solo/Duo.
 
 ## Alerte tilt
 
@@ -84,6 +84,8 @@ Quand un joueur arrête de jouer, le bot raconte sa soirée. Une **session**, ce
 - le nombre de parties, victoires et défaites, et la suite des résultats (✅✅❌❌❌❌) ;
 - les LP gagnés ou perdus en classée Solo/Duo, le temps passé en partie, le champion le plus joué.
 
+Le verdict ne parle de LP ou de ladder que si toute la session était en classée.
+
 ![Récap de session](images/session.png){ width="520" }
 
 Comme le classement, le récap ne compte que les classées et les normales : une ARAM ne prolonge pas une session. Une session terminée depuis plus de 12 h (bot arrêté pendant la nuit, par exemple) n'a pas de récap, et les parties jouées avant la mise en place de la fonctionnalité non plus.
@@ -98,7 +100,7 @@ Les messages qui reviennent souvent ont une centaine de formulations chacun, en 
 - les messages des objectifs de rang ;
 - les verdicts du récap de session.
 
-La formulation est **tirée au hasard** à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les formulations qui parlent de LP ou de climb ne sortent qu'après une classée (Solo/Duo ou Flex), jamais en ARAM ni en Swiftplay. Les textes sont dans `messages/<langue>/<situation>.txt`, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). Le tirage est fait par `VariantPicker` (`i18n.py`).
+La formulation est **tirée au hasard** à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les formulations qui parlent de LP ou de climb ne sortent qu'après une classée (Solo/Duo ou Flex), jamais en ARAM ni en Swiftplay ; l'ARAM et l'Arène ont leurs propres formulations en plus. Les textes sont dans `messages/<langue>/<situation>.txt`, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). Le tirage est fait par `VariantPicker` (`i18n.py`).
 
 ## Classement de la semaine
 

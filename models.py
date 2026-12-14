@@ -10,6 +10,23 @@ REMAKE_MAX_DURATION = 240
 QUEUE_RANKED_SOLO = 420
 QUEUE_RANKED_FLEX = 440
 RANKED_QUEUES = frozenset({QUEUE_RANKED_SOLO, QUEUE_RANKED_FLEX})
+# Modes qui ont leurs propres phrases (messages/<langue>/<clé>_<mode>.txt).
+MODE_RANKED, MODE_ARAM, MODE_ARENA = "ranked", "aram", "arena"
+ARAM_QUEUES = frozenset({100, 450, 720, 2400})  # ARAM, ARAM Clash, ARAM du chaos
+ARENA_QUEUES = frozenset({1700, 1710, 1750})
+# En Arène, les 4 premières places (sur 8 équipes) comptent comme une victoire.
+ARENA_WIN_PLACEMENT = 4
+
+
+def game_mode_of(queue_id: int, game_mode: str = "") -> str | None:
+    """Mode de la partie pour le choix des phrases : classée, ARAM, Arène ou autre (None)."""
+    if queue_id in RANKED_QUEUES:
+        return MODE_RANKED
+    if queue_id in ARAM_QUEUES or game_mode == "ARAM":
+        return MODE_ARAM
+    if queue_id in ARENA_QUEUES or game_mode == "CHERRY":
+        return MODE_ARENA
+    return None
 
 
 @dataclass(frozen=True)
@@ -44,6 +61,7 @@ class Participant:
     gold: int = 0
     position: str = ""  # TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY ; vide hors Faille
     tag: str = ""  # tag du Riot ID au moment de la partie (vide si Riot ne le donne pas)
+    placement: int = 0  # place finale en Arène (1 à 8) ; 0 ailleurs
 
     @property
     def kda(self) -> float:
@@ -51,12 +69,14 @@ class Participant:
 
     @classmethod
     def from_api(cls, p: dict[str, Any]) -> Participant:
+        placement = p.get("placement") or p.get("subteamPlacement") or 0
+        win = placement <= ARENA_WIN_PLACEMENT if placement else bool(p.get("win", False))
         return cls(
             puuid=p["puuid"],
             name=p.get("riotIdGameName") or p.get("summonerName") or "Inconnu",
             champion=p.get("championName", "Inconnu"),
             team_id=p.get("teamId", 0),
-            win=bool(p.get("win", False)),
+            win=win,
             kills=p.get("kills", 0),
             deaths=p.get("deaths", 0),
             assists=p.get("assists", 0),
@@ -69,6 +89,7 @@ class Participant:
             gold=p.get("goldEarned", 0),
             position=p.get("teamPosition") or "",
             tag=p.get("riotIdTagline") or "",
+            placement=placement,
         )
 
 
@@ -79,6 +100,7 @@ class Match:
     duration: int  # secondes
     participants: tuple[Participant, ...]
     ended_at: int | None = None  # horodatage Unix (secondes) de la fin de partie
+    game_mode: str = ""  # gameMode de Riot : CLASSIC, ARAM, CHERRY (Arène)…
 
     @classmethod
     def from_api(cls, data: dict[str, Any]) -> Match:
@@ -86,6 +108,7 @@ class Match:
         return cls(
             match_id=data.get("metadata", {}).get("matchId", ""),
             queue_id=info.get("queueId", 0),
+            game_mode=info.get("gameMode", ""),
             duration=info.get("gameDuration", 0),
             participants=tuple(Participant.from_api(p) for p in info.get("participants", [])),
             ended_at=_end_timestamp(info),
@@ -105,6 +128,14 @@ class Match:
     def is_ranked(self) -> bool:
         """Partie classée (Solo/Duo ou Flex) : les messages peuvent parler de LP et de climb."""
         return self.queue_id in RANKED_QUEUES
+
+    @property
+    def mode(self) -> str | None:
+        return game_mode_of(self.queue_id, self.game_mode)
+
+    @property
+    def is_arena(self) -> bool:
+        return self.mode == MODE_ARENA
 
 
 # Parties en cours sans alerte : personnalisées, outil d'entraînement, tutoriels.
@@ -159,6 +190,10 @@ class LiveGame:
     @property
     def is_ranked_solo(self) -> bool:
         return self.queue_id == QUEUE_RANKED_SOLO
+
+    @property
+    def mode(self) -> str | None:
+        return game_mode_of(self.queue_id, self.game_mode)
 
     @property
     def worth_an_alert(self) -> bool:

@@ -1,0 +1,10 @@
+⚔️ {names} entrent dans l'Arène. Duo ou rivaux ? On verra au classement final.
+⚔️ {names} lancent une Arène. Les augments vont faire des jaloux.
+⚔️ {names} sont dans l'Arène. Huit équipes, et le salon n'en suit que quelques-unes.
+⚔️ {names} entrent dans l'Arène ensemble. Round 1, fight.
+⚔️ {names} lancent une Arène. Objectif top 4, pour tout le monde si possible.
+⚔️ {names} sont dans l'Arène. Le cercle va se refermer sur quelqu'un.
+⚔️ {names} entrent dans l'Arène. Le public est chaud.
+⚔️ {names} lancent une Arène. Qui aura le prismatique ?
+⚔️ {names} sont dans l'Arène. Pas de farm, que du combat.
+⚔️ {names} entrent dans l'Arène. Le podium attend ses occupants.

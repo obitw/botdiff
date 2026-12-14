@@ -101,10 +101,10 @@ MESSAGES: dict[str, dict[str, str]] = {
             "If the channel is private, add the **BotDiff** role to its permissions, then run `/setup_channel` again."
         ),
     },
-    "perm_view_channel": {"fr": "« Voir le salon »", "en": "\"View Channel\""},
-    "perm_send_messages": {"fr": "« Envoyer des messages »", "en": "\"Send Messages\""},
-    "perm_embed_links": {"fr": "« Intégrer des liens »", "en": "\"Embed Links\""},
-    "perm_attach_files": {"fr": "« Joindre des fichiers »", "en": "\"Attach Files\""},
+    "perm_view_channel": {"fr": "« Voir le salon »", "en": '"View Channel"'},
+    "perm_send_messages": {"fr": "« Envoyer des messages »", "en": '"Send Messages"'},
+    "perm_embed_links": {"fr": "« Intégrer des liens »", "en": '"Embed Links"'},
+    "perm_attach_files": {"fr": "« Joindre des fichiers »", "en": '"Attach Files"'},
     "language_set": {
         "fr": "🌐 Le bot parle maintenant français.",
         "en": "🌐 The bot now speaks English.",
@@ -177,6 +177,15 @@ MESSAGES: dict[str, dict[str, str]] = {
     "lose_streak": {"fr": "🥶 {count} défaites d'affilée", "en": "🥶 {count}-game losing streak"},
     "victory": {"fr": "Victoire", "en": "Victory"},
     "defeat": {"fr": "Défaite", "en": "Defeat"},
+    # Place finale en Arène (8 équipes), à la place de Victoire / Défaite.
+    "arena_place_1": {"fr": "1ʳᵉ place", "en": "1st place"},
+    "arena_place_2": {"fr": "2ᵉ place", "en": "2nd place"},
+    "arena_place_3": {"fr": "3ᵉ place", "en": "3rd place"},
+    "arena_place_4": {"fr": "4ᵉ place", "en": "4th place"},
+    "arena_place_5": {"fr": "5ᵉ place", "en": "5th place"},
+    "arena_place_6": {"fr": "6ᵉ place", "en": "6th place"},
+    "arena_place_7": {"fr": "7ᵉ place", "en": "7th place"},
+    "arena_place_8": {"fr": "8ᵉ place", "en": "8th place"},
     "damage": {"fr": "{damage} dégâts", "en": "{damage} damage"},
     # ── Profil ─────────────────────────────────────────────
     "profile_no_games": {"fr": "Aucune partie récente trouvée.", "en": "No recent games found."},
@@ -396,6 +405,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     # ── Alerte « en game » ─────────────────────────────────
     "live_title": {"fr": "🎮  Partie en cours", "en": "🎮  Game in progress"},
     "live_unranked": {"fr": "Non classé", "en": "Unranked"},
+    "rank_flex": {"fr": "{rank} (Flex)", "en": "{rank} (Flex)"},
     "live_opposite_teams": {"fr": "⚔️ Dans des équipes opposées", "en": "⚔️ On opposite teams"},
     # ── Files de jeu ───────────────────────────────────────
     "queue_420": {"fr": "Classée Solo/Duo", "en": "Ranked Solo/Duo"},
@@ -416,14 +426,16 @@ MESSAGES: dict[str, dict[str, str]] = {
 MESSAGES_DIR = Path(__file__).resolve().parent / "messages"
 
 
-RANKED_SUFFIX = "_ranked"
+# Modes de jeu qui ont leurs propres formulations (voir models.game_mode_of).
+VARIANT_MODES = ("ranked", "aram", "arena")
 
 
 def load_variants(directory: Path = MESSAGES_DIR) -> dict[str, dict[str, tuple[str, ...]]]:
     """Formulations par message et par langue.
 
-    `x_ranked.txt` complète `x.txt` avec des formulations qui parlent de classée (LP, climb…) :
-    la clé `x_ranked` contient les deux, `x` seulement les formulations valables partout.
+    `x_<mode>.txt` (`x_ranked.txt`, `x_aram.txt`…) complète `x.txt` avec des formulations propres
+    à un mode de jeu : la clé `x_<mode>` contient les deux, `x` seulement les formulations valables
+    partout.
     """
     variants: dict[str, dict[str, tuple[str, ...]]] = {}
     for path in sorted(directory.glob("*/*.txt")):
@@ -431,16 +443,16 @@ def load_variants(directory: Path = MESSAGES_DIR) -> dict[str, dict[str, tuple[s
         options = tuple(line for line in lines if line and not line.startswith("#"))
         variants.setdefault(path.stem, {})[path.parent.name] = options
     for key, texts in variants.items():
-        base = variants.get(key.removesuffix(RANKED_SUFFIX)) if key.endswith(RANKED_SUFFIX) else None
-        if base is not None:
+        base_key, _, mode = key.rpartition("_")
+        if mode in VARIANT_MODES and base_key in variants:
             for lang, extra in texts.items():
-                texts[lang] = base.get(lang, ()) + extra
+                texts[lang] = variants[base_key].get(lang, ()) + extra
     return variants
 
 
-def variant_key(key: str, ranked: bool) -> str:
-    """`key_ranked` pour une partie classée quand ces formulations existent, sinon `key`."""
-    return f"{key}{RANKED_SUFFIX}" if ranked and f"{key}{RANKED_SUFFIX}" in MESSAGE_VARIANTS else key
+def variant_key(key: str, mode: str | None) -> str:
+    """`key_<mode>` quand ce mode a ses propres formulations pour ce message, sinon `key`."""
+    return f"{key}_{mode}" if mode and f"{key}_{mode}" in MESSAGE_VARIANTS else key
 
 
 MESSAGE_VARIANTS = load_variants()

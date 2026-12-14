@@ -10,11 +10,9 @@
 🔄 {wins_then}W-{losses_then}L after {stop}. Anyone else would've FF'd the whole night. Not here. {wins}W-{losses}L.
 🔄 Down {wins_then}W-{losses_then}L and still: {wins}W-{losses}L. Hollywood would reject this script as unrealistic.
 🔄 At {wins_then}W-{losses_then}L the enemies were laughing. At {wins}W-{losses}L they stopped.
-🔄 From rock bottom to {wins}W-{losses}L. Someone found a ladder. The other kind of ladder.
 🔄 Mental of steel: {wins_then}W-{losses_then}L and requeued anyway. {wins}W-{losses}L.
 🔄 Tilt was at the door at {wins_then}W-{losses_then}L. It left empty-handed. {wins}W-{losses}L.
 🔄 There was a moment after {stop} where all seemed lost. That moment lost. {wins}W-{losses}L.
-🔄 The ladder won the first half. The second half, not so much. {wins}W-{losses}L.
 🔄 Comeback arc complete. At {wins_then}W-{losses_then}L the bet was insane. It paid off: {wins}W-{losses}L.
 🔄 Phoenix mode: burned at {wins_then}W-{losses_then}L, reborn at {wins}W-{losses}L.
 🔄 The comeback nobody expected, not even the bot. {wins}W-{losses}L.
@@ -38,7 +36,6 @@
 🔄 The recap was going to sting. It stings somewhere else now: the enemy teams. {wins}W-{losses}L.
 🔄 The diff switched sides mid-session. {wins}W-{losses}L.
 🔄 Everyone thought it was over at {wins_then}W-{losses_then}L. Everyone was wrong. {wins}W-{losses}L.
-🔄 The ladder thought it had won after {stop}. The ladder just learned what a comeback is.
 🔄 The casino lost. That never happens. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
 🔄 Started with "why do I play this game", ended with "I'm actually cracked". {wins}W-{losses}L.
 🔄 {wins_then}W-{losses_then}L: the mental wobbled. {wins}W-{losses}L: the mental won.
@@ -56,10 +53,8 @@
 🔄 Play was clicked with the rage of desperation. Rage won. {wins}W-{losses}L.
 🔄 Some people FF. Some people come back. {wins_then}W-{losses_then}L → {wins}W-{losses}L.
 🔄 Behind on the scoreboard, never behind on the will. {wins}W-{losses}L.
-🔄 The comeback is real. The ladder demands a recount. {wins}W-{losses}L.
 🔄 {wins_then}W-{losses_then}L after {stop}, and the absurd belief it would turn. It turned. {wins}W-{losses}L.
 🔄 Looked like the worst night of the month. Turned out to be one of the best. {wins}W-{losses}L.
-🔄 The fall stopped at {wins_then}W-{losses_then}L. The climb didn't. {wins}W-{losses}L.
 🔄 The bot is putting its condolence speech away. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
 🔄 Night saved. Not barely: with style. {wins}W-{losses}L.
 🔄 At {wins_then}W-{losses_then}L the story was written. Then someone found the eraser. {wins}W-{losses}L.
@@ -72,13 +67,11 @@
 🔄 Came back like a 10k-gold-deficit game won off a Baron steal. {wins}W-{losses}L.
 🔄 From negative to positive without passing through "uninstall". {wins}W-{losses}L.
 🔄 The start was a joke. The end was the punchline. It landed. {wins}W-{losses}L.
-🔄 The ladder thought it had this account pinned at {wins_then}W-{losses_then}L. It escaped. {wins}W-{losses}L.
 🔄 Worst start, best finish. If only every night ran backwards like this. {wins}W-{losses}L.
 🔄 Comeback confirmed by VAR. {wins}W-{losses}L.
 🔄 Did what every losing solo queue team does: something completely illogical. It worked. {wins}W-{losses}L.
 🔄 Down {wins_then}W-{losses_then}L. Now look at it. {wins}W-{losses}L. This is the Rocky montage.
 🔄 Reports of this night's death were greatly exaggerated. {wins}W-{losses}L.
-🔄 Elo hell tried to keep this one at {wins_then}W-{losses_then}L. Prison break successful. {wins}W-{losses}L.
 🔄 Not stonks at {wins_then}W-{losses_then}L. Stonks at {wins}W-{losses}L.
 🔄 Loser's queue entered, loser's queue escaped. {wins}W-{losses}L.
 🔄 At {wins_then}W-{losses_then}L the team chat was a crime scene. By the end: {wins}W-{losses}L.
@@ -96,7 +89,13 @@
 🔄 {wins_then}W-{losses_then}L after {stop}. The server was already typing "rip". Delete that. {wins}W-{losses}L.
 🔄 The tilt got an ff at 15. {wins}W-{losses}L, and a free lesson in mental.
 🔄 The night's Baron got stolen at the last second, by the right team. {wins}W-{losses}L.
-🔄 The ladder wanted a winless night. It got a comeback to the face. {wins}W-{losses}L.
 🔄 Nobody saw this coming. Probably not even the account itself. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
 🔄 Was this a comeback? Yes. Was it necessary to dig that hole first? Also no. {wins}W-{losses}L.
 🔄 From "uninstall" to "one more" in the same night. {wins}W-{losses}L.
+🔄 Rough start at {wins_then}W-{losses_then}L, strong finish at {wins}W-{losses}L. Nice turnaround.
+🔄 At {wins_then}W-{losses_then}L after {stop}, everyone gave up. Except the player. {wins}W-{losses}L.
+🔄 {wins_then}W-{losses_then}L, then the engine started. {wins}W-{losses}L at the end.
+🔄 Low point {wins_then}W-{losses_then}L, high point {wins}W-{losses}L. Scripted night.
+🔄 Looked like a wasted night after {stop}. Wrong: {wins}W-{losses}L.
+🔄 From red to green: {wins_then}W-{losses_then}L, then {wins}W-{losses}L. That's called character.
+🔄 Nobody believed at {wins_then}W-{losses_then}L. {wins}W-{losses}L. The server apologizes.

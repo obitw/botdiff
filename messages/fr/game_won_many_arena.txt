@@ -1,0 +1,10 @@
+⚔️ {names} finissent dans le top 4 de l'Arène. Le duo a fonctionné.
+⚔️ {names} survivent à l'Arène ensemble. Les augments étaient en harmonie.
+⚔️ Top 4 pour {names}. L'amitié, ça porte aussi dans l'Arène.
+⚔️ {names} sortent de l'Arène la tête haute. Moitié haute du tableau.
+⚔️ {names} finissent dans le top 4. Le cercle ne les a pas eus.
+⚔️ {names} tiennent dans l'Arène. Le duo du siècle, ou au moins du soir.
+⚔️ Top 4 dans l'Arène pour {names}. Le public scande leurs noms.
+⚔️ {names} finissent dans la bonne moitié. Les gladiateurs sont fatigués mais contents.
+⚔️ {names} survivent à l'Arène. Personne n'a lâché l'autre.
+⚔️ L'Arène a parlé : {names} dans le top 4.

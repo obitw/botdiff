@@ -1,0 +1,10 @@
+⚔️ {names} sortent de l'Arène avant le top 4. Le public baisse le pouce.
+⚔️ {names} tombent dans l'Arène. Les augments n'étaient pas les bons.
+⚔️ Pas de top 4 pour {names}. Le duo a craqué.
+⚔️ {names} finissent dans la mauvaise moitié. On rentre au vestiaire.
+⚔️ {names} se sont fait rattraper par le cercle.
+⚔️ {names} quittent l'Arène tôt. Le prismatique n'est jamais venu.
+⚔️ Fin de l'aventure dans l'Arène pour {names}. Les gladiateurs rentrent à la maison.
+⚔️ {names} n'ont pas tenu dans l'Arène. L'amitié ne suffit pas toujours.
+⚔️ {names} sortent de l'Arène par la petite porte. Les lions ont gagné.
+⚔️ L'Arène a parlé, et pas en faveur de {names}.

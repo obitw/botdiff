@@ -1,0 +1,12 @@
+⚔️ {names} finit dans le top 4 de l'Arène. Le public applaudit.
+⚔️ {names} survit à l'Arène. Les augments étaient bien choisis.
+⚔️ Top 4 pour {names}. Le duo a tenu bon.
+⚔️ {names} sort de l'Arène la tête haute. Moitié haute du tableau, en tout cas.
+⚔️ {names} finit dans le top 4. Le cercle ne l'a pas eu.
+⚔️ {names} s'en sort dans l'Arène. Le prismatique a fait le travail.
+⚔️ Top 4 dans l'Arène pour {names}. Le duo mérite un câlin.
+⚔️ {names} a tenu dans l'Arène. Quatre équipes sont reparties avant.
+⚔️ {names} finit dans la bonne moitié de l'Arène. On prend.
+⚔️ {names} survit à l'Arène. Le public voulait du sang, il a eu un top 4.
+⚔️ {names} finit dans le top 4. Les gladiateurs d'en face n'ont rien pu faire.
+⚔️ L'Arène a parlé : {names} dans le top 4. Respect.

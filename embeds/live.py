@@ -18,14 +18,16 @@ from .utils import COLOR_INFO, DDRAGON_CHAMPION_ICON, TEAM_CONFIG
 
 
 def _player_line(player: TrackedPlayer, champion: str, team_id: int, game: LiveGame, lang: str) -> str:
-    """Pseudo et champion ; rang Solo/Duo en Solo/Duo seulement, série dans les files qui la comptent."""
+    """Pseudo et champion ; rang de la file en classée (Solo/Duo ou Flex), série dans les files
+    qui la comptent."""
     icon = TEAM_CONFIG.get(team_id, TEAM_CONFIG[0])["icon"]
     parts = [f"{icon} **{player.ref.display}** — {champion}"]
-    if game.is_ranked_solo:
-        if player.solo_tier and player.solo_rank:
-            parts.append(Rank(player.solo_tier, player.solo_rank, player.solo_lp).label)
+    if game.is_ranked:
+        if game.is_ranked_solo:
+            tier, division, lp = player.solo_tier, player.solo_rank, player.solo_lp
         else:
-            parts.append(t(lang, "live_unranked"))
+            tier, division, lp = player.flex_tier, player.flex_rank, player.flex_lp
+        parts.append(Rank(tier, division, lp).label if tier and division else t(lang, "live_unranked"))
     if game.queue_id in COUNTED_QUEUES and (streak := streak_text(player.streak, lang)):
         parts.append(streak)
     return "  •  ".join(parts)
@@ -34,7 +36,7 @@ def _player_line(player: TrackedPlayer, champion: str, team_id: int, game: LiveG
 async def build_live_embed(
     game: LiveGame, players: list[TrackedPlayer], lang: str = DEFAULT_LANGUAGE
 ) -> discord.Embed:
-    """Une ligne par joueur suivi dans la partie : champion, rang Solo/Duo (en Solo/Duo), série en cours."""
+    """Une ligne par joueur suivi dans la partie : champion, rang de la file (en classée), série en cours."""
     champions = await utils.get_champions()
     present = [(pl, part) for pl in players if (part := game.participant(pl.puuid)) is not None]
     present.sort(key=lambda item: item[1].team_id)

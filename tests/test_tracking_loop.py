@@ -251,6 +251,41 @@ async def test_pas_de_lp_hors_classee_solo(tracked_bot, tracking, riot, channel)
     assert "LP" not in embeds_of(channel.sent[0])[0].description
 
 
+async def test_classee_flex_lp_et_rang_flex(tracked_bot, tracking, riot, db, channel) -> None:
+    riot.flex_ranks[PA] = ("SILVER", "I", 80)
+    await tracking.run_cycle()  # premier passage : rangs Solo/Duo et Flex enregistrés
+    alice = players_by_puuid(tracked_bot)[PA]
+    assert (alice.flex_tier, alice.flex_rank, alice.flex_lp) == ("SILVER", "I", 80)
+
+    riot.match_ids[PA] = ["EUW1_440", "EUW1_100"]
+    riot.flex_ranks[PA] = ("GOLD", "IV", 5)
+    await tracking.run_cycle()
+
+    alert, tier_up = channel.sent
+    assert alert["content"] in variants_of("game_won_ranked", names="**Alice#EUW**")
+    assert "📈 **+25 LP**  •  Gold IV (5 LP)" in embeds_of(alert)[0].description
+    assert embeds_of(tier_up)[0].description in variants_of(
+        "tier_up", name="**Alice#EUW**", old="Silver I (Flex)", new="Gold IV (Flex)"
+    )
+    alice = players_by_puuid(tracked_bot)[PA]
+    assert (alice.flex_tier, alice.flex_rank, alice.flex_lp) == ("GOLD", "IV", 5)
+    assert (alice.solo_tier, alice.solo_rank) == ("GOLD", "I")  # Solo/Duo intact
+    # LP gardés pour les récaps : ceux du Solo/Duo seulement. La file est enregistrée.
+    (game,) = db.games_after(PA, GUILD_ID, 0)
+    assert (game.lp_delta, game.queue_id) == (None, 440)
+
+
+async def test_arene_place_finale(tracked_bot, tracking, riot, channel) -> None:
+    await tracking.run_cycle()
+    riot.match_ids[PA] = ["EUW1_1700", "EUW1_100"]
+
+    await tracking.run_cycle()
+
+    (alert,) = channel.sent
+    assert alert["content"] in variants_of("game_won_arena", names="**Alice#EUW**")
+    assert embeds_of(alert)[0].description.startswith("### 🥈 Ahri — 2ᵉ place")
+
+
 async def test_alerte_tilt_a_4_defaites(tracked_bot, tracking, riot, db, channel) -> None:
     await tracking.run_cycle()
     db.update_streak(PB, GUILD_ID, -3)

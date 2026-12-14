@@ -136,6 +136,27 @@ def test_marathon(bot, db) -> None:
     assert marathon in variants_of("session_marathon", "en", games="8 games", time="4h00")
 
 
+def test_phrases_de_classee_seulement_si_que_des_classees(bot, db) -> None:
+    from dataclasses import replace
+
+    db.add_player("Alice", "EUW", PA, GUILD_ID)
+    (alice,) = db.list_players(GUILD_ID)
+    ranked = [replace(g, queue_id=420) for g in games("VVVV")]
+    mixed = [*ranked[:3], replace(ranked[3], queue_id=450)]
+    ranked_texts = variants_of("session_flawless_ranked", games="4 parties")
+    general = variants_of("session_flawless", games="4 parties")
+
+    picker = VariantPicker(random.Random(0))
+    for _ in range(60):
+        text = build_session_embed(alice, Session(tuple(mixed)), "fr", picker).description.split("\n")[0]
+        assert text in general
+    seen = {
+        build_session_embed(alice, Session(tuple(ranked)), "fr", picker).description.split("\n")[0]
+        for _ in range(200)
+    }
+    assert seen <= ranked_texts and seen - general  # des phrases de classée finissent par sortir
+
+
 # ── Dans la boucle de suivi ─────────────────────────────────
 def record(db, puuid: str, session: list[SessionGame], lp: int | None = None) -> None:
     for game in session:

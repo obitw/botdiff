@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, Any
 import discord
 from discord.ext import commands, tasks
 
-from database import GameStats, TrackedPlayer
+from database import Database, GameStats, TrackedPlayer
 from embeds.goals import build_goals_embed
 from embeds.leaderboard import build_week_embeds
 from embeds.live import build_live_embed
@@ -26,8 +26,8 @@ from embeds.session import build_session_embed
 from goals import Goal, GoalStatus, State, evaluate, player_rank, target_label, total_lp
 from i18n import DEFAULT_LANGUAGE, t, variant, variant_key
 from leaderboard import TIMEZONE, Week, counts_for_leaderboard
-from models import LiveGame, Match, match_sort_key
-from ranks import Rank, RankChange, detect_rank_change, find_solo_queue, lp_delta, lp_line
+from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, LiveGame, Match, match_sort_key
+from ranks import Rank, RankChange, detect_rank_change, lp_delta, lp_line, ranks_from_entries
 from riot_api import RiotAPIError
 from sessions import finished_sessions, worth_a_recap
 
@@ -134,15 +134,19 @@ class CycleCache:
     async def match(self, match_id: str) -> Match:
         return await self._get(("match", match_id), lambda: self.bot.riot.get_match(match_id))
 
-    async def solo_rank(self, puuid: str) -> Rank | None:
-        async def fetch() -> Rank | None:
-            entries = await self.bot.riot.league_entries(puuid)
-            solo = find_solo_queue(entries)
-            if solo is None:
-                return None
-            return Rank(solo.get("tier", ""), solo.get("rank", ""), solo.get("leaguePoints"))
+    async def ranks(self, puuid: str) -> dict[int, Rank]:
+        """Rangs Solo/Duo et Flex (une seule requête League-V4 pour les deux)."""
+
+        async def fetch() -> dict[int, Rank]:
+            return ranks_from_entries(await self.bot.riot.league_entries(puuid))
 
         return await self._get(("rank", puuid), fetch)
+
+    async def rank(self, puuid: str, queue_id: int) -> Rank | None:
+        return (await self.ranks(puuid)).get(queue_id)
+
+    async def solo_rank(self, puuid: str) -> Rank | None:
+        return await self.rank(puuid, QUEUE_RANKED_SOLO)
 
     async def active_game(self, puuid: str) -> LiveGame | None:
         return await self._get(("live", puuid), lambda: self.bot.riot.active_game(puuid))
@@ -336,44 +340,52 @@ class TrackingCog(commands.Cog):
             else:
                 matches.append(result)
 
-        # Les LP de Riot sont ceux d'après la dernière classée : on ne les affiche que sur celle-là.
-        last_ranked: dict[str, str] = {}
+        # Les LP de Riot sont ceux d'après la dernière classée de chaque file (Solo/Duo, Flex) :
+        # on ne les affiche que sur celle-là.
+        last_ranked: dict[tuple[str, int], str] = {}
         for match in matches:
             for player in new_matches[match.match_id]:
                 participant = match.participant(player.puuid)
                 if participant and participant.tag:
                     self._rename(players, player.puuid, participant.name, participant.tag, cache.now)
-                if match.is_ranked_solo and participant and not match.is_remake(participant):
-                    last_ranked[player.puuid] = match.match_id
+                if match.is_ranked and participant and not match.is_remake(participant):
+                    last_ranked[(player.puuid, match.queue_id)] = match.match_id
 
         # Rangs nécessaires aux LP, demandés en même temps (gardés par le cache du cycle, erreurs comprises).
-        await asyncio.gather(*(cache.solo_rank(puuid) for puuid in last_ranked), return_exceptions=True)
+        puuids = {puuid for puuid, _ in last_ranked}
+        await asyncio.gather(*(cache.ranks(puuid) for puuid in puuids), return_exceptions=True)
 
         # 3. Une alerte par match.
-        played_ranked: dict[str, TrackedPlayer] = {}
+        played_ranked: dict[tuple[str, int], TrackedPlayer] = {}
         for match in matches:
             match_players = new_matches[match.match_id]
             lp_lines: dict[str, str] = {}
             lp_deltas: dict[str, int | None] = {}
             for player in match_players:
-                if last_ranked.get(player.puuid) == match.match_id:
-                    lp_lines[player.puuid], lp_deltas[player.puuid] = await self._lp_change(player, cache)
+                if last_ranked.get((player.puuid, match.queue_id)) == match.match_id:
+                    line, delta = await self._lp_change(player, cache, match.queue_id)
+                    lp_lines[player.puuid] = line
+                    # Les LP gardés (récap de session, classement de la semaine) sont ceux du Solo/Duo.
+                    if match.is_ranked_solo:
+                        lp_deltas[player.puuid] = delta
             try:
                 await self._send_match_alert(match, match_players, channel, lp_lines, lp_deltas, lang)
             except Exception:
                 logger.exception("Erreur inattendue pour le match %s", match.match_id)
                 continue
-            if match.is_ranked_solo:
-                played_ranked.update({p.puuid: p for p in match_players})
+            if match.is_ranked:
+                played_ranked.update({(p.puuid, match.queue_id): p for p in match_players})
 
-        # 4. Le rang Solo/Duo ne peut changer qu'après une partie classée Solo/Duo.
-        for player in played_ranked.values():
+        # 4. Un rang ne peut changer qu'après une partie classée dans sa file (Solo/Duo ou Flex).
+        for (_, queue_id), player in played_ranked.items():
             try:
-                await self._check_rank(player, channel, cache, lang)
+                await self._check_rank(player, channel, cache, lang, queue_id)
             except RiotAPIError as exc:
                 logger.error("Erreur récupération rang pour %s : %s", player.ref.display, exc)
             except Exception:
                 logger.exception("Erreur inattendue (rang) pour %s", player.ref.display)
+            if queue_id != QUEUE_RANKED_SOLO:
+                continue  # les objectifs portent sur le rang Solo/Duo
             try:
                 await self._check_goal(player, channel, lang)
             except Exception:
@@ -418,11 +430,11 @@ class TrackingCog(commands.Cog):
             # Premier passage : on enregistre l'état actuel sans alerter.
             db.update_last_match_id(player.puuid, player.guild_id, match_ids[0])
             try:
-                rank = await cache.solo_rank(player.puuid)
+                ranks = await cache.ranks(player.puuid)
             except RiotAPIError:
-                rank = None
-            if rank is not None:
-                db.update_rank(player.puuid, player.guild_id, rank.tier, rank.division, rank.lp)
+                ranks = {}
+            for queue_id, rank in ranks.items():
+                _save_rank(db, player, queue_id, rank)
             return []
 
         new = list(takewhile(lambda mid: mid != player.last_match_id, match_ids))
@@ -432,16 +444,18 @@ class TrackingCog(commands.Cog):
             player.last_match_id = match_ids[0]
         return new
 
-    async def _lp_change(self, player: TrackedPlayer, cache: CycleCache) -> tuple[str, int | None]:
+    async def _lp_change(
+        self, player: TrackedPlayer, cache: CycleCache, queue_id: int = QUEUE_RANKED_SOLO
+    ) -> tuple[str, int | None]:
         """Ligne LP de la carte et variation de LP depuis le rang enregistré (vides si inconnus)."""
         try:
-            new = await cache.solo_rank(player.puuid)
+            new = await cache.rank(player.puuid, queue_id)
         except RiotAPIError as exc:
             logger.error("Erreur récupération LP pour %s : %s", player.ref.display, exc)
             return "", None
         if new is None:
             return "", None
-        old = _stored_rank(player)
+        old = _stored_rank(player, queue_id)
         return lp_line(old, new), lp_delta(old, new)
 
     async def _send_match_alert(
@@ -486,6 +500,7 @@ class TrackingCog(commands.Cog):
                 ),
                 lp_delta=lp_deltas.get(player.puuid),
                 duration=match.duration,
+                queue_id=match.queue_id,
             )
             if participant.win:
                 player.streak = player.streak + 1 if player.streak > 0 else 1
@@ -526,7 +541,7 @@ class TrackingCog(commands.Cog):
 
         for player in tilted:
             try:
-                key = variant_key("tilt", match.is_ranked)
+                key = variant_key("tilt", match.mode)
                 index = self.bot.variants.index(player.guild_id, lang, key)
                 await channel.send(tilt_message(player, lang, index, key))
             except discord.HTTPException as exc:
@@ -560,9 +575,7 @@ class TrackingCog(commands.Cog):
         for game_id, game in games.items():
             game_players = new_players[game_id]
             names = ", ".join(f"**{p.ref.display}**" for p in game_players)
-            key = variant_key(
-                "game_started_many" if len(game_players) > 1 else "game_started", game.is_ranked
-            )
+            key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed = await build_live_embed(game, game_players, lang)
             try:
@@ -606,21 +619,25 @@ class TrackingCog(commands.Cog):
                 db.set_session_recap_at(player.puuid, guild_id, sessions[-1].ended_at)
 
     async def _check_rank(
-        self, player: TrackedPlayer, channel: Any, cache: CycleCache, lang: str = DEFAULT_LANGUAGE
+        self,
+        player: TrackedPlayer,
+        channel: Any,
+        cache: CycleCache,
+        lang: str = DEFAULT_LANGUAGE,
+        queue_id: int = QUEUE_RANKED_SOLO,
     ) -> None:
-        new = await cache.solo_rank(player.puuid)
+        new = await cache.rank(player.puuid, queue_id)
         if new is None:
             return
-        old = _stored_rank(player)
+        old = _stored_rank(player, queue_id)
 
-        change = detect_rank_change(player.ref, old, new)
+        change = detect_rank_change(player.ref, old, new, queue_id)
         if change is not None:
             index = self.bot.variants.index(player.guild_id, lang, change.key)
             await self._send_rank_change(change, channel, lang, index)
 
         if old != new:
-            self.bot.db.update_rank(player.puuid, player.guild_id, new.tier, new.division, new.lp)
-            player.solo_tier, player.solo_rank, player.solo_lp = new.tier, new.division, new.lp
+            _save_rank(self.bot.db, player, queue_id, new)
 
     async def _check_goal(self, player: TrackedPlayer, channel: Any, lang: str = DEFAULT_LANGUAGE) -> None:
         """Après une classée : objectif atteint ou tout proche → alerte (avec mention du membre lié)."""
@@ -681,10 +698,25 @@ class TrackingCog(commands.Cog):
             logger.error("Impossible d'envoyer le changement de rang : %s", exc)
 
 
-def _stored_rank(player: TrackedPlayer) -> Rank | None:
-    if not (player.solo_tier and player.solo_rank):
+def _stored_rank(player: TrackedPlayer, queue_id: int = QUEUE_RANKED_SOLO) -> Rank | None:
+    """Rang enregistré en base pour cette file (Solo/Duo ou Flex)."""
+    if queue_id == QUEUE_RANKED_FLEX:
+        tier, division, lp = player.flex_tier, player.flex_rank, player.flex_lp
+    else:
+        tier, division, lp = player.solo_tier, player.solo_rank, player.solo_lp
+    if not (tier and division):
         return None
-    return Rank(player.solo_tier, player.solo_rank, player.solo_lp)
+    return Rank(tier, division, lp)
+
+
+def _save_rank(db: Database, player: TrackedPlayer, queue_id: int, rank: Rank) -> None:
+    """Enregistre le rang d'une file, en base et sur le joueur du cycle."""
+    if queue_id == QUEUE_RANKED_FLEX:
+        db.update_flex_rank(player.puuid, player.guild_id, rank.tier, rank.division, rank.lp)
+        player.flex_tier, player.flex_rank, player.flex_lp = rank.tier, rank.division, rank.lp
+    else:
+        db.update_rank(player.puuid, player.guild_id, rank.tier, rank.division, rank.lp)
+        player.solo_tier, player.solo_rank, player.solo_lp = rank.tier, rank.division, rank.lp
 
 
 def tilt_message(

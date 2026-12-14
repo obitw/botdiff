@@ -4,13 +4,11 @@
 🥵 {games} en une session : ce n'est plus du jeu, c'est un deuxième travail.
 🥵 {time} devant LoL. Le soleil s'est levé, couché, et s'inquiète.
 🥵 {games} en {time}. Ce n'est plus une session, c'est une garde de nuit.
-🥵 {time} de ranked d'affilée. Le soleil a demandé s'il devait repasser plus tard.
 🥵 {games} enchaînées. Le bouton « Jouer » a demandé un arrêt maladie.
 🥵 {time} devant l'écran. La plante verte du bureau a eu le temps de pousser.
 🥵 {games} en une soirée. On n'appelle plus ça jouer, on appelle ça pointer.
 🥵 {time} de jeu non-stop. Le PC réclame des congés payés.
 🥵 {games}, {time}. Il paraît qu'il existe un monde dehors. Avec du ciel et tout.
-🥵 {time} de ranked. La file d'attente connaît maintenant le compte par son prénom.
 🥵 {games} d'affilée. Les mates ont changé, les adversaires ont changé, le compte est toujours là.
 🥵 {time} de LoL. L'émission a commencé il y a longtemps. Très longtemps.
 🥵 {games} en {time}. Un épisode de télé-réalité, mais tout seul devant l'écran.
@@ -32,7 +30,6 @@
 🥵 {games} en {time}. C'est pas une soirée, c'est une saison entière.
 🥵 {time} de jeu. Le mode veille de l'écran n'a jamais eu sa chance.
 🥵 {games} enchaînées. Il faut savoir s'arrêter. Ce soir, personne n'a su.
-🥵 {time} de ranked. Même un ultramarathonien demanderait une pause.
 🥵 {games} et {time} de jeu. Le casque a laissé une empreinte permanente sur la soirée.
 🥵 {time} d'affilée. Les notifications du téléphone ont abandonné.
 🥵 {games}. Le compteur de parties a dû rajouter un chiffre.
@@ -49,24 +46,18 @@
 🥵 {time} de session. Le calendrier indique que c'est déjà demain.
 🥵 {games} en {time}. Le genre de soirée qui finit par un « mais quelle heure il est ? ».
 🥵 {time} de jeu. Le bot a eu le temps de s'ennuyer, de se réveiller, et de s'ennuyer encore.
-🥵 {games} enchaînées. Les LP ont fait un aller-retour Paris-Marseille.
-🥵 {time} de ranked. Une sieste aurait été plus rentable. Et plus courte.
 🥵 {games}. À ce rythme, le compte va finir par recevoir une médaille d'ancienneté.
 🥵 {time} sans pause. Le micro-ondes s'est senti seul.
 🥵 {games} en {time}. On est loin de la petite partie après le dîner.
 🥵 {time} de jeu. La lumière du jour a été mise en mute.
-🥵 {games} de rang. Le classement a eu le vertige à force de bouger.
 🥵 {time} de session. On en a gros, mais on relance quand même.
 🥵 {games} d'affilée. La touche Espace a demandé une pause syndicale.
 🥵 {time} de LoL. Il paraît que le sommeil améliore le skill. Simple rumeur, visiblement.
 🥵 {games} en {time}. Ce n'est pas une session, c'est une saison de série complète.
 🥵 {time} devant le jeu. Le reste de la maison a fini par s'habituer au bruit des clics.
-🥵 {games}, et toujours là. Une endurance qui mérite mieux que ce classement.
 🥵 {time} de jeu non-stop. La batterie de la souris a rendu l'âme avant le compte.
 🥵 {games} enchaînées. Les adversaires changent, la fatigue reste.
-🥵 {time} de ranked. La soirée est devenue une nuit, puis presque une matinée.
 🥵 {games} en {time}. Même la file d'attente a besoin de dormir.
-🥵 {time} d'affilée. Le clavier fume, et les LP aussi, peut-être.
 🥵 {games} de suite. Le message « Voulez-vous rejouer ? » a été cliqué sans même être lu.
 🥵 {time} de jeu. On recommande une pause, de l'eau et un peu de ciel bleu.
 🥵 {games} en une soirée. C'est beau, l'engagement. C'est inquiétant, aussi.
@@ -74,7 +65,6 @@
 🥵 {games}, {time}. Un marathon, et pas de ligne d'arrivée en vue.
 🥵 {time} de LoL d'affilée. Les autres jeux de la bibliothèque se sentent délaissés.
 🥵 {games} enchaînées. Les mates du début de session sont déjà au travail.
-🥵 {time} de ranked. Le mode « Ne pas déranger » a été activé sur la vie entière.
 🥵 {games} en {time}. Les champions ont fait plus de kilomètres que le compte cette semaine.
 🥵 {time} non-stop. Le dîner a été servi, refroidi, et oublié.
 🥵 {games} de rang. On n'a pas vu un tel acharnement depuis la dernière remontada.
@@ -84,7 +74,6 @@
 🥵 {games}, {time}, et zéro pause. La définition de « encore une » a été étirée au maximum.
 🥵 {time} de session. Le soleil se couche, se lève, et regarde ça avec pitié.
 🥵 {games} enchaînées. Le compte est devenu un élément du décor de la Faille.
-🥵 {time} de ranked. Certains font des études, d'autres font ça.
 🥵 {games} en {time}. Ça s'appelle grind, et le grind a gagné.
 🥵 {time} de LoL. La bouteille d'eau sur le bureau est toujours pleine. Suspect.
 🥵 {games} de suite. Même les bots de l'IA réclament une pause.
@@ -94,9 +83,19 @@
 🥵 {games} en {time}. Le fauteuil gaming a été rentabilisé en une seule soirée.
 🥵 {time} de session. La Faille a vu passer plus de soleils que la fenêtre.
 🥵 {games} d'affilée. Le compte et le client LoL sont maintenant en couple.
-🥵 {time} de ranked. Tout ça pour ça ? Tout ça pour ça.
 🥵 {games}. Il est l'heure. Il était l'heure depuis longtemps.
 🥵 {time} de jeu. Va te coucher. Sérieusement. Le bot insiste.
 🥵 {games} en {time}. Le speedrun de la nuit blanche, catégorie « any% ».
-🥵 {time} de ranked. Le lit a envoyé un faire-part de rupture.
 🥵 {games} enchaînées. Même le tilt est rentré se coucher avant le compte.
+🥵 {games} en {time}. La chaise demande une augmentation.
+🥵 {time} devant l'écran. Les yeux réclament une pause.
+🥵 {games} d'affilée. Le frigo n'a pas été ouvert depuis {time}.
+🥵 {time} de jeu. Le monde extérieur existe toujours, paraît-il.
+🥵 {games} en {time}. Une endurance digne d'un Tour de France.
+🥵 {time} sans lever la tête. Le chat de la maison se sent abandonné.
+🥵 {games}, {time}. À ce stade, c'est un deuxième emploi.
+🥵 {time} d'affilée. Une douche serait la prochaine bonne décision.
+🥵 {games} en {time}. Même les serveurs de Riot ont besoin de souffler.
+🥵 {time} de jeu. La soirée a été consommée jusqu'à la dernière miette.
+🥵 {games} enchaînées. Le clavier mérite des vacances.
+🥵 {time} de LoL. Le sommeil attendra, visiblement.

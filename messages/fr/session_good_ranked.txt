@@ -1,0 +1,16 @@
+😎 {wins}V-{losses}D. Le ladder a reçu plus qu'il n'a donné.
+😎 {wins}V-{losses}D. Le ladder a perdu ce soir, et il n'aime pas ça.
+😎 Bilan positif, {wins}V-{losses}D. Les LP rentrent à la maison, en petit nombre mais ils rentrent.
+😎 {wins}V-{losses}D. Une soirée qui sent bon la promo… ou au moins la promesse d'une promo.
+😎 Plus de V que de D. {wins}V-{losses}D. La recette du bonheur, version ranked.
+😎 {wins}V-{losses}D. La remontée au classement est lente, mais elle existe.
+😎 Bilan : {wins}V-{losses}D. Le ladder a cédé quelques marches, à contrecœur.
+😎 Positif ce soir : {wins}V-{losses}D. Les LP ne tombent pas du ciel, mais ce soir ils ont plu un peu.
+😎 {wins}V-{losses}D. Le classement dit merci, le compte dit « je l'avais dit ».
+😎 Fin de soirée à {wins}V-{losses}D. Ce sont les petites victoires qui font les grandes promotions.
+😎 Le ladder a été grimpé d'un ou deux barreaux. {wins}V-{losses}D. Pas de vertige.
+😎 {wins}V-{losses}D. Bilan honnête, LP en hausse, ego en hausse aussi.
+😎 Une soirée pleine : {wins}V-{losses}D. Le classement monte, le melon aussi.
+😎 {wins}V-{losses}D. Le classement bouge enfin dans le bon sens. On commençait à s'inquiéter.
+😎 {wins}V-{losses}D. Un peu de chance, un peu de skill, beaucoup de LP.
+😎 {wins}V-{losses}D. Assez bien pour se vanter demain, pas assez pour se croire Challenger.

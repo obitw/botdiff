@@ -108,7 +108,7 @@ text = self.bot.variants.pick(guild_id, lang, "tilt", player=..., count=4)
 
 Pour une nouvelle situation, crée les deux fichiers (`fr` et `en`). Le format, le ton et la liste des situations sont dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md), et `tests/test_messages.py` vérifie les fichiers (au moins 100 formulations, pas de doublon, paramètres connus).
 
-Les formulations qui n'ont de sens qu'en classée (LP, climb, ladder…) vont dans `<clé>_ranked.txt` : après une classée, le bot tire dans les deux fichiers (`variant_key(clé, match.is_ranked)`), sinon dans `<clé>.txt` seulement.
+Les formulations qui n'ont de sens que dans un mode de jeu vont dans `<clé>_<mode>.txt` : `_ranked` (LP, climb, ladder…), `_aram`, `_arena`. Dans ce mode, le bot tire dans les deux fichiers (`variant_key(clé, match.mode)`, modes dans `models.game_mode_of`), sinon dans `<clé>.txt` seulement.
 
 ## Base de données et migrations
 

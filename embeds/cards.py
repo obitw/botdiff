@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import discord
 
-from i18n import DEFAULT_LANGUAGE, t
+from i18n import DEFAULT_LANGUAGE, has, t
 from models import Match, Participant
 
 from . import images, utils
 from .utils import COLOR_LOSS, COLOR_REMAKE, COLOR_WIN, DDRAGON_CHAMPION_ICON
 
 STREAK_DISPLAY_MIN = 3
+ARENA_PLACE_EMOJIS = {1: "🥇", 2: "🥈", 3: "🥉"}
 
 
 def streak_text(streak: int, lang: str = DEFAULT_LANGUAGE) -> str | None:
@@ -35,6 +36,11 @@ async def build_game_card(
     p = participant
     if match.is_remake(p):
         color, result, emoji = COLOR_REMAKE, "Remake", "🏳️"
+    elif match.is_arena and has(f"arena_place_{p.placement}"):
+        # Arène : la place compte plus que « victoire » (top 4) ou « défaite ».
+        color = COLOR_WIN if p.win else COLOR_LOSS
+        result = t(lang, f"arena_place_{p.placement}")
+        emoji = ARENA_PLACE_EMOJIS.get(p.placement, "🏅" if p.win else "💀")
     elif p.win:
         color, result, emoji = COLOR_WIN, t(lang, "victory"), "🏆"
     else:

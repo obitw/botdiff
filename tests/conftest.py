@@ -98,6 +98,10 @@ MATCHES: dict[str, dict[str, Any]] = {
     "EUW1_400": make_match("EUW1_400", [make_participant(PA, 100, True)], queue=450),
     # ARAM perdue (ne compte pas dans les séries).
     "EUW1_402": make_match("EUW1_402", [make_participant(PA, 100, False)], queue=450),
+    # Classée Flex gagnée.
+    "EUW1_440": make_match("EUW1_440", [make_participant(PA, 100, True)], queue=440),
+    # Arène : 2ᵉ place (Riot dit « win » pour le top 4).
+    "EUW1_1700": make_match("EUW1_1700", [{**make_participant(PA, 100, True), "placement": 2}], queue=1700),
 }
 
 
@@ -126,6 +130,7 @@ class FakeRiot(RiotAPI):
         self.match_ids: dict[str, list[str]] = {PA: ["EUW1_100"], PB: ["EUW1_100"]}
         self.ranks: dict[str, tuple[str, str]] = {PA: ("GOLD", "I"), PB: ("SILVER", "II")}
         self.lps: dict[str, int] = {}
+        self.flex_ranks: dict[str, tuple[str, str, int]] = {}  # puuid → (tier, division, LP) en Flex
         self.fail_match_ids: dict[str, Exception] = {}
         self.accounts = {PA: ("Alice", "EUW"), PB: ("Bob", "EUW")}
         self.calls: Counter[str] = Counter()
@@ -155,7 +160,7 @@ class FakeRiot(RiotAPI):
         self.calls["league"] += 1
         self.platform_calls.append(("league", platform))
         tier, rank = self.ranks[puuid]
-        return [
+        entries = [
             {
                 "queueType": "RANKED_SOLO_5x5",
                 "tier": tier,
@@ -165,6 +170,12 @@ class FakeRiot(RiotAPI):
                 "losses": 8,
             }
         ]
+        if puuid in self.flex_ranks:
+            flex_tier, flex_rank, flex_lp = self.flex_ranks[puuid]
+            entries.append(
+                {"queueType": "RANKED_FLEX_SR", "tier": flex_tier, "rank": flex_rank, "leaguePoints": flex_lp}
+            )
+        return entries
 
     async def get_puuid(self, game_name: str, tag_line: str) -> str:
         for puuid, (name, _tag) in self.accounts.items():

@@ -37,9 +37,20 @@ def test_phrase_selon_le_resultat() -> None:
     # Équipes opposées : une gagne, l'autre perd → phrase neutre.
     assert key("EUW1_100", PA, PB) == "game_finished_many_ranked"
     assert key("EUW1_250", PB) == "game_finished_ranked"  # remake
-    # Hors classée (ARAM) : pas de phrase qui parle de LP.
-    assert key("EUW1_400", PA) == "game_won"
-    assert key("EUW1_402", PA) == "game_lost"
+    # ARAM : phrases générales et phrases de l'ARAM, jamais de LP.
+    assert key("EUW1_400", PA) == "game_won_aram"
+    assert key("EUW1_402", PA) == "game_lost_aram"
+
+
+def test_arene_victoire_d_apres_la_place() -> None:
+    from models import Participant
+
+    sixth = Participant.from_api({**MATCHES["EUW1_1700"]["info"]["participants"][0], "placement": 6})
+    assert (sixth.placement, sixth.win) == (6, False)
+    assert Match.from_api(MATCHES["EUW1_1700"]).participants[0].win
+    assert Match.from_api(MATCHES["EUW1_1700"]).mode == "arena"
+    assert Match.from_api(MATCHES["EUW1_400"]).mode == "aram"
+    assert Match.from_api(MATCHES["EUW1_440"]).mode == "ranked"
 
 
 def test_remake() -> None:

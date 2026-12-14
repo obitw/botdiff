@@ -43,6 +43,9 @@ class TrackedPlayer:
     solo_lp: int | None = None
     discord_id: int | None = None  # membre Discord lié au compte
     live_game_id: int | None = None  # dernière partie en cours annoncée
+    flex_tier: str | None = None
+    flex_rank: str | None = None
+    flex_lp: int | None = None
 
     @property
     def ref(self) -> PlayerRef:
@@ -230,6 +233,13 @@ def _migration_10_live_game(conn: sqlite3.Connection) -> None:
     conn.execute("ALTER TABLE tracked_players ADD COLUMN live_game_id INTEGER")
 
 
+def _migration_11_flex_and_queue(conn: sqlite3.Connection) -> None:
+    for name, ddl in (("flex_tier", "TEXT"), ("flex_rank", "TEXT"), ("flex_lp", "INTEGER")):
+        conn.execute(f"ALTER TABLE tracked_players ADD COLUMN {name} {ddl}")
+    # File de chaque partie (NULL pour les parties enregistrées avant) : récaps de session en classée.
+    conn.execute("ALTER TABLE match_results ADD COLUMN queue_id INTEGER")
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -242,6 +252,7 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_8_match_stats,
     _migration_9_sessions,
     _migration_10_live_game,
+    _migration_11_flex_and_queue,
 ]
 
 _GOAL_COLUMNS = (
@@ -252,7 +263,7 @@ _GOAL_UPDATABLE = {"start_lp", "last_lp", "last_played_at", "status", "achieved_
 
 _PLAYER_COLUMNS = (
     "riot_id, tag, puuid, guild_id, last_match_id, streak, solo_tier, solo_rank, solo_lp, discord_id,"
-    " live_game_id"
+    " live_game_id, flex_tier, flex_rank, flex_lp"
 )
 
 
@@ -389,6 +400,15 @@ class Database:
                 (tier, rank, lp, puuid, guild_id),
             )
 
+    def update_flex_rank(
+        self, puuid: str, guild_id: int, tier: str, rank: str, lp: int | None = None
+    ) -> None:
+        with self.conn:
+            self.conn.execute(
+                "UPDATE tracked_players SET flex_tier=?, flex_rank=?, flex_lp=? WHERE puuid=? AND guild_id=?",
+                (tier, rank, lp, puuid, guild_id),
+            )
+
     # ── Résultats (classement) ──────────────────────────────
     def record_match_result(
         self,
@@ -400,6 +420,7 @@ class Database:
         stats: GameStats | None = None,
         lp_delta: int | None = None,
         duration: int | None = None,
+        queue_id: int | None = None,
     ) -> None:
         """Enregistre le résultat d'une partie (ignoré s'il est déjà connu)."""
         s = stats
@@ -407,12 +428,12 @@ class Database:
             self.conn.execute(
                 "INSERT OR IGNORE INTO match_results"
                 " (puuid, guild_id, match_id, win, ended_at,"
-                "  kills, deaths, assists, vision, champion, team_id, lp_delta, duration)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "  kills, deaths, assists, vision, champion, team_id, lp_delta, duration, queue_id)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     puuid, guild_id, match_id, int(win), ended_at,
                     s and s.kills, s and s.deaths, s and s.assists, s and s.vision,
-                    s and s.champion, s and s.team_id, lp_delta, duration,
+                    s and s.champion, s and s.team_id, lp_delta, duration, queue_id,
                 ),
             )  # fmt: skip
 
@@ -450,7 +471,7 @@ class Database:
         """Parties d'un joueur terminées strictement après `after`, dans l'ordre."""
         rows = self.conn.execute(
             """
-            SELECT match_id, win, ended_at, duration, champion, kills, deaths, assists, lp_delta
+            SELECT match_id, win, ended_at, duration, champion, kills, deaths, assists, lp_delta, queue_id
             FROM match_results
             WHERE puuid = ? AND guild_id = ? AND ended_at > ?
             ORDER BY ended_at

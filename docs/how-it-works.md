@@ -14,7 +14,7 @@ Every **2 minutes**, the bot looks at the last 5 games of each tracked player (R
 
 ## Game started alert
 
-When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, Solo/Duo rank (in Ranked Solo/Duo only) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue and the start time.
+When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue and the start time.
 
 - If several tracked players are in **the same game**, there's only one alert. If they're on opposite teams, it says so (⚔️).
 - Each game is announced only once, even if the bot restarts while it's being played.
@@ -25,14 +25,14 @@ When a tracked player starts a game, the bot says so in the alert channel (Riot 
 
 ## End-of-game alert
 
-For each finished game, an alert is posted in the alert channel. The sentence above the cards depends on the result: "🏆 GG **Faker#T1**, another one in the bag!" after a win, "💀 **Faker#T1** lost. Jungle's fault, obviously." after a loss. If tracked players were on opposite teams, the sentence stays neutral. Remakes don't get an alert.
+For each finished game, an alert is posted in the alert channel. The sentence above the cards depends on the result: "🏆 GG **Faker#T1**, another one in the bag!" after a win, "💀 **Faker#T1** lost. Jungle's fault, obviously." after a loss. If tracked players were on opposite teams, the sentence stays neutral. Some sentences only show up in their mode: LP and climbing in ranked, the bridge and rerolls in ARAM, the top 4 in Arena. Remakes don't get an alert.
 
 If several tracked players were in **the same game**, there's only one message, with one card per player.
 
 Each card contains:
 
-- the champion and the result (🏆 Victory, 💀 Defeat), with the matching color;
-- in **Ranked Solo/Duo**: the LP gained or lost and the current rank (📈 **+21 LP** • Gold II (54 LP));
+- the champion and the result (🏆 Victory, 💀 Defeat), with the matching color; in **Arena**, the final placement (🥈 2nd place), a top 4 counting as a win;
+- in **ranked** (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (📈 **+21 LP** • Gold II (54 LP));
 - a current streak from 3 games (🔥 4-game win streak, 🥶 3-game losing streak);
 - the KDA, CS (and CS/min), damage and vision score;
 - an image with the items and summoner spells;
@@ -52,7 +52,7 @@ The buttons keep working after the bot restarts.
 
 ## Ranks
 
-The Solo/Duo rank is only checked after a **Ranked Solo/Duo game**. When it changes, a message follows the alert:
+The Solo/Duo and Flex ranks are tracked separately, and each one is only checked after a game in its queue. When one changes, a message follows the alert (the Flex rank is labelled: Gold II (Flex)):
 
 - 📈 rank up within the same tier (Gold II → Gold I);
 - 🏆 tier up (Gold I → Platinum IV), with an image banner;
@@ -60,7 +60,7 @@ The Solo/Duo rank is only checked after a **Ranked Solo/Duo game**. When it chan
 
 ![Tier change](images/rang.png){ width="520" }
 
-LP are compared cumulatively, so a division up does count as a gain (Gold II 90 LP → Gold I 10 LP = +20 LP).
+LP are compared cumulatively, so a division up does count as a gain (Gold II 90 LP → Gold I 10 LP = +20 LP). The LP kept for the session recap and the weekly leaderboard are the Solo/Duo ones; rank goals also use the Solo/Duo rank.
 
 ## Tilt alert
 
@@ -86,6 +86,8 @@ When a player stops playing, the bot tells the story of their evening. A **sessi
 - the number of games, wins and losses, and the sequence of results (✅✅❌❌❌❌);
 - the LP gained or lost in Ranked Solo/Duo, the time spent in game, the most played champion.
 
+The verdict only talks about LP or the ladder when the whole session was ranked games.
+
 ![Session recap](images/session.png){ width="520" }
 
 Like the leaderboard, the recap only counts ranked and normal games: an ARAM doesn't extend a session. A session that ended more than 12 h ago (bot down overnight, for example) gets no recap, and neither do games played before the feature was set up.
@@ -100,7 +102,7 @@ Messages that come back often have about a hundred phrasings each, in French and
 - the rank goal messages;
 - the session recap verdicts.
 
-The phrasing is **picked at random** for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. Phrasings that talk about LP or climbing only come up after a ranked game (Solo/Duo or Flex), never in ARAM or Swiftplay. The texts live in `messages/<language>/<situation>.txt`, one phrasing per line: to add one, just add a line (rules and list of situations in [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). The draw is done by `VariantPicker` (`i18n.py`).
+The phrasing is **picked at random** for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. Phrasings that talk about LP or climbing only come up after a ranked game (Solo/Duo or Flex), never in ARAM or Swiftplay; ARAM and Arena have their own extra phrasings. The texts live in `messages/<language>/<situation>.txt`, one phrasing per line: to add one, just add a line (rules and list of situations in [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). The draw is done by `VariantPicker` (`i18n.py`).
 
 ## Weekly leaderboard
 

@@ -6,8 +6,8 @@ import io
 from dataclasses import dataclass
 from typing import Any
 
-from i18n import DEFAULT_LANGUAGE, variant
-from models import PlayerRef
+from i18n import DEFAULT_LANGUAGE, t, variant
+from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, PlayerRef
 
 TIER_ORDER = {
     "IRON": 0,
@@ -31,8 +31,26 @@ def rank_value(tier: str, division: str) -> int:
     return TIER_ORDER.get(tier.upper(), 0) * 10 + DIVISION_ORDER.get(division, 0)
 
 
+# File de partie (queueId) → file de classement de League-V4 (queueType).
+LEAGUE_QUEUE_TYPES = {QUEUE_RANKED_SOLO: "RANKED_SOLO_5x5", QUEUE_RANKED_FLEX: "RANKED_FLEX_SR"}
+
+
+def find_queue(entries: list[dict[str, Any]], queue_id: int) -> dict[str, Any] | None:
+    queue_type = LEAGUE_QUEUE_TYPES.get(queue_id)
+    return next((e for e in entries if e.get("queueType") == queue_type), None)
+
+
 def find_solo_queue(entries: list[dict[str, Any]]) -> dict[str, Any] | None:
-    return next((e for e in entries if e.get("queueType") == "RANKED_SOLO_5x5"), None)
+    return find_queue(entries, QUEUE_RANKED_SOLO)
+
+
+def ranks_from_entries(entries: list[dict[str, Any]]) -> dict[int, Rank]:
+    """Rang de chaque file classée (Solo/Duo, Flex) où le joueur est classé."""
+    ranks = {}
+    for queue_id in LEAGUE_QUEUE_TYPES:
+        if (entry := find_queue(entries, queue_id)) is not None:
+            ranks[queue_id] = Rank(entry.get("tier", ""), entry.get("rank", ""), entry.get("leaguePoints"))
+    return ranks
 
 
 @dataclass(frozen=True)
@@ -84,6 +102,7 @@ class RankChange:
     player: PlayerRef
     old: Rank
     new: Rank
+    queue_id: int = QUEUE_RANKED_SOLO
 
     @property
     def promoted(self) -> bool:
@@ -99,6 +118,12 @@ class RankChange:
             return "tier_up" if self.tier_changed else "rank_up"
         return "tier_down" if self.tier_changed else "rank_down"
 
+    def label(self, rank: Rank, lang: str) -> str:
+        """« Gold II », ou « Gold II (Flex) » pour le rang Flex."""
+        if self.queue_id == QUEUE_RANKED_FLEX:
+            return t(lang, "rank_flex", rank=rank.label)
+        return rank.label
+
     def message(self, lang: str = DEFAULT_LANGUAGE, index: int = 0) -> str:
         """Message de montée / descente, formulation n° `index`."""
         return variant(
@@ -106,8 +131,8 @@ class RankChange:
             self.key,
             index,
             name=f"**{self.player.display}**",
-            old=self.old.label,
-            new=self.new.label,
+            old=self.label(self.old, lang),
+            new=self.label(self.new, lang),
         )
 
     def banner(self) -> io.BytesIO | None:
@@ -119,9 +144,11 @@ class RankChange:
         return build_rank_change_image(self.old, self.new, promoted=self.promoted)
 
 
-def detect_rank_change(player: PlayerRef, old: Rank | None, new: Rank) -> RankChange | None:
+def detect_rank_change(
+    player: PlayerRef, old: Rank | None, new: Rank, queue_id: int = QUEUE_RANKED_SOLO
+) -> RankChange | None:
     if old is None:
         return None
     if rank_value(old.tier, old.division) == rank_value(new.tier, new.division):
         return None
-    return RankChange(player, old, new)
+    return RankChange(player, old, new, queue_id)
