@@ -805,6 +805,7 @@
 <li>Si le bot a été arrêté longtemps, seules les 5 dernières parties de chaque joueur sont rattrapées.</li>
 <li>Un serveur sans salon d'alerte (<code>/setup_channel</code>) n'est pas suivi : aucune requête n'est faite pour lui.</li>
 <li>Une erreur sur un joueur (compte introuvable, API indisponible) n'empêche pas le traitement des autres.</li>
+<li>Un joueur est suivi par son PUUID, pas par son pseudo : s'il change de pseudo ou de tag, le suivi continue. Le nouveau Riot ID est repris dès sa prochaine partie, et au plus tard le lendemain (relu une fois par jour). Ensuite, <code>/remove</code>, <code>/link</code>, <code>/list</code> et les alertes utilisent le nouveau nom.</li>
 </ul>
 <h2 id="alerte-en-game">Alerte en game<a class="headerlink" href="#alerte-en-game" title="Permanent link">&para;</a></h2>
 <p>Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase au-dessus, puis une ligne par joueur suivi dans la partie : champion, rang Solo/Duo et série en cours à partir de 3 parties. Le pied de l'alerte donne la file de jeu et l'heure de début.</p>
@@ -925,7 +926,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 <li><code>src</code> : <code>slash</code> ou <code>prefix</code> (commandes « $ »).</li>
 <li>Durées : <code>ms</code> est la durée totale vue par l'utilisateur (du clic à la réponse), <code>bot_ms</code> le traitement par le bot (réponse comprise), <code>discord_ms</code> le délai entre le clic et la réception par le bot (commandes slash uniquement).</li>
 <li><code>status</code> : <code>ok</code>, <code>user_error</code> (erreur expliquée à l'utilisateur, <code>error</code> contient la clé du message) ou <code>error</code> (bug, le détail est aussi dans les logs <code>ERROR</code>).</li>
-<li>Événements : <code>match_alert</code> (alerte de partie envoyée), <code>live_alert</code> (alerte en game envoyée), <code>weekly_recap</code> (classement hebdo), <code>goal_reminder</code> (point objectifs), <code>session_recap</code> (récap de session).</li>
+<li>Événements : <code>match_alert</code> (alerte de partie envoyée), <code>live_alert</code> (alerte en game envoyée), <code>weekly_recap</code> (classement hebdo), <code>goal_reminder</code> (point objectifs), <code>session_recap</code> (récap de session), <code>riot_id_changed</code> (pseudo ou tag d'un joueur suivi changé).</li>
 </ul>
 <p>Toutes les minutes, une ligne <code>RIOT {json}</code> résume l'utilisation de l'API Riot depuis la précédente :</p>
 <div class="highlight"><pre><span></span><code>RIOT {"window_s":60,"requests":42,"status":{"200":40,"404":2},"endpoints":{"match-v5 match":{"n":12,"errors":0,"avg_ms":180}},"app_limit":"20:1,100:120","app_count":"3:1,45:120","method":{},"limiter_wait_s":0.0,"retry_after_s":0,"rate_limited":{},"local_limits":"20:1,100:120"}

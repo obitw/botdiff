@@ -805,6 +805,7 @@
 <li>If the bot was down for a long time, only the last 5 games of each player are caught up.</li>
 <li>A server without an alert channel (<code>/setup_channel</code>) isn't tracked: no request is made for it.</li>
 <li>An error on one player (account not found, API unavailable) doesn't stop the others from being processed.</li>
+<li>A player is tracked by their PUUID, not their name: if they change their name or tag, tracking goes on. The new Riot ID is picked up from their next game, and the next day at the latest (read again once a day). From then on, <code>/remove</code>, <code>/link</code>, <code>/list</code> and the alerts use the new name.</li>
 </ul>
 <h2 id="game-started-alert">Game started alert<a class="headerlink" href="#game-started-alert" title="Permanent link">&para;</a></h2>
 <p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, Solo/Duo rank and current streak from 3 games. The footer shows the queue and the start time.</p>
@@ -926,7 +927,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 <li><code>src</code>: <code>slash</code> or <code>prefix</code> (<code>$</code> commands).</li>
 <li>Durations: <code>ms</code> is the total time seen by the user (from click to reply), <code>bot_ms</code> the processing by the bot (reply included), <code>discord_ms</code> the delay between the click and the bot receiving it (slash commands only).</li>
 <li><code>status</code>: <code>ok</code>, <code>user_error</code> (error explained to the user, <code>error</code> holds the message key) or <code>error</code> (bug, details are also in the <code>ERROR</code> logs).</li>
-<li>Events: <code>match_alert</code> (game alert sent), <code>live_alert</code> (game started alert sent), <code>weekly_recap</code> (weekly leaderboard), <code>goal_reminder</code> (goal check), <code>session_recap</code> (session recap).</li>
+<li>Events: <code>match_alert</code> (game alert sent), <code>live_alert</code> (game started alert sent), <code>weekly_recap</code> (weekly leaderboard), <code>goal_reminder</code> (goal check), <code>session_recap</code> (session recap), <code>riot_id_changed</code> (a tracked player's name or tag changed).</li>
 </ul>
 <p>Every minute, a <code>RIOT {json}</code> line sums up Riot API usage since the previous one:</p>
 <div class="highlight"><pre><span></span><code>RIOT {"window_s":60,"requests":42,"status":{"200":40,"404":2},"endpoints":{"match-v5 match":{"n":12,"errors":0,"avg_ms":180}},"app_limit":"20:1,100:120","app_count":"3:1,45:120","method":{},"limiter_wait_s":0.0,"retry_after_s":0,"rate_limited":{},"local_limits":"20:1,100:120"}
