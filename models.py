@@ -41,6 +41,7 @@ class Participant:
     early_surrender: bool
     gold: int = 0
     position: str = ""  # TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY ; vide hors Faille
+    tag: str = ""  # tag du Riot ID au moment de la partie (vide si Riot ne le donne pas)
 
     @property
     def kda(self) -> float:
@@ -65,6 +66,7 @@ class Participant:
             early_surrender=bool(p.get("gameEndedInEarlySurrender", False)),
             gold=p.get("goldEarned", 0),
             position=p.get("teamPosition") or "",
+            tag=p.get("riotIdTagline") or "",
         )
 
 

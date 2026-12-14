@@ -10,6 +10,7 @@ Toutes les **2 minutes**, le bot regarde les 5 dernières parties de chaque joue
 - Si le bot a été arrêté longtemps, seules les 5 dernières parties de chaque joueur sont rattrapées.
 - Un serveur sans salon d'alerte (`/setup_channel`) n'est pas suivi : aucune requête n'est faite pour lui.
 - Une erreur sur un joueur (compte introuvable, API indisponible) n'empêche pas le traitement des autres.
+- Un joueur est suivi par son PUUID, pas par son pseudo : s'il change de pseudo ou de tag, le suivi continue. Le nouveau Riot ID est repris dès sa prochaine partie, et au plus tard le lendemain (relu une fois par jour). Ensuite, `/remove`, `/link`, `/list` et les alertes utilisent le nouveau nom.
 
 ## Alerte en game
 
@@ -164,7 +165,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 - `src` : `slash` ou `prefix` (commandes « $ »).
 - Durées : `ms` est la durée totale vue par l'utilisateur (du clic à la réponse), `bot_ms` le traitement par le bot (réponse comprise), `discord_ms` le délai entre le clic et la réception par le bot (commandes slash uniquement).
 - `status` : `ok`, `user_error` (erreur expliquée à l'utilisateur, `error` contient la clé du message) ou `error` (bug, le détail est aussi dans les logs `ERROR`).
-- Événements : `match_alert` (alerte de partie envoyée), `live_alert` (alerte en game envoyée), `weekly_recap` (classement hebdo), `goal_reminder` (point objectifs), `session_recap` (récap de session).
+- Événements : `match_alert` (alerte de partie envoyée), `live_alert` (alerte en game envoyée), `weekly_recap` (classement hebdo), `goal_reminder` (point objectifs), `session_recap` (récap de session), `riot_id_changed` (pseudo ou tag d'un joueur suivi changé).
 
 Toutes les minutes, une ligne `RIOT {json}` résume l'utilisation de l'API Riot depuis la précédente :
 
