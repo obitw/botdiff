@@ -131,9 +131,16 @@ class FakeRiot(RiotAPI):
         self.calls: Counter[str] = Counter()
         self.live_games: dict[str, dict[str, Any]] = {}  # puuid → partie en cours (Spectator-V5)
         self.fail_live: dict[str, Exception] = {}
+        self.platforms: dict[str, str] = {}  # puuid → serveur de jeu (euw1 si absent)
+        self.platform_calls: list[tuple[str, str]] = []  # (appel, serveur ou région) : league, live, ids
+
+    async def get_active_region(self, puuid: str):
+        self.calls["active_region"] += 1
+        return {"puuid": puuid, "game": "lol", "region": self.platforms.get(puuid, "euw1")}
 
     async def get_match_ids(self, puuid: str, count: int = 5, start: int = 0, queue: int | None = None):
         self.calls["match_ids"] += 1
+        self.platform_calls.append(("ids", await self.region_of(puuid)))
         if puuid in self.fail_match_ids:
             raise self.fail_match_ids[puuid]
         return list(self.match_ids.get(puuid, []))[:count]
@@ -146,6 +153,7 @@ class FakeRiot(RiotAPI):
 
     async def get_league_entries_by_puuid(self, platform: str, puuid: str):
         self.calls["league"] += 1
+        self.platform_calls.append(("league", platform))
         tier, rank = self.ranks[puuid]
         return [
             {
@@ -175,6 +183,7 @@ class FakeRiot(RiotAPI):
 
     async def get_active_game(self, platform: str, puuid: str) -> LiveGame | None:
         self.calls["live"] += 1
+        self.platform_calls.append(("live", platform))
         if puuid in self.fail_live:
             raise self.fail_live[puuid]
         raw = self.live_games.get(puuid)
@@ -310,7 +319,7 @@ def channel_2() -> FakeChannel:
 
 @pytest.fixture
 def bot(riot: FakeRiot, db: Database, channel: FakeChannel, channel_2: FakeChannel) -> BotDiff:
-    b = BotDiff(riot_api=riot, db=db, platform="euw1")
+    b = BotDiff(riot_api=riot, db=db)
     channels = {CHANNEL_ID: channel, CHANNEL_2: channel_2}
     b.get_channel = channels.get  # type: ignore[method-assign]
     return b

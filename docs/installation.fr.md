@@ -29,8 +29,8 @@ Ensuite, sur le serveur Discord : `/setup_channel` dans le salon des alertes, pu
 | --- | --- | --- |
 | `DISCORD_TOKEN` | | Token du bot Discord |
 | `RIOT_API_KEY` | | Clé API Riot |
-| `RIOT_PLATFORM` | `euw1` | Serveur de jeu des joueurs suivis (`euw1`, `eun1`, `na1`, `kr`…) |
-| `RIOT_REGION` | déduite | Région de routage, déduite du serveur (`euw1` → `europe`) |
+| `RIOT_PLATFORM` | `euw1` | Serveur de jeu par défaut (`euw1`, `eun1`, `na1`, `kr`…). Le serveur de chaque joueur est détecté automatiquement ; celui-ci ne sert que si Riot ne le donne pas |
+| `RIOT_REGION` | déduite | Région de routage des recherches de comptes, déduite du serveur (`euw1` → `europe`) |
 | `RIOT_RATE_LIMITS` | `20:1,100:120` | Limites de débit de la clé (`requêtes:secondes`, séparées par des virgules) |
 | `BOTDIFF_DATA_DIR` | `/app/data` | Dossier de la base SQLite et du cache (`cache.db`, `cache/images/`) |
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Fuseau des semaines du classement et de l'heure du récap du lundi |

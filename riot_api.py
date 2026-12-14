@@ -27,6 +27,9 @@ ACCOUNT_V1_URL = (
     "https://{region}.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{game_name}/{tag_line}"
 )
 ACCOUNT_V1_PUUID_URL = "https://{region}.api.riotgames.com/riot/account/v1/accounts/by-puuid/{puuid}"
+ACCOUNT_V1_ACTIVE_REGION_URL = (
+    "https://{region}.api.riotgames.com/riot/account/v1/region/by-game/lol/by-puuid/{puuid}"
+)
 SUMMONER_V4_URL = "https://{platform}.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/{puuid}"
 LEAGUE_V4_PUUID_URL = "https://{platform}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
 MATCH_V5_IDS_URL = "https://{region}.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
@@ -56,11 +59,18 @@ def region_for_platform(platform: str) -> str:
         raise ValueError(f"Serveur inconnu : {platform!r} (valeurs possibles : {known})") from None
 
 
+def platform_of_match(match_id: str) -> str | None:
+    """Serveur d'une partie, d'après le préfixe de son ID (KR_123 → kr), ou None s'il est inconnu."""
+    prefix = match_id.split("_", 1)[0].lower()
+    return prefix if prefix in PLATFORM_REGIONS else None
+
+
 _RETRY = object()  # sentinelle interne : la requête doit être retentée
 
 _ENDPOINTS = (
     ("/riot/account/v1/accounts/by-riot-id/", "account-v1 by-riot-id"),
     ("/riot/account/v1/accounts/by-puuid/", "account-v1 by-puuid"),
+    ("/riot/account/v1/region/", "account-v1 region"),
     ("/lol/summoner/v4/", "summoner-v4"),
     ("/lol/league/v4/", "league-v4"),
     ("/lol/spectator/v5/", "spectator-v5"),
@@ -218,6 +228,10 @@ class RiotAPI:
     MATCH_CACHE_SIZE = 512
     # Riot ID → PUUID gardé un jour : un pseudo changé puis repris par un autre joueur reste possible.
     ACCOUNT_CACHE_S = 24 * 3600
+    # Serveur de jeu d'un compte : redemandé une fois par jour (un joueur peut changer de serveur).
+    # S'il n'a pas pu être lu, le serveur par défaut sert un moment, puis on redemande.
+    PLATFORM_CACHE_S = 24 * 3600
+    PLATFORM_RETRY_S = 10 * 60
 
     def __init__(
         self,
@@ -225,11 +239,16 @@ class RiotAPI:
         region: str = "europe",
         rate_limits: list[tuple[int, float]] | None = None,
         disk: DiskCache | None = None,
+        platform: str = "euw1",
     ) -> None:
         self.api_key = api_key
         self.disk = disk
+        # Serveur par défaut (RIOT_PLATFORM) : quand celui d'un compte n'a pas pu être lu.
+        self.platform = platform
         self.region = region
         self.account_region = ACCOUNT_REGIONS.get(region, region)
+        self._platforms: dict[str, tuple[float, str]] = {}  # puuid → (expiration, serveur)
+        self._platform_pending: dict[str, asyncio.Future[str]] = {}
         self.limiter = RateLimiter(DEFAULT_RATE_LIMITS if rate_limits is None else rate_limits)
         self.stats = RiotStats()
         # Données récentes réutilisables par les commandes (alimentées aussi par la boucle de suivi)
@@ -316,18 +335,72 @@ class RiotAPI:
         url = ACCOUNT_V1_PUUID_URL.format(region=self.account_region, puuid=puuid)
         return await self._request(url)
 
+    async def get_active_region(self, puuid: str) -> dict[str, Any]:
+        """Serveur LoL sur lequel le compte joue ({"puuid", "game", "region": "euw1"})."""
+        url = ACCOUNT_V1_ACTIVE_REGION_URL.format(region=self.account_region, puuid=puuid)
+        return await self._request(url)
+
+    # ── Serveur de jeu d'un compte ──────────────────────────
+    async def platform_of(self, puuid: str) -> str:
+        """Serveur de jeu du compte (euw1, kr…), détecté par Riot ; le serveur par défaut si inconnu.
+
+        Gardé un jour en mémoire et sur disque ; les demandes simultanées partagent une requête.
+        """
+        hit = self._platforms.get(puuid)
+        if hit and time.monotonic() < hit[0]:
+            return hit[1]
+        if self.disk and (platform := self.disk.get(f"platform:{puuid}")) in PLATFORM_REGIONS:
+            self._platforms[puuid] = (time.monotonic() + self.PLATFORM_CACHE_S, platform)
+            return platform
+        pending = self._platform_pending.get(puuid)
+        if pending is None:
+            pending = asyncio.ensure_future(self._fetch_platform(puuid))
+            self._platform_pending[puuid] = pending
+        return await asyncio.shield(pending)
+
+    async def _fetch_platform(self, puuid: str) -> str:
+        try:
+            try:
+                platform = str((await self.get_active_region(puuid)).get("region", "")).lower()
+            except RiotAPIError as exc:
+                platform, error = "", exc
+            else:
+                error = None
+            if platform in PLATFORM_REGIONS:
+                ttl = self.PLATFORM_CACHE_S
+                if self.disk:
+                    self.disk.put(f"platform:{puuid}", platform, ttl)
+            else:
+                logger.warning(
+                    "Serveur du compte %s inconnu (%s) : serveur par défaut %s.",
+                    puuid,
+                    error or f"réponse {platform!r}",
+                    self.platform,
+                )
+                platform, ttl = self.platform, self.PLATFORM_RETRY_S
+            self._platforms[puuid] = (time.monotonic() + ttl, platform)
+            return platform
+        finally:
+            self._platform_pending.pop(puuid, None)
+
+    async def region_of(self, puuid: str) -> str:
+        """Région de routage de Match-V5 pour ce compte (europe, americas, asia, sea)."""
+        return PLATFORM_REGIONS[await self.platform_of(puuid)]
+
     # ── Match-V5 ────────────────────────────────────────────
     async def get_match_ids(
         self, puuid: str, count: int = 5, start: int = 0, queue: int | None = None
     ) -> list[str]:
-        url = MATCH_V5_IDS_URL.format(region=self.region, puuid=puuid)
+        url = MATCH_V5_IDS_URL.format(region=await self.region_of(puuid), puuid=puuid)
         params: dict[str, Any] = {"start": start, "count": count}
         if queue is not None:
             params["queue"] = queue
         return await self._request(url, params=params)
 
     async def get_match_detail(self, match_id: str) -> dict[str, Any]:
-        url = MATCH_V5_DETAIL_URL.format(region=self.region, match_id=match_id)
+        platform = platform_of_match(match_id)
+        region = PLATFORM_REGIONS[platform] if platform else self.region
+        url = MATCH_V5_DETAIL_URL.format(region=region, match_id=match_id)
         return await self._request(url)
 
     async def get_match(self, match_id: str) -> Match:
@@ -405,15 +478,22 @@ class RiotAPI:
         self._ttl_cache[key] = (time.monotonic(), value)
         return value
 
-    async def league_entries(self, platform: str, puuid: str, max_age: float = 0.0) -> list[dict[str, Any]]:
+    async def league_entries(self, puuid: str, max_age: float = 0.0) -> list[dict[str, Any]]:
+        """Rangs du compte, demandés à son serveur de jeu."""
+        platform = await self.platform_of(puuid)
         return await self._cached(
             ("league", platform, puuid), max_age, lambda: self.get_league_entries_by_puuid(platform, puuid)
         )
 
-    async def summoner(self, platform: str, puuid: str, max_age: float = 0.0) -> dict[str, Any]:
+    async def summoner(self, puuid: str, max_age: float = 0.0) -> dict[str, Any]:
+        platform = await self.platform_of(puuid)
         return await self._cached(
             ("summoner", platform, puuid), max_age, lambda: self.get_summoner_by_puuid(platform, puuid)
         )
+
+    async def active_game(self, puuid: str) -> LiveGame | None:
+        """Partie en cours du compte, sur son serveur de jeu (None s'il ne joue pas)."""
+        return await self.get_active_game(await self.platform_of(puuid), puuid)
 
     async def get_recent_matches(self, puuid: str, count: int, max_age: float = 0.0) -> list[Match]:
         """Les `count` dernières parties d'un joueur (celles en erreur sont ignorées)."""

@@ -62,18 +62,18 @@ def main() -> None:
             region=region,
             rate_limits=rate_limits,
             disk=disk,
+            platform=platform,
         )
         bot = BotDiff(
             riot_api=riot,
             db=Database(),
-            platform=platform,
             message_content=message_content,
             disk=disk,
             activity=activity,
         )
         bot.run(discord_token, log_handler=None)
 
-    logging.info("Démarrage de BotDiff %s (serveur %s, région %s)…", version, platform, region)
+    logging.info("Démarrage de BotDiff %s (serveur par défaut %s, région %s)…", version, platform, region)
     try:
         run(message_content=True)
     except discord.PrivilegedIntentsRequired:

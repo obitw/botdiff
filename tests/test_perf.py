@@ -34,10 +34,10 @@ async def test_cache_perime_ou_trop_court(riot, monkeypatch) -> None:
 
 
 async def test_rang_en_cache(riot) -> None:
-    await riot.league_entries("euw1", PA)
-    await riot.league_entries("euw1", PA, max_age=60)
+    await riot.league_entries(PA)
+    await riot.league_entries(PA, max_age=60)
     assert riot.calls["league"] == 1
-    await riot.league_entries("euw1", PA)  # max_age = 0 : toujours frais (boucle de suivi)
+    await riot.league_entries(PA)  # max_age = 0 : toujours frais (boucle de suivi)
     assert riot.calls["league"] == 2
 
 
@@ -56,7 +56,7 @@ async def test_profil_d_un_joueur_suivi_sans_appel_account(tracked_bot, cmds, ri
 
 async def test_commandes_reutilisent_la_boucle_de_suivi(tracked_bot, cmds, riot) -> None:
     await riot.recent_match_ids(PA, 10)  # comme la boucle de suivi
-    await riot.league_entries(tracked_bot.platform, PA)
+    await riot.league_entries(PA)
     before = dict(riot.calls)
     await invoke(cmds, cmds.profile, FakeInteraction(tracked_bot), "Alice", None)
     await invoke(cmds, cmds.history, FakeInteraction(tracked_bot), "Alice", None)

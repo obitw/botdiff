@@ -342,3 +342,16 @@ async def test_riot_id_introuvable_ne_bloque_pas_le_cycle(tracked_bot, tracking,
     await tracking.run_cycle()
 
     assert players_by_puuid(tracked_bot)[PA].riot_id == "Alice"
+
+
+async def test_joueurs_de_serveurs_differents(tracked_bot, tracking, riot, channel) -> None:
+    riot.platforms[PB] = "kr"  # Alice sur EUW, Bob sur KR
+
+    await tracking.run_cycle()
+
+    calls = set(riot.platform_calls)
+    assert {("live", "euw1"), ("ids", "europe"), ("league", "euw1")} <= calls
+    assert {("live", "kr"), ("ids", "asia"), ("league", "kr")} <= calls
+    assert riot.calls["active_region"] == 2  # une fois par compte, gardé ensuite
+    await tracking.run_cycle()
+    assert riot.calls["active_region"] == 2

@@ -13,15 +13,15 @@ def started(monkeypatch):
     created = {}
 
     class FakeRiot:
-        def __init__(self, api_key, region, rate_limits, disk=None):
-            created.update(region=region, rate_limits=rate_limits)
+        def __init__(self, api_key, region, rate_limits, disk=None, platform="euw1"):
+            created.update(region=region, rate_limits=rate_limits, platform=platform)
 
     monkeypatch.setattr(main, "load_dotenv", lambda: None)
     monkeypatch.setattr(main, "RiotAPI", FakeRiot)
     monkeypatch.setattr(main, "Database", lambda: None)
     monkeypatch.setattr(main, "DiskCache", lambda path: None)
     monkeypatch.setattr(main.images, "configure_disk_cache", lambda directory: None)
-    monkeypatch.setattr(main.BotDiff, "run", lambda self, *a, **k: created.update(platform=self.platform))
+    monkeypatch.setattr(main.BotDiff, "run", lambda self, *a, **k: None)
     monkeypatch.setenv("DISCORD_TOKEN", "t")
     monkeypatch.setenv("RIOT_API_KEY", "k")
     for var in ("RIOT_PLATFORM", "RIOT_REGION", "RIOT_RATE_LIMITS"):

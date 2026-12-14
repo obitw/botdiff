@@ -29,8 +29,8 @@ Then, on the Discord server: `/setup_channel` in the alert channel, then `/add` 
 | --- | --- | --- |
 | `DISCORD_TOKEN` | | Discord bot token |
 | `RIOT_API_KEY` | | Riot API key |
-| `RIOT_PLATFORM` | `euw1` | Game server of the tracked players (`euw1`, `eun1`, `na1`, `kr`…) |
-| `RIOT_REGION` | derived | Routing region, derived from the server (`euw1` → `europe`) |
+| `RIOT_PLATFORM` | `euw1` | Default game server (`euw1`, `eun1`, `na1`, `kr`…). Each player's server is detected automatically; this one is only used when Riot doesn't give it |
+| `RIOT_REGION` | derived | Routing region for account lookups, derived from the server (`euw1` → `europe`) |
 | `RIOT_RATE_LIMITS` | `20:1,100:120` | Key rate limits (`requests:seconds`, comma-separated) |
 | `BOTDIFF_DATA_DIR` | `/app/data` | Folder of the SQLite database and the cache (`cache.db`, `cache/images/`) |
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Time zone for the leaderboard weeks and the Monday recap time |

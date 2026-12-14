@@ -68,12 +68,10 @@ async def player_from_puuid(riot: RiotAPI, puuid: str) -> PlayerRef:
     return PlayerRef(account.get("gameName", "?"), account.get("tagLine", "?"), puuid)
 
 
-async def load_profile(
-    riot: RiotAPI, platform: str, player: PlayerRef, lang: str = DEFAULT_LANGUAGE
-) -> Message:
+async def load_profile(riot: RiotAPI, player: PlayerRef, lang: str = DEFAULT_LANGUAGE) -> Message:
     summoner, league_entries, matches = await asyncio.gather(
-        riot.summoner(platform, player.puuid, COMMAND_CACHE_S),
-        riot.league_entries(platform, player.puuid, COMMAND_CACHE_S),
+        riot.summoner(player.puuid, COMMAND_CACHE_S),
+        riot.league_entries(player.puuid, COMMAND_CACHE_S),
         riot.get_recent_matches(player.puuid, PROFILE_MATCH_COUNT, COMMAND_CACHE_S),
     )
     embed, files, view = await build_profile_embed(player, summoner, league_entries, matches, lang)
@@ -90,14 +88,13 @@ async def load_history(riot: RiotAPI, player: PlayerRef, lang: str = DEFAULT_LAN
 async def load_champion_comparison(
     riot: RiotAPI,
     lolalytics: Lolalytics,
-    platform: str,
     player: PlayerRef,
     champion: Champion,
     lang: str = DEFAULT_LANGUAGE,
 ) -> discord.Embed:
     """Parties du joueur sur ce champion (parmi ses dernières classées Solo/Duo) face à lolalytics."""
     entries, match_ids = await asyncio.gather(
-        riot.league_entries(platform, player.puuid, COMMAND_CACHE_S),
+        riot.league_entries(player.puuid, COMMAND_CACHE_S),
         riot.get_match_ids(player.puuid, count=CHAMPION_MATCH_COUNT, queue=QUEUE_RANKED_SOLO),
     )
     results = await asyncio.gather(*(riot.get_match(mid) for mid in match_ids), return_exceptions=True)

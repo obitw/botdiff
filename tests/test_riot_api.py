@@ -11,6 +11,7 @@ import pytest
 from aiohttp import web
 
 import riot_api
+from disk_cache import DiskCache
 from riot_api import RateLimiter, RiotAPI, RiotAPIError, parse_rate_limits, region_for_platform
 
 from .conftest import FakeRiot
@@ -321,11 +322,89 @@ async def test_requetes_evitees_comptees_par_origine() -> None:
     await asyncio.gather(riot.get_match("EUW1_100"), riot.get_match("EUW1_100"))  # 1 requête partagée
     await riot.recent_match_ids("puuid-A", 1)
     await riot.recent_match_ids("puuid-A", 1, max_age=60)  # liste réutilisée
-    await riot.league_entries("euw1", "puuid-A", 60)
-    await riot.league_entries("euw1", "puuid-A", 60)  # rang réutilisé
-    await riot.league_entries("euw1", "puuid-A")  # boucle de suivi : toujours redemandé, pas compté
+    await riot.league_entries("puuid-A", 60)
+    await riot.league_entries("puuid-A", 60)  # rang réutilisé
+    await riot.league_entries("puuid-A")  # boucle de suivi : toujours redemandé, pas compté
 
     snap = riot.stats.snapshot()
     assert snap["cache_by"] == {"match_memory": 1, "match_shared": 1, "recent": 2}
     assert snap["cache_saved"] == 4
     assert riot.stats.snapshot()["cache_saved"] == 0  # remis à zéro à chaque ligne RIOT
+
+
+# ── Serveur de jeu de chaque compte ─────────────────────────
+def fake_requests(client: RiotAPI, monkeypatch, region: Any = "kr") -> list[str]:
+    """Remplace les requêtes HTTP ; le serveur actif renvoyé est `region` (une exception est levée)."""
+    urls: list[str] = []
+
+    async def request(url, params=None):
+        urls.append(url)
+        if "/region/by-game/" in url:
+            if isinstance(region, Exception):
+                raise region
+            return {"puuid": "P", "game": "lol", "region": region}
+        if "/ids" in url:
+            return ["KR_1"]
+        if "/spectator/" in url:
+            raise RiotAPIError(404, "Data not found")  # pas en partie
+        return []
+
+    monkeypatch.setattr(client, "_request", request)
+    return urls
+
+
+async def test_requetes_envoyees_au_serveur_du_compte(monkeypatch) -> None:
+    client = RiotAPI("K", rate_limits=[])  # serveur par défaut : euw1
+    urls = fake_requests(client, monkeypatch, region="KR")  # casse ignorée
+
+    await client.league_entries("P")
+    await client.summoner("P")
+    await client.active_game("P")
+    await client.get_match_ids("P")
+    await client.get_match_detail("KR_1")
+    await client.get_match_detail("NA1_2")
+
+    assert urls == [
+        "https://europe.api.riotgames.com/riot/account/v1/region/by-game/lol/by-puuid/P",  # une seule fois
+        "https://kr.api.riotgames.com/lol/league/v4/entries/by-puuid/P",
+        "https://kr.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/P",
+        "https://kr.api.riotgames.com/lol/spectator/v5/active-games/by-summoner/P",
+        "https://asia.api.riotgames.com/lol/match/v5/matches/by-puuid/P/ids",
+        "https://asia.api.riotgames.com/lol/match/v5/matches/KR_1",
+        "https://americas.api.riotgames.com/lol/match/v5/matches/NA1_2",
+    ]
+
+
+@pytest.mark.parametrize("answer", [RiotAPIError(403, "Forbidden"), "xx9", ""])
+async def test_serveur_inconnu_serveur_par_defaut_puis_redemande(monkeypatch, answer) -> None:
+    client = RiotAPI("K", rate_limits=[], platform="na1", region="americas")
+    urls = fake_requests(client, monkeypatch, region=answer)
+
+    assert await client.platform_of("P") == "na1"
+    assert await client.platform_of("P") == "na1"
+    assert len(urls) == 1  # pas redemandé à chaque appel…
+
+    client._platforms["P"] = (0.0, "na1")  # délai écoulé
+    await client.platform_of("P")
+    assert len(urls) == 2  # …mais un peu plus tard
+
+
+async def test_serveur_garde_sur_disque_et_partage(tmp_path, monkeypatch) -> None:
+    disk = DiskCache(tmp_path / "cache.db")
+    client = RiotAPI("K", rate_limits=[], disk=disk)
+    urls = fake_requests(client, monkeypatch, region="jp1")
+
+    assert await asyncio.gather(client.platform_of("P"), client.platform_of("P")) == ["jp1", "jp1"]
+    assert len(urls) == 1  # demandes simultanées : une requête
+
+    restarted = RiotAPI("K", rate_limits=[], disk=disk)
+    restarted_urls = fake_requests(restarted, monkeypatch, region="euw1")
+    assert await restarted.platform_of("P") == "jp1"  # relu sur disque après un redémarrage
+    assert restarted_urls == []
+    disk.close()
+
+
+def test_serveur_d_une_partie() -> None:
+    assert riot_api.platform_of_match("EUW1_7") == "euw1"
+    assert riot_api.platform_of_match("KR_7") == "kr"
+    assert riot_api.platform_of_match("XX_7") is None
