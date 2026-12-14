@@ -30,13 +30,16 @@ def test_phrase_selon_le_resultat() -> None:
     def key(match_id: str, *puuids: str) -> str:
         return intro_key(Match.from_api(MATCHES[match_id]), list(puuids))
 
-    assert key("EUW1_100", PA) == "game_won"
-    assert key("EUW1_100", PB) == "game_lost"
-    assert key("EUW1_200", PA, PB) == "game_won_many"
-    assert key("EUW1_300", PB, "absent") == "game_lost"
+    assert key("EUW1_100", PA) == "game_won_ranked"
+    assert key("EUW1_100", PB) == "game_lost_ranked"
+    assert key("EUW1_200", PA, PB) == "game_won_many_ranked"
+    assert key("EUW1_300", PB, "absent") == "game_lost_ranked"
     # Équipes opposées : une gagne, l'autre perd → phrase neutre.
-    assert key("EUW1_100", PA, PB) == "game_finished_many"
-    assert key("EUW1_250", PB) == "game_finished"  # remake
+    assert key("EUW1_100", PA, PB) == "game_finished_many_ranked"
+    assert key("EUW1_250", PB) == "game_finished_ranked"  # remake
+    # Hors classée (ARAM) : pas de phrase qui parle de LP.
+    assert key("EUW1_400", PA) == "game_won"
+    assert key("EUW1_402", PA) == "game_lost"
 
 
 def test_remake() -> None:

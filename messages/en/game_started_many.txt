@@ -79,13 +79,10 @@
 🎮 {names} started a game. Coordination: to be confirmed.
 🎮 {names} are in game. Meanwhile, the chat waits.
 🎮 {names} are in game. Good luck to everyone, genuinely.
-🎮 {names} are in game. Rumor says it's the climbing game.
 🎮 {names} started a game. Strong start.
 🎮 {names} are in game. Spare a thought for their monitors.
-🎮 {names} are in game. Their LP is nervous.
 🎮 {names} are in game. A new adventure begins.
 🎮 {names} started a game together. The chat can't wait.
-🎮 {names} are in game. One step closer to Challenger. Or to Iron.
 🎮 {names} are in game. The countdown begins.
 🎮 {names} are in game. No blaming each other afterwards.
 🎮 {names} started a game. There's no turning back now.
@@ -101,3 +98,6 @@
 🎮 {names} are in game. We'll talk again in half an hour.
 🎮 {names} are in game. The dynamic duo is out tonight.
 🎮 {names} queued as a squad. Bold strategy.
+🎮 {names} queued up together. Place your bets.
+🎮 {names} are in game. Who's carrying who?
+🎮 {names} hit Accept at the same time. Beautiful.

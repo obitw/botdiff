@@ -24,7 +24,7 @@ from embeds.live import build_live_embed
 from embeds.match import build_match_embed, intro_key
 from embeds.session import build_session_embed
 from goals import Goal, GoalStatus, State, evaluate, player_rank, target_label, total_lp
-from i18n import DEFAULT_LANGUAGE, t, variant
+from i18n import DEFAULT_LANGUAGE, t, variant, variant_key
 from leaderboard import TIMEZONE, Week, counts_for_leaderboard
 from models import LiveGame, Match, match_sort_key
 from ranks import Rank, RankChange, detect_rank_change, find_solo_queue, lp_delta, lp_line
@@ -497,7 +497,11 @@ class TrackingCog(commands.Cog):
 
         refs = [p.ref for p in players]
         embeds, files, view = await build_match_embed(
-            match, refs, streaks={p.puuid: p.streak for p in players} if counted else {}, lp_lines=lp_lines, lang=lang
+            match,
+            refs,
+            streaks={p.puuid: p.streak for p in players} if counted else {},
+            lp_lines=lp_lines,
+            lang=lang,
         )
         names = ", ".join(f"**{r.display}**" for r in refs)
         key = intro_key(match, [p.puuid for p in players])
@@ -522,8 +526,9 @@ class TrackingCog(commands.Cog):
 
         for player in tilted:
             try:
-                index = self.bot.variants.index(player.guild_id, lang, "tilt")
-                await channel.send(tilt_message(player, lang, index))
+                key = variant_key("tilt", match.is_ranked)
+                index = self.bot.variants.index(player.guild_id, lang, key)
+                await channel.send(tilt_message(player, lang, index, key))
             except discord.HTTPException as exc:
                 logger.error("Impossible d'envoyer l'alerte tilt : %s", exc)
 
@@ -555,7 +560,9 @@ class TrackingCog(commands.Cog):
         for game_id, game in games.items():
             game_players = new_players[game_id]
             names = ", ".join(f"**{p.ref.display}**" for p in game_players)
-            key = "game_started_many" if len(game_players) > 1 else "game_started"
+            key = variant_key(
+                "game_started_many" if len(game_players) > 1 else "game_started", game.is_ranked
+            )
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed = await build_live_embed(game, game_players, lang)
             try:
@@ -680,8 +687,10 @@ def _stored_rank(player: TrackedPlayer) -> Rank | None:
     return Rank(player.solo_tier, player.solo_rank, player.solo_lp)
 
 
-def tilt_message(player: TrackedPlayer, lang: str = DEFAULT_LANGUAGE, index: int = 0) -> str:
-    return variant(lang, "tilt", index, player=player.ref.display, count=TILT_STREAK)
+def tilt_message(
+    player: TrackedPlayer, lang: str = DEFAULT_LANGUAGE, index: int = 0, key: str = "tilt"
+) -> str:
+    return variant(lang, key, index, player=player.ref.display, count=TILT_STREAK)
 
 
 async def setup(bot: BotDiff) -> None:

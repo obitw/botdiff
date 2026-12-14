@@ -1,0 +1,13 @@
+🚨 {count} straight losses for **{player}**. The ladder can't take it, and neither can you.
+🚨 {count} losses in a row: **{player}**, the ranked queue says go to bed 😴
+🚨 {count} losses in a row for **{player}**. The ladder sends its condolences.
+🚨 **Tilt alert**: {count} straight losses for **{player}**. The ranked queue started a fundraiser.
+📉 **{player}**: {count} losses in a row. LP is evaporating, and so is hope.
+🚨 {count} losses in a row for **{player}**. The ladder is wondering if it's personal.
+🚨 **{player}**: {count} losses. The ladder needs LP, and you give generously.
+🚨 **{player}** lost {count} in a row. You're not losing, you're redistributing LP.
+🌧️ **{player}**: {count} straight losses. It's raining LP, just on the enemy team.
+🚨 **Tilt alert**: **{player}** at {count} losses. Thank you for your donation to the ladder.
+🚨 **Tilt alert**: {count} losses for **{player}**. Ranked queue: undefeated.
+🚨 **Tilt alert**: **{player}**, {count} losses in a row. Average ranked enjoyer experience.
+🚨 **{player}** is on {count} losses. The LP faucet is wide open, flowing the wrong way.

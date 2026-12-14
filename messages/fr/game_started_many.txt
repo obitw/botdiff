@@ -79,13 +79,10 @@
 🎮 {names} lancent une game. Coordination : à vérifier.
 🎮 {names} sont en jeu. Pendant ce temps, le salon attend.
 🎮 {names} sont en partie. Bonne chance à tout le monde, vraiment.
-🎮 {names} sont en game. Il paraît que c'est la game du climb.
 🎮 {names} lancent une partie. Ça commence fort.
 🎮 {names} sont en jeu. Pensée émue pour leurs écrans.
-🎮 {names} sont en partie. Les LP sont nerveux.
 🎮 {names} sont en game. Une nouvelle aventure commence.
 🎮 {names} lancent une game ensemble. Le salon a hâte de voir ça.
-🎮 {names} sont en jeu. Un pas de plus vers le Challenger. Ou vers Iron.
 🎮 {names} sont en partie. Le compte à rebours commence.
 🎮 {names} sont en game. Personne n'a le droit de rejeter la faute sur l'autre.
 🎮 {names} lancent une partie. Il n'y a plus de retour possible.
@@ -100,3 +97,6 @@
 🎮 {names} sont en jeu ensemble. Rendez-vous à la fin pour les comptes.
 🎮 {names} sont en partie. On en reparle dans une demi-heure.
 🎮 {names} sont en game. Le duo infernal est de sortie.
+🎮 {names} lancent une partie ensemble. Les paris sont ouverts.
+🎮 {names} sont en game. Qui va porter qui ?
+🎮 {names} ont cliqué sur « Accepter » en même temps. C'est beau.

@@ -6,7 +6,7 @@ import asyncio
 
 import discord
 
-from i18n import DEFAULT_LANGUAGE, t
+from i18n import DEFAULT_LANGUAGE, t, variant_key
 from models import Match, PlayerRef
 
 from .cards import build_game_card
@@ -17,13 +17,16 @@ def intro_key(match: Match, puuids: list[str]) -> str:
     """Clé de la phrase au-dessus de l'alerte, d'après le résultat des joueurs suivis.
 
     Victoire ou défaite si tous ont le même résultat ; phrase neutre sinon (joueurs dans
-    des équipes opposées, ou remake affiché par /test_alert).
+    des équipes opposées, ou remake affiché par /test_alert). Les phrases qui parlent de LP
+    ou de climb ne sortent qu'en partie classée.
     """
     parts = [part for puuid in puuids if (part := match.participant(puuid)) is not None]
     suffix = "_many" if len(parts) > 1 else ""
     if not parts or any(match.is_remake(p) for p in parts) or len({p.win for p in parts}) > 1:
-        return f"game_finished{suffix}"
-    return f"{'game_won' if parts[0].win else 'game_lost'}{suffix}"
+        key = f"game_finished{suffix}"
+    else:
+        key = f"{'game_won' if parts[0].win else 'game_lost'}{suffix}"
+    return variant_key(key, match.is_ranked)
 
 
 async def build_match_embed(

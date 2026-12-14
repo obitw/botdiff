@@ -1,19 +1,14 @@
 🚨 **Tilt alert**: **{player}** has lost {count} games in a row, someone take their keyboard away ⌨️🔥
 🚨 **{player}**: {count} losses in a row. Put the mouse down, go drink some water 💧
-🚨 {count} straight losses for **{player}**. The ladder can't take it, and neither can you.
 🚨 **Tilt alert**: **{player}** is on {count} losses in a row. Uninstalling is still an option.
 🚨 **{player}** just lost {count} in a row. It's not you, it's your teammates (it's you).
-🚨 {count} losses in a row: **{player}**, the ranked queue says go to bed 😴
 🚨 **{player}**: {count} losses in a row. It's so over.
 🚨 {count} straight losses for **{player}**. "Just one more," they said.
 🔥 **{player}** is on a {count}-game losing streak. This is fine. Everything is fine.
 🚨 **Tilt alert**: **{player}** has lost {count} in a row. Emotional damage.
 🚨 **{player}**: {count} losses in a row. That's not a streak, that's a subscription.
 🧯 **{player}** lost {count} straight. Does anyone have a fire extinguisher?
-🚨 {count} losses in a row for **{player}**. The ladder sends its condolences.
 🚨 **{player}** has lost {count} games in a row. But it's the jungler's fault, obviously.
-🚨 **Tilt alert**: {count} straight losses for **{player}**. The ranked queue started a fundraiser.
-📉 **{player}**: {count} losses in a row. LP is evaporating, and so is hope.
 🚨 {count} losses in a row. **{player}**, the game is trying to tell you something.
 🚨 **{player}** is on {count} straight losses. The enemy teams thank you for your service.
 🚨 **{player}** lost {count} in a row. The real 1v9 was you against your own team.
@@ -44,7 +39,6 @@
 🚨 **{player}** lost {count} straight. The hands took a day off without notice.
 🚨 **{player}**: {count} losses. "Next one's the one"? We've heard that {count} times.
 🚨 **Tilt alert**: **{player}** at {count} losses. All chat has never been livelier.
-🚨 {count} losses in a row for **{player}**. The ladder is wondering if it's personal.
 🔥 **{player}**: {count} straight losses. Something's burning, and it's not the enemy towers.
 🚨 **{player}** lost {count} straight. Uninstall, reinstall, lose again. The circle of life.
 🚨 **Tilt alert**: **{player}**, {count} losses. Change champ. Change role. Change game?
@@ -52,14 +46,12 @@
 🚨 {count} losses for **{player}**. Even the minions feel bad.
 🚨 **{player}** is on {count} straight losses. The next teammates are already worried.
 🚨 {count} losses in a row. **{player}**, we love you, but let go of the mouse.
-🚨 **{player}**: {count} losses. The ladder needs LP, and you give generously.
 🚨 **Tilt alert**: **{player}** at {count} losses. Inting or unlucky? We have an opinion.
 🚨 {count} straight losses for **{player}**. Evening's ruined, might as well go to bed.
 🚨 **{player}**: {count} consecutive losses. One day we'll laugh about this. Chat is laughing now.
 🚨 **Tilt alert**: **{player}**, {count} losses. Reminder: the "Exit" button exists.
 🚨 {count} losses in a row for **{player}**. The enemy teams started a fan club.
 🧨 **{player}**: {count} straight losses. The next game could make everything explode.
-🚨 **{player}** lost {count} in a row. You're not losing, you're redistributing LP.
 🚨 **Tilt alert**: {count} losses for **{player}**. Diagnosis: chronic tilt.
 🚨 **{player}** is on {count} straight losses. Someone unplug the router, it's for their own good.
 🚨 **{player}**: {count} losses in a row. That's not bad luck anymore, that's a specialty.
@@ -74,7 +66,6 @@
 🚨 **Tilt alert**: {count} losses for **{player}**. Even the skin shop suggests a break.
 🎢 **{player}**: {count} losses in a row. This rollercoaster only goes down.
 🚨 {count} straight losses for **{player}**. The only objective destroyed tonight was morale.
-🌧️ **{player}**: {count} straight losses. It's raining LP, just on the enemy team.
 🚨 **{player}** lost {count} in a row. Match history looks like a red barcode.
 🚨 **{player}**: {count} losses. Skill issue? Skill issue.
 🚨 {count} losses in a row for **{player}**. Hardstuck speedrun, any%.
@@ -83,21 +74,29 @@
 🚨 **{player}**: {count} losses in a row. You were the chosen one!
 🚨 {count} straight losses for **{player}**. Not mad, just disappointed.
 🚨 **{player}** lost {count} in a row. Patch notes: **{player}** nerfed, no compensation.
-🚨 **Tilt alert**: **{player}** at {count} losses. Thank you for your donation to the ladder.
 🚨 {count} losses for **{player}**. The definition of insanity is queuing again. Queue again?
 🚨 **{player}**: {count} straight losses. Chat, say something nice. No? Okay.
 🚨 **{player}** lost {count} in a row. Have you tried turning yourself off and on again?
-🚨 **Tilt alert**: {count} losses for **{player}**. Ranked queue: undefeated.
 🚨 {count} straight losses. **{player}**, the enemy team said "ez" and they meant it.
 🚨 **{player}** has lost {count} straight. The keyboard has filed for divorce.
 🚨 **{player}**: {count} losses. Somebody give this player a hug and a different hobby.
-🚨 **Tilt alert**: **{player}**, {count} losses in a row. Average ranked enjoyer experience.
 🚨 {count} losses in a row for **{player}**. Who queued this? Oh, right.
 🚨 **{player}** lost {count} straight. Gaming chair warranty: voided.
 🚨 **{player}**: {count} losses in a row. Main character energy: not detected tonight.
 🚨 **Tilt alert**: {count} straight losses for **{player}**. Log off. Touch grass. Come back stronger.
-🚨 **{player}** is on {count} losses. The LP faucet is wide open, flowing the wrong way.
 🚨 {count} losses for **{player}**. Somewhere, an enemy laner just got their best week ever.
 🚨 **{player}**: {count} losses in a row. The keyboard is crying in binary.
 🚨 {count} straight losses for **{player}**. Thoughts and prayers. Mostly thoughts.
 🚨 **Tilt alert**: **{player}**, {count} losses. Your teammates have formed a support group about you.
+🚨 **{player}**: {count} losses in a row. The Play Again button is optional.
+🚨 {count} straight losses for **{player}**. A break is needed, fast.
+🚨 **Tilt alert**: **{player}** is at {count} losses. Can someone unplug the router?
+🚨 **{player}** lost {count} games in a row. The very definition of stubborn.
+📉 **{player}**: {count} losses. The graph won't fix itself.
+🚨 {count} losses for **{player}**. The enemies are starting to feel bad.
+🚨 **{player}**: {count} losses in a row. The game is trying to tell you something.
+🚨 **Tilt alert**: {count} losses for **{player}**. Breathe, drink water, close the client.
+🚨 **{player}** is on {count} straight losses. Even the nexus is tired.
+🚨 {count} losses in a row for **{player}**. Call it a night to forget.
+🚨 **{player}**: {count} losses. We already know what the next end screen says.
+🚨 {count} straight losses for **{player}**. There's still time to go to bed.

@@ -416,13 +416,31 @@ MESSAGES: dict[str, dict[str, str]] = {
 MESSAGES_DIR = Path(__file__).resolve().parent / "messages"
 
 
+RANKED_SUFFIX = "_ranked"
+
+
 def load_variants(directory: Path = MESSAGES_DIR) -> dict[str, dict[str, tuple[str, ...]]]:
+    """Formulations par message et par langue.
+
+    `x_ranked.txt` complète `x.txt` avec des formulations qui parlent de classée (LP, climb…) :
+    la clé `x_ranked` contient les deux, `x` seulement les formulations valables partout.
+    """
     variants: dict[str, dict[str, tuple[str, ...]]] = {}
     for path in sorted(directory.glob("*/*.txt")):
         lines = (line.strip() for line in path.read_text(encoding="utf-8").splitlines())
         options = tuple(line for line in lines if line and not line.startswith("#"))
         variants.setdefault(path.stem, {})[path.parent.name] = options
+    for key, texts in variants.items():
+        base = variants.get(key.removesuffix(RANKED_SUFFIX)) if key.endswith(RANKED_SUFFIX) else None
+        if base is not None:
+            for lang, extra in texts.items():
+                texts[lang] = base.get(lang, ()) + extra
     return variants
+
+
+def variant_key(key: str, ranked: bool) -> str:
+    """`key_ranked` pour une partie classée quand ces formulations existent, sinon `key`."""
+    return f"{key}{RANKED_SUFFIX}" if ranked and f"{key}{RANKED_SUFFIX}" in MESSAGE_VARIANTS else key
 
 
 MESSAGE_VARIANTS = load_variants()

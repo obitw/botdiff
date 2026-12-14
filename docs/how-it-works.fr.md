@@ -14,7 +14,7 @@ Toutes les **2 minutes**, le bot regarde les 5 dernières parties de chaque joue
 
 ## Alerte en game
 
-Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase au-dessus, puis une ligne par joueur suivi dans la partie : champion, rang Solo/Duo et série en cours à partir de 3 parties. Le pied de l'alerte donne la file de jeu et l'heure de début.
+Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase au-dessus, puis une ligne par joueur suivi dans la partie : champion, rang Solo/Duo (en classée Solo/Duo seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). Le pied de l'alerte donne la file de jeu et l'heure de début.
 
 - Si plusieurs joueurs suivis sont dans **la même partie**, il n'y a qu'une alerte. S'ils sont dans des équipes opposées, elle le précise (⚔️).
 - Chaque partie n'est annoncée qu'une fois, même si le bot redémarre pendant qu'elle se joue.
@@ -98,7 +98,7 @@ Les messages qui reviennent souvent ont une centaine de formulations chacun, en 
 - les messages des objectifs de rang ;
 - les verdicts du récap de session.
 
-La formulation est **tirée au hasard** à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les textes sont dans `messages/<langue>/<situation>.txt`, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). Le tirage est fait par `VariantPicker` (`i18n.py`).
+La formulation est **tirée au hasard** à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les formulations qui parlent de LP ou de climb ne sortent qu'après une classée (Solo/Duo ou Flex), jamais en ARAM ni en Swiftplay. Les textes sont dans `messages/<langue>/<situation>.txt`, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). Le tirage est fait par `VariantPicker` (`i18n.py`).
 
 ## Classement de la semaine
 

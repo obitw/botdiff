@@ -14,7 +14,6 @@
 🎮 {names} logged out of the Rift. The jury will now see the evidence.
 ⚖️ {names} finished a game. Court is now in session.
 🎮 {names} is out. Gaming or inting? The scoreboard knows.
-🎮 And {names} just closed another chapter of the ranked saga.
 📺 Breaking news: {names} has left Summoner's Rift. More at 11.
 🎮 {names} finished a game. Everybody stay calm, we'll look at the numbers together.
 🎮 {names} just wrapped one up. Carry, passenger or hostage situation?
@@ -52,7 +51,6 @@
 🎮 Game over for {names}. Results below, hot takes in the chat.
 🎮 {names} just exited the Rift. Leaving behind a trail of something.
 🎮 {names} finished a game. "gg wp" or "gg" with no wp? Let's see.
-🎮 {names} finished a game. The LP moved. Which way? Drumroll please.
 🎮 {names} is done. Let's see the tape.
 🎮 {names} has finished a game. This is not a drill.
 🎮 And {names} finished another one. DJ Khaled voice.
@@ -89,16 +87,16 @@
 🎮 Game over for {names}. Tap to see whether you should congratulate or console.
 🎮 {names} has finished. Mom, get the camera! Or maybe don't.
 🎮 {names} just wrapped one up. Is that a smurf or a smurf's victim?
-🎮 {names} finished a match. One small game for {names}, one giant leap for the ladder?
 🎮 {names} finished a game. Not sure what happened, but the numbers are below.
 🎮 {names} finished a game. Grab a chair, this analysis might take a while.
 🎮 {names} is out of the queue for now. Emphasis on "for now."
 🎮 {names} finished a game. Behold, the scoreboard of destiny.
-🎮 {names} just finished. Was that ranked or was that a social experiment?
 🎮 {names} wrapped a game. Pull up the stats before they get deleted.
 🎮 {names} finished a game. Statistically, something happened.
 🎮 {names} just finished. Cue the dramatic music.
 🥁 {names} just finished a game. Drumroll for the reveal…
 🧪 {names} finished a game. Lab results are in, let's read them carefully.
-🎰 {names} spun the ranked slot machine again. Let's see what came out.
 🚑 {names} is out of game. Paramedics on standby, just in case.
+🎮 {names} finished a game. Verdict below.
+🎮 {names} is out of the game. The numbers speak for themselves.
+🎮 {names} wrapped up a game. Let's look at the damage.

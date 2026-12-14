@@ -12,7 +12,6 @@
 🎮 {names} is in game. Thoughts and prayers for their teammates.
 🎮 {names} is back on the grind.
 🎮 {names} is in game. See you at the end-of-game alert.
-🎮 {names} started a game. LP doesn't farm itself.
 🎮 {names} is in game. Quiet in the chat, please.
 🎮 {names} just entered the Rift. Don't panic.
 🎮 {names} is back on the Rift. What could possibly go wrong?
@@ -33,7 +32,6 @@
 🎮 {names} started a game. Now pray for a good jungler.
 🎮 {names} is in game. Stay tuned.
 🎮 {names} is in game. The clock is ticking.
-🎮 {names} started a game. Rumor says it's the climbing game.
 🎮 {names} is in game. The chat switches to spectator mode.
 🎮 {names} queued again. Persistence, personified.
 🎮 {names} is in game. With great power comes great responsibility.
@@ -65,7 +63,6 @@
 🎮 {names} is in game. Hoping for a good draft.
 🎮 {names} started a game. Don't talk to them, they're locked in.
 🎮 {names} is in game. Tonight we make history. Or not.
-🎮 {names} just loaded in. Their LP is nervous.
 🎮 {names} is in game. It's just a game, remember.
 🎮 {names} started a game. Somebody has to.
 🎮 {names} is in game. The minions aren't ready.
@@ -84,7 +81,6 @@
 🎮 {names} is in game. May the Rift be kind.
 🎮 {names} is in game. No "ff 15" tonight, please.
 🎮 {names} started a game. We'll see who carries whom.
-🎮 {names} is in game. One step closer to Challenger. Or to Iron.
 🎮 {names} is in game. To be continued.
 🎮 {names} started a game. We're live.
 🎮 {names} is in game. Nothing will ever be the same.
@@ -99,3 +95,9 @@
 🎮 {names} is in game. Gank them, not us.
 🎮 {names} hit "Find Match". It's go time.
 🎮 {names} is in game. Bold of them, honestly.
+🎮 {names} started a game. Place your bets.
+🎮 {names} is in game. Eyes on the minimap.
+🎮 {names} just hit Accept. No turning back now.
+🎮 {names} is in a game. Quiet, please.
+🎮 {names} loaded in. May the teammates be with them.
+🎮 {names} started a game. Verdict in about thirty minutes.

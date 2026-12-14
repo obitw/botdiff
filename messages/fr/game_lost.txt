@@ -4,7 +4,6 @@
 💀 Aïe. {names} a perdu.
 💀 {names} a perdu. C'est la faute de la jungle, évidemment.
 💀 Et c'est perdu pour {names}.
-💀 {names} vient de donner des LP à de parfaits inconnus.
 💀 Défaite de {names}. Le nexus est tombé, le moral aussi.
 💀 {names} a perdu. On regarde qui a feed :
 💀 Une loss pour {names}. Respirez un grand coup.
@@ -19,7 +18,6 @@
 💀 {names} sort de game avec une défaite. On ne juge pas. Enfin, un peu.
 💀 {names} vient de perdre. Quelqu'un a pensé à ward ?
 💀 Défaite pour {names}. L'ennemi avait un smurf, forcément.
-💀 {names} a perdu. Les LP sont partis sans dire au revoir.
 💀 {names} a perdu, et la team a sûrement voté le ff à 15.
 💀 Loss pour {names}. Une dernière pour se refaire ?
 💀 {names} vient de perdre. C'est le moment de toucher de l'herbe.
@@ -31,7 +29,6 @@
 💀 Défaite ! {names} a écrit « jgl diff » dans le chat, c'est sûr.
 💀 {names} a perdu. Le nexus n'a pas survécu.
 💀 {names} vient de perdre. On envoie une cellule psychologique.
-💀 Défaite pour {names}. Le climb attendra.
 💀 {names} a perdu. Le ping, sûrement.
 💀 {names} a perdu, mais l'important c'est de participer. Non ?
 💀 Défaite de {names}. Les ennemis ont dit GG, c'était sincère.
@@ -57,7 +54,6 @@
 💀 {names} a perdu. Ils étaient cinq, c'était pas juste.
 💀 {names} sort d'une défaite. C'est le moment de désinstaller. Ou pas.
 💀 Défaite de {names}. L'élo hell existe, la preuve.
-💀 {names} a perdu. Les LP partent, la dignité suit.
 💀 {names} vient de perdre. Le salon présente ses condoléances.
 💀 C'est une loss pour {names}. Respectez la minute de silence.
 💀 {names} a perdu. Mais quel beau 0/10, on suppose.
@@ -70,20 +66,17 @@
 💀 {names} a perdu la partie. Prochaine game : même destin ?
 💀 Défaite de {names}. Il y avait un plan. Il n'a pas marché.
 💀 {names} a perdu. C'est la faute du patch.
-💀 {names} vient de perdre. Les ennemis remercient pour les LP.
 💀 Défaite ! {names} a fait de son mieux. On suppose.
 💀 {names} a perdu, mais avec style. Peut-être.
 💀 {names} sort de game avec une défaite. Ça pique.
 💀 Défaite pour {names}. On a connu des jours meilleurs.
 💀 {names} a perdu. Les mates étaient des bots, visiblement.
-💀 {names} a perdu. C'est pas grave, c'est que des pixels. Et des LP.
 💀 {names} vient de perdre. Toutes les games ne peuvent pas être des wins.
 💀 Défaite de {names}. Le nexus ennemi est toujours debout, lui.
 💀 {names} a perdu. Mais quelle game, hein ? Non ?
 💀 {names} a perdu. Le report du support est déjà parti.
 💀 Défaite pour {names}. Ça ira mieux demain.
 💀 {names} a perdu. On respire, on ne casse pas le clavier.
-💀 {names} vient de perdre. Il fallait dodge.
 💀 Défaite ! {names} aurait dû écouter son instinct et aller dormir.
 💀 {names} a perdu. La remontada, c'est pour une autre fois.
 💀 {names} a perdu. Les ennemis ont bien rigolé.
@@ -93,7 +86,6 @@
 💀 {names} vient de perdre. Le chat devait être animé.
 💀 Défaite pour {names}. Tout le monde a le droit de perdre. Même souvent.
 💀 {names} a perdu. Le dragon ancestral avait choisi son camp.
-💀 {names} a perdu. Des LP en moins, de l'expérience en plus.
 💀 Défaite ! L'équipe a trahi {names}. Version officielle.
 💀 {names} a perdu. Jamais deux sans trois ?
 💀 {names} vient de perdre. On ne regardera pas le replay.
@@ -103,3 +95,8 @@
 💀 Défaite pour {names}. Les stats ne mentent pas :
 💀 {names} a perdu. C'est la vie, c'est LoL.
 💀 {names} vient de perdre. Personne n'est surpris ? Personne.
+💀 {names} a perdu. On ne regardera pas le replay.
+💀 Défaite pour {names}. La prochaine sera la bonne. Peut-être.
+💀 {names} a perdu. Le nexus est tombé, le moral aussi.
+💀 {names} vient de perdre. Quelqu'un a un mouchoir ?
+💀 {names} a perdu. Au moins, c'était rapide. Ou pas.

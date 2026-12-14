@@ -10,6 +10,8 @@ Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont
 - Markdown Discord permis : `**gras**`, `*italique*`, `` `code` ``. Pas d'accolades en dehors des paramètres.
 - Une ligne de 250 caractères au plus. Pas de doublon.
 
+**Classée ou pas.** Une formulation qui parle de LP, de climb, de ladder ou de file classée n'a pas de sens en ARAM ou en Swiftplay : elle va dans `<clé>_ranked.txt` (ex. `game_won_ranked.txt`). Après une classée (Solo/Duo ou Flex), le bot tire dans `<clé>.txt` **et** `<clé>_ranked.txt` ; sinon dans `<clé>.txt` seulement. Existe pour `game_*` et `tilt`. Le fichier `_ranked` n'a pas de minimum, c'est `<clé>.txt` qui doit garder ses 100 formulations.
+
 Pour ajouter une formulation, il suffit d'ajouter une ligne. `pytest` vérifie tout ça (`tests/test_messages.py`).
 
 ## Ton

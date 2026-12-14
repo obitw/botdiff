@@ -7,7 +7,6 @@
 🏆 {names} ramène la victoire à la maison.
 🏆 Win pour {names}. Les mates ont dû bien jouer.
 🏆 {names} a gagné. Carry ou passager ? Les stats vont trancher :
-🏆 Victoire de {names}, les LP tombent enfin dans le bon sens.
 🏆 {names} vient de gagner. Pas de panique, c'est normal de temps en temps.
 🏆 Une win pour {names} ! Quelqu'un vérifie que l'ennemi n'a pas AFK ?
 🏆 {names} gagne une game. Le salon peut applaudir.
@@ -34,7 +33,6 @@
 🏆 {names} a gagné, c'est pas du jeu. Si, justement.
 🏆 Victoire de {names}. Les ennemis ont été mis en ff à 15.
 🏆 {names} a gagné. Allez, dodo maintenant. Ah non ? Une dernière ?
-🏆 {names} ramène des LP. Ça change.
 🏆 Victoire pour {names} ! Personne n'a vu venir, même pas {names}.
 🏆 {names} gagne et sauve la soirée. Pour l'instant.
 🏆 Ça c'est du jeu ! {names} remporte la partie.
@@ -49,7 +47,6 @@
 🏆 Victoire ! {names} touche l'herbe… virtuelle de la Faille.
 🏆 {names} a gagné. Ça mérite un screen.
 🏆 {names} sort de game avec le sourire.
-🏆 Une game de gagnée pour {names}. Plus que 400 pour sortir de l'elo hell.
 🏆 {names} a gagné. C'est donc possible.
 🏆 Victoire pour {names}. Tout s'est passé comme prévu.
 🏆 {names} gagne. « C'est ma team qui me fait perdre » ne marche pas ce soir.
@@ -61,7 +58,6 @@
 🏆 Win ! {names} a fait ce qu'il fallait. Quoi exactement, on va voir :
 🏆 {names} a gagné une partie. Mettez ça dans les livres d'histoire.
 🏆 {names} gagne. Faker n'a qu'à bien se tenir.
-🏆 Victoire ! {names} grimpe, doucement mais sûrement.
 🏆 {names} a gagné. On reste humble, hein.
 🏆 {names} remporte la game. La remontada continue ?
 🏆 GG à {names}, une victoire bien méritée. Peut-être.
@@ -73,13 +69,10 @@
 🏆 Victoire ! {names} n'a pas tout lâché à 20 minutes.
 🏆 {names} a gagné, et sans ff. Respect.
 🏆 {names} gagne la partie. Le plan s'est déroulé sans accroc.
-🏆 Une win de plus pour {names}. La route vers Challenger est longue.
-🏆 {names} a gagné. Le climb, c'est maintenant.
 🏆 {names} vient de gagner. Il faut savoir s'arrêter sur une win…
 🏆 Victoire pour {names}. Le mental est au beau fixe.
 🏆 {names} a pris la win. L'ennemi a pris des notes.
 🏆 {names} gagne. Comme dirait l'autre : c'est la win.
-🏆 {names} a gagné, les LP arrivent.
 🏆 Victoire ! {names} a montré qui est le patron.
 🏆 {names} a gagné. Ça méritait bien un petit message.
 🏆 C'est gagné ! {names} peut aller se vanter.
@@ -87,19 +80,22 @@
 🏆 {names} vient de remporter une game. Les ennemis demandent un remake.
 🏆 Victoire de {names}. Rien à redire. Enfin, on va voir.
 🏆 {names} a gagné. Quelle époque.
-🏆 {names} gagne et repart avec les LP. Merci, au revoir.
 🏆 Victoire pour {names} ! Le jeu est enfin juste.
 🏆 {names} a gagné, et ça fait du bien à tout le monde.
 🏆 {names} a remporté le duel au sommet. Ou en bas de l'échelle, peu importe.
-🏆 {names} a gagné. La victoire a un goût de LP.
 🏆 Win ! {names} ne sera pas dans le tilt aujourd'hui.
 🏆 {names} vient de gagner. Une autre ? Allez, une dernière.
 🏆 Victoire pour {names}. Le score parle de lui-même :
 🏆 {names} a gagné. C'est ça, l'esprit d'équipe.
 🏆 {names} gagne sa game. Le monde est en paix.
 🏆 GG {names}, la Faille est à toi.
-🏆 {names} a gagné. L'adversaire est reparti en bronze, mentalement.
 🏆 Victoire ! {names} gère.
 🏆 {names} a gagné, sans trembler. Ou presque.
 🏆 {names} vient de gagner. Voilà qui calme les critiques.
 🏆 C'est la victoire pour {names}. Le grind paie.
+🏆 {names} a gagné. On encadre la feuille de match.
+🏆 Victoire de {names}. L'équipe adverse demande un replay.
+🏆 {names} gagne. Une soirée qui commence bien.
+🏆 {names} a gagné, et sans trop de casse en plus.
+🏆 {names} remporte la game. Le nexus d'en face n'a rien vu venir.
+🏆 Win pour {names}. Le chat peut applaudir.

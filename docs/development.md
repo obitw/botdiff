@@ -108,6 +108,8 @@ text = self.bot.variants.pick(guild_id, lang, "tilt", player=..., count=4)
 
 For a new situation, create both files (`fr` and `en`). The format, the tone and the list of situations are in [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md), and `tests/test_messages.py` checks the files (at least 100 phrasings, no duplicates, known parameters).
 
+Phrasings that only make sense in ranked (LP, climb, ladder…) go in `<key>_ranked.txt`: after a ranked game the bot draws from both files (`variant_key(key, match.is_ranked)`), otherwise from `<key>.txt` only.
+
 ## Database and migrations
 
 The SQLite database is versioned with `PRAGMA user_version`. To change the schema:
