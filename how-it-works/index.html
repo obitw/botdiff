@@ -808,7 +808,7 @@
 <li>A player is tracked by their PUUID, not their name: if they change their name or tag, tracking goes on. The new Riot ID is picked up from their next game, and the next day at the latest (read again once a day). From then on, <code>/remove</code>, <code>/link</code>, <code>/list</code> and the alerts use the new name.</li>
 </ul>
 <h2 id="game-started-alert">Game started alert<a class="headerlink" href="#game-started-alert" title="Permanent link">&para;</a></h2>
-<p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, Solo/Duo rank and current streak from 3 games. The footer shows the queue and the start time.</p>
+<p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, Solo/Duo rank (in Ranked Solo/Duo only) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue and the start time.</p>
 <ul>
 <li>If several tracked players are in <strong>the same game</strong>, there's only one alert. If they're on opposite teams, it says so (⚔️).</li>
 <li>Each game is announced only once, even if the bot restarts while it's being played.</li>
@@ -875,7 +875,7 @@
 <li>the rank goal messages;</li>
 <li>the session recap verdicts.</li>
 </ul>
-<p>The phrasing is <strong>picked at random</strong> for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. The texts live in <code>messages/&lt;language&gt;/&lt;situation&gt;.txt</code>, one phrasing per line: to add one, just add a line (rules and list of situations in <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>). The draw is done by <code>VariantPicker</code> (<code>i18n.py</code>).</p>
+<p>The phrasing is <strong>picked at random</strong> for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. Phrasings that talk about LP or climbing only come up after a ranked game (Solo/Duo or Flex), never in ARAM or Swiftplay. The texts live in <code>messages/&lt;language&gt;/&lt;situation&gt;.txt</code>, one phrasing per line: to add one, just add a line (rules and list of situations in <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>). The draw is done by <code>VariantPicker</code> (<code>i18n.py</code>).</p>
 <h2 id="weekly-leaderboard">Weekly leaderboard<a class="headerlink" href="#weekly-leaderboard" title="Permanent link">&para;</a></h2>
 <p>The bot records the result of every detected game that counts for the leaderboard:</p>
 <ul>
