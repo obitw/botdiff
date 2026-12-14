@@ -51,6 +51,11 @@ MID_GAME_SKIP_SECONDS = 10 * 60
 # requêtes pour les joueurs qui ne jouent pas, qui sont la majorité à chaque cycle.
 RECENT_GAME_WINDOW_SECONDS = 15 * 60
 IDLE_RECHECK_SECONDS = 10 * 60
+# Riot ID relu par PUUID une fois par jour (pseudo ou tag changé par le joueur) ; les parties
+# détectées le donnent aussi, sans requête. Quelques comptes par cycle, pour ne pas tout redemander
+# d'un coup au démarrage.
+RIOT_ID_REFRESH_SECONDS = 24 * 3600
+RIOT_ID_REFRESH_PER_CYCLE = 5
 RANK_BANNER_COLOR = 0xFFD700
 # Nombre de défaites d'affilée qui déclenche l'alerte tilt.
 TILT_STREAK = 4
@@ -67,6 +72,10 @@ class PlayerActivity:
     def __init__(self) -> None:
         self.last_in_game: dict[str, float] = {}
         self.ids_checked: dict[str, float] = {}
+        self.riot_id_checked: dict[str, float] = {}
+
+    def riot_id_due(self, puuid: str, now: float) -> bool:
+        return now - self.riot_id_checked.get(puuid, -math.inf) >= RIOT_ID_REFRESH_SECONDS
 
     def should_check_ids(self, puuid: str, now: float) -> bool:
         recently_played = now - self.last_in_game.get(puuid, -math.inf) < RECENT_GAME_WINDOW_SECONDS
@@ -286,6 +295,11 @@ class TrackingCog(commands.Cog):
             except Exception:
                 logger.exception("Erreur inattendue (récap de session) pour le serveur %s", guild_id)
 
+        try:
+            await self._refresh_riot_ids(players, cache.now)
+        except Exception:
+            logger.exception("Erreur inattendue (mise à jour des Riot ID)")
+
         if cache.live_outages:
             logger.warning(
                 "Spectator indisponible côté Riot (statut %s) : partie en cours inconnue pour %d joueur(s).",
@@ -329,6 +343,8 @@ class TrackingCog(commands.Cog):
         for match in matches:
             for player in new_matches[match.match_id]:
                 participant = match.participant(player.puuid)
+                if participant and participant.tag:
+                    self._rename(players, player.puuid, participant.name, participant.tag, cache.now)
                 if match.is_ranked_solo and participant and not match.is_remake(participant):
                     last_ranked[player.puuid] = match.match_id
 
@@ -364,6 +380,34 @@ class TrackingCog(commands.Cog):
                 await self._check_goal(player, channel, lang)
             except Exception:
                 logger.exception("Erreur inattendue (objectif) pour %s", player.ref.display)
+
+    async def _refresh_riot_ids(self, players: list[TrackedPlayer], now: float) -> None:
+        """Relit le Riot ID des comptes pas vérifiés depuis un jour (quelques-uns par cycle)."""
+        puuids = dict.fromkeys(p.puuid for p in players)
+        due = [puuid for puuid in puuids if self.activity.riot_id_due(puuid, now)]
+        for puuid in due[:RIOT_ID_REFRESH_PER_CYCLE]:
+            self.activity.riot_id_checked[puuid] = now
+            try:
+                account = await self.bot.riot.get_account_by_puuid(puuid)
+            except RiotAPIError as exc:
+                logger.warning("Riot ID introuvable pour le PUUID %s : %s", puuid, exc)
+                continue
+            name, tag = account.get("gameName"), account.get("tagLine")
+            if name and tag:
+                self._rename(players, puuid, name, tag, now)
+
+    def _rename(self, players: list[TrackedPlayer], puuid: str, name: str, tag: str, now: float) -> None:
+        """Enregistre le Riot ID actuel d'un compte s'il a changé (base et joueurs du cycle)."""
+        self.activity.riot_id_checked[puuid] = now
+        old = ""
+        for player in players:
+            if player.puuid == puuid and (player.riot_id, player.tag) != (name, tag):
+                old = player.ref.display
+                player.riot_id, player.tag = name, tag
+        # Déjà enregistré par un autre serveur pendant ce cycle : seuls ses joueurs en mémoire changent.
+        if self.bot.db.rename_player(puuid, name, tag):
+            logger.info("Riot ID changé : %s → %s#%s", old or puuid, name, tag)
+            log_event("riot_id_changed", old=old, new=f"{name}#{tag}")
 
     async def _new_match_ids(self, player: TrackedPlayer, cache: CycleCache) -> list[str]:
         """Matchs plus récents que le dernier traité. Met à jour le dernier match en base."""
