@@ -22,6 +22,17 @@ def test_remove_player_insensible_a_la_casse(db: Database) -> None:
     assert db.list_players(GUILD_ID) == []
 
 
+def test_rename_player_sur_tous_les_serveurs(db: Database) -> None:
+    db.add_player("Alice", "EUW", PA, GUILD_ID)
+    db.add_player("Alice", "EUW", PA, GUILD_ID + 1)
+
+    assert db.rename_player(PA, "Alicia", "FR1") == 2
+    assert db.rename_player(PA, "Alicia", "FR1") == 0  # rien n'a changé
+    assert {(p.riot_id, p.tag) for p in db.get_all_players()} == {("Alicia", "FR1")}
+    assert db.find_player("Alicia", "FR1", GUILD_ID) is not None
+    assert db.find_player("Alice", "EUW", GUILD_ID) is None
+
+
 def test_mises_a_jour_joueur(db: Database) -> None:
     db.add_player("Alice", "EUW", PA, GUILD_ID)
     db.update_last_match_id(PA, GUILD_ID, "EUW1_1")

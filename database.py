@@ -348,6 +348,15 @@ class Database:
                 (discord_id, puuid, guild_id),
             )
 
+    def rename_player(self, puuid: str, riot_id: str, tag: str) -> int:
+        """Nouveau Riot ID d'un compte, sur tous les serveurs qui le suivent. Renvoie le nombre de lignes changées."""
+        with self.conn:
+            cursor = self.conn.execute(
+                "UPDATE tracked_players SET riot_id=?, tag=? WHERE puuid=? AND (riot_id<>? OR tag<>?)",
+                (riot_id, tag, puuid, riot_id, tag),
+            )
+        return cursor.rowcount
+
     def get_all_players(self) -> list[TrackedPlayer]:
         rows = self.conn.execute(f"SELECT {_PLAYER_COLUMNS} FROM tracked_players ORDER BY rowid").fetchall()
         return [TrackedPlayer(**dict(r)) for r in rows]

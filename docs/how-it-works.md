@@ -10,6 +10,7 @@ Every **2 minutes**, the bot looks at the last 5 games of each tracked player (R
 - If the bot was down for a long time, only the last 5 games of each player are caught up.
 - A server without an alert channel (`/setup_channel`) isn't tracked: no request is made for it.
 - An error on one player (account not found, API unavailable) doesn't stop the others from being processed.
+- A player is tracked by their PUUID, not their name: if they change their name or tag, tracking goes on. The new Riot ID is picked up from their next game, and the next day at the latest (read again once a day). From then on, `/remove`, `/link`, `/list` and the alerts use the new name.
 
 ## Game started alert
 
@@ -166,7 +167,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 - `src`: `slash` or `prefix` (`$` commands).
 - Durations: `ms` is the total time seen by the user (from click to reply), `bot_ms` the processing by the bot (reply included), `discord_ms` the delay between the click and the bot receiving it (slash commands only).
 - `status`: `ok`, `user_error` (error explained to the user, `error` holds the message key) or `error` (bug, details are also in the `ERROR` logs).
-- Events: `match_alert` (game alert sent), `live_alert` (game started alert sent), `weekly_recap` (weekly leaderboard), `goal_reminder` (goal check), `session_recap` (session recap).
+- Events: `match_alert` (game alert sent), `live_alert` (game started alert sent), `weekly_recap` (weekly leaderboard), `goal_reminder` (goal check), `session_recap` (session recap), `riot_id_changed` (a tracked player's name or tag changed).
 
 Every minute, a `RIOT {json}` line sums up Riot API usage since the previous one:
 

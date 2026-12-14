@@ -7,7 +7,20 @@ import asyncio
 import cogs.tracking as tracking_mod
 from riot_api import RiotAPIError
 
-from .conftest import CHANNEL_2, GUILD_2, GUILD_ID, PA, PB, button_labels, embeds_of, files_of, variants_of
+from .conftest import (
+    CHANNEL_2,
+    GUILD_2,
+    GUILD_ID,
+    MATCHES,
+    PA,
+    PB,
+    button_labels,
+    embeds_of,
+    files_of,
+    make_match,
+    make_participant,
+    variants_of,
+)
 
 
 def players_by_puuid(b, guild_id=GUILD_ID):
@@ -286,3 +299,46 @@ async def test_aram_alerte_sans_toucher_a_la_serie(tracked_bot, tracking, riot, 
     (alert,) = channel.sent
     assert "d'affilée" not in embeds_of(alert)[0].description
     assert players_by_puuid(tracked_bot)[PA].streak == -3
+
+
+async def test_riot_id_change_lu_dans_la_partie(tracked_bot, tracking, riot, channel, monkeypatch) -> None:
+    await tracking.run_cycle()  # Riot ID relu ici (Alice#EUW) : pas avant demain
+    renamed = {**make_participant(PA, 100, True), "riotIdGameName": "Alicia", "riotIdTagline": "FR1"}
+    monkeypatch.setitem(MATCHES, "EUW1_500", make_match("EUW1_500", [renamed]))
+    riot.match_ids[PA] = ["EUW1_500", "EUW1_100"]
+
+    await tracking.run_cycle()
+
+    assert channel.sent[0]["content"] in variants_of("game_won", names="**Alicia#FR1**")
+    player = players_by_puuid(tracked_bot)[PA]
+    assert (player.riot_id, player.tag) == ("Alicia", "FR1")
+
+
+async def test_riot_id_relu_une_fois_par_jour(tracked_bot, tracking, riot, monkeypatch) -> None:
+    monkeypatch.setattr(tracking_mod, "RIOT_ID_REFRESH_PER_CYCLE", 1)
+    looked_up: list[str] = []
+    real_lookup = riot.get_account_by_puuid
+
+    async def lookup(puuid: str):
+        looked_up.append(puuid)
+        return await real_lookup(puuid)
+
+    riot.get_account_by_puuid = lookup
+    riot.accounts[PB] = ("Robert", "EUW")
+
+    await tracking.run_cycle(now=1000)  # un compte par cycle
+    await tracking.run_cycle(now=1120)
+    await tracking.run_cycle(now=1240)  # les deux sont à jour : plus de requête
+    assert looked_up == [PA, PB]
+    assert players_by_puuid(tracked_bot)[PB].riot_id == "Robert"
+
+    await tracking.run_cycle(now=1000 + tracking_mod.RIOT_ID_REFRESH_SECONDS)
+    assert looked_up == [PA, PB, PA]
+
+
+async def test_riot_id_introuvable_ne_bloque_pas_le_cycle(tracked_bot, tracking, riot) -> None:
+    del riot.accounts[PA]  # get_account_by_puuid → 404
+
+    await tracking.run_cycle()
+
+    assert players_by_puuid(tracked_bot)[PA].riot_id == "Alice"
