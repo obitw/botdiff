@@ -134,7 +134,7 @@ $profile Faker#T1
 
 Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the last 10 games (KDA, CS/min, damage) and the 3 most played champions. Same rules as `/history` for the name.
 
-For a player **tracked on the server**, the card also shows their LP: gains or losses over 30 and 7 days, peak, and the **LP graph**. Each dashed line is a tier (or a division when the graph fits within one tier), and the line takes the color of the tier it goes through.
+For a player **tracked on the server**, the card also shows their LP: gains or losses over 30 and 7 days, peak, and the **LP graph**. Each dashed line is a tier, and the line takes the color of the tier it goes through. Ranked games are evenly spaced, however much time passed between them.
 
 - Riot only gives the current rank, not the past: the graph starts when the bot begins tracking the player, and grows after each ranked game. Until there are 30 days of history, the change is counted from the first point.
 - It's the Solo/Duo graph, or Flex if the player has no Solo/Duo history.

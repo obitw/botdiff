@@ -1,4 +1,4 @@
-"""Courbe des LP dessinée avec PIL : une ligne par tier (ou par division), à la couleur du tier."""
+"""Courbe des LP dessinée avec PIL : une ligne par tier, à la couleur du tier."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from itertools import pairwise
 from PIL import Image, ImageDraw
 
 from lp_history import LpPoint
-from ranks import APEX_LP, LP_PER_DIVISION, LP_PER_TIER, rank_from_total
+from ranks import APEX_LP, LP_PER_TIER, rank_from_total
 
 from . import images
 
@@ -19,6 +19,7 @@ LEFT, RIGHT, TOP, BOTTOM = 130, 36, 40, 66
 ICON_SIZE = 56
 LINE_WIDTH = 6
 DOT_RADIUS = 11
+MIN_TIERS = 3  # tiers visibles au minimum
 
 BACKGROUND = (30, 31, 36, 255)
 GRID = (74, 76, 84, 255)
@@ -36,17 +37,18 @@ TIER_COLORS = {
 }
 
 
-def grid_step(low: int, high: int) -> int:
-    """Une ligne par division tant que la courbe tient dans un tier environ, sinon une par tier."""
-    return LP_PER_DIVISION if high - low <= LP_PER_TIER else LP_PER_TIER
-
-
 def grid_levels(low: int, high: int) -> list[int]:
-    """Lignes de repère, de celle sous la courbe à celle au-dessus."""
-    step = grid_step(low, high)
-    start = low // step * step
-    end = max(-(-high // step) * step, start + step)
-    return list(range(start, end + 1, step))
+    """Une ligne par tier, de celle sous la courbe à celle au-dessus, avec au moins MIN_TIERS tiers :
+    une variation de 80 LP ne doit pas avoir l'air d'une chute."""
+    start = low // LP_PER_TIER * LP_PER_TIER
+    end = max(-(-high // LP_PER_TIER) * LP_PER_TIER, start + LP_PER_TIER)
+    while end - start < MIN_TIERS * LP_PER_TIER:
+        # On agrandit du côté où la courbe est la plus proche du bord.
+        if start > 0 and low - start <= end - high:
+            start -= LP_PER_TIER
+        else:
+            end += LP_PER_TIER
+    return list(range(start, end + 1, LP_PER_TIER))
 
 
 def _split_by_tier(a: LpPoint, b: LpPoint) -> list[tuple[float, float, float, float, int]]:
@@ -66,6 +68,9 @@ def _split_by_tier(a: LpPoint, b: LpPoint) -> list[tuple[float, float, float, fl
 
 
 def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> Image.Image:
+    # Un cran par classée et non par heure : sinon chaque pause fait un long trait droit et chaque
+    # soirée de jeu un trait vertical.
+    points = [LpPoint(i, p.total) for i, p in enumerate(points)]
     levels = grid_levels(min(p.total for p in points), max(p.total for p in points))
     low, high = levels[0], levels[-1]
     start, end = points[0].at, points[-1].at
@@ -81,7 +86,6 @@ def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> I
     draw.rounded_rectangle((0, 0, img.width - 1, img.height - 1), 20 * SCALE, fill=BACKGROUND)
     font = images.load_font(26 * SCALE)
 
-    by_division = levels[1] - levels[0] == LP_PER_DIVISION
     for level in levels:
         line_y = y(level)
         for dash in range(LEFT * SCALE, (WIDTH - RIGHT) * SCALE, 22 * SCALE):
@@ -91,9 +95,8 @@ def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> I
         if emblem is not None:
             emblem.thumbnail((ICON_SIZE * SCALE, ICON_SIZE * SCALE), Image.LANCZOS)
             img.alpha_composite(emblem, (int(44 * SCALE - emblem.width / 2), int(line_y - emblem.height / 2)))
-        # Master et plus : pas de division, seulement des LP.
-        label = str(level - APEX_LP) if level > APEX_LP else rank.division if by_division else ""
-        if label and level != APEX_LP:
+        if level > APEX_LP:  # au-dessus de Master 0 LP : plus de tiers à LP fixes, seulement des LP
+            label = str(level - APEX_LP)
             draw.text((98 * SCALE, line_y), label, font=font, fill=TEXT, anchor="mm")
 
     width = LINE_WIDTH * SCALE
