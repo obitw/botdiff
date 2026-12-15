@@ -19,6 +19,7 @@ Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte
 - Si plusieurs joueurs suivis sont dans **la même partie**, il n'y a qu'une alerte. S'ils sont dans des équipes opposées, elle le précise (⚔️).
 - Chaque partie n'est annoncée qu'une fois, même si le bot redémarre pendant qu'elle se joue.
 - Pas d'alerte pour les parties personnalisées, l'outil d'entraînement et les tutoriels.
+- Le poste n'est pas affiché : Riot ne le donne qu'une fois la partie terminée.
 - Une partie déjà commencée quand on ajoute le joueur (ou quand le bot démarre) est annoncée aussi.
 
 ![Alerte en game](images/live.png){ width="560" }
@@ -31,6 +32,7 @@ Si plusieurs joueurs suivis étaient dans **la même partie**, il n'y a qu'un me
 
 Chaque carte contient :
 
+- l'icône du poste joué (Top, Jungle, Mid, ADC ou Support), sous l'image du champion ; rien dans les modes sans poste, comme l'ARAM et l'Arène ;
 - le champion et le résultat (🏆 Victoire, 💀 Défaite), avec la couleur assortie ; en **Arène**, la place finale (🥈 2ᵉ place), un top 4 comptant comme une victoire ;
 - en **classée** (Solo/Duo ou Flex) : les LP gagnés ou perdus et le rang actuel dans cette file (📈 **+21 LP** • Gold II (54 LP)) ;
 - une série en cours à partir de 3 parties (🔥 4 victoires d'affilée, 🥶 3 défaites d'affilée) ;

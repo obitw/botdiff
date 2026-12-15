@@ -21,6 +21,7 @@ import audit
 
 from . import utils
 from .utils import (
+    CD_POSITION_ICON,
     DDRAGON_CHAMPION_ICON,
     DDRAGON_ITEM_ICON,
     DDRAGON_SPELL_ICON,
@@ -51,11 +52,16 @@ SUMMONER_SPELL_DDRAGON = {
     32: "SummonerSnowball",
 }
 
+POSITIONS = ("TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY")  # teamPosition de Riot
+
 ITEM_ICON_SIZE = 48
 SPELL_ICON_SIZE = 32
 CHAMP_ICON_SIZE = 64
 ICON_SPACING = 4
 SEPARATOR_WIDTH = 8
+# Zone du poste, au bout du bandeau : Discord affiche le bandeau sur 400 px et la vignette du champion
+# sur 80 px, alignés à droite. Un cinquième de la largeur totale = la zone pile sous le champion.
+POSITION_ZONE_RATIO = 80 / 400
 STRIP_BACKGROUND = (47, 49, 54, 255)
 
 # ── Téléchargement avec cache ───────────────────────────────
@@ -210,12 +216,18 @@ def _to_png(img: Image.Image) -> io.BytesIO:
 
 # ── Bandeaux ────────────────────────────────────────────────
 async def build_game_strip(participant: Participant) -> io.BytesIO | None:
-    """Sorts d'invocateur + objets d'un joueur sur une seule ligne."""
+    """Sorts d'invocateur + objets d'un joueur sur une seule ligne, puis l'icône du poste joué,
+    centrée sous la vignette du champion (rien si le poste est inconnu : ARAM, Arène…)."""
     spell_names = [SUMMONER_SPELL_DDRAGON[s] for s in participant.spells if s in SUMMONER_SPELL_DDRAGON]
     if not participant.items and not spell_names:
         return None
     version = await utils.get_ddragon_version()
-    spell_images, item_images = await asyncio.gather(
+    position_urls = (
+        [CD_POSITION_ICON.format(position=participant.position.lower())]
+        if participant.position in POSITIONS
+        else []
+    )
+    spell_images, item_images, position_images = await asyncio.gather(
         download_icons(
             [DDRAGON_SPELL_ICON.format(version=version, spell=n) for n in spell_names],
             SPELL_ICON_SIZE,
@@ -224,13 +236,13 @@ async def build_game_strip(participant: Participant) -> io.BytesIO | None:
             [DDRAGON_ITEM_ICON.format(version=version, item_id=i) for i in participant.items],
             ITEM_ICON_SIZE,
         ),
+        download_icons(position_urls, ITEM_ICON_SIZE),
     )
 
     spells_width = 2 * (SPELL_ICON_SIZE + ICON_SPACING)
     items_width = 7 * (ITEM_ICON_SIZE + ICON_SPACING) - ICON_SPACING
-    strip = Image.new(
-        "RGBA", (spells_width + SEPARATOR_WIDTH + items_width, ITEM_ICON_SIZE), STRIP_BACKGROUND
-    )
+    strip_width = spells_width + SEPARATOR_WIDTH + items_width
+    strip = Image.new("RGBA", (strip_width, ITEM_ICON_SIZE), STRIP_BACKGROUND)
     x = 0
     spell_y = (ITEM_ICON_SIZE - SPELL_ICON_SIZE) // 2
     for img in spell_images:
@@ -240,6 +252,13 @@ async def build_game_strip(participant: Participant) -> io.BytesIO | None:
     for img in item_images:
         strip.paste(img, (x, 0))
         x += ITEM_ICON_SIZE + ICON_SPACING
+    if position_images:
+        icon = position_images[0]
+        zone = round(strip_width * POSITION_ZONE_RATIO / (1 - POSITION_ZONE_RATIO))
+        wide = Image.new("RGBA", (strip_width + zone, ITEM_ICON_SIZE), (0, 0, 0, 0))
+        wide.paste(strip, (0, 0))
+        wide.paste(icon, (strip_width + (zone - icon.width) // 2, 0))
+        strip = wide
     return _to_png(strip)
 
 
