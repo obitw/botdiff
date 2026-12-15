@@ -86,6 +86,19 @@ ITEMS = {
 }
 SPELLS = {"Jinx": (7, 4), "Thresh": (14, 4), "Nautilus": (14, 4), "LeeSin": (11, 4), "Zed": (14, 4)}
 
+POSITIONS = {
+    "Darius": "TOP",
+    "Garen": "TOP",
+    "LeeSin": "JUNGLE",
+    "Zed": "JUNGLE",
+    "Ahri": "MIDDLE",
+    "Lux": "MIDDLE",
+    "Jinx": "BOTTOM",
+    "Kaisa": "BOTTOM",
+    "Thresh": "UTILITY",
+    "Nautilus": "UTILITY",
+}
+
 
 def participant(puuid, name, team, win, champ, k, d, a, dmg, cs, vision):
     p = {
@@ -94,6 +107,7 @@ def participant(puuid, name, team, win, champ, k, d, a, dmg, cs, vision):
         "teamId": team,
         "win": win,
         "championName": champ,
+        "teamPosition": POSITIONS[champ],
         "kills": k,
         "deaths": d,
         "assists": a,

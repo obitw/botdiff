@@ -21,6 +21,8 @@ DDRAGON_ITEMS_URL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_U
 DDRAGON_ITEM_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/item/{item_id}.png"
 DDRAGON_SPELL_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/spell/{spell}.png"
 CD_RANK_ICON = "https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-{tier}.png"
+# Icône d'un poste (teamPosition de Riot en minuscules : top, jungle, middle, bottom, utility).
+CD_POSITION_ICON = "https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/icon-position-{position}.png"
 DPM_PROFILE_URL = "https://dpm.lol/{riot_id}-{tag}"
 
 # ── Couleurs ────────────────────────────────────────────────

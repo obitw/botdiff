@@ -19,6 +19,7 @@ When a tracked player starts a game, the bot says so in the alert channel (Riot 
 - If several tracked players are in **the same game**, there's only one alert. If they're on opposite teams, it says so (⚔️).
 - Each game is announced only once, even if the bot restarts while it's being played.
 - No alert for custom games, the practice tool and tutorials.
+- The role isn't shown: Riot only gives it once the game is over.
 - A game that has already started when the player is added (or when the bot starts) is announced too.
 
 ![Game started alert](images/live.png){ width="560" }
@@ -31,6 +32,7 @@ If several tracked players were in **the same game**, there's only one message, 
 
 Each card contains:
 
+- the role played, with its icon (Top, Jungle, Mid, ADC or Support); nothing in modes without roles, such as ARAM and Arena;
 - the champion and the result (🏆 Victory, 💀 Defeat), with the matching color; in **Arena**, the final placement (🥈 2nd place), a top 4 counting as a win;
 - in **ranked** (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (📈 **+21 LP** • Gold II (54 LP));
 - a current streak from 3 games (🔥 4-game win streak, 🥶 3-game losing streak);

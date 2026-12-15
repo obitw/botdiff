@@ -6,11 +6,12 @@ import pytest
 from PIL import Image
 
 import embeds.images as images
+from embeds.cards import build_game_card
 from embeds.match import intro_key
 from models import Match, PlayerRef, match_sort_key
 from ranks import Rank, detect_rank_change, find_solo_queue, rank_value
 
-from .conftest import MATCHES, PA, PB, variants_of
+from .conftest import MATCHES, PA, PB, make_match, make_participant, variants_of
 
 ALICE = PlayerRef("Alice", "EUW", PA)
 
@@ -188,3 +189,30 @@ def test_lp_line() -> None:
     # Ancien LP inconnu (joueur suivi avant la mise à jour) : rang seul.
     assert lp_line(Rank("GOLD", "I"), Rank("GOLD", "I", 12)) == "🏅 Gold I (12 LP)\n"
     assert lp_line(None, Rank("GOLD", "I", 12)) == "🏅 Gold I (12 LP)\n"
+
+
+# ── Poste sur la carte ──────────────────────────────────────
+@pytest.mark.parametrize(
+    "position, lang, label",
+    [
+        ("TOP", "fr", "Top"),
+        ("JUNGLE", "en", "Jungle"),
+        ("MIDDLE", "fr", "Mid"),
+        ("BOTTOM", "en", "ADC"),
+        ("UTILITY", "fr", "Support"),
+    ],
+)
+async def test_poste_sur_la_carte(position, lang, label) -> None:
+    raw = make_match("EUW1_1", [{**make_participant(PA, 100, True), "teamPosition": position}])
+    match = Match.from_api(raw)
+    embed, _ = await build_game_card(match, match.participants[0], "x.png", lang=lang)
+    assert embed.author.name == label
+    assert embed.author.icon_url.endswith(f"/icon-position-{position.lower()}.png")
+
+
+@pytest.mark.parametrize("position", ["", "Invalid"])  # ARAM, Arène, poste non déterminé
+async def test_pas_de_poste_sur_la_carte(position) -> None:
+    raw = make_match("EUW1_1", [{**make_participant(PA, 100, True), "teamPosition": position}], queue=450)
+    match = Match.from_api(raw)
+    embed, _ = await build_game_card(match, match.participants[0], "x.png")
+    assert embed.author.name is None
