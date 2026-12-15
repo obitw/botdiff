@@ -55,7 +55,7 @@
 🥵 {time} de LoL. Il paraît que le sommeil améliore le skill. Simple rumeur, visiblement.
 🥵 {games} en {time}. Ce n'est pas une session, c'est une saison de série complète.
 🥵 {time} devant le jeu. Le reste de la maison a fini par s'habituer au bruit des clics.
-🥵 {time} de jeu non-stop. La batterie de la souris a rendu l'âme avant le compte.
+🥵 {time} de jeu non-stop. La batterie de la souris a lâché avant le compte.
 🥵 {games} enchaînées. Les adversaires changent, la fatigue reste.
 🥵 {games} en {time}. Même la file d'attente a besoin de dormir.
 🥵 {games} de suite. Le message « Voulez-vous rejouer ? » a été cliqué sans même être lu.

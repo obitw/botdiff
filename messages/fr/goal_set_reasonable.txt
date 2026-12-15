@@ -9,7 +9,7 @@
 🤝 {target} en ~{wins}. Ça nous semble honnête, comme deal.
 🗺️ ~{wins} pour {target}. Le chemin est tracé, reste à ne pas se perdre dans la jungle.
 😐 {target}. Objectif sage. Trop sage. On attendait du drama.
-🧘 ~{wins} pour {target}. Zen, régulier, sans tilt. Bref, tout l'inverse de tes soirées ranked.
+😌 ~{wins} pour {target}. Calme, régulier, sans tilt. Bref, tout l'inverse de tes soirées ranked.
 🔧 {target} en ~{wins} : du travail d'artisan, une game après l'autre.
 📅 ~{wins} pour {target}. Deux ou trois soirées sérieuses, et surtout pas de « encore une dernière ».
 🎯 {target}, c'est atteignable. Et quand c'est atteignable, en général, tu trouves un moyen de rater.
@@ -28,7 +28,7 @@
 🏋️ {target} en ~{wins}. Juste ce qu'il faut de sueur.
 🛠️ ~{wins} pour {target}. Faisable. Le seul obstacle, c'est toi à 2 h du matin.
 🍝 {target} en ~{wins}. Objectif cuit al dente : ni trop mou ni trop dur.
-😇 ~{wins} pour {target}. Un objectif raisonnable. On ne te reconnaît plus.
+🙂 ~{wins} pour {target}. Un objectif raisonnable. On ne te reconnaît plus.
 🔒 {target} verrouillé. Maintenant, joue comme si ta grand-mère regardait le stream.
 📊 ~{wins} pour {target}. Les stats disent oui. Ton historique de tilt dit « on verra ».
 🗓️ {target} en ~{wins}. Avec un peu de rigueur, c'est plié pour le week-end.

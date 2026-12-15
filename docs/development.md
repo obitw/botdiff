@@ -110,6 +110,8 @@ For a new situation, create both files (`fr` and `en`). The format, the tone and
 
 Phrasings that only make sense in one game mode go in `<key>_<mode>.txt`: `_ranked` (LP, climb, ladder…), `_aram`, `_arena`. In that mode the bot draws from both files (`variant_key(key, match.mode)`, modes in `models.game_mode_of`), otherwise from `<key>.txt` only.
 
+For a very good or very bad game (`Match.performance`, thresholds in `models.py`), the end-of-game alert draws **only** from `game_won_carry` / `game_won_carried` or `game_lost_unlucky` / `game_lost_feed` (and their `game_won_many_…`, `game_lost_many_…` versions).
+
 ## Database and migrations
 
 The SQLite database is versioned with `PRAGMA user_version`. To change the schema:

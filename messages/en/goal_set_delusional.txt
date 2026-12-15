@@ -13,7 +13,7 @@
 🏝️ From {current} to {target}, ~{wins}. Like swimming across the Atlantic. With floaties.
 😂 ~{wins}. From {current}. To {target}. Sorry, catching our breath.
 🎭 {current} aiming at {target}. The role of a lifetime.
-🔮 From {current} to {target}. The fortune teller laughed and closed shop.
+📊 From {current} to {target}. The statistician laughed and closed shop.
 🏗️ ~{wins} to go from {current} to {target}. The pyramids were easier.
 👑 {current} → {target}. The ambition. The confidence. The current rank.
 💀 ~{wins}. Just ~{wins}. For {target}. From {current}. Sure.
@@ -24,7 +24,7 @@
 🧮 {current} → {target}. The calculator says "ERROR". It tilted too.
 🔭 {current} → {target}. You need a telescope to see {target} from down there.
 🎤 ~{wins} for {target} from {current}. And then it all went horribly wrong.
-🧞 From {current} to {target}. Even the genie asked for a fourth wish.
+🧾 From {current} to {target}. Even customer support hung up.
 🚂 ~{wins} for {target} from {current}. The hype train derailed before leaving the station.
 🎯 From {current} to {target}. The target isn't far, it's in another dimension.
 😵‍💫 ~{wins} for {target}. From {current}. Has anyone checked for a fever?
@@ -39,7 +39,7 @@
 🐧 {current} → {target}. A penguin has better odds of flying to Challenger.
 🎬 {current} → {target}. If this works, it's a movie. Nobody will believe it's based on a true story.
 🏆 ~{wins} for {target}. From {current}. If you make it, we rename the server after you.
-🙏 From {current} to {target}. Even miracles have limits.
+🤏 From {current} to {target}. Even luck has limits.
 🗺️ {current} → {target}. That's not a trip, it's an exodus.
 🍝 {current} → {target}. Trying to earn a Michelin star with instant noodles.
 🧩 From {current} to {target}. You're missing every piece. And the box.

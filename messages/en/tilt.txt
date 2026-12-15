@@ -86,7 +86,7 @@
 🚨 **Tilt alert**: {count} straight losses for **{player}**. Log off. Touch grass. Come back stronger.
 🚨 {count} losses for **{player}**. Somewhere, an enemy laner just got their best week ever.
 🚨 **{player}**: {count} losses in a row. The keyboard is crying in binary.
-🚨 {count} straight losses for **{player}**. Thoughts and prayers. Mostly thoughts.
+🚨 {count} straight losses for **{player}**. Our sympathies. Mostly laughter.
 🚨 **Tilt alert**: **{player}**, {count} losses. Your teammates have formed a support group about you.
 🚨 **{player}**: {count} losses in a row. The Play Again button is optional.
 🚨 {count} straight losses for **{player}**. A break is needed, fast.

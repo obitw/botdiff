@@ -63,7 +63,7 @@
 🛑 Après {stop}, le salon applaudissait. Après la dernière, le salon riait. {wins}V-{losses}D.
 🛑 Le classique du soir : la confiance après {stop}, la confiance de trop ensuite. {wins}V-{losses}D.
 🛑 À {wins_then}V-{losses_then}D, il suffisait d'un clic sur la croix. Le clic est parti sur « Jouer ». {wins}V-{losses}D.
-🛑 Une soirée gagnée transformée en soirée perdue. Le genre de magie dont personne ne veut. {wins}V-{losses}D.
+🛑 Une soirée gagnée transformée en soirée perdue. Le genre de tour dont personne ne veut. {wins}V-{losses}D.
 🛑 Les bonnes soirées finissent tôt. Celle-ci a fini tard. {wins}V-{losses}D.
 🛑 Moment de lucidité attendu après {stop}. Moment de lucidité arrivé après la dernière défaite. {wins}V-{losses}D.
 🛑 {wins_then}V-{losses_then}D, et tout à gagner en ne faisant rien. Il a fallu faire quelque chose. {wins}V-{losses}D.
@@ -87,7 +87,7 @@
 🛑 À {wins_then}V-{losses_then}D, la sagesse murmurait « arrête ». La file criait « encore ». La file a gagné. {wins}V-{losses}D.
 🛑 Le moment parfait pour partir existait. Il est passé. Il ne reviendra pas. {wins}V-{losses}D.
 🛑 {wins_then}V-{losses_then}D, puis plus aucun contrôle. Une chute en {wins}V-{losses}D, en direct, devant tout le salon.
-🛑 Après {stop}, c'était le paradis. Ensuite, le compte a pris l'ascenseur vers l'étage du dessous. {wins}V-{losses}D.
+🛑 Après {stop}, c'était le grand luxe. Ensuite, le compte a pris l'ascenseur vers le sous-sol. {wins}V-{losses}D.
 🛑 Il fallait arrêter au {wins_then}V-{losses_then}D. Le bot le répétera à chaque récap, jusqu'à ce que ce soit compris.
 🛑 C'est l'histoire d'une soirée qui aurait pu être belle. Fin de l'histoire : {wins}V-{losses}D.
 🛑 La version {wins_then}V-{losses_then}D de ce compte aurait honte de la version {wins}V-{losses}D.

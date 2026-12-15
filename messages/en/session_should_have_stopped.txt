@@ -62,7 +62,7 @@
 🛑 It was {wins_then}W-{losses_then}L. It's not {wins_then}W-{losses_then}L anymore. It will never be {wins_then}W-{losses_then}L again.
 🛑 After {stop}, the server was clapping. After the last game, the server was wheezing. {wins}W-{losses}L.
 🛑 At {wins_then}W-{losses_then}L, one click on the X was enough. The click landed on "Play". {wins}W-{losses}L.
-🛑 A winning night turned into a losing one. The kind of magic nobody asked for. {wins}W-{losses}L.
+🛑 A winning night turned into a losing one. The kind of trick nobody asked for. {wins}W-{losses}L.
 🛑 Ahead after {stop}. Then did what every solo queue team does with a lead: threw it.
 🛑 Good nights end early. This one ended late. {wins}W-{losses}L.
 🛑 Moment of clarity expected after {stop}. Moment of clarity delivered after the last loss. {wins}W-{losses}L.

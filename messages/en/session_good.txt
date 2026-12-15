@@ -61,7 +61,7 @@
 😎 {wins}W-{losses}L. Not perfect, but perfect is for smurfs.
 😎 Good night ({wins}W-{losses}L), and stopped at the right moment. Textbook.
 😎 {wins}W-{losses}L. The losses stayed in the locker room, the trophy came home.
-😎 Good night: {wins}W-{losses}L. Teammates did their part, and so did the account. Miracle.
+😎 Good night: {wins}W-{losses}L. Teammates did their part, and so did the account. Unbelievable.
 😎 {wins}W-{losses}L. The server claps politely.
 😎 {wins}W-{losses}L. Happy ending, like a good movie. Minus the explosions.
 😎 {wins}W-{losses}L. The throw was avoided. The bot had the message ready, too.

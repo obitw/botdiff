@@ -15,6 +15,8 @@ Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont
 - `_ranked` : `game_*`, `tilt` (si la 4ᵉ défaite est une classée), `session_*` (si toute la session est en classée).
 - `_aram`, `_arena` : `game_started`, `game_won`, `game_lost` et leurs versions `_many`. En Arène, « gagné » veut dire top 4.
 
+**Selon la performance.** Quand un joueur a fait une très bonne ou une très mauvaise partie (KDA, part des kills et des dégâts de l'équipe : `Match.performance` dans `models.py`), le bot tire **seulement** dans un fichier dédié : `_carry` / `_carried` après une victoire, `_unlucky` / `_feed` après une défaite. Ces phrases sortent dans tous les modes sauf l'Arène : pas de LP, de lane ni de jungle. Au moins 15 formulations par fichier.
+
 Les fichiers de mode n'ont pas de minimum, c'est `<clé>.txt` qui doit garder ses 100 formulations. `pytest` refuse les mots de classée (LP, ladder…) partout sauf dans les fichiers `_ranked`.
 
 Pour ajouter une formulation, il suffit d'ajouter une ligne. `pytest` vérifie tout ça (`tests/test_messages.py`).
@@ -24,6 +26,7 @@ Pour ajouter une formulation, il suffit d'ajouter une ligne. `pytest` vérifie t
 Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte, donc plus ça pique, mieux c'est.
 
 - Chambrer le jeu, les résultats, la soirée, le rang. Jamais la personne elle-même (physique, origine, genre, religion…), jamais de propos haineux, sexuels, ni d'incitation à se faire du mal.
+- Pas de références religieuses ou spirituelles (prières, miracles, destin, voyance…), emojis compris.
 - Les références connues sont bienvenues : répliques cultes, memes, phrases de personnalités devenues des memes, culture LoL et gaming. On ne cite **jamais la source** : la phrase est glissée telle quelle dans le message, comme une phrase du bot.
 - En anglais, des références qui parlent aux anglophones (memes internet, gaming), pas des traductions de memes français.
 - En français, rester neutre sur le genre du joueur : « {player} enchaîne », « quelle soirée », pas « il est nul » ni « elle est en feu ».
@@ -36,6 +39,8 @@ Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte
 | `game_started_many` | Pareil, plusieurs joueurs suivis dans la même partie | `{names}` : pseudos en gras, séparés par des virgules |
 | `game_won` / `game_lost` | Première ligne de l'alerte de fin de partie : victoire / défaite (un joueur) | `{names}` : pseudo déjà en gras |
 | `game_won_many` / `game_lost_many` | Pareil, plusieurs joueurs suivis dans la même équipe | `{names}` : pseudos en gras, séparés par des virgules |
+| `game_won_carry` / `game_won_carried` | Victoire en portant l'équipe / en se faisant porter (versions `game_won_many_…` si tous les joueurs suivis sont dans ce cas) | `{names}` |
+| `game_lost_unlucky` / `game_lost_feed` | Défaite malgré une très bonne partie / avec beaucoup de morts et peu d'apport (versions `game_lost_many_…`) | `{names}` |
 | `game_finished_many` | Plusieurs joueurs suivis dans des équipes opposées : phrase neutre | `{names}` |
 | `game_finished` | Phrase neutre pour un joueur : `/test_alert` sur un remake | `{names}` |
 | `rank_up` / `rank_down` | Montée / descente de division dans le même tier (Gold II → Gold I) | `{name}` (en gras), `{old}`, `{new}` (« Gold I ») |

@@ -9,11 +9,11 @@
 🫣 {who} **{player}** is **{remaining} LP** from **{target}**. The enemy jungler already knows.
 🎯 {who} **{target}** is **{remaining} LP** away for **{player}**. No "for fun" picks, please.
 😬 {who} **{remaining} LP** for **{player}** before **{target}**. The last steps are the slipperiest.
-🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. /mute all, focus, pray.
+🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. /mute all, focus, hydrate.
 🍀 {who} **{player}** is **{remaining} LP** from **{target}**. Fingers crossed. Toes too.
 ⚽ {who} **{player}** is in the box! **{remaining} LP** to **{target}**! Just finish it!
 🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Don't. You. Dare. Throw.
-🙏 {who} **{remaining} LP** before **{target}** for **{player}**. Lighting candles.
+🤞 {who} **{remaining} LP** before **{target}** for **{player}**. Fingers crossed. All of them.
 💣 {who} **{player}** is **{remaining} LP** from **{target}**. One game can blow it all up. Either direction.
 👀 {who} The whole server is watching **{player}**: **{remaining} LP** before **{target}**. No pressure. All the pressure.
 🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Throw now and it comes up at every family dinner.
@@ -21,7 +21,7 @@
 🎰 {who} **{player}** is **{remaining} LP** from **{target}**. Perfect time for matchmaking to send a fully tilted jungler.
 🔥 {who} **{player}**, **{remaining} LP** to **{target}**. Popcorn's out. Give us a good show.
 🏁 {who} Checkered flag in sight for **{player}**: **{target}** in **{remaining} LP**!
-😈 {who} **{player}** is **{remaining} LP** from **{target}**… would be a shame if a loss streak showed up.
+😏 {who} **{player}** is **{remaining} LP** from **{target}**… would be a shame if a loss streak showed up.
 🔥 {who} **{target}** within flash range: just **{remaining} LP** for **{player}**!
 🥁 {who} Drumroll: **{player}**, **{remaining} LP**, **{target}**.
 📸 {who} **{remaining} LP** for **{player}** before **{target}**. Screenshot ready. Which one, we'll see.
@@ -41,7 +41,7 @@
 🙃 {who} **{player}** is **{remaining} LP** from **{target}**. Easy. Too easy. Suspicious.
 🏟️ {who} The crowd is on its feet! **{player}** is **{remaining} LP** from **{target}**!
 🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Play what you main, not what you saw in a YouTube short.
-🧘 {who} Breathe, **{player}**. **{remaining} LP** before **{target}**. Breathe again.
+😌 {who} Breathe, **{player}**. **{remaining} LP** before **{target}**. Breathe again.
 🎢 {who} **{player}** is **{remaining} LP** from **{target}**. Last climb before glory… or the drop.
 🫵 {who} **{player}**, you're the carry: **{remaining} LP** for **{target}**.
 🌪️ {who} **{player}** is **{remaining} LP** from **{target}**. Calm before the storm?
@@ -59,7 +59,7 @@
 🔥 {who} **{player}** is **{remaining} LP** from **{target}**! The cake is in the oven. Don't burn the cake.
 🧱 {who} Final wall for **{player}**: **{remaining} LP** before **{target}**.
 🔔 {who} Final round for **{player}**: **{remaining} LP**, **{target}** on the line.
-😇 {who} **{player}** is **{remaining} LP** from **{target}**. We believe in you. We also have a backup roast.
+🙂 {who} **{player}** is **{remaining} LP** from **{target}**. We believe in you. We also have a backup roast.
 🧭 {who} **{player}**, heading for **{target}**: **{remaining} LP**. No detour through ARAM.
 🎤 {who} Ladies and gentlemen, **{player}** is **{remaining} LP** from **{target}**! The suspense!
 🥶 {who} **{player}** is **{remaining} LP** from **{target}**. Hands shaking yet?

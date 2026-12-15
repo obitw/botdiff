@@ -54,7 +54,7 @@
 📉 {wins}W-{losses}L. Sweep it under the rug. The rug is already full.
 📉 {wins}W-{losses}L. The night ended the way it was played: badly.
 📉 {wins}W-{losses}L. Next one will be the one. Surely. Any day now.
-📉 {wins}W-{losses}L. Teammates, ping, the moon. Mostly the moon.
+📉 {wins}W-{losses}L. Teammates, ping, the neighbor's cat. Mostly the cat.
 📉 {wins}W-{losses}L. Some nights it's better to just spectate.
 📉 {wins}W-{losses}L. Negative, but not winless. Take what you can get.
 📉 {wins}W-{losses}L. Not stonks.

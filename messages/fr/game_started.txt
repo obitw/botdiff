@@ -29,7 +29,7 @@
 🎮 {names} est en partie. Quelqu'un a pensé à couper le chat ?
 🎮 Une nouvelle aventure commence pour {names}.
 🎮 {names} est en game. Respirez, ça va bien se passer. Peut-être.
-🎮 {names} a lancé une partie. Le destin est en marche.
+🎮 {names} a lancé une partie. Plus de retour en arrière.
 🎮 {names} est en jeu. On ne dérange pas, merci.
 🎮 {names} retourne à la mine. Courage.
 🎮 {names} lance une partie. Plus qu'à espérer un bon jungler.
@@ -39,7 +39,7 @@
 🎮 {names} relance une partie. La définition même de la persévérance.
 🎮 {names} est en game. Un grand pouvoir implique de grandes responsabilités.
 🎮 {names} lance une partie. L'histoire jugera.
-🎮 {names} est en jeu. Allumez un cierge.
+🎮 {names} est en jeu. Préparez les mouchoirs.
 🎮 {names} repart en Faille, sans peur et sans reproche.
 🎮 {names} est en partie. On croise tout ce qui peut se croiser.
 🎮 {names} vient de lancer. Que la RNG soit clémente.

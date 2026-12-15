@@ -1,19 +1,19 @@
-🙏 {target}… ~{wins}. Hope keeps us alive.
+🤞 {target}… ~{wins}. Hope keeps us alive.
 🌈 ~{wins} for {target}. Dreaming is allowed.
-🕯️ {target}. Let's light a candle and believe.
+🤞 {target}. Fingers crossed, let's believe.
 🍀 ~{wins} to {target}. You'll need a bit of luck. A lot, actually.
-📿 {target}? Good luck. And pray for your teammates.
-🙏 {target} in ~{wins}. Candles, incense, the whole altar is set up.
-🌠 ~{wins} for {target}. Make a wish. Make several.
+🍀 {target}? Good luck. Especially with your teammates.
+☕ {target} in ~{wins}. Coffee, vitamins, ergonomic chair, the whole setup is ready.
+🌠 ~{wins} for {target}. You'll need some luck. Make that a lot.
 🍀 {target}… You'll need a four-leaf clover. Per game.
-🛐 ~{wins} for {target}. Nothing's impossible. Just very, very improbable.
+🎲 ~{wins} for {target}. Nothing's impossible. Just very, very improbable.
 🎰 {target} in ~{wins}. Like the lottery, but with more losses.
-🔮 ~{wins} for {target}. The crystal ball is blurry. Very blurry.
+🌫️ ~{wins} for {target}. The forecast is foggy. Very foggy.
 🤞 ~{wins} for {target}. Cross your fingers. Toes too.
-😇 {target}. You'll need a miracle. Or twelve. We counted.
+🧮 {target}. You'll need a lucky break. Or twelve. We counted.
 🥲 ~{wins} for {target}. We believe. Well, we're pretending really hard.
 ⭐ {target} in ~{wins}. Shoot for the moon: if you miss, you'll land among the stars. Or in Bronze.
-🧞 ~{wins} for {target}. Two wishes left, use them wisely.
+🃏 ~{wins} for {target}. Two jokers left, use them wisely.
 🎄 {target}. Put it on your letter to Santa, might be faster.
 🙈 ~{wins} for {target}. We're not looking. We're hoping.
 🌻 {target}. You miss 100% of the shots you don't take. You'll also miss a lot of these.
@@ -23,10 +23,10 @@
 🌄 {target} in ~{wins}. Summit visible. Through binoculars. On a clear day.
 🍾 ~{wins} for {target}. We're saving a bottle. For next season, probably.
 🥹 ~{wins} for {target}. That's cute. Genuinely cute.
-⛪ ~{wins} for {target}. Evening prayers at 9 p.m., before the first queue.
+📅 ~{wins} for {target}. Evening practice at 9 p.m., before the first queue.
 🃏 {target} in ~{wins}. You need a joker. And an ace. And a whole hand.
 🌧️ ~{wins} for {target}. After the rain comes sunshine. After solo queue comes more rain.
-🧘 {target}. Patience is a virtue. You'll need a lot of virtue.
+😌 {target}. Patience is a virtue. You'll need a lot of virtue.
 🚀 {target} in ~{wins}. Cardboard rocket, but the intent is there.
 🙌 ~{wins} for {target}. Let's go, we believe! (No.) (Yes?) (We'll see.)
 🌌 {target}. Far. Like, light-years in LP.
@@ -39,19 +39,19 @@
 🤷 {target}. Why not. We've seen stranger things. Not many.
 🐟 {target} in ~{wins}. Deep-sea fishing with a plastic rod.
 🎆 {target}. If you make it, fireworks. We haven't bought any yet.
-💌 {target} in ~{wins}. Letter to fate sent. No read receipt.
+💌 {target} in ~{wins}. Application sent to matchmaking. No read receipt.
 🫥 {target}. Optimism detected. Level: dangerous.
 😮 {target} in ~{wins}? Oh. Okay. Right. Good luck, truly.
 🌱 ~{wins} for {target}. Planting a seed. Let's see if it grows before Worlds.
 🛟 {target}. Throwing you a life preserver, just in case.
-🙏 ~{wins} for {target}. May the Force be with you. And with your jungler.
+🤞 ~{wins} for {target}. May the Force be with you. And with your jungler.
 🎡 {target} in ~{wins}. The solo queue Ferris wheel: up, down, and down again.
 🧱 ~{wins} for {target}. A wall, then another wall, then a 500-stack Nasus.
 🍕 {target} in ~{wins}. Order pizza in bulk, you'll be here a while.
 🌜 {target} in ~{wins}. Under the stars, anything seems possible. Even this.
 🙂 ~{wins} for {target}. No judgment. Just checking you read the number right.
 🏰 ~{wins} for {target}. Castle in the sky: great view, questionable foundation.
-💫 ~{wins} for {target}. You'll need divine intervention. Several nights in a row.
+💫 ~{wins} for {target}. You'll need a Challenger duo. Several nights in a row.
 😅 {target} in ~{wins}. We're laughing, but it's nervous laughter.
 🧙 ~{wins} for {target}. Abracadabra. No, that's not how it works.
 🌍 {target} in ~{wins}. Around the world in 80 losses.
@@ -90,7 +90,7 @@
 🤖 {target} in ~{wins}. Odds calculated. Displaying them would be cruel.
 🧠 ~{wins} for {target}. Never tell me the odds. Good, we weren't going to.
 🪐 {target}. Not out of this world. Just very far from yours.
-🐢 ~{wins} for {target}. Patience of a monk required. Monks don't play ranked for a reason.
+🐢 ~{wins} for {target}. Patience of a fisherman required. Fishermen don't play ranked for a reason.
 🫧 {target} in ~{wins}. Cute bubble. Try not to let it pop.
 🏃 {target}. First the marathon, then the ultra, then we'll talk.
 🗻 ~{wins} for {target}. You'll need sherpas, oxygen, and a support who wards.

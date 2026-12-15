@@ -35,7 +35,7 @@
 😴 {days} jours de repos. Une pause bien méritée ? Méritée par quoi ?
 🔋 {days} jours de recharge. Ça devrait suffire pour {target}, non ?
 😴 {days} jours. Le ladder a oublié ton pseudo.
-👻 {days} jours sans classée. Le fantôme du ladder.
+🫥 {days} jours sans classée. Porté disparu du ladder.
 😴 {days} jours. On a appelé pour {target}. Messagerie. Encore.
 📆 {days} jours cochés sur le calendrier. Aucune classée dedans.
 😴 {days} jours sans jouer. Peur de perdre, ou peur de gagner ?
@@ -58,8 +58,8 @@
 🗿 {days} jours d'immobilité. Statue du ladder.
 😴 {days} jours. {target} commence à douter de ton existence.
 🚧 {days} jours de travaux sur le chemin de {target}. Aucun ouvrier en vue.
-😴 {days} jours. La file classée a mis une bougie à la fenêtre.
-🧘 {days} jours de méditation. L'illumination ne donne pas de LP.
+😴 {days} jours. La file classée a laissé la lumière allumée, au cas où.
+😌 {days} jours de repos. Le repos ne donne pas de LP.
 😴 {days} jours. Le ladder dit « tu dors ? ».
 🌵 {days} jours de désert classé.
 😴 {days} jours sans classée. Même le decay a pitié.

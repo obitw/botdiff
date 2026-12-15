@@ -32,14 +32,14 @@
 🌋 ~{wins} pour {target}. Traverser un volcan à pied. Respect, mais non.
 🎯 ~{wins} pour {target}. Tirer dans le mille, c'est bien. Là, la cible est dans un autre département.
 🥴 {target} en ~{wins}. On a l'impression que ce chiffre a été tapé avec le front.
-🛐 ~{wins} pour {target}. Même les prières ont demandé un délai.
+🎲 ~{wins} pour {target}. Même l'optimisme a demandé un délai.
 🔭 {target}. Visible uniquement au télescope spatial.
 🏴‍☠️ ~{wins} pour {target}. Une chasse au trésor sans carte, sans bateau, sans équipage.
 📺 {target} en ~{wins}. L'émission a commencé, et elle va durer plus longtemps qu'une saison de télé-réalité.
 💀 ~{wins} pour {target}. Le genre d'objectif qu'on regrette dès la première défaite.
 🧮 {target}. On a fait le calcul trois fois. Le résultat est toujours « non ».
 🚂 ~{wins} pour {target}. Le train est parti. Droit dans un mur.
-🧙 {target} en ~{wins}. Il va falloir de la magie noire, de la blanche, et un pacte avec le RNG.
+🧪 {target} en ~{wins}. Il va falloir du talent, de la chance, et un arrangement avec le RNG.
 🌪️ ~{wins} pour {target}. Une tornade de défaites t'attend au tournant.
 🫠 {target}. Rien que de lire l'objectif, on fond.
 🏟️ ~{wins} pour {target}. Faut jouer comme un pro aux Worlds. Tous les soirs. Sans coach.
@@ -49,7 +49,7 @@
 🧊 ~{wins} pour {target}. Un projet glacial. Comme ta douche après la 10ᵉ défaite.
 📦 {target} en ~{wins}. Livraison prévue : jamais. Colis perdu dans la jungle.
 😂 ~{wins} pour {target}. Pardon, on rigole. On arrête. Non, on peut pas.
-🔮 {target}. La voyante a refusé de lire ton avenir. Trop violent.
+📊 {target}. Le statisticien a refusé de faire le calcul. Trop violent.
 🧭 ~{wins} pour {target}. La boussole a démissionné.
 🚧 {target} en ~{wins}. Route barrée. Tu fonces quand même. Évidemment.
 🥶 ~{wins} pour {target}. Sang-froid recommandé. Lucidité aussi, mais c'est trop tard.
@@ -80,7 +80,7 @@
 🛟 {target}. On te lance une bouée. Et un gilet. Et une barque.
 📆 ~{wins} pour {target}. Prévois un calendrier. Sur plusieurs années.
 🧩 {target} en ~{wins}. Un puzzle de 5000 pièces, toutes bleu ciel.
-🙏 ~{wins} pour {target}. Allez, on y croit… non. Désolé, on a essayé.
+🤞 ~{wins} pour {target}. Allez, on y croit… non. Désolé, on a essayé.
 🌧️ ~{wins} pour {target}. Prévisions : averses de défaites, éclaircies rares.
 😮 {target} en ~{wins}. On ne sait pas si c'est du courage ou un clic de trop.
 🦆 ~{wins} pour {target}. C'est pas faux… mais c'est surtout pas possible.

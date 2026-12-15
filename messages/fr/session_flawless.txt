@@ -62,7 +62,7 @@
 🏆 {games}, zéro défaite. Le score fleuve qu'on ne voit qu'en coupe de France contre un club de village.
 🏆 Session sans faute. La discipline a payé. Ou la chance. Surtout la chance.
 🏆 Zéro défaite sur {games}. On en a vu des soirées, mais celle-là, elle pique les yeux des jaloux.
-🏆 {games} gagnées de suite. Les adversaires parlent déjà de « soirée maudite ».
+🏆 {games} gagnées de suite. Les adversaires parlent déjà de « la pire soirée de la saison ».
 🏆 Tout gagné ce soir. Le tilt est en congé payé.
 🏆 {games} gagnées. Le seul moment où le jungler n'a rien eu à se reprocher.
 🏆 Session parfaite. Si c'était un film, on dirait que c'est trop gros.

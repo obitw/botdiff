@@ -27,7 +27,7 @@
 🎮 {names} are in game. No spoilers, please.
 🎮 {names} queued together again. Persistence, personified.
 🎮 {names} are in game. May RNG be merciful.
-🎮 {names} are in game. Light a candle.
+🎮 {names} are in game. Get the tissues ready.
 🎮 {names} started a game. The minions are shaking.
 🎮 {names} are in game. Cross everything you can cross.
 🎮 {names} are in game. The rest of the server can relax.
@@ -56,7 +56,7 @@
 🎮 {names} are in game. May the best team win.
 🎮 {names} are in game. Nobody move.
 🎮 {names} are in game. Someone tell their families.
-🎮 {names} started a game. Destiny is in motion.
+🎮 {names} started a game. No turning back now.
 🎮 {names} are in game. Feels like a long night.
 🎮 {names} are in game. A moment of silence for their ping.
 🎮 {names} are in game. The walls of the Rift have ears.

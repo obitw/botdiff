@@ -17,6 +17,18 @@ ARENA_QUEUES = frozenset({1700, 1710, 1750})
 # En Arène, les 4 premières places (sur 8 équipes) comptent comme une victoire.
 ARENA_WIN_PLACEMENT = 4
 
+# Performance d'un joueur dans sa partie (phrases de l'alerte : voir Match.performance).
+PERF_GOOD, PERF_BAD = "good", "bad"
+PERF_MIN_TEAM = 3  # en dessous, les parts de l'équipe ne veulent rien dire
+GOOD_MIN_KDA = 2.5
+GOOD_KILL_SHARE = 0.35  # part des kills de l'équipe
+GOOD_DAMAGE_SHARE = 0.27  # part des dégâts de l'équipe (20 % = la moyenne à cinq)
+GOOD_SUPPORT_KDA = 4.0
+GOOD_SUPPORT_PARTICIPATION = 0.6  # (kills + assists) / kills de l'équipe
+BAD_MAX_KDA = 1.5
+BAD_MIN_DEATHS = 6
+BAD_DAMAGE_SHARE = 0.22  # au-dessus, beaucoup de morts mais un vrai apport : ni bon ni mauvais
+
 
 def game_mode_of(queue_id: int, game_mode: str = "") -> str | None:
     """Mode de la partie pour le choix des phrases : classée, ARAM, Arène ou autre (None)."""
@@ -132,6 +144,30 @@ class Match:
     @property
     def mode(self) -> str | None:
         return game_mode_of(self.queue_id, self.game_mode)
+
+    def performance(self, participant: Participant) -> str | None:
+        """PERF_GOOD (a porté l'équipe), PERF_BAD (beaucoup de morts, peu d'apport) ou None (entre les deux).
+
+        Comparée à l'équipe : un KDA seul ne dit pas qui a fait la partie. None aussi en Arène et dans
+        un remake, où ces parts ne veulent rien dire.
+        """
+        p = participant
+        team = [x for x in self.participants if x.team_id == p.team_id]
+        if self.is_arena or self.is_remake(p) or len(team) < PERF_MIN_TEAM:
+            return None
+        team_kills = max(sum(x.kills for x in team), 1)
+        damage_share = p.damage / max(sum(x.damage for x in team), 1)
+        if p.kda >= GOOD_MIN_KDA:
+            support = (
+                p.position == "UTILITY"
+                and p.kda >= GOOD_SUPPORT_KDA
+                and (p.kills + p.assists) / team_kills >= GOOD_SUPPORT_PARTICIPATION
+            )
+            if p.kills / team_kills >= GOOD_KILL_SHARE or damage_share >= GOOD_DAMAGE_SHARE or support:
+                return PERF_GOOD
+        elif p.kda < BAD_MAX_KDA and p.deaths >= BAD_MIN_DEATHS and damage_share < BAD_DAMAGE_SHARE:
+            return PERF_BAD
+        return None
 
     @property
     def is_arena(self) -> bool:

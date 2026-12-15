@@ -11,24 +11,24 @@
 🎯 {who} **{target}** à **{remaining} LP** pour **{player}**. Pas de pick « pour rigoler », merci.
 🔥 {who} **{player}** à **{remaining} LP** de **{target}** ! L'émission a commencé, et c'est le dernier épisode.
 😬 {who} **{remaining} LP** pour **{player}** avant **{target}**. Les dernières marches sont les plus glissantes.
-🔥 {who} **{player}**, **{target}** est à **{remaining} LP**. Mute all, focus, et prière.
+🔥 {who} **{player}**, **{target}** est à **{remaining} LP**. Mute all, focus, et hydratation.
 🍀 {who} **{player}** à **{remaining} LP** de **{target}**. On croise les doigts. Les orteils aussi.
 🔥 {who} **{remaining} LP** séparent **{player}** de **{target}**. Une bonne soirée suffit. Une mauvaise aussi, dans l'autre sens.
 ⚽ {who} **{player}** est dans la surface ! **{remaining} LP** pour **{target}** ! Il faut conclure !
 🔥 {who} **{player}** à **{remaining} LP** de **{target}**. On ne laissera pas faire le throw !
-🙏 {who} **{remaining} LP** avant **{target}** pour **{player}**. On allume des bougies.
+🤞 {who} **{remaining} LP** avant **{target}** pour **{player}**. On croise les doigts. Tous.
 🔥 {who} **{player}**, plus que **{remaining} LP** pour **{target}**. Le matchmaking a sûrement préparé un coéquipier spécial.
 💣 {who} **{player}** à **{remaining} LP** de **{target}**. Une game peut tout faire exploser. Dans un sens ou dans l'autre.
 🔥 {who} **{target}** est là, à **{remaining} LP**. **{player}**, pas de nouveau champion ce soir.
 👀 {who} Tout le serveur regarde **{player}** : **{remaining} LP** avant **{target}**. Pas de pression. Énormément de pression.
-🔥 {who} **{player}** est à **{remaining} LP** de **{target}**. Si ça rate maintenant, on en parlera à Noël.
+🔥 {who} **{player}** est à **{remaining} LP** de **{target}**. Si ça rate maintenant, on en parlera encore l'an prochain.
 🧊 {who} Sang-froid, **{player}** : **{remaining} LP** avant **{target}**. Pas de chat all.
 🔥 {who} **{remaining} LP** ! **{player}** et **{target}**, c'est presque une histoire d'amour. Presque.
 🎰 {who} **{player}** à **{remaining} LP** de **{target}**. Le moment parfait pour tomber sur un jungler en plein tilt.
 🔥 {who} **{player}**, **{remaining} LP** pour **{target}**. Le salon a sorti le pop-corn. Fais-nous un beau spectacle.
 🏁 {who} Drapeau à damiers en vue pour **{player}** : **{target}** à **{remaining} LP** !
 🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Pas de dodge, pas de tilt, pas de « juste une ARAM avant ».
-😈 {who} **{player}** à **{remaining} LP** de **{target}**… ce serait dommage qu'une loose streak passe par là.
+😏 {who} **{player}** à **{remaining} LP** de **{target}**… ce serait dommage qu'une loose streak passe par là.
 🔥 {who} **{target}** à portée de flash : plus que **{remaining} LP** pour **{player}** !
 🥁 {who} Roulements de tambour : **{player}**, **{remaining} LP**, **{target}**.
 🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Le plus dur, c'est de ne pas tout gâcher maintenant.
@@ -56,7 +56,7 @@
 🔥 {who} **{player}**, **{remaining} LP**. **{target}** ou un nouveau chapitre de souffrance. Choisis bien.
 🏟️ {who} Le public est debout ! **{player}** à **{remaining} LP** de **{target}** !
 🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Joue ce que tu maîtrises, pas ce que tu as vu sur un stream.
-🧘 {who} Respire, **{player}**. **{remaining} LP** avant **{target}**. Respire encore.
+😌 {who} Respire, **{player}**. **{remaining} LP** avant **{target}**. Respire encore.
 🔥 {who} **{remaining} LP** entre **{player}** et la gloire **{target}**. Et une défaite entre **{player}** et la honte.
 🎢 {who} **{player}** à **{remaining} LP** de **{target}**. Dernière montée avant la gloire… ou la chute.
 🔥 {who} **{player}**, **{target}** à **{remaining} LP** ! Pas de remake, pas d'excuse.
@@ -88,7 +88,7 @@
 🔥 {who} **{player}**, plus que **{remaining} LP** pour **{target}**. Pas d'expérimentation de build, pitié.
 🔔 {who} Dernier round pour **{player}** : **{remaining} LP**, **{target}** en jeu.
 🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Les promos du cœur ont commencé.
-😇 {who} **{player}** à **{remaining} LP** de **{target}**. On croit en toi. On a aussi préparé un plan B.
+🙂 {who} **{player}** à **{remaining} LP** de **{target}**. On croit en toi. On a aussi préparé un plan B.
 🔥 {who} **{remaining} LP** pour **{player}** ! **{target}** est à une bonne game. Ou deux. Ou dix si ça tilte.
 🧭 {who} **{player}**, cap sur **{target}** : **{remaining} LP**. Pas de détour par l'ARAM.
 🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Si proche que ça en devient gênant.

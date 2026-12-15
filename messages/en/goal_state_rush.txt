@@ -33,7 +33,7 @@
 💀 ~{wins} in {days} days. The ladder already ordered the funeral flowers.
 ⏳ {days} days and ~{wins}. Dodges banned, losses banned.
 ⚡ Turbo mode: ~{wins} in {days} days.
-⏳ ~{wins} in {days} days. Miracles happen. Rarely.
+⏳ ~{wins} in {days} days. Upsets happen. Rarely.
 😬 {days} days for ~{wins}. Tight. Extremely tight.
 ⏳ ~{wins} in {days} days. Forget the word "normals".
 🎯 ~{wins} in {days} days: zero margin for error, zero fun picks.
@@ -58,10 +58,10 @@
 😵 ~{wins} in {days} days. The brain already quit.
 🧨 ~{wins} in {days} days. All or nothing. Probably nothing.
 🏋️ ~{wins} in {days} days. This is going to be physical.
-🎲 ~{wins} in {days} days. Roll the dice and pray.
+🎲 ~{wins} in {days} days. Roll the dice and don't look.
 ⏳ {days} days for ~{wins}. The timer is blinking red.
 🛎️ ~{wins} in {days} days. Final boarding call for the goal.
-⏳ ~{wins} in {days} days. We said "goal", not "miracle on demand".
+⏳ ~{wins} in {days} days. We said "goal", not "world record on demand".
 💪 ~{wins} in {days} days. Nobody believes it, which is why it would be hilarious.
 ⏳ {days} days, ~{wins}. Sleep is for people who reached their goal.
 ⏳ ~{wins} in {days} days. The timer looks more motivated than you.
@@ -99,4 +99,4 @@
 ⏳ ~{wins} in {days} days. Panic mode: unlocked.
 ⏳ ~{wins} in {days} days. The deadline said "I'm in danger" and so do you.
 🏃 ~{wins} in {days} days. Gotta go fast.
-⏳ {days} days, ~{wins}. Hope the matchmaking gods are feeling generous.
+⏳ {days} days, ~{wins}. Hope the matchmaking is feeling generous.

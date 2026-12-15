@@ -35,7 +35,7 @@
 🎻 {target}. World's smallest violin already playing.
 📦 {target} in ~{wins}. Estimated delivery: never. Package lost in the jungle.
 😂 ~{wins} for {target}. Sorry, we're laughing. We'll stop. No, we can't.
-🔮 {target}. The fortune teller refused to read your future. Too graphic.
+📊 {target}. The statistician refused to run the numbers. Too graphic.
 🧭 ~{wins} for {target}. The compass resigned.
 🚧 {target} in ~{wins}. Road closed. You're driving through anyway. Of course.
 💣 {target}. Ticking time bomb. Countdown starts at the first game.
@@ -59,7 +59,7 @@
 📡 ~{wins} for {target}. Hello, Earth? Reality calling.
 🏗️ {target} in ~{wins}. Pharaoh-level project. The pyramids took less time.
 🤌 ~{wins} for {target}. Beautiful. Completely unrealistic, but beautiful.
-🙏 ~{wins} for {target}. Come on, we believe… no. Sorry, we tried.
+🤞 ~{wins} for {target}. Come on, we believe… no. Sorry, we tried.
 😮 {target} in ~{wins}. Unclear if that's courage or a misclick.
 🧠 ~{wins} for {target}. Galaxy brain. As in, the brain left for another galaxy.
 🫠 {target}. Just reading it, we're melting.

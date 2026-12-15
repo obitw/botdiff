@@ -10,7 +10,7 @@
 📦 Unranked → {target}. A package with no return address.
 🐣 No rank yet, already a {target} goal. We love the enthusiasm.
 🎬 Unranked → {target}. The movie hasn't started and you already know the ending?
-🔮 {target}? Placements will tell if it's a formality or a joke.
+👀 {target}? Placements will tell if it's a formality or a joke.
 🧪 Unranked, aiming for {target}. Experiment in progress, results after placements.
 🎯 Aiming for {target} without knowing where you start. Bold. Or just avoiding placements.
 🗺️ {target} as the destination, starting point unknown. Recalculating route…
@@ -54,7 +54,7 @@
 🎻 No rank, {target} goal. The orchestra is still tuning.
 🥁 Unranked → {target}. Drumroll… pending placements.
 🌚 {target} from the unknown. Total mystery.
-🙏 Unranked → {target}. Let's pray the placements are kind.
+🤞 Unranked → {target}. Let's hope the placements are kind.
 📉 {target} goal. Current rank: Schrödinger's. Maybe Iron, maybe Gold.
 🧊 {target} without a rank. Staying cool until placements.
 🚀 Unranked → {target}. Countdown started, rocket still in the hangar.
@@ -72,7 +72,7 @@
 😬 Unranked → {target}. If placements put you in Iron, we're bringing this message back.
 🧷 {target} pinned. We'll bring it up at the right moment.
 🌅 Unranked → {target}. New season, no rank, pure potential. Or not.
-🪄 {target} from scratch. No magic needed, just placements. And maybe a little magic.
+🧱 {target} from scratch. No luck needed, just placements. And maybe a little luck.
 📸 Unranked → {target}. Taking the "before" picture. Waiting on the "after".
 🔔 {target} noted. Ding: placement time.
 🧮 No rank, {target} goal. Remaining distance: undefined. Math hates this.
@@ -82,7 +82,7 @@
 🛤️ {target} at the end of the tracks. Just need to find the station.
 🌀 Unranked, aiming for {target}. Could be a formality. Could be an epic.
 🏹 {target}: arrow nocked. Still looking for the bow.
-😇 Unranked → {target}. No judgment. Not yet.
+🙂 Unranked → {target}. No judgment. Not yet.
 🐸 Unranked → {target}. "Trust me bro, I'm {target} material." Prove it.
 🧑‍💻 {target} goal on an unranked account. Big "Hello world" energy.
 🍼 No rank, {target} goal. Gotta crawl before you climb.

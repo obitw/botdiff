@@ -16,7 +16,7 @@
 📺 Unranked → {target}. New series just dropped, and the casting is bold.
 🧪 {target} before even having a rank. Science experiment: confidence with zero data.
 🎬 Unranked → {target}. Billed as an action movie. Odds it's a comedy: high.
-🔮 {target} from zero. The crystal ball cracked.
+🌡️ {target} from zero. The ambition thermometer just exploded.
 🗻 Unranked → {target}. Planning Everest before finding your shoes.
 🫣 Unranked with {target} in mind. Placements will hurt. Or surprise us. Mostly hurt.
 🐉 Unranked → {target}. You want Baron and you haven't left fountain yet.
@@ -27,7 +27,7 @@
 🏰 {target} with no rank. A castle in the sky, built on quicksand.
 🔥 Unranked → {target}. That's audacity. Raw, unrefined audacity.
 📸 {target} from unranked. Saving this screenshot for the end of the season.
-🛐 {target} without placements. We've stopped praying, we're just watching.
+🍿 {target} without placements. We've stopped commenting, we're just watching.
 🚨 Unranked → {target}. Delusion alert, this is not a drill.
 🐣 {target}. A chick announcing it'll win the Tour de France.
 🧨 Unranked with a {target} goal. Fuse lit, waiting for the boom.
@@ -63,15 +63,15 @@
 🗺️ Unranked → {target}. Hand-drawn treasure map, no X.
 🌪️ Unranked → {target}. Forecast: loss storm, then Silver, then we'll see.
 🤌 {target} with no rank. Beautiful audacity. Fully disconnected from reality.
-😇 Unranked → {target}. We're not judging. We're laughing, but not judging.
+🙂 Unranked → {target}. We're not judging. We're laughing, but not judging.
 🕹️ Unranked → {target}. The 1v9 starts in placements. No pressure.
 🐢 {target} from zero. The tortoise already left and has a head start.
 👀 {target} without placements. The whole channel will be watching closely.
 🏟️ Unranked → {target}. You'll need Worlds-level play. From placement game one.
 💀 {target} from nowhere. Placements will be a massacre. Of LP. Yours.
 🪐 Unranked → {target}. Skipping the Moon, aiming straight for Neptune.
-🙏 {target}. May the matchmaking gods be kind. They never are.
-🧞 Unranked → {target}. The genie said: "Yeah, no, I can't do that one."
+🎲 {target}. May the matchmaking be kind. It never is.
+☎️ Unranked → {target}. Riot support said: "Yeah, no, I can't do that one."
 🌈 {target} with no rank. At the end of the rainbow, a Silver rank awaits.
 🛏️ Unranked → {target}. Sleep well tonight, it's your last peaceful one.
 🐸 Unranked → {target}. "Trust me bro." We don't, bro.
@@ -91,7 +91,7 @@
 🎢 {target} without placements. It's going to be a bumpy ride.
 🔭 {target} from the unknown. Even with a telescope, no path visible.
 🧗 Unranked → {target}. Free solo, no shoes, on a wall nobody's ever seen.
-📜 Unranked → {target}. Adding this to the big book of prophecies. Mostly failed ones.
+📜 Unranked → {target}. Adding this to the big book of promises. Mostly broken ones.
 🧲 {target} from nowhere. You need to attract LP. So far you've only attracted our laughter.
 🌀 Unranked → {target}. Skill issue? We don't even know yet. That's the scary part.
 🎤 {target} announced with no rank. This will either be a legend or a meme.

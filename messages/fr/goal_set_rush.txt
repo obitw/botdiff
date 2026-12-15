@@ -43,13 +43,13 @@
 💸 ~{wins} en {days} j. Tu comptes poser des congés ? Beaucoup de congés ?
 🗓️ ~{wins} en {days} j. Le calendrier aurait besoin de jours supplémentaires.
 🦖 {target} en {days} j. Même avec une machine à remonter le temps, ça coince.
-🧘 {days} j pour ~{wins}. Respire. Ah non, pas le temps.
+😌 {days} j pour ~{wins}. Respire. Ah non, pas le temps.
 🚂 {target} en {days} j. Un TGV sur des rails en carton.
 📞 ~{wins} en {days} j. On prévient tes proches que tu ne répondras plus avant la date limite.
 🥶 {days} j pour {target}. Le stress va te glacer les doigts.
 🐎 ~{wins} en {days} j. Faut galoper. Et ne jamais tomber.
 🍵 {target} en {days} j. Le thé ne suffira pas. Ni le café. Ni rien.
-🎰 {days} j pour ~{wins}. Faudrait gagner toutes les games ET que tes mates jouent. Deux miracles à la fois.
+🎰 {days} j pour ~{wins}. Faudrait gagner toutes les games ET que tes mates jouent. Deux exploits à la fois.
 🛫 ~{wins} en {days} j. Décollage immédiat, atterrissage brutal.
 🌪️ {target} en {days} j. Une tornade de games, et au milieu, ton mental.
 🔁 ~{wins} en {days} j. Queue, game, queue, game, queue… et le soleil qui se lève.
@@ -80,7 +80,7 @@
 🐢 {target} en {days} j. La tortue a fait le calcul : elle arrive en 2031.
 📣 ~{wins} en {days} j ! Allez, allez, allez ! … On peut aussi décaler la date, hein.
 🎬 {days} j pour {target}. Un film d'action en accéléré, sans coupure pub.
-🙏 ~{wins} en {days} j. Prie pour une win streak de légende.
+🤞 ~{wins} en {days} j. Il te faut une win streak de légende.
 🍜 {target} en {days} j. Ramen au petit-déj, ramen au dîner, ranked entre les deux.
 🧲 ~{wins} en {days} j. Faudrait attirer les victoires comme un aimant. Tu attires surtout les AFK.
 🌀 {days} j pour {target}. Qu'est-ce qu'une nuit de sommeil, de toute façon ?

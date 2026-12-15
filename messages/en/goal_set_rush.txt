@@ -31,10 +31,10 @@
 😂 {target} in {days} days. We laughed. We reread it. We laughed again.
 💸 ~{wins} in {days} days. Planning to take time off work? A lot of time off?
 🦖 {target} in {days} days. Even with a time machine, it's tight.
-🧘 {days} days for ~{wins}. Breathe. Oh wait, no time.
+😌 {days} days for ~{wins}. Breathe. Oh wait, no time.
 🚂 {target} in {days} days. A bullet train on cardboard tracks.
 📞 ~{wins} in {days} days. We'll let your loved ones know you're unreachable until the deadline.
-🎰 {days} days for ~{wins}. You'd need to win every game AND have teammates who play. Two miracles at once.
+🎰 {days} days for ~{wins}. You'd need to win every game AND have teammates who play. Two upsets at once.
 🔁 ~{wins} in {days} days. Queue, game, queue, game, queue… and the sun comes up.
 😬 {days} days for {target}. That's tight. Very tight.
 🍔 ~{wins} in {days} days. Eat during loading screens.
@@ -67,7 +67,7 @@
 🦉 ~{wins} in {days} days. The night owl in you is about to work overtime.
 🐢 {target} in {days} days. The tortoise did the math: it arrives next decade.
 🎬 {days} days for {target}. An action movie on fast-forward, no ad breaks.
-🙏 ~{wins} in {days} days. Pray for a legendary win streak.
+🤞 ~{wins} in {days} days. You need a legendary win streak.
 🎓 {target} in {days} days. Cramming for finals in one night, LoL edition.
 🛒 {days} days for {target}. Do your grocery run now, you won't have time later.
 🌍 ~{wins} in {days} days. Around the world in a few days, but in elo.

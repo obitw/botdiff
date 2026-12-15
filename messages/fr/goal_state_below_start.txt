@@ -71,11 +71,11 @@
 🎈 Le ballon devait monter jusqu'en {target}. Il s'est dégonflé en {current}.
 📉 {current}. Le goal a les mains sur la tête comme au foot.
 🧙 Tu ne passeras pas… en {target}. Pas depuis {current}.
-📉 Les étoiles visaient {target}, la gravité a choisi {current}.
+📉 Le plan visait {target}, la gravité a choisi {current}.
 🙃 La barre de progression est négative. On ne savait pas que c'était possible.
 📉 {current}. Pour {target}, il faudrait commencer par revenir au point de départ.
 🥲 {target} : objectif. {current} : réalité. Entre les deux : beaucoup de défaites.
-📉 Descente aux enfers jusqu'en {current}. {target} envoie une carte postale.
+📉 Descente en rappel jusqu'en {current}. {target} envoie une carte postale.
 🎰 On a parié sur {target}, la machine a sorti {current}.
 📉 {current}. C'est pas faux, c'est juste… vers le bas.
 🛶 À contre-courant vers {target}, emporté jusqu'en {current}.

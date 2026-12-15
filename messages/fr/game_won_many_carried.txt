@@ -1,0 +1,15 @@
+🏆 {names} ont gagné. Enfin, le reste de l'équipe a gagné.
+🏆 Victoire pour {names}, en covoiturage à l'arrière du bus.
+🏆 {names} ont la win. Les KDA, eux, préfèrent ne pas commenter.
+🏆 {names} ont gagné malgré {names}. Ça demande du talent.
+🏆 Win pour {names}. Pensez à remercier le chauffeur.
+🏆 {names} se sont fait porter. À plusieurs, c'est lourd pour les autres.
+🏆 Projet de groupe réussi. {names} ont mis leur nom sur la couverture.
+🏆 {names} ont distrait l'ennemi pendant que les autres gagnaient. Stratégie.
+🏆 Les mates de {names} ont mal au dos.
+🏆 {names} ont gagné. Aucun rapport de cause à effet n'a été établi.
+🏆 Victoire ! {names} ont soutenu l'équipe. Moralement.
+🏆 {names} repartent avec la win et sans questions, s'il vous plaît.
+🏆 {names} ont nourri l'ennemi, et l'ennemi a quand même perdu. Magnifique.
+🏆 Les stats de {names} sont juste en dessous. Soyez gentils.
+🏆 Bravo à l'équipe de {names}. Et à {names}, pour la présence.

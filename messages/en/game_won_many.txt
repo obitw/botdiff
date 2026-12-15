@@ -7,7 +7,7 @@
 🏆 {names} bring the victory home.
 🏆 W for {names}. Synergy is real.
 🏆 {names} won together. The stats will say who deserves it most:
-🏆 {names} won. Friendship is magic.
+🏆 {names} won. Friendship is overpowered.
 🏆 A win for {names}! The dream team strikes.
 🏆 {names} win a game. Round of applause, chat.
 🏆 Confirmed: {names} won.
@@ -28,7 +28,7 @@
 🏆 {names} won. The friendship pact holds.
 🏆 Victory! {names} can hold their heads up high.
 🏆 {names} win. The enemy team is still trying to figure out what happened.
-🏆 {names} won. Nobody flamed anyone in voice chat, a miracle.
+🏆 {names} won. Nobody flamed anyone in voice chat, a world first.
 🏆 It's a W for {names}. Collective mental: restored.
 🏆 {names} won. Teamwork makes the dream work.
 🏆 Victory for {names}. The enemy team surrendered at 15.
@@ -38,7 +38,7 @@
 🏆 Now that's how you play! {names} take the game.
 🏆 {names} won. Which side was the diff on again?
 🏆 Game won for {names}. Let's see who actually did the work:
-🏆 {names} won. The stars aligned.
+🏆 {names} won. Everything clicked, even the teamwork.
 🏆 Victory for {names}! The enemy jungler went off to cry.
 🏆 {names} won. Matchmaking took pity.
 🏆 Secured the W: {names}.

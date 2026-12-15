@@ -38,7 +38,7 @@
 🏆 Now that's how you play! {names} takes the game.
 🏆 {names} won. Which side was the diff on again?
 🏆 Game won for {names}. Let's see who actually did the work:
-🏆 {names} won. The stars aligned.
+🏆 {names} won. Everything clicked, even the teammates.
 🏆 Victory for {names}! The enemy jungler went off to cry.
 🏆 {names} won. Matchmaking took pity.
 🏆 Secured the W: {names}.

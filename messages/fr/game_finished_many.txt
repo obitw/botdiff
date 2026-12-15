@@ -81,7 +81,7 @@
 🎮 {names} viennent de finir. Un pour la gloire, les autres pour la photo.
 🎮 {names} ont partagé une partie. Ça mérite un débat télévisé.
 🎮 {names} sortent de game. Tout le monde va dire avoir carry. Vérifions.
-🎮 Partie terminée pour {names}. Le duo infernal frappe encore. Mais qui ?
+🎮 Partie terminée pour {names}. Le duo de choc frappe encore. Mais qui ?
 🎮 {names} sortent de la même game. Le mot « gap » va beaucoup circuler.
 🎮 {names} viennent de terminer. Toute ressemblance avec une vraie stratégie serait fortuite.
 🎮 Fin de game pour {names}. Le pacte d'amitié est-il rompu ?
