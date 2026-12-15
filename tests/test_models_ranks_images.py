@@ -192,27 +192,26 @@ def test_lp_line() -> None:
 
 
 # ── Poste sur la carte ──────────────────────────────────────
-@pytest.mark.parametrize(
-    "position, lang, label",
-    [
-        ("TOP", "fr", "Top"),
-        ("JUNGLE", "en", "Jungle"),
-        ("MIDDLE", "fr", "Mid"),
-        ("BOTTOM", "en", "ADC"),
-        ("UTILITY", "fr", "Support"),
-    ],
-)
-async def test_poste_sur_la_carte(position, lang, label) -> None:
+async def _card(position: str) -> tuple[str, Image.Image]:
+    """URL de la vignette et bandeau d'une carte."""
     raw = make_match("EUW1_1", [{**make_participant(PA, 100, True), "teamPosition": position}])
     match = Match.from_api(raw)
-    embed, _ = await build_game_card(match, match.participants[0], "x.png", lang=lang)
-    assert embed.author.name == label
-    assert embed.author.icon_url.endswith(f"/icon-position-{position.lower()}.png")
+    embed, file = await build_game_card(match, match.participants[0], "x.png")
+    return embed.thumbnail.url, Image.open(file.fp)
 
 
-@pytest.mark.parametrize("position", ["", "Invalid"])  # ARAM, Arène, poste non déterminé
-async def test_pas_de_poste_sur_la_carte(position) -> None:
-    raw = make_match("EUW1_1", [{**make_participant(PA, 100, True), "teamPosition": position}], queue=450)
-    match = Match.from_api(raw)
-    embed, _ = await build_game_card(match, match.participants[0], "x.png")
-    assert embed.author.name is None
+@pytest.mark.parametrize("position", ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"])
+async def test_poste_centre_sous_le_champion(position) -> None:
+    _, without = await _card("")
+    thumbnail, strip = await _card(position)
+    assert thumbnail.endswith("/img/champion/Ahri.png")  # image du champion inchangée
+    # Bandeau affiché sur 400 px, vignette de 80 px alignée à droite : même axe vertical.
+    left, _, right, _ = strip.crop((without.width, 0, *strip.size)).getbbox()
+    center = without.width + (left + right) / 2
+    assert center * 400 / strip.width == pytest.approx(360, abs=1)
+
+
+async def test_pas_de_poste_sur_la_carte() -> None:
+    _, without = await _card("")  # ARAM, Arène
+    _, invalid = await _card("Invalid")
+    assert without.size == invalid.size == (440, 48)

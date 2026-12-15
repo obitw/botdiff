@@ -32,7 +32,7 @@ Si plusieurs joueurs suivis étaient dans **la même partie**, il n'y a qu'un me
 
 Chaque carte contient :
 
-- le poste joué, avec son icône (Top, Jungle, Mid, ADC ou Support) ; rien dans les modes sans poste, comme l'ARAM et l'Arène ;
+- l'icône du poste joué (Top, Jungle, Mid, ADC ou Support), sous l'image du champion ; rien dans les modes sans poste, comme l'ARAM et l'Arène ;
 - le champion et le résultat (🏆 Victoire, 💀 Défaite), avec la couleur assortie ; en **Arène**, la place finale (🥈 2ᵉ place), un top 4 comptant comme une victoire ;
 - en **classée** (Solo/Duo ou Flex) : les LP gagnés ou perdus et le rang actuel dans cette file (📈 **+21 LP** • Gold II (54 LP)) ;
 - une série en cours à partir de 3 parties (🔥 4 victoires d'affilée, 🥶 3 défaites d'affilée) ;

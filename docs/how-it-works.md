@@ -32,7 +32,7 @@ If several tracked players were in **the same game**, there's only one message, 
 
 Each card contains:
 
-- the role played, with its icon (Top, Jungle, Mid, ADC or Support); nothing in modes without roles, such as ARAM and Arena;
+- the icon of the role played (Top, Jungle, Mid, ADC or Support), under the champion's picture; nothing in modes without roles, such as ARAM and Arena;
 - the champion and the result (🏆 Victory, 💀 Defeat), with the matching color; in **Arena**, the final placement (🥈 2nd place), a top 4 counting as a win;
 - in **ranked** (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (📈 **+21 LP** • Gold II (54 LP));
 - a current streak from 3 games (🔥 4-game win streak, 🥶 3-game losing streak);
