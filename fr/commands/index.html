@@ -1099,7 +1099,7 @@
 <tr>
 <td><code>/profile</code></td>
 <td><code>$profile</code></td>
-<td>Rangs, moyennes, champions favoris</td>
+<td>Rangs, courbe des LP, moyennes, champions favoris</td>
 <td>tout le monde</td>
 </tr>
 <tr>
@@ -1187,7 +1187,7 @@ $add Faker#T1 @Quelqu'un
 $remove Faker
 $remove Faker#T1
 </code></pre></div>
-<p>Retire le joueur du suivi <strong>et efface ses résultats</strong> du classement.</p>
+<p>Retire le joueur du suivi <strong>et efface ses résultats</strong> du classement. Sa courbe de LP est effacée aussi, sauf si un autre serveur le suit encore.</p>
 <h3 id="list-joueurs-suivis"><code>/list</code> — joueurs suivis<a class="headerlink" href="#list-joueurs-suivis" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/list
 $list
@@ -1227,6 +1227,12 @@ $profile
 $profile Faker#T1
 </code></pre></div>
 <p>Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et 3 champions les plus joués. Mêmes règles que <code>/history</code> pour le pseudo.</p>
+<p>Pour un joueur <strong>suivi sur le serveur</strong>, la carte montre aussi ses LP : gains ou pertes sur 30 et 7 jours, pic, et la <strong>courbe des LP</strong>. Chaque ligne pointillée est un tier (ou une division si la courbe tient dans un tier), et la courbe prend la couleur du tier traversé.</p>
+<ul>
+<li>Riot ne donne que le rang actuel, pas le passé : la courbe commence quand le bot suit le joueur, et se complète après chaque classée. Tant qu'il n'y a pas 30 jours d'historique, la variation est comptée depuis le premier point.</li>
+<li>C'est la courbe Solo/Duo, ou Flex si le joueur n'a pas d'historique en Solo/Duo.</li>
+<li>Le <strong>pic</strong> est le plus haut rang vu par le bot, pas forcément celui de la saison.</li>
+</ul>
 <p><img alt="/profile" src="../images/profile.png" width="520" /></p>
 <h3 id="champion-tes-stats-sur-un-champion-face-a-la-moyenne-de-ton-rang"><code>/champion</code> — tes stats sur un champion face à la moyenne de ton rang<a class="headerlink" href="#champion-tes-stats-sur-un-champion-face-a-la-moyenne-de-ton-rang" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1]

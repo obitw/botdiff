@@ -1099,7 +1099,7 @@
 <tr>
 <td><code>/profile</code></td>
 <td><code>$profile</code></td>
-<td>Ranks, averages, favorite champions</td>
+<td>Ranks, LP graph, averages, favorite champions</td>
 <td>everyone</td>
 </tr>
 <tr>
@@ -1187,7 +1187,7 @@ $add Faker#T1 @Someone
 $remove Faker
 $remove Faker#T1
 </code></pre></div>
-<p>Removes the player from tracking <strong>and deletes their results</strong> from the leaderboard.</p>
+<p>Removes the player from tracking <strong>and deletes their results</strong> from the leaderboard. Their LP graph is deleted too, unless another server still tracks them.</p>
 <h3 id="list-tracked-players"><code>/list</code> — tracked players<a class="headerlink" href="#list-tracked-players" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/list
 $list
@@ -1227,6 +1227,12 @@ $profile
 $profile Faker#T1
 </code></pre></div>
 <p>Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the last 10 games (KDA, CS/min, damage) and the 3 most played champions. Same rules as <code>/history</code> for the name.</p>
+<p>For a player <strong>tracked on the server</strong>, the card also shows their LP: gains or losses over 30 and 7 days, peak, and the <strong>LP graph</strong>. Each dashed line is a tier (or a division when the graph fits within one tier), and the line takes the color of the tier it goes through.</p>
+<ul>
+<li>Riot only gives the current rank, not the past: the graph starts when the bot begins tracking the player, and grows after each ranked game. Until there are 30 days of history, the change is counted from the first point.</li>
+<li>It's the Solo/Duo graph, or Flex if the player has no Solo/Duo history.</li>
+<li>The <strong>peak</strong> is the highest rank the bot has seen, not necessarily the season's.</li>
+</ul>
 <p><img alt="/profile" src="../images/profile.png" width="520" /></p>
 <h3 id="champion-your-stats-on-a-champion-against-the-average-at-your-rank"><code>/champion</code> — your stats on a champion against the average at your rank<a class="headerlink" href="#champion-your-stats-on-a-champion-against-the-average-at-your-rank" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1]
