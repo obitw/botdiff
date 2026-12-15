@@ -661,6 +661,7 @@ tests/                tests pytest
 </code></pre></div>
 <p>Pour une nouvelle situation, crée les deux fichiers (<code>fr</code> et <code>en</code>). Le format, le ton et la liste des situations sont dans <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>, et <code>tests/test_messages.py</code> vérifie les fichiers (au moins 100 formulations, pas de doublon, paramètres connus).</p>
 <p>Les formulations qui n'ont de sens que dans un mode de jeu vont dans <code>&lt;clé&gt;_&lt;mode&gt;.txt</code> : <code>_ranked</code> (LP, climb, ladder…), <code>_aram</code>, <code>_arena</code>. Dans ce mode, le bot tire dans les deux fichiers (<code>variant_key(clé, match.mode)</code>, modes dans <code>models.game_mode_of</code>), sinon dans <code>&lt;clé&gt;.txt</code> seulement.</p>
+<p>Pour une très bonne ou très mauvaise partie (<code>Match.performance</code>, seuils dans <code>models.py</code>), l'alerte de fin de partie tire <strong>seulement</strong> dans <code>game_won_carry</code> / <code>game_won_carried</code> ou <code>game_lost_unlucky</code> / <code>game_lost_feed</code> (et leurs versions <code>game_won_many_…</code>, <code>game_lost_many_…</code>).</p>
 <h2 id="base-de-donnees-et-migrations">Base de données et migrations<a class="headerlink" href="#base-de-donnees-et-migrations" title="Permanent link">&para;</a></h2>
 <p>La base SQLite est versionnée avec <code>PRAGMA user_version</code>. Pour changer le schéma :</p>
 <ol>

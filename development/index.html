@@ -661,6 +661,7 @@ tests/                pytest tests
 </code></pre></div>
 <p>For a new situation, create both files (<code>fr</code> and <code>en</code>). The format, the tone and the list of situations are in <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>, and <code>tests/test_messages.py</code> checks the files (at least 100 phrasings, no duplicates, known parameters).</p>
 <p>Phrasings that only make sense in one game mode go in <code>&lt;key&gt;_&lt;mode&gt;.txt</code>: <code>_ranked</code> (LP, climb, ladder…), <code>_aram</code>, <code>_arena</code>. In that mode the bot draws from both files (<code>variant_key(key, match.mode)</code>, modes in <code>models.game_mode_of</code>), otherwise from <code>&lt;key&gt;.txt</code> only.</p>
+<p>For a very good or very bad game (<code>Match.performance</code>, thresholds in <code>models.py</code>), the end-of-game alert draws <strong>only</strong> from <code>game_won_carry</code> / <code>game_won_carried</code> or <code>game_lost_unlucky</code> / <code>game_lost_feed</code> (and their <code>game_won_many_…</code>, <code>game_lost_many_…</code> versions).</p>
 <h2 id="database-and-migrations">Database and migrations<a class="headerlink" href="#database-and-migrations" title="Permanent link">&para;</a></h2>
 <p>The SQLite database is versioned with <code>PRAGMA user_version</code>. To change the schema:</p>
 <ol>
