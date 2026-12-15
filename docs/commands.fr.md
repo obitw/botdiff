@@ -17,7 +17,7 @@ Les deux font exactement la même chose, avec les mêmes réponses. **Toutes** l
 | `/link` | `$link Faker` | Lier un compte suivi à un membre Discord | tout le monde (soi-même) |
 | `/unlink` | `$unlink Faker` | Retirer cette liaison | le membre lié, ou un gestionnaire |
 | `/history` | `$history` | 5 dernières parties | tout le monde |
-| `/profile` | `$profile` | Rangs, moyennes, champions favoris | tout le monde |
+| `/profile` | `$profile` | Rangs, courbe des LP, moyennes, champions favoris | tout le monde |
 | `/champion` | `$champion Ahri` | Tes stats sur un champion face à la moyenne de ton rang | tout le monde |
 | `/leaderboard` | `$leaderboard` | Classement de la semaine | tout le monde |
 | `/goal` | `$goal set gold II` | Objectifs de rang : se fixer, voir, tout le serveur, abandonner | voir [Objectifs de rang](#objectifs-de-rang) |
@@ -69,7 +69,7 @@ $remove Faker
 $remove Faker#T1
 ```
 
-Retire le joueur du suivi **et efface ses résultats** du classement.
+Retire le joueur du suivi **et efface ses résultats** du classement. Sa courbe de LP est effacée aussi, sauf si un autre serveur le suit encore.
 
 ### `/list` — joueurs suivis
 
@@ -133,6 +133,12 @@ $profile Faker#T1
 ```
 
 Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et 3 champions les plus joués. Mêmes règles que `/history` pour le pseudo.
+
+Pour un joueur **suivi sur le serveur**, la carte montre aussi ses LP : gains ou pertes sur 30 et 7 jours, pic, et la **courbe des LP**. Chaque ligne pointillée est un tier (ou une division si la courbe tient dans un tier), et la courbe prend la couleur du tier traversé.
+
+- Riot ne donne que le rang actuel, pas le passé : la courbe commence quand le bot suit le joueur, et se complète après chaque classée. Tant qu'il n'y a pas 30 jours d'historique, la variation est comptée depuis le premier point.
+- C'est la courbe Solo/Duo, ou Flex si le joueur n'a pas d'historique en Solo/Duo.
+- Le **pic** est le plus haut rang vu par le bot, pas forcément celui de la saison.
 
 ![/profile](images/profile.png){ width="520" }
 

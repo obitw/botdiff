@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import html
+import random
 import re
 import shutil
 import subprocess
@@ -42,6 +43,7 @@ from goals import Goal, evaluate
 from i18n import VariantPicker, t, variant
 from leaderboard import TIMEZONE, Week
 from lolalytics import ChampionAverages
+from lp_history import LpHistory, LpPoint
 from models import LiveGame, Match, PlayerRef
 from ranks import Rank, RankChange, lp_line
 from sessions import Session, SessionGame
@@ -334,6 +336,20 @@ def tracked(ref: PlayerRef, tier=None, div=None, lp=None, discord_id=None) -> Tr
     return TrackedPlayer(ref.riot_id, ref.tag, ref.puuid, 1, None, 0, tier, div, lp, discord_id)
 
 
+def lp_history(now: int) -> LpHistory:
+    """Deux mois de classées fictives, de Bronze I à Gold I (toujours les mêmes)."""
+    rng = random.Random(8)
+    target, count = Rank("GOLD", "I", 12).total_lp, 130
+    totals = [620]
+    for i in range(1, count):
+        goal_lp = 620 + (target - 620) * min(i / count * 1.6, 1) - (90 if i > 100 else 0)
+        win = rng.random() < 0.5 + (goal_lp - totals[-1]) / 400
+        totals.append(totals[-1] + (rng.randint(18, 24) if win else -rng.randint(17, 22)))
+    totals = [lp + target - totals[-1] for lp in totals]
+    points = [LpPoint(now - int((count - 1 - i) * 62 * 86400 / count), lp) for i, lp in enumerate(totals)]
+    return LpHistory(420, points, now)
+
+
 async def generate(lang: str) -> None:
     global LANG
     LANG = lang
@@ -382,7 +398,12 @@ async def generate(lang: str) -> None:
         for i, c in enumerate(["Ahri", "Ahri", "Lux", "Ahri", "Zed"])
     ]
     embed, files, view = await build_profile_embed(
-        K, {"summonerLevel": 287, "profileIconId": 5367}, entries, hist + extra, LANG
+        K,
+        {"summonerLevel": 287, "profileIconId": 5367},
+        entries,
+        hist + extra,
+        LANG,
+        lp=lp_history(int(time.time())),
     )
     page("profile", t(LANG, "stalking", user="<@42>"), [embed], files, view)
 

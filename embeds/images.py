@@ -58,6 +58,8 @@ ITEM_ICON_SIZE = 48
 SPELL_ICON_SIZE = 32
 CHAMP_ICON_SIZE = 64
 ICON_SPACING = 4
+STACKED_ICON_SIZE = 130
+STACK_SPACING = 24
 SEPARATOR_WIDTH = 8
 # Zone du poste, au bout du bandeau : Discord affiche le bandeau sur 400 px et la vignette du champion
 # sur 80 px, alignés à droite. Un cinquième de la largeur totale = la zone pile sous le champion.
@@ -207,11 +209,28 @@ async def download_icons(urls: list[str], size: int) -> list[Image.Image]:
     return [img.resize((size, size), Image.LANCZOS) for img in images if img is not None]
 
 
-def _to_png(img: Image.Image) -> io.BytesIO:
+def to_png(img: Image.Image) -> io.BytesIO:
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     buf.seek(0)
     return buf
+
+
+def rank_emblem(tier: str) -> Image.Image | None:
+    """Emblème d'un tier (assets/rank), sans ses marges transparentes."""
+    path = ASSETS_RANK_DIR / f"{tier.lower()}.png"
+    if not path.exists():
+        logger.warning("Emblème introuvable : %s", path)
+        return None
+    emblem = Image.open(path).convert("RGBA")
+    return emblem.crop(emblem.getbbox())
+
+
+def load_font(size: int) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+    try:
+        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
+    except OSError:
+        return ImageFont.load_default(size)
 
 
 # ── Bandeaux ────────────────────────────────────────────────
@@ -259,10 +278,10 @@ async def build_game_strip(participant: Participant) -> io.BytesIO | None:
         wide.paste(strip, (0, 0))
         wide.paste(icon, (strip_width + (zone - icon.width) // 2, 0))
         strip = wide
-    return _to_png(strip)
+    return to_png(strip)
 
 
-async def build_champions_strip(champions: list[str]) -> io.BytesIO | None:
+async def build_champions_strip(champions: list[str]) -> Image.Image | None:
     """Icônes de champions côte à côte."""
     if not champions:
         return None
@@ -278,7 +297,20 @@ async def build_champions_strip(champions: list[str]) -> io.BytesIO | None:
     strip = Image.new("RGBA", (width, CHAMP_ICON_SIZE), (0, 0, 0, 0))
     for i, img in enumerate(images):
         strip.paste(img, (i * (CHAMP_ICON_SIZE + spacing), 0))
-    return _to_png(strip)
+    return strip
+
+
+def stack_over_chart(strip: Image.Image | None, chart: Image.Image) -> Image.Image:
+    """Icônes de champions au-dessus de la courbe, alignées à gauche."""
+    if strip is None:
+        return chart
+    # Discord réduit l'image à 400 px de large : icônes agrandies pour garder à peu près leur taille.
+    scale = STACKED_ICON_SIZE / strip.height
+    strip = strip.resize((round(strip.width * scale), STACKED_ICON_SIZE), Image.LANCZOS)
+    stacked = Image.new("RGBA", (chart.width, strip.height + STACK_SPACING + chart.height), (0, 0, 0, 0))
+    stacked.paste(strip, (0, 0))
+    stacked.paste(chart, (0, strip.height + STACK_SPACING))
+    return stacked
 
 
 # ── Bannière de changement de rang ──────────────────────────
@@ -387,10 +419,7 @@ def build_rank_change_image(old: Rank, new: Rank, promoted: bool) -> io.BytesIO 
         )
 
     # ── Labels sous les emblèmes ──────────────────────────────
-    try:
-        font_label = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
-    except OSError:
-        font_label = ImageFont.load_default()
+    font_label = load_font(26)
 
     label_y = PADDING_TOP + EMBLEM_SIZE + 8
     old_label = old.label
@@ -416,4 +445,4 @@ def build_rank_change_image(old: Rank, new: Rank, promoted: bool) -> io.BytesIO 
         fill=label_color,
     )
 
-    return _to_png(bg)
+    return to_png(bg)

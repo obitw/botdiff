@@ -25,6 +25,8 @@ DIVISION_ORDER = {"IV": 0, "III": 1, "II": 2, "I": 3}
 # Master, Grandmaster et Challenger partagent une seule échelle de LP, sans division.
 APEX_TIERS = frozenset({"MASTER", "GRANDMASTER", "CHALLENGER"})
 LP_PER_DIVISION = 100
+LP_PER_TIER = 4 * LP_PER_DIVISION
+APEX_LP = TIER_ORDER["MASTER"] * LP_PER_TIER  # LP cumulés à Master 0 LP
 
 
 def rank_value(tier: str, division: str) -> int:
@@ -70,9 +72,19 @@ class Rank:
             return None
         tier = self.tier.upper()
         if tier in APEX_TIERS:
-            return TIER_ORDER["MASTER"] * 4 * LP_PER_DIVISION + self.lp
+            return APEX_LP + self.lp
         division = DIVISION_ORDER.get(self.division, 0)
         return (TIER_ORDER.get(tier, 0) * 4 + division) * LP_PER_DIVISION + self.lp
+
+
+def rank_from_total(total: int) -> Rank:
+    """Inverse de Rank.total_lp. À partir de Master, le tier exact (Grandmaster…) n'est pas connu."""
+    if total >= APEX_LP:
+        return Rank("MASTER", "I", total - APEX_LP)
+    tier, rest = divmod(max(total, 0), LP_PER_TIER)
+    division, lp = divmod(rest, LP_PER_DIVISION)
+    tiers, divisions = list(TIER_ORDER), list(DIVISION_ORDER)
+    return Rank(tiers[tier], divisions[division], lp)
 
 
 def lp_delta(old: Rank | None, new: Rank | None) -> int | None:

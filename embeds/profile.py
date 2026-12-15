@@ -9,9 +9,11 @@ from typing import Any
 import discord
 
 from i18n import DEFAULT_LANGUAGE, t
+from lp_history import LpHistory
 from models import Match, PlayerRef
 
 from . import images, utils
+from .lp import add_lp_field, lp_chart
 from .utils import CD_RANK_ICON, DDRAGON_PROFILE_ICON, RANK_COLORS, dpm_url
 
 TOP_CHAMPIONS = 3
@@ -54,6 +56,7 @@ async def build_profile_embed(
     league_entries: list[dict[str, Any]],
     matches: list[Match],
     lang: str = DEFAULT_LANGUAGE,
+    lp: LpHistory | None = None,
 ) -> tuple[discord.Embed, list[discord.File], discord.ui.View]:
     solo = flex = "Unranked"
     best_tier = "UNRANKED"
@@ -80,6 +83,8 @@ async def build_profile_embed(
     )
     embed.add_field(name="🏆 Ranked Solo/Duo", value=solo, inline=True)
     embed.add_field(name="⚔️ Ranked Flex", value=flex, inline=True)
+    if lp is not None:
+        add_lp_field(embed, lp, lang)
     embed.add_field(name=t(lang, "profile_averages", count=count), value=averages, inline=False)
     if top:
         embed.add_field(
@@ -102,8 +107,13 @@ async def build_profile_embed(
             embed.set_thumbnail(url="attachment://rank.png")
 
     strip = await images.build_champions_strip([c for c, _ in top])
-    if strip is not None:
-        files.append(discord.File(strip, filename="champs.png"))
+    if lp is not None:
+        # Une seule image par carte : les champions au-dessus de la courbe.
+        chart = images.stack_over_chart(strip, lp_chart(lp, lang))
+        files.append(discord.File(images.to_png(chart), filename="lp.png"))
+        embed.set_image(url="attachment://lp.png")
+    elif strip is not None:
+        files.append(discord.File(images.to_png(strip), filename="champs.png"))
         embed.set_image(url="attachment://champs.png")
 
     view = discord.ui.View()

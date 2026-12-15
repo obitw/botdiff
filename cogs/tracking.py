@@ -710,7 +710,9 @@ def _stored_rank(player: TrackedPlayer, queue_id: int = QUEUE_RANKED_SOLO) -> Ra
 
 
 def _save_rank(db: Database, player: TrackedPlayer, queue_id: int, rank: Rank) -> None:
-    """Enregistre le rang d'une file, en base et sur le joueur du cycle."""
+    """Enregistre le rang d'une file, en base (et dans la courbe de /profile) et sur le joueur du cycle."""
+    if rank.total_lp is not None:
+        db.record_lp(player.puuid, queue_id, rank.total_lp, int(time.time()))
     if queue_id == QUEUE_RANKED_FLEX:
         db.update_flex_rank(player.puuid, player.guild_id, rank.tier, rank.division, rank.lp)
         player.flex_tier, player.flex_rank, player.flex_lp = rank.tier, rank.division, rank.lp

@@ -17,7 +17,7 @@ Both do exactly the same thing, with the same replies. **Every** command in the 
 | `/link` | `$link Faker` | Link a tracked account to a Discord member | everyone (to themselves) |
 | `/unlink` | `$unlink Faker` | Remove that link | the linked member, or a manager |
 | `/history` | `$history` | Last 5 games | everyone |
-| `/profile` | `$profile` | Ranks, averages, favorite champions | everyone |
+| `/profile` | `$profile` | Ranks, LP graph, averages, favorite champions | everyone |
 | `/champion` | `$champion Ahri` | Your stats on a champion against the average at your rank | everyone |
 | `/leaderboard` | `$leaderboard` | This week's leaderboard | everyone |
 | `/goal` | `$goal set gold II` | Rank goals: set, show, whole server, give up | see [Rank goals](#rank-goals) |
@@ -69,7 +69,7 @@ $remove Faker
 $remove Faker#T1
 ```
 
-Removes the player from tracking **and deletes their results** from the leaderboard.
+Removes the player from tracking **and deletes their results** from the leaderboard. Their LP graph is deleted too, unless another server still tracks them.
 
 ### `/list` — tracked players
 
@@ -133,6 +133,12 @@ $profile Faker#T1
 ```
 
 Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the last 10 games (KDA, CS/min, damage) and the 3 most played champions. Same rules as `/history` for the name.
+
+For a player **tracked on the server**, the card also shows their LP: gains or losses over 30 and 7 days, peak, and the **LP graph**. Each dashed line is a tier (or a division when the graph fits within one tier), and the line takes the color of the tier it goes through.
+
+- Riot only gives the current rank, not the past: the graph starts when the bot begins tracking the player, and grows after each ranked game. Until there are 30 days of history, the change is counted from the first point.
+- It's the Solo/Duo graph, or Flex if the player has no Solo/Duo history.
+- The **peak** is the highest rank the bot has seen, not necessarily the season's.
 
 ![/profile](images/profile.png){ width="520" }
 

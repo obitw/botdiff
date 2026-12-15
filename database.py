@@ -6,6 +6,7 @@ Tables :
   • match_results    – résultat et stats de chaque partie détectée (classement et awards de la semaine)
   • guild_settings   – langue de chaque serveur
   • goals            – objectif de rang de chaque compte suivi (voir goals.py)
+  • lp_history       – LP de chaque compte après ses classées, par file (courbe de /profile, voir lp_history.py)
 
 tracked_players.session_recap_at : fin de la dernière partie prise en compte par les récaps
 de session (voir sessions.py) ; match_results.duration sert à découper les sessions.
@@ -18,12 +19,15 @@ from __future__ import annotations
 
 import os
 import sqlite3
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 from i18n import DEFAULT_LANGUAGE
-from models import PlayerRef
+from lp_history import LpPoint
+from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, PlayerRef
+from ranks import Rank
 from sessions import SessionGame
 
 DATA_DIR = Path(os.getenv("BOTDIFF_DATA_DIR", "/app/data"))
@@ -240,6 +244,57 @@ def _migration_11_flex_and_queue(conn: sqlite3.Connection) -> None:
     conn.execute("ALTER TABLE match_results ADD COLUMN queue_id INTEGER")
 
 
+def _migration_12_lp_history(conn: sqlite3.Connection) -> None:
+    # Par compte et non par serveur : les LP sont les mêmes partout.
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS lp_history (
+            puuid       TEXT    NOT NULL,
+            queue_id    INTEGER NOT NULL,
+            recorded_at INTEGER NOT NULL,
+            total_lp    INTEGER NOT NULL,
+            PRIMARY KEY (puuid, queue_id, recorded_at)
+        )
+        """
+    )
+    now = int(time.time())
+    insert = "INSERT OR IGNORE INTO lp_history (puuid, queue_id, recorded_at, total_lp) VALUES (?, ?, ?, ?)"
+
+    # Solo/Duo : le passé se reconstitue depuis le rang actuel, en remontant les LP de chaque partie.
+    # Un compte suivi sur plusieurs serveurs : celui qui connaît le plus de parties.
+    best: dict[str, list[tuple[int, int]]] = {}
+    for puuid, guild_id, tier, division, lp in conn.execute(
+        "SELECT puuid, guild_id, solo_tier, solo_rank, solo_lp FROM tracked_players"
+        " WHERE solo_tier IS NOT NULL AND solo_rank IS NOT NULL AND solo_lp IS NOT NULL"
+    ).fetchall():
+        total = Rank(tier, division, lp).total_lp
+        games = conn.execute(
+            "SELECT ended_at, lp_delta, COALESCE(duration, 1800) FROM match_results"
+            " WHERE puuid = ? AND guild_id = ? AND lp_delta IS NOT NULL AND COALESCE(queue_id, ?) = ?"
+            " ORDER BY ended_at DESC",
+            (puuid, guild_id, QUEUE_RANKED_SOLO, QUEUE_RANKED_SOLO),
+        ).fetchall()
+        points = []
+        for ended_at, delta, _ in games:
+            points.append((ended_at, total))
+            total -= delta
+        if games:
+            points.append((games[-1][0] - games[-1][2], total))  # avant la première partie connue
+        else:
+            points.append((now, total))
+        if len(points) > len(best.get(puuid, [])):
+            best[puuid] = points
+    for puuid, points in best.items():
+        conn.executemany(insert, [(puuid, QUEUE_RANKED_SOLO, at, max(total, 0)) for at, total in points])
+
+    # Flex : les LP par partie n'étaient pas gardés, la courbe commence au rang actuel.
+    for puuid, tier, division, lp in conn.execute(
+        "SELECT puuid, flex_tier, flex_rank, flex_lp FROM tracked_players"
+        " WHERE flex_tier IS NOT NULL AND flex_rank IS NOT NULL AND flex_lp IS NOT NULL"
+    ).fetchall():
+        conn.execute(insert, (puuid, QUEUE_RANKED_FLEX, now, Rank(tier, division, lp).total_lp))
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -253,6 +308,7 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_9_sessions,
     _migration_10_live_game,
     _migration_11_flex_and_queue,
+    _migration_12_lp_history,
 ]
 
 _GOAL_COLUMNS = (
@@ -325,6 +381,8 @@ class Database:
                 " WHERE LOWER(riot_id)=LOWER(?) AND LOWER(tag)=LOWER(?) AND guild_id=?",
                 (riot_id, tag, guild_id),
             )
+            # LP communs à tous les serveurs : effacés quand plus aucun ne suit le compte.
+            self.conn.execute("DELETE FROM lp_history WHERE puuid NOT IN (SELECT puuid FROM tracked_players)")
         return cursor.rowcount > 0
 
     def list_players(self, guild_id: int) -> list[TrackedPlayer]:
@@ -408,6 +466,28 @@ class Database:
                 "UPDATE tracked_players SET flex_tier=?, flex_rank=?, flex_lp=? WHERE puuid=? AND guild_id=?",
                 (tier, rank, lp, puuid, guild_id),
             )
+
+    # ── Historique des LP ───────────────────────────────────
+    def record_lp(self, puuid: str, queue_id: int, total_lp: int, at: int) -> None:
+        """Ajoute un point à la courbe, sauf si les LP n'ont pas bougé (compte suivi sur deux serveurs)."""
+        last = self.conn.execute(
+            "SELECT total_lp FROM lp_history WHERE puuid=? AND queue_id=? ORDER BY recorded_at DESC LIMIT 1",
+            (puuid, queue_id),
+        ).fetchone()
+        if last is not None and last[0] == total_lp:
+            return
+        with self.conn:
+            self.conn.execute(
+                "INSERT OR REPLACE INTO lp_history (puuid, queue_id, recorded_at, total_lp) VALUES (?, ?, ?, ?)",
+                (puuid, queue_id, at, total_lp),
+            )
+
+    def lp_history(self, puuid: str, queue_id: int) -> list[LpPoint]:
+        rows = self.conn.execute(
+            "SELECT recorded_at, total_lp FROM lp_history WHERE puuid=? AND queue_id=? ORDER BY recorded_at",
+            (puuid, queue_id),
+        ).fetchall()
+        return [LpPoint(r["recorded_at"], r["total_lp"]) for r in rows]
 
     # ── Résultats (classement) ──────────────────────────────
     def record_match_result(

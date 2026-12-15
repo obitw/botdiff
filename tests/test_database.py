@@ -69,7 +69,7 @@ def test_migration_ancienne_base(tmp_path) -> None:
     assert player.last_match_id == "EUW1_1"
     assert player.streak == 0
     assert player.solo_tier is None
-    assert database.schema_version == 11
+    assert database.schema_version == 12
     database.close()
 
 
@@ -97,7 +97,7 @@ def test_reouverture_ne_rejoue_pas_les_migrations(tmp_path) -> None:
     path = tmp_path / "db.db"
     Database(path).close()
     database = Database(path)
-    assert database.schema_version == 11
+    assert database.schema_version == 12
     database.close()
 
 
@@ -124,7 +124,7 @@ def test_base_de_prod_en_version_7_recoit_les_stats_des_awards(tmp_path) -> None
     conn.close()
 
     database = Database(path)
-    assert database.schema_version == 11
+    assert database.schema_version == 12
     columns = {row[1] for row in database.conn.execute("PRAGMA table_info(match_results)")}
     assert {"kills", "deaths", "assists", "vision", "champion", "team_id", "lp_delta"} <= columns
     assert database.conn.execute("SELECT target_tier FROM goals").fetchone()[0] == "GOLD"
