@@ -215,3 +215,49 @@ async def test_pas_de_poste_sur_la_carte() -> None:
     _, without = await _card("")  # ARAM, Arène
     _, invalid = await _card("Invalid")
     assert without.size == invalid.size == (440, 48)
+
+
+# ── Phrase selon la performance ─────────────────────────────
+def _perf_match(win: bool, *players: tuple, queue: int = 420) -> Match:
+    """Équipe de cinq : les joueurs donnés (kills, morts, assists, dégâts, poste), puis des mates moyens."""
+    mates = [(5, 5, 6, 20000, "")] * (5 - len(players))
+    parts = [
+        {**make_participant(f"p{i}", 100, win, "Ahri", k, d, a, dmg), "teamPosition": position}
+        for i, (k, d, a, dmg, position) in enumerate((*players, *mates))
+    ]
+    return Match.from_api(make_match("EUW1_1", parts, queue=queue))
+
+
+CARRY = (18, 3, 6, 45000, "MIDDLE")
+FEEDER = (1, 11, 4, 9000, "TOP")
+AVERAGE = (5, 5, 6, 20000, "BOTTOM")
+
+
+@pytest.mark.parametrize(
+    "win, player, key",
+    [
+        (True, CARRY, "game_won_carry"),
+        (True, FEEDER, "game_won_carried"),
+        (True, AVERAGE, "game_won_ranked"),
+        (False, CARRY, "game_lost_unlucky"),
+        (False, FEEDER, "game_lost_feed"),
+        (False, AVERAGE, "game_lost_ranked"),
+        (True, (1, 3, 18, 9000, "UTILITY"), "game_won_carry"),  # support : peu de dégâts, partout
+        (True, (2, 1, 3, 12000, "TOP"), "game_won_ranked"),  # bon KDA, mais rien porté
+        (False, (9, 12, 4, 38000, "MIDDLE"), "game_lost_ranked"),  # beaucoup de morts, mais des dégâts
+    ],
+)
+def test_phrase_selon_la_performance(win, player, key) -> None:
+    assert intro_key(_perf_match(win, player), ["p0"]) == key
+
+
+def test_phrase_selon_la_performance_a_plusieurs() -> None:
+    both = _perf_match(True, (14, 2, 6, 40000, "MIDDLE"), (14, 3, 7, 40000, "BOTTOM"))
+    assert intro_key(both, ["p0", "p1"]) == "game_won_many_carry"
+    # Un carry et un joueur porté : phrase générale.
+    assert intro_key(_perf_match(True, CARRY, FEEDER), ["p0", "p1"]) == "game_won_many_ranked"
+    assert intro_key(_perf_match(False, FEEDER, FEEDER), ["p0", "p1"]) == "game_lost_many_feed"
+
+
+def test_pas_de_performance_en_arene() -> None:
+    assert _perf_match(True, CARRY, queue=1700).performance(_perf_match(True, CARRY).participants[0]) is None

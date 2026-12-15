@@ -7,10 +7,18 @@ import asyncio
 import discord
 
 from i18n import DEFAULT_LANGUAGE, t, variant_key
-from models import Match, PlayerRef
+from models import PERF_BAD, PERF_GOOD, Match, PlayerRef
 
 from .cards import build_game_card
 from .utils import COLOR_NEUTRAL, TEAM_CONFIG
+
+# (victoire, performance) → phrases dédiées : messages/<langue>/<clé>_<suffixe>.txt
+PERFORMANCE_SUFFIXES = {
+    (True, PERF_GOOD): "carry",
+    (True, PERF_BAD): "carried",
+    (False, PERF_GOOD): "unlucky",
+    (False, PERF_BAD): "feed",
+}
 
 
 def intro_key(match: Match, puuids: list[str]) -> str:
@@ -19,6 +27,10 @@ def intro_key(match: Match, puuids: list[str]) -> str:
     Victoire ou défaite si tous ont le même résultat ; phrase neutre sinon (joueurs dans
     des équipes opposées, ou remake affiché par /test_alert). Les phrases propres à un mode
     (LP en classée, pont en ARAM, Arène…) ne sortent que dans ce mode.
+
+    Très bonne ou très mauvaise partie (Match.performance) : phrases dédiées, et elles seules, pour ne
+    pas dire « les mates ont bien joué » à qui vient de carry. À plusieurs, il faut que tous aient
+    la même performance.
     """
     parts = [part for puuid in puuids if (part := match.participant(puuid)) is not None]
     suffix = "_many" if len(parts) > 1 else ""
@@ -26,6 +38,9 @@ def intro_key(match: Match, puuids: list[str]) -> str:
         key = f"game_finished{suffix}"
     else:
         key = f"{'game_won' if parts[0].win else 'game_lost'}{suffix}"
+        performances = {match.performance(p) for p in parts}
+        if len(performances) == 1 and (perf := performances.pop()) is not None:
+            return f"{key}_{PERFORMANCE_SUFFIXES[parts[0].win, perf]}"
     return variant_key(key, match.mode)
 
 

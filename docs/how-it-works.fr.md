@@ -26,7 +26,7 @@ Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte
 
 ## Alerte de fin de partie
 
-Pour chaque partie terminée, une alerte est postée dans le salon d'alerte. La phrase au-dessus des cartes dépend du résultat : « 🏆 GG **Faker#T1**, une de plus dans la poche ! » après une victoire, « 💀 **Faker#T1** a perdu. C'est la faute de la jungle, évidemment. » après une défaite. Si des joueurs suivis étaient dans des équipes opposées, la phrase reste neutre. Certaines phrases ne sortent que dans leur mode : LP et climb en classée, pont et reroll en ARAM, top 4 en Arène. Les remakes ne donnent pas d'alerte.
+Pour chaque partie terminée, une alerte est postée dans le salon d'alerte. La phrase au-dessus des cartes dépend du résultat : « 🏆 GG **Faker#T1**, une de plus dans la poche ! » après une victoire, « 💀 **Faker#T1** a perdu. C'est la faute de la jungle, évidemment. » après une défaite. Elle tient aussi compte de la performance (KDA, part des kills et des dégâts de l'équipe) : un carry est félicité, même dans la défaite, et une partie à 1/11 se fait chambrer. Si des joueurs suivis étaient dans des équipes opposées, la phrase reste neutre. Certaines phrases ne sortent que dans leur mode : LP et climb en classée, pont et reroll en ARAM, top 4 en Arène. Les remakes ne donnent pas d'alerte.
 
 Si plusieurs joueurs suivis étaient dans **la même partie**, il n'y a qu'un message, avec une carte par joueur.
 

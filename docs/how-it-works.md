@@ -26,7 +26,7 @@ When a tracked player starts a game, the bot says so in the alert channel (Riot 
 
 ## End-of-game alert
 
-For each finished game, an alert is posted in the alert channel. The sentence above the cards depends on the result: "🏆 GG **Faker#T1**, another one in the bag!" after a win, "💀 **Faker#T1** lost. Jungle's fault, obviously." after a loss. If tracked players were on opposite teams, the sentence stays neutral. Some sentences only show up in their mode: LP and climbing in ranked, the bridge and rerolls in ARAM, the top 4 in Arena. Remakes don't get an alert.
+For each finished game, an alert is posted in the alert channel. The sentence above the cards depends on the result: "🏆 GG **Faker#T1**, another one in the bag!" after a win, "💀 **Faker#T1** lost. Jungle's fault, obviously." after a loss. It also takes the performance into account (KDA, share of the team's kills and damage): a carry gets praised, even in a loss, and a 1/11 game gets roasted. If tracked players were on opposite teams, the sentence stays neutral. Some sentences only show up in their mode: LP and climbing in ranked, the bridge and rerolls in ARAM, the top 4 in Arena. Remakes don't get an alert.
 
 If several tracked players were in **the same game**, there's only one message, with one card per player.
 

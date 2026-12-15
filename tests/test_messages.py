@@ -7,14 +7,26 @@ import string
 
 import pytest
 
+from embeds.match import PERFORMANCE_SUFFIXES
 from i18n import LANGUAGES, MESSAGE_VARIANTS, MESSAGES_DIR, VARIANT_MODES, load_variants
 
 MIN_VARIANTS = 100
 MAX_LENGTH = 250
+# Phrases selon la performance (embeds.match.PERFORMANCE_SUFFIXES) : elles sortent moins souvent.
+MIN_PERFORMANCE_VARIANTS = 15
+PERFORMANCE_KEYS = {
+    f"{'game_won' if win else 'game_lost'}{many}_{suffix}"
+    for (win, _), suffix in PERFORMANCE_SUFFIXES.items()
+    for many in ("", "_many")
+}
 
 
 def _fields(text: str) -> set[str]:
     return {name for _, name, _, _ in string.Formatter().parse(text) if name}
+
+
+def test_phrases_pour_chaque_performance() -> None:
+    assert set(MESSAGE_VARIANTS) >= PERFORMANCE_KEYS
 
 
 def test_chaque_situation_existe_dans_chaque_langue() -> None:
@@ -27,7 +39,8 @@ def test_fichier_de_messages(key: str) -> None:
     reference = _fields(MESSAGE_VARIANTS[key]["fr"][0])
     for lang, options in MESSAGE_VARIANTS[key].items():
         where = f"messages/{lang}/{key}.txt"
-        assert len(options) >= MIN_VARIANTS, f"{where} : {len(options)} formulations"
+        minimum = MIN_PERFORMANCE_VARIANTS if key in PERFORMANCE_KEYS else MIN_VARIANTS
+        assert len(options) >= minimum, f"{where} : {len(options)} formulations"
         duplicates = {text for text in options if options.count(text) > 1}
         assert not duplicates, f"{where} : doublons {duplicates}"
         assert _fields(options[0]) == reference, f"{where} : 1re ligne, paramètres ≠ version fr"
@@ -62,8 +75,10 @@ def _played_outside_ranked(key: str) -> bool:
     """Formulations qui sortent hors classée : celles d'un message découpé par mode, sauf `_ranked`."""
     if key.endswith("_ranked"):
         return False
-    return key.endswith(("_aram", "_arena")) or any(
-        f"{key}_{mode}" in MESSAGE_VARIANTS for mode in VARIANT_MODES
+    return (
+        key in PERFORMANCE_KEYS
+        or key.endswith(("_aram", "_arena"))
+        or any(f"{key}_{mode}" in MESSAGE_VARIANTS for mode in VARIANT_MODES)
     )
 
 

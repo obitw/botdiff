@@ -110,6 +110,8 @@ Pour une nouvelle situation, crée les deux fichiers (`fr` et `en`). Le format, 
 
 Les formulations qui n'ont de sens que dans un mode de jeu vont dans `<clé>_<mode>.txt` : `_ranked` (LP, climb, ladder…), `_aram`, `_arena`. Dans ce mode, le bot tire dans les deux fichiers (`variant_key(clé, match.mode)`, modes dans `models.game_mode_of`), sinon dans `<clé>.txt` seulement.
 
+Pour une très bonne ou très mauvaise partie (`Match.performance`, seuils dans `models.py`), l'alerte de fin de partie tire **seulement** dans `game_won_carry` / `game_won_carried` ou `game_lost_unlucky` / `game_lost_feed` (et leurs versions `game_won_many_…`, `game_lost_many_…`).
+
 ## Base de données et migrations
 
 La base SQLite est versionnée avec `PRAGMA user_version`. Pour changer le schéma :
