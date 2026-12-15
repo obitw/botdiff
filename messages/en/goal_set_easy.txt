@@ -52,7 +52,7 @@
 🏓 {target} in ~{wins}: a quick back-and-forth.
 🛒 ~{wins} for {target}. Aisle "goals", bottom shelf.
 🔋 {target} in ~{wins}. Low power mode engaged.
-😇 {target}. The kind of goal you set to sleep well at night.
+🙂 {target}. The kind of goal you set to sleep well at night.
 🧠 ~{wins} for {target}. No galaxy brain required.
 🥄 {target} in ~{wins}. Spoon-fed.
 🛵 ~{wins} for {target}. Delivered in 30 minutes or it's free.

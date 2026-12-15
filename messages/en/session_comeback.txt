@@ -2,7 +2,7 @@
 🔄 Down {wins_then}W-{losses_then}L, never gave up: {wins}W-{losses}L in the end. Respect.
 🔄 A disaster night was close ({wins_then}W-{losses_then}L) before it all turned around. {wins}W-{losses}L.
 🔄 Everyone had dug the grave at {wins_then}W-{losses_then}L. Final score: {wins}W-{losses}L.
-🔄 Started in hell, finished in heaven. {wins}W-{losses}L, no less.
+🔄 Started as a disaster, finished as a parade. {wins}W-{losses}L, no less.
 🔄 At {wins_then}W-{losses_then}L, anyone would have turned the PC off. Not this time.
 🔄 They had us in the first half, not gonna lie. {wins_then}W-{losses_then}L after {stop}, {wins}W-{losses}L at the end.
 🔄 At {wins_then}W-{losses_then}L the bot had already written the recap. It had to start over. {wins}W-{losses}L.
@@ -79,7 +79,7 @@
 🔄 Everyone was ready to type "unlucky" in the server. Nobody needs to. {wins}W-{losses}L.
 🔄 Bottomed out at {wins_then}W-{losses_then}L, then said "hold my potion". {wins}W-{losses}L.
 🔄 The enemy teams late tonight had no idea they were facing someone {wins_then}W-{losses_then}L down. Their loss, literally. {wins}W-{losses}L.
-🔄 Unkillable demon king of the late night. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
+🔄 Final boss of the late night. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
 🔄 Comebacks are real. Tonight proved it. {wins}W-{losses}L.
 🔄 It's not about how hard you get hit. It's about how many games you win after. {wins}W-{losses}L.
 🔄 {wins_then}W-{losses_then}L after {stop}, then the switch flipped. Built different, delayed edition. {wins}W-{losses}L.

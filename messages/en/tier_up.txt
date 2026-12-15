@@ -64,7 +64,7 @@
 🥳 {name} hits **{new}**! An evening that ends well. They do exist.
 🏆 {old} ➔ **{new}**! {name} will remind everyone about this for three weeks.
 🎉 {name} is **{new}**. Waiting for the first loss to see if it's deserved.
-🏆 {name} enters **{new}**. Destiny, or a lucky streak? Why not both.
+🏆 {name} enters **{new}**. Skill, or a lucky streak? Why not both.
 🚀 {name}: next stop, **{new}**. And not as a tourist for once.
 🏆 {name} reaches **{new}**. So the 1v9 was possible all along.
 🎉 {name} tiers up! **{new}**: new playground, new ways to lose.
@@ -81,7 +81,7 @@
 🏆 {name} hits **{new}**. Certified climber. Certified yapper incoming.
 🎉 {name} reaches **{new}**. Look at them go! Okay, that's enough looking.
 🏆 {name} enters **{new}**. Hardstuck? We don't know her.
-🎉 {old} ➔ **{new}**: {name} has ascended. Cue the angelic choir.
+🎉 {old} ➔ **{new}**: {name} has leveled up. Cue the victory music.
 🏆 {name} reaches **{new}**. Respect the grind, fear the demotion.
 🦾 {name} secures **{new}** through sheer willpower. And teammates.
 🏆 {name} is now **{new}**. Let them cook.
@@ -92,7 +92,7 @@
 🏆 {name} hits **{new}**. The ranked queue finally gave in.
 🎉 {name} joins **{new}**. Everyone on the server is about to hear about it. Starting now.
 🏆 {name} reaches **{new}**. Next goal: not mentioning it in every sentence.
-🎉 {name} hits **{new}**. Miracles happen. Write that down.
+🎉 {name} hits **{new}**. It really happened. Write that down.
 🏆 {old} ➔ **{new}**: {name} is moving out. Forward the mail please.
 🎉 {name} reaches **{new}**. The ladder lost its bet.
 🏆 {name} is **{new}**. Chat demands a tutorial, free of charge.

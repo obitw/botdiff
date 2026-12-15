@@ -52,7 +52,7 @@
 💀 {old} ➔ **{new}** : {name} a pris le chemin des écoliers. Celui qui redescend.
 📉 {name} chute en **{new}**. On appelle ça un « retour aux sources ». Les sources sont boueuses.
 💀 {name} perd {old}. Il faudra prévenir la bordure, elle va mal le prendre. Bienvenue en **{new}**.
-🪦 {old} a rendu l'âme. {name} reprend ses quartiers en **{new}**.
+🪦 {old}, c'est terminé. {name} reprend ses quartiers en **{new}**.
 💀 {name} est en **{new}**. Prochaine étape : dire que le jeu est cassé.
 🥶 {name} rétrograde en **{new}**. Même les sbires ont eu de la peine.
 💀 {name} dégringole en **{new}**. On attend l'explication. Spoiler : ce sont les mates.

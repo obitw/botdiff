@@ -76,7 +76,7 @@
 🎉 {who} **{player}** is **{target}**! Somebody check if the ladder is okay.
 🥳 {who} **{player}** in **{target}**! Main character arc: complete. Sequel? `/goal set`
 🎉 {who} **{player}** hits **{target}**! It's free real estate now.
-🏆 {who} **{player}** reached **{target}**! The prophecy was true.
+🏆 {who} **{player}** reached **{target}**! They actually called it.
 🎉 {who} **{target}**! **{player}** said "I'm built different" and was, for once, correct.
 🥳 {who} **{player}** gets **{target}**! The haters are typing…
 🎉 {who} **{player}** reached **{target}**! Ladies and gentlemen, we got 'em.

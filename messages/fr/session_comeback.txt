@@ -2,7 +2,7 @@
 🔄 Mené {wins_then}V-{losses_then}D, rien lâché : {wins}V-{losses}D au final. Respect.
 🔄 La soirée catastrophe a été frôlée ({wins_then}V-{losses_then}D) avant de tout retourner. {wins}V-{losses}D.
 🔄 À {wins_then}V-{losses_then}D, la tombe était creusée. Arrivée à {wins}V-{losses}D.
-🔄 Départ en enfer, arrivée au paradis. {wins}V-{losses}D, rien que ça.
+🔄 Départ catastrophique, arrivée en fanfare. {wins}V-{losses}D, rien que ça.
 🔄 À {wins_then}V-{losses_then}D, n'importe qui aurait éteint le PC. Pas ici.
 🔄 REMONTADAAAA ! {wins_then}V-{losses_then}D après {stop}, {wins}V-{losses}D au coup de sifflet final.
 🔄 À {wins_then}V-{losses_then}D, le bot avait déjà écrit le récap. Il a dû tout recommencer. {wins}V-{losses}D.
@@ -18,7 +18,7 @@
 🔄 Il y a eu un moment, après {stop}, où tout semblait perdu. Ce moment a perdu. {wins}V-{losses}D.
 🔄 {wins_then}V-{losses_then}D au départ, {wins}V-{losses}D à l'arrivée. Le genre de soirée qu'on raconte en se levant de sa chaise.
 🔄 Retour gagnant. À {wins_then}V-{losses_then}D, le pari était fou. Il a payé : {wins}V-{losses}D.
-🔄 Le compte a fait comme le phénix : brûlé à {wins_then}V-{losses_then}D, ressuscité à {wins}V-{losses}D.
+🔄 Le compte a planté à {wins_then}V-{losses_then}D, puis redémarré jusqu'à {wins}V-{losses}D.
 🔄 La remontada que personne n'attendait, même pas le bot. {wins}V-{losses}D.
 🔄 À {wins_then}V-{losses_then}D, la logique disait « dodo ». Le compte a répondu « remontada ». {wins}V-{losses}D.
 🔄 Le comeback de la soirée. Les adversaires de fin de session n'ont rien compris. {wins}V-{losses}D.

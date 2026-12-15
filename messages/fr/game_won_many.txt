@@ -28,7 +28,7 @@
 🏆 {names} ont gagné. Le pacte d'amitié tient toujours.
 🏆 Victoire ! {names} peuvent relever la tête.
 🏆 {names} gagnent. L'équipe adverse cherche encore ce qui s'est passé.
-🏆 {names} ont gagné. Personne ne s'est flame dans le vocal, un miracle.
+🏆 {names} ont gagné. Personne ne s'est flame dans le vocal, du jamais vu.
 🏆 C'est une win pour {names}. Le mental collectif est réparé.
 🏆 {names} ont gagné. Le travail d'équipe fait le rêve.
 🏆 Victoire de {names}. Les ennemis ont ff à 15.
@@ -38,7 +38,7 @@
 🏆 Ça c'est du jeu ! {names} remportent la partie.
 🏆 {names} ont gagné. Le diff était de quel côté, déjà ?
 🏆 Partie gagnée pour {names}. On regarde qui a vraiment fait le taf :
-🏆 {names} ont gagné. Les astres étaient alignés.
+🏆 {names} ont gagné. Tout était réuni, même la coordination.
 🏆 Victoire de {names} ! Le jungler adverse est parti pleurer.
 🏆 {names} ont gagné. Le matchmaking a eu pitié.
 🏆 Win sécurisée pour {names}.
@@ -60,7 +60,7 @@
 🏆 {names} ont gagné une partie. Mettez ça dans les livres d'histoire.
 🏆 {names} gagnent. T1 n'a qu'à bien se tenir.
 🏆 {names} ont gagné. On reste humbles, hein.
-🏆 {names} remportent la game. Le duo infernal est en marche.
+🏆 {names} remportent la game. Le duo de choc est en marche.
 🏆 GG à {names}, une victoire bien méritée. Peut-être.
 🏆 {names} viennent de gagner. Même le support ennemi a dit GG.
 🏆 {names} ont gagné et l'équipe adverse a /all mute tout le monde.

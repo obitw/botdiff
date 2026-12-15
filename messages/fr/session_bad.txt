@@ -73,12 +73,12 @@
 📉 {wins}V-{losses}D. Une soirée qui se termine comme elle a joué : mal.
 📉 {wins}V-{losses}D. Mais oui, c'est clair, la prochaine sera la bonne.
 📉 {wins}V-{losses}D. Même la météo du jeu annonçait des averses de défaites.
-📉 {wins}V-{losses}D. La faute aux mates, au ping, à la lune. Surtout à la lune.
+📉 {wins}V-{losses}D. La faute aux mates, au ping, au chat du voisin. Surtout au chat.
 📉 {wins}V-{losses}D. Il y a des soirées où il vaut mieux regarder les autres jouer.
 📉 {wins}V-{losses}D. Une soirée négative, mais pas une soirée blanche. On prend ce qu'on peut.
 📉 {wins}V-{losses}D. Une soirée qui finit en négatif, comme les photos d'avant.
 📉 {wins}V-{losses}D. On parlera de cette soirée au passé, et le plus tard possible.
-📉 {wins}V-{losses}D. La définition de l'acharnement : relancer à chaque défaite en espérant un miracle.
+📉 {wins}V-{losses}D. La définition de l'acharnement : relancer à chaque défaite en espérant un autre résultat.
 📉 {wins}V-{losses}D. Une soirée à ranger dans le tiroir des souvenirs à oublier.
 📉 {wins}V-{losses}D. Les adversaires ont passé une excellente soirée, merci pour eux.
 📉 {wins}V-{losses}D. Le nexus allié a beaucoup souffert ce soir.

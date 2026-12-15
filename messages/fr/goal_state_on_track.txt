@@ -92,7 +92,7 @@
 📈 ~{wins}. Les LP rentrent, la confiance aussi. Attention au melon.
 📈 La barre se remplit. Le salon se vide d'arguments : ~{wins}.
 🏗️ Chantier avancé à plus de 50 % : ~{wins}.
-📈 ~{wins}. Les étoiles s'alignent. Ou le matchmaking est sympa. On prend.
+📈 ~{wins}. Tout se met en place. Ou le matchmaking est sympa. On prend.
 📈 C'est bon signe. Ne pas regarder l'historique de la saison dernière : ~{wins}.
 🍽️ Le plat principal est servi, ~{wins} pour le dessert.
 📈 ~{wins}. On croise les doigts. Les tiens surtout, sur le clavier.

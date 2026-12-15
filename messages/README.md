@@ -26,6 +26,7 @@ Pour ajouter une formulation, il suffit d'ajouter une ligne. `pytest` vérifie t
 Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte, donc plus ça pique, mieux c'est.
 
 - Chambrer le jeu, les résultats, la soirée, le rang. Jamais la personne elle-même (physique, origine, genre, religion…), jamais de propos haineux, sexuels, ni d'incitation à se faire du mal.
+- Pas de références religieuses ou spirituelles (prières, miracles, destin, voyance…), emojis compris.
 - Les références connues sont bienvenues : répliques cultes, memes, phrases de personnalités devenues des memes, culture LoL et gaming. On ne cite **jamais la source** : la phrase est glissée telle quelle dans le message, comme une phrase du bot.
 - En anglais, des références qui parlent aux anglophones (memes internet, gaming), pas des traductions de memes français.
 - En français, rester neutre sur le genre du joueur : « {player} enchaîne », « quelle soirée », pas « il est nul » ni « elle est en feu ».

@@ -17,7 +17,7 @@
 📺 Unranked → {target}. L'émission a commencé, et le casting est osé.
 🧪 {target} avant même un rang. Expérience scientifique : la confiance sans données.
 🎬 Unranked → {target}. Film d'action annoncé. Probabilité que ce soit une comédie : élevée.
-🔮 {target} depuis zéro. La boule de cristal s'est fissurée.
+🌡️ {target} depuis zéro. Le thermomètre de l'ambition a explosé.
 🗻 Unranked → {target}. Viser l'Everest avant d'avoir trouvé ses chaussures.
 🧭 Objectif {target} sans point de départ. Tu as choisi la destination la plus lointaine de la carte.
 🫣 Unranked et {target} en tête. Les placements vont piquer. Ou nous surprendre. Surtout piquer.
@@ -31,7 +31,7 @@
 🔥 Unranked → {target}. Ça, c'est de l'audace. De l'audace brute, non raffinée.
 📸 Objectif {target} en partant d'unranked. On garde la capture pour la fin de saison.
 🦖 Unranked → {target}. Le temps que tu y arrives, Riot aura sorti trois champions et refait la carte.
-🛐 {target} sans placements. On ne prie plus, on observe.
+🍿 {target} sans placements. On ne commente plus, on observe.
 🚨 Unranked → {target}. Alerte délire, ce n'est pas un exercice.
 🐣 {target}. Un poussin qui annonce qu'il va gagner le Tour de France.
 🧨 Unranked et objectif {target}. La mèche est allumée, reste à attendre l'explosion.
@@ -70,7 +70,7 @@
 🧲 {target} depuis nulle part. Faudrait attirer les LP. Pour l'instant, tu attires surtout nos rires.
 🔊 Unranked → {target}. Répète, pour voir ? Non, c'est encore plus drôle à voix haute.
 🪂 {target} sans rang. Sauter en parachute sans savoir où est le sol.
-📜 Unranked → {target}. Ajouté au grand livre des prophéties. Surtout des ratées.
+📜 Unranked → {target}. Ajouté au grand livre des promesses. Surtout des non tenues.
 🚂 {target} depuis zéro. Le train de la hype part avant même que la gare existe.
 🐧 Unranked → {target}. Un pingouin qui vise le record du monde de vol.
 🍾 {target} sans placements. Le champagne est au frais. Pour très longtemps.
@@ -80,7 +80,7 @@
 🧃 {target} depuis nulle part. Bois un verre d'eau et relis l'objectif.
 🌪️ Unranked → {target}. Prévisions : tempête de défaites, puis Silver, puis on verra.
 🤌 {target} sans rang. Magnifique audace. Totalement déconnectée.
-😇 Unranked → {target}. On ne juge pas. On rit, mais on ne juge pas.
+🙂 Unranked → {target}. On ne juge pas. On rit, mais on ne juge pas.
 🧱 {target}. Construire la tour Eiffel avant de poser la première brique.
 🕹️ Unranked → {target}. Le 1v9 commence dès les placements. Pas de pression.
 🐢 {target} depuis zéro. La tortue est déjà partie, et elle a de l'avance.
@@ -89,8 +89,8 @@
 🏟️ Unranked → {target}. Faudra jouer comme aux Worlds. Dès la première game de placement.
 💀 {target} depuis nulle part. Les placements vont être un massacre. De LP. Les tiens.
 🪐 Unranked → {target}. On ne vise pas la Lune, on vise directement Neptune.
-🙏 {target}. Que les dieux du matchmaking te soient favorables. Ils ne le sont jamais.
-🧞 Unranked → {target}. Le génie de la lampe a répondu : « Ça, je peux pas. »
+🎲 {target}. Que le matchmaking te soit favorable. Il ne l'est jamais.
+☎️ Unranked → {target}. Le support Riot a répondu : « Ça, je peux pas. »
 🌈 {target} sans rang. Au bout de l'arc-en-ciel, il y a un Silver qui t'attend.
 🛏️ Unranked → {target}. Dors bien cette nuit, c'est la dernière tranquille.
 🦆 {target} depuis zéro. C'est pas faux. C'est juste pas possible.

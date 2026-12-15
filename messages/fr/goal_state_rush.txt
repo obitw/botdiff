@@ -40,7 +40,7 @@
 🧃 ~{wins} en {days} j. Prévois les réserves, pas le temps de sortir.
 ⏳ {days} j et ~{wins}. Les dodges sont interdits, les défaites aussi.
 ⚡ Mode turbo : ~{wins} en {days} j.
-⏳ ~{wins} en {days} j. On a vu des miracles. Rarement.
+⏳ ~{wins} en {days} j. On a vu des exploits. Rarement.
 😬 {days} j pour ~{wins}. C'est serré. C'est même étranglé.
 ⏳ ~{wins} en {days} j. Le moment d'oublier le mot « normale ».
 🎯 ~{wins} en {days} j : zéro marge d'erreur, zéro pick fun.
@@ -76,11 +76,11 @@
 ⏳ ~{wins} en {days} j. Ce qui est fait n'est plus à faire. Là, rien n'est fait.
 🏋️ ~{wins} en {days} j. Ça va être physique.
 ⏳ {days} j, ~{wins}. Le temps presse, le jungler aussi devrait.
-🎲 ~{wins} en {days} j. On lance les dés, on prie.
+🎲 ~{wins} en {days} j. On lance les dés, on ferme les yeux.
 ⏳ ~{wins} en {days} j. Ça passe ou ça casse, et le ladder préfère casser.
 ⏳ {days} j pour ~{wins}. Le minuteur clignote en rouge.
 🛎️ ~{wins} en {days} j. Le dernier appel pour l'objectif.
-⏳ ~{wins} en {days} j. On a dit « objectif », pas « miracle sur commande ».
+⏳ ~{wins} en {days} j. On a dit « objectif », pas « exploit sur commande ».
 💪 ~{wins} en {days} j. Personne n'y croit, et c'est pour ça que ce serait drôle.
 ⏳ ~{wins} en {days} j. Le ladder est fermé dimanche ? Non. Tant mieux.
 😮‍💨 ~{wins} en {days} j. Souffle, puis enchaîne.
@@ -96,7 +96,7 @@
 🏆 ~{wins} en {days} j. Ce serait légendaire. Ce serait surtout surprenant.
 ⏳ {days} j pour ~{wins}. Clique, gagne, recommence.
 🧊 ~{wins} en {days} j. Reste froid, même si le PC chauffe.
-⏳ ~{wins} en {days} j. Saison blanche en approche, sauf miracle.
+⏳ ~{wins} en {days} j. Saison blanche en approche, sauf énorme surprise.
 ⏳ ~{wins} en {days} j. Ouvrez, ouvrez la file classée !
 🎤 ~{wins} en {days} j. Et c'est le sprint final, le public est debout !
 ⏳ {days} j pour ~{wins}. La date limite avait l'air loin le jour du `/goal set`.

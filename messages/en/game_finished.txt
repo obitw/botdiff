@@ -21,7 +21,7 @@
 🧾 Here's the receipt for {names}'s latest game.
 🎮 {names} is out of a game. Let's open the black box.
 🎮 {names} just finished. Wait for it… wait for it…
-🎮 Game done for {names}. Was that diff or was that destiny?
+🎮 Game done for {names}. Was that diff or was that luck?
 🎮 {names} finished a game. Somewhere, a jungler is typing a very long paragraph.
 🎮 {names} just finished a match. Let's see if it was a highlight reel or a blooper reel.
 🎮 {names} is back in the lobby. Let's check the damage report.
@@ -90,7 +90,7 @@
 🎮 {names} finished a game. Not sure what happened, but the numbers are below.
 🎮 {names} finished a game. Grab a chair, this analysis might take a while.
 🎮 {names} is out of the queue for now. Emphasis on "for now."
-🎮 {names} finished a game. Behold, the scoreboard of destiny.
+🎮 {names} finished a game. Behold, the scoreboard of truth.
 🎮 {names} wrapped a game. Pull up the stats before they get deleted.
 🎮 {names} finished a game. Statistically, something happened.
 🎮 {names} just finished. Cue the dramatic music.

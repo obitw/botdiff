@@ -16,8 +16,8 @@
 🏁 Checkered flag in sight: {remaining} LP.
 🔥 {remaining} LP. Should we bake the cake? No. We don't jinx.
 💀 Only ~{wins}. Statistically, this is when the loss streak arrives.
-🔥 {remaining} LP. /mute all, focus, pray.
-🙏 ~{wins}. Lighting candles. Big ones.
+🔥 {remaining} LP. /mute all, focus, hydrate.
+🤞 ~{wins}. Fingers crossed. Toes too.
 🔥 So close. So easy to throw. {remaining} LP.
 🧊 Ice in the veins required: {remaining} LP. No tilt, no all chat.
 🔥 {remaining} LP: the distance between glory and a defeat screenshot posted here.
@@ -28,7 +28,7 @@
 🥶 {remaining} LP. Hands shaking yet?
 🔥 Final corner: ~{wins}. Please don't drift into the wall.
 👀 {remaining} LP. The whole server is watching. No pressure. (So much pressure.)
-🧘 Breathe. {remaining} LP. Don't dodge. Don't tilt. Breathe again.
+😌 Breathe. {remaining} LP. Don't dodge. Don't tilt. Breathe again.
 💣 {remaining} LP. One game can blow it all up. Either way.
 🔥 ~{wins} to go. Time to stop the off-meta experiments.
 🎬 Final scene: {remaining} LP. The script calls for a plot twist, careful.
@@ -43,16 +43,16 @@
 🎻 ~{wins}. Epic soundtrack… or sad violin. Find out tonight.
 🔥 {remaining} LP: less than two losses' worth. You see the danger.
 🤞 ~{wins}. Fingers crossed, toes crossed, everything crossed.
-⏱️ {remaining} LP. The clock of destiny is ticking.
+⏱️ {remaining} LP. The clock is ticking, loudly.
 🐍 {remaining} LP. Beware the trap game, the one that looks won at 15.
 🔥 {remaining} LP. Lose now and we'll all know. All of us.
-😇 ~{wins}. We believe in you. We also prepared a backup roast.
+🙂 ~{wins}. We believe in you. We also prepared a backup roast.
 🌪️ {remaining} LP. Calm before the storm? Or just calm? Stay tuned.
 🥁 Drumroll please: {remaining} LP.
 🔥 {remaining} LP. One rule: no FF.
 🫀 ~{wins}. Heart pounding harder than a baron steal.
 🔥 {remaining} LP. It'd be a shame to throw it all now… right?
-😈 {remaining} LP. Matchmaking has a very special teammate lined up for you.
+😏 {remaining} LP. Matchmaking has a very special teammate lined up for you.
 🔥 ~{wins}. The last-chance 1v9.
 🏆 {remaining} LP. The trophy is polished, just needs a hand.
 🦶 One foot in the goal, ~{wins} to bring the other.
@@ -78,7 +78,7 @@
 🔥 ~{wins}. You've come too far to go full Leeroy Jenkins now.
 🎮 {remaining} LP. Ranked: final boss phase. Don't forget the mechanics.
 🔥 {remaining} LP. Main character moment. Don't make it a blooper.
-🫠 ~{wins}. It's nothing. It's everything. It's hell.
+🫠 ~{wins}. It's nothing. It's everything. It's unbearable.
 🔥 {remaining} LP. The promo nerves are real.
 🧃 ~{wins}. Hydrate, focus, no all chat.
 🔥 Only {remaining} LP. Keep the 0/10 for normals.

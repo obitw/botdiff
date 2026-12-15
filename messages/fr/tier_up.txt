@@ -94,7 +94,7 @@
 🏆 {old} ➔ **{new}** : {name} quitte le quartier. Pensez à faire suivre le courrier.
 🚀 {name} grimpe en **{new}**. Quelqu'un vérifie qu'il n'y a pas eu de bug Riot ?
 🏆 {name} est **{new}** ! Le salon réclame un tuto, de préférence gratuit.
-🎉 {name} entre en **{new}**. Qui a dit que les miracles n'existaient pas ?
+🎉 {name} entre en **{new}**. Qui a dit que c'était impossible ?
 🏆 {name} passe en **{new}**. Il paraît que c'est l'heure de vérité. Elle est jolie, pour une fois.
 🏆 {name} quitte enfin {old} ! **{new}**, on y est. On n'y croyait plus.
 🦾 {name} décroche **{new}** à la force du poignet. Et des mates.

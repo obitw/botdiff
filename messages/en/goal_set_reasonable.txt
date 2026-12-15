@@ -16,7 +16,7 @@
 🧭 ~{wins} for {target}. Right heading. The captain, though…
 📋 ~{wins} for {target}. Approved by the committee. One dissenting vote: your match history.
 🛠️ ~{wins} for {target}. Doable. The only obstacle is you at 2 a.m.
-😇 ~{wins} for {target}. A reasonable goal. Who are you and what have you done with our friend?
+🙂 ~{wins} for {target}. A reasonable goal. Who are you and what have you done with our friend?
 📊 ~{wins} for {target}. The stats say yes. Your tilt history says "we'll see".
 🗓️ {target} in ~{wins}. With some discipline, done by the weekend.
 🌡️ {target} in ~{wins}. Optimal temperature, zero delusion detected.

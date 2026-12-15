@@ -16,7 +16,7 @@
 📜 {current} → {target}. On ne laissera pas faire ! … Ah, tu le fais quand même ? Bon, on prend des notes.
 🧾 ~{wins} pour {target} depuis {current}. Le ticket est valable, mais la loterie est fermée.
 🎭 {current} qui vise {target}. Le plus grand rôle de composition de la saison.
-🔮 De {current} à {target}. La voyante a éclaté de rire et a fermé boutique.
+📊 De {current} à {target}. Le statisticien a éclaté de rire et a fermé boutique.
 🏗️ ~{wins} pour passer de {current} à {target}. Les pyramides, c'était plus simple.
 👑 {current} → {target}. Cette ambition. Cette confiance. Ce rang actuel.
 💀 ~{wins}. Juste ~{wins}. Pour {target}. Depuis {current}. Oui.
@@ -34,7 +34,7 @@
 🌋 De {current} à {target}. Ça va faire du bruit. Surtout dans le salon.
 🎤 ~{wins} pour {target} depuis {current}. Et là, c'est le drame.
 🤌 {current} → {target}. Mamma mia. Non. Juste non.
-🧞 De {current} à {target}. Même le génie de la lampe a réclamé un quatrième vœu.
+🧾 De {current} à {target}. Même le service des réclamations a raccroché.
 🐢 {current} → {target}. La tortue a abandonné. Le lièvre aussi.
 🚂 ~{wins} pour {target} depuis {current}. Le train de la hype a déraillé avant de partir.
 🧊 {current} → {target}. Un plan tellement froid qu'il a gelé le salon.
@@ -57,7 +57,7 @@
 🎬 {current} → {target}. Si ça marche, on en fait un film. Personne ne croira que c'est tiré d'une histoire vraie.
 🏆 ~{wins} pour {target}. Depuis {current}. Si tu y arrives, on rebaptise le serveur à ton nom.
 📦 {current} → {target}. Colis expédié depuis la Lune, livraison par escargot.
-🙏 De {current} à {target}. Même les miracles ont des limites.
+🤏 De {current} à {target}. Même la chance a des limites.
 🗺️ {current} → {target}. C'est pas un trajet, c'est un exode.
 🪜 ~{wins} pour {target} depuis {current}. Une échelle sans barreaux, contre un mur qui n'existe pas.
 🍝 {current} → {target}. Viser une étoile au Michelin avec des pâtes à l'eau.
@@ -73,7 +73,7 @@
 😶 ~{wins} pour {target}. Depuis {current}. Le salon est muet de stupeur.
 🧱 {current} → {target}. Faudra traverser des murs. Ça tombe bien, en {current}, on fonce déjà dedans.
 💸 De {current} à {target}. Placer son épargne dans un NFT de Teemo, c'est plus raisonnable.
-🛐 {current} → {target}. On a arrêté de prier. On rit.
+😂 {current} → {target}. On a arrêté d'espérer. On rit.
 📡 ~{wins} pour {target} depuis {current}. Allô ? Ici la Terre. Tu nous reçois ?
 🌪️ {current} → {target}. Une tornade de défaites, puis une autre, puis la saison prochaine.
 🗣️ De {current} à {target}. « C'est l'elo hell, en vrai j'ai le niveau {target}. » On connaît la chanson.

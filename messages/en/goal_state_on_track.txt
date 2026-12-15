@@ -69,7 +69,7 @@
 📈 ~{wins}. LP coming in, confidence too. Watch the ego.
 📈 The bar fills up, the channel runs out of ammo: ~{wins}.
 🏗️ Construction over 50% done: ~{wins}.
-📈 ~{wins}. Stars aligning. Or matchmaking being nice. We'll take it.
+📈 ~{wins}. It's all coming together. Or matchmaking is being nice. We'll take it.
 🍽️ Main course done, ~{wins} for dessert.
 📈 Halfway and in shape: ~{wins}.
 📈 ~{wins}. Something's happening. We don't dare say what.

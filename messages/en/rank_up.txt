@@ -16,7 +16,7 @@
 📈 {name} is now **{new}**. Screenshot it before it disappears.
 📈 Huge news: {name} is **{new}**. Okay, medium news. Small news.
 📈 {name} hits **{new}**. One division up, ten years of bragging.
-📈 {name} climbs to **{new}**. Is this the redemption arc?
+📈 {name} climbs to **{new}**. Is this the comeback arc?
 📈 {name} reaches **{new}**. The enemy team is still trying to figure out what happened.
 📈 {name} goes from {old} to **{new}**. Small step for the ladder, giant leap for the ego.
 📈 {name} unlocks **{new}**. Next goal: staying there for more than one evening.
@@ -41,7 +41,7 @@
 📈 {name} hits **{new}**! Not bad for someone who plays with their eyes closed.
 📈 {old} ➔ **{new}**: {name} is one step closer to the dream. Only 47 steps left.
 📈 {name} is **{new}**. Chat claps politely. Slow clap, but still.
-📈 {name} climbs to **{new}**. Arc of redemption, or happy accident? Stay tuned.
+📈 {name} climbs to **{new}**. Comeback arc, or happy accident? Stay tuned.
 📈 {name} joins **{new}**. Reminder: the next losing streak is never far away.
 📈 {name} reaches **{new}**. That's not a rank up, that's a statement.
 📈 {name} moves into **{new}**. The locals are concerned.

@@ -1,9 +1,9 @@
-❄️ {names} part sur l'Abîme hurlant. Champion au hasard, destin aussi.
+❄️ {names} part sur l'Abîme hurlant. Champion au hasard, résultat aussi.
 ❄️ {names} lance une ARAM. Un seul chemin, aucune excuse.
 ❄️ {names} est sur le pont. On espère un bon reroll.
 ❄️ {names} lance une ARAM. Les poros sont prévenus.
 ❄️ {names} est en ARAM. Tout le monde au milieu, comme d'habitude.
-❄️ {names} lance une ARAM. Le champion a été choisi par le destin, pas par le talent.
+❄️ {names} lance une ARAM. Le champion a été choisi par un dé, pas par le talent.
 ❄️ {names} part en ARAM. Le bouton de retour à la base est décoratif.
 ❄️ {names} est sur l'Abîme hurlant. Pas de lane à perdre, juste un pont.
 ❄️ {names} lance une ARAM. Qui va lancer des boules de neige dans le vide ?

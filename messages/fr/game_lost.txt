@@ -63,7 +63,7 @@
 💀 {names} vient de perdre. Le baron a été volé, forcément.
 💀 Défaite pour {names}. Ça s'est joué à un rien. Un rien de 20 kills.
 💀 {names} a perdu. C'est le jeu, ma pauvre Lucette.
-💀 {names} a perdu la partie. Prochaine game : même destin ?
+💀 {names} a perdu la partie. Prochaine game : même scénario ?
 💀 Défaite de {names}. Il y avait un plan. Il n'a pas marché.
 💀 {names} a perdu. C'est la faute du patch.
 💀 Défaite ! {names} a fait de son mieux. On suppose.

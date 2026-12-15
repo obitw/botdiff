@@ -55,7 +55,7 @@
 🧪 ~{wins} for {target}. Science experiment: how many evenings before the first rage quit?
 🔑 {target} in ~{wins}. The key: stop requeueing after a painful loss.
 🥶 {target} in ~{wins}. Ice in your veins required, especially after a dodge.
-🧘 ~{wins} for {target}. Breathe. Breathe again. Requeue.
+😌 ~{wins} for {target}. Breathe. Breathe again. Requeue.
 🪓 {target}. Time to cut the fun picks.
 🏆 ~{wins} for {target}. A real competitor's goal. Or a real storyteller's. We'll see.
 🚧 {target} in ~{wins}. Work in progress. Expect delays.

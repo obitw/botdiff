@@ -64,7 +64,7 @@
 🛒 ~{wins} pour {target}. Rayon « objectifs », étagère du bas.
 🔋 {target} en ~{wins}. Mode économie d'énergie activé.
 🎤 {target} ? C'est facile, c'est pas cher, et ça peut rapporter gros.
-😇 Objectif {target}. Le genre d'objectif qu'on se fixe pour dormir tranquille.
+🙂 Objectif {target}. Le genre d'objectif qu'on se fixe pour dormir tranquille.
 🧠 ~{wins} pour {target}. Pas besoin d'un cerveau galactique pour celui-là.
 🥄 {target} en ~{wins}. À la petite cuillère.
 🛵 ~{wins} pour {target}. Livré en moins de 30 minutes ou remboursé.
@@ -95,7 +95,7 @@
 🔔 ~{wins} pour {target}. Ding, objectif quasi validé.
 😺 {target} en ~{wins}, c'est easy… sauf si tu tentes un 1v9 en commençant à 0/8.
 🐢 {target} en ~{wins}. Lentement mais sûrement. Surtout sûrement.
-🧘 {target} en ~{wins}. Respire, tout va bien se passer. Normalement.
+😌 {target} en ~{wins}. Respire, tout va bien se passer. Normalement.
 🍃 ~{wins} pour {target}. Un souffle de vent et c'est fait.
 🧑‍🍳 {target} en ~{wins}. Recette facile : une pincée de farm, et c'est servi.
 🫙 {target}. Le bocal est ouvert, il n'y a plus qu'à se servir.

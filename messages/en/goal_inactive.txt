@@ -29,7 +29,7 @@
 😴 {days} days of rest. Well deserved? Deserved by what, exactly?
 🔋 {days} days of charging. Should be enough for {target}, right?
 😴 {days} days. The ladder forgot your name.
-👻 {days} days without ranked. Ghost of the ladder.
+🫥 {days} days without ranked. Missing from the ladder.
 📆 {days} days crossed off the calendar. Zero ranked games inside.
 😴 {days} days without playing. Afraid of losing, or afraid of winning?
 🐻 {days} days of hibernation. Spring not scheduled.
@@ -49,7 +49,7 @@
 🗿 {days} days without moving. Ladder statue.
 😴 {days} days. {target} is starting to doubt you exist.
 🚧 {days} days of roadworks to {target}. No workers in sight.
-🧘 {days} days of meditation. Enlightenment gives no LP.
+😌 {days} days of rest. Rest gives no LP.
 😴 {days} days. The ladder just texted "u up?".
 🌵 {days} days of ranked desert.
 😴 {days} days without ranked. Even decay feels sorry for you.

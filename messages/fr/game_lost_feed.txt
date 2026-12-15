@@ -7,7 +7,7 @@
 💀 {names} a perdu. L'écran gris a fait plus de temps de jeu.
 💀 Buffet à volonté chez {names}. L'ennemi s'est resservi.
 💀 {names} a tout donné. Surtout des golds.
-💀 Défaite. {names} invoquera le lag, le patch ou la lune.
+💀 Défaite. {names} accusera le lag, le patch ou le clavier.
 💀 {names} a vu la fontaine sous tous les angles.
 💀 Les morts de {names} vont avoir besoin de leur propre statistique.
 💀 {names} a perdu. On a cherché une circonstance atténuante. On cherche encore.

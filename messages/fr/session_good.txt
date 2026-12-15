@@ -70,7 +70,7 @@
 😎 {wins}V-{losses}D. Pas parfait, mais le parfait, c'est pour les smurfs.
 😎 Une bonne soirée ({wins}V-{losses}D). On s'arrête là, et c'est exactement ce qu'il fallait faire.
 😎 {wins}V-{losses}D. Le compte a rangé ses défaites au vestiaire et a gardé le trophée.
-😎 Soirée réussie : {wins}V-{losses}D. Les mates ont fait leur part, et le compte aussi. Miracle.
+😎 Soirée réussie : {wins}V-{losses}D. Les mates ont fait leur part, et le compte aussi. Incroyable.
 😎 Plus de victoires que de défaites. {wins}V-{losses}D. Le salon applaudit poliment.
 😎 {wins}V-{losses}D. Une soirée qui finit bien, comme un bon film. Sans les explosions.
 😎 {wins}V-{losses}D. Le throw a été évité. Le bot avait pourtant préparé le message.

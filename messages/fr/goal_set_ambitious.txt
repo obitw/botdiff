@@ -76,7 +76,7 @@
 🔑 {target} en ~{wins}. La clé : ne plus relancer après une défaite qui pique.
 🌄 ~{wins} pour {target}. Un vrai sommet. Pas l'Everest, mais faudra des crampons.
 🥶 {target} en ~{wins}. Sang-froid obligatoire, surtout après un dodge.
-🧘 ~{wins} pour {target}. Respire. Respire encore. Relance.
+😌 ~{wins} pour {target}. Respire. Respire encore. Relance.
 🪓 {target}. Faudra trancher dans le vif : fini les picks fun.
 🏆 ~{wins} pour {target}. Un objectif digne de la compétition. Ou de la mythomanie. On verra.
 🚧 {target} en ~{wins}. Travaux en cours. Ralentissements à prévoir.

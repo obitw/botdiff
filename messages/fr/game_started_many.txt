@@ -27,7 +27,7 @@
 🎮 {names} sont en jeu. Pas de spoil, merci.
 🎮 {names} relancent une game. La définition même de la persévérance.
 🎮 {names} sont en game. Que la RNG soit clémente.
-🎮 {names} sont en partie. Allumez un cierge.
+🎮 {names} sont en partie. Préparez les mouchoirs.
 🎮 {names} lancent une game. Les sbires tremblent.
 🎮 {names} sont en jeu. On croise tout ce qui peut se croiser.
 🎮 {names} sont en partie. Le reste du serveur peut souffler.
@@ -56,7 +56,7 @@
 🎮 {names} sont en jeu. Que le meilleur gagne.
 🎮 {names} sont en partie. Personne ne bouge.
 🎮 {names} sont en game. Quelqu'un prévient leurs familles ?
-🎮 {names} lancent une partie. Le destin est en marche.
+🎮 {names} lancent une partie. Plus de retour en arrière.
 🎮 {names} sont en jeu. Ça sent la soirée.
 🎮 {names} sont en partie. Une minute de silence pour leur ping.
 🎮 {names} sont en game. Les murs de la Faille ont des oreilles.
@@ -96,7 +96,7 @@
 🎮 {names} lancent une nouvelle game. Encore une.
 🎮 {names} sont en jeu ensemble. Rendez-vous à la fin pour les comptes.
 🎮 {names} sont en partie. On en reparle dans une demi-heure.
-🎮 {names} sont en game. Le duo infernal est de sortie.
+🎮 {names} sont en game. Le duo de choc est de sortie.
 🎮 {names} lancent une partie ensemble. Les paris sont ouverts.
 🎮 {names} sont en game. Qui va porter qui ?
 🎮 {names} ont cliqué sur « Accepter » en même temps. C'est beau.

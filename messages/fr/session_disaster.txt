@@ -92,7 +92,7 @@
 💀 {games} perdues. La prochaine fois, on lance la file avec un casque de chantier.
 💀 {games}, zéro victoire. Le nexus allié a demandé un congé maladie.
 💀 Aucune victoire en {games}. Même la chance a déclaré forfait.
-💀 {games} perdues. Le salon allume une bougie.
+💀 {games} perdues. Le salon baisse les yeux.
 💀 Zéro victoire. Les adversaires de ce soir vont parler de ce compte pendant longtemps.
 💀 {games} et pas une seule victoire. C'est presque un exploit, à l'envers.
 💀 Que des défaites. La soirée a été rendue au magasin, sans ticket de caisse.

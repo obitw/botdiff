@@ -14,7 +14,7 @@
 📉 {wins}V-{losses}D. Le mental a tenu. Le classement, non.
 📉 {wins}V-{losses}D. Le classement a été mis en mode descente automatique.
 📉 Dans le rouge : {wins}V-{losses}D. Il faudra expliquer ça au classement demain.
-📉 {wins}V-{losses}D. Le classement fait sa petite descente du soir, comme un rituel.
+📉 {wins}V-{losses}D. Le classement fait sa petite descente du soir, comme d'habitude.
 📉 {wins}V-{losses}D. Les LP sont sortis par la petite porte, en file indienne.
 📉 {wins}V-{losses}D. Le classement a reculé. Le compte, lui, ne recule devant rien, surtout pas la défaite.
 📉 Négatif : {wins}V-{losses}D. Les LP sont partis, le tilt est resté.

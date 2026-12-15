@@ -9,7 +9,7 @@
 🎮 {names} is playing "just one more". We've heard that before.
 🎮 {names} is in game. Place your bets.
 🎮 Breaking news: {names} just hit "Accept".
-🎮 {names} is in game. Thoughts and prayers for their teammates.
+🎮 {names} is in game. Our sympathies to their teammates.
 🎮 {names} is back on the grind.
 🎮 {names} is in game. See you at the end-of-game alert.
 🎮 {names} is in game. Quiet in the chat, please.
@@ -26,17 +26,17 @@
 🎮 {names} is in game. Did someone remember to mute all?
 🎮 A new adventure begins for {names}.
 🎮 {names} is in game. Breathe, it'll be fine. Probably.
-🎮 {names} started a game. Destiny is in motion.
+🎮 {names} started a game. No turning back now.
 🎮 {names} is in game. Do not disturb.
 🎮 {names} is back in the mines. Stay strong.
-🎮 {names} started a game. Now pray for a good jungler.
+🎮 {names} started a game. Now hope for a good jungler.
 🎮 {names} is in game. Stay tuned.
 🎮 {names} is in game. The clock is ticking.
 🎮 {names} is in game. The chat switches to spectator mode.
 🎮 {names} queued again. Persistence, personified.
 🎮 {names} is in game. With great power comes great responsibility.
 🎮 {names} started a game. History will be the judge.
-🎮 {names} is in game. Light a candle.
+🎮 {names} is in game. Get the tissues ready.
 🎮 {names} is back on the Rift, fearless as ever.
 🎮 {names} is in game. Cross everything you can cross.
 🎮 {names} just queued. May RNG be merciful.

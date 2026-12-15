@@ -38,7 +38,7 @@
 🏆 Ça c'est du jeu ! {names} remporte la partie.
 🏆 {names} a gagné. Le diff était de quel côté, déjà ?
 🏆 Partie gagnée pour {names}. On regarde qui a vraiment fait le taf :
-🏆 {names} a gagné. Les astres étaient alignés.
+🏆 {names} a gagné. Tout était réuni, même les mates.
 🏆 Victoire de {names} ! Le jungler adverse est parti pleurer.
 🏆 {names} a gagné. Le matchmaking a eu pitié.
 🏆 Win sécurisée pour {names}.
