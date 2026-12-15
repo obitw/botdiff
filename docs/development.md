@@ -131,7 +131,7 @@ Migrations apply on their own at startup. **Watch out for conflicts**: if two PR
 | `match_results` | result of each detected game (leaderboard) |
 | `guild_settings` | language of each server |
 | `goals` | rank goal of each account (target rank, starting LP, deadline) |
-| `lp_history` | LP of each account after its ranked games, per queue (`/profile` graph) |
+| `lp_history` | LP of each account after its Solo/Duo ranked games (`/profile` graph) |
 
 ## Contributing
 

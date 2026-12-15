@@ -371,10 +371,6 @@ MESSAGES: dict[str, dict[str, str]] = {
     "lp_period": {"fr": "{days} jours : {delta}", "en": "{days} days: {delta}"},
     "lp_since": {"fr": "Depuis le {date} : {delta}", "en": "Since {date}: {delta}"},
     "lp_peak": {"fr": "🏔️ Pic : **{rank}** ({date})", "en": "🏔️ Peak: **{rank}** ({date})"},
-    "lp_footer": {
-        "fr": "Courbe : {queue}, un cran par classée, depuis le {date}",
-        "en": "Graph: {queue}, one step per ranked game, since {date}",
-    },
     "champ_title": {"fr": "📊  {champion} — {player}", "en": "📊  {champion} — {player}"},
     "champ_reference": {
         "fr": "Comparé aux joueurs **{tier}** en **{lane}**",

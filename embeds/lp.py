@@ -13,7 +13,6 @@ from leaderboard import TIMEZONE
 from lp_history import LpHistory, changes, peak
 from ranks import rank_from_total
 
-from . import utils
 from .lp_chart import draw_lp_chart
 
 
@@ -27,7 +26,7 @@ def _delta(value: int) -> str:
 
 
 def add_lp_field(embed: discord.Embed, history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> None:
-    """Variations sur 30 et 7 jours et pic ; file de la courbe en pied de carte."""
+    """Variations sur 30 et 7 jours et pic."""
     points = history.points
     since = _day(points[0].at, lang)
     parts = []
@@ -41,7 +40,6 @@ def add_lp_field(embed: discord.Embed, history: LpHistory, lang: str = DEFAULT_L
     # Un seul champ sur toute la largeur : Discord met trois champs « inline » par ligne, et les rangs
     # en occupent déjà deux.
     embed.add_field(name=t(lang, "lp_title"), value="  •  ".join(parts) + f"\n{best}", inline=False)
-    embed.set_footer(text=t(lang, "lp_footer", queue=utils.queue_name(history.queue_id, lang), date=since))
 
 
 def lp_chart(history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> Image.Image:
