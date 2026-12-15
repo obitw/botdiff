@@ -18,7 +18,7 @@ from i18n import DEFAULT_LANGUAGE, t
 from lolalytics import Lolalytics, LolalyticsError
 from lp_history import LpHistory, with_current
 from models import QUEUE_RANKED_SOLO, PlayerRef
-from ranks import LEAGUE_QUEUE_TYPES, find_solo_queue, ranks_from_entries
+from ranks import find_solo_queue, ranks_from_entries
 from riot_api import RiotAPI, RiotAPIError
 
 logger = logging.getLogger("botdiff.services")
@@ -75,17 +75,13 @@ async def player_from_puuid(riot: RiotAPI, puuid: str) -> PlayerRef:
 def _lp_history(
     db: Database, player: PlayerRef, guild_id: int | None, entries: list[dict[str, Any]]
 ) -> LpHistory | None:
-    """Courbe Solo/Duo, sinon Flex. None si le joueur n'est pas suivi sur ce serveur ou sans historique."""
+    """Courbe Solo/Duo. None si le joueur n'est pas suivi sur ce serveur ou sans historique."""
     if guild_id is None or all(p.puuid != player.puuid for p in db.list_players(guild_id)):
         return None
     now = int(time.time())
-    ranks = ranks_from_entries(entries)
-    for queue_id in LEAGUE_QUEUE_TYPES:
-        rank = ranks.get(queue_id)
-        points = with_current(db.lp_history(player.puuid, queue_id), rank and rank.total_lp, now)
-        if len(points) >= 2:
-            return LpHistory(queue_id, points, now)
-    return None
+    rank = ranks_from_entries(entries).get(QUEUE_RANKED_SOLO)
+    points = with_current(db.lp_history(player.puuid, QUEUE_RANKED_SOLO), rank and rank.total_lp, now)
+    return LpHistory(points, now) if len(points) >= 2 else None
 
 
 async def load_profile(

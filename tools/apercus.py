@@ -347,7 +347,7 @@ def lp_history(now: int) -> LpHistory:
         totals.append(totals[-1] + (rng.randint(18, 24) if win else -rng.randint(17, 22)))
     totals = [lp + target - totals[-1] for lp in totals]
     points = [LpPoint(now - int((count - 1 - i) * 62 * 86400 / count), lp) for i, lp in enumerate(totals)]
-    return LpHistory(420, points, now)
+    return LpHistory(points, now)
 
 
 async def generate(lang: str) -> None:

@@ -7,6 +7,7 @@ import time
 
 import pytest
 
+from cogs.tracking import _save_rank
 from database import MIGRATIONS, Database
 from embeds.lp_chart import _split_by_tier, draw_lp_chart, grid_levels
 from embeds.views import ProfileButton
@@ -154,16 +155,25 @@ async def test_courbe_dans_le_profil(tracked_bot, cmds, db) -> None:
     changes_line, peak_line = fields["📈 Évolution des LP"].split("\n")
     assert changes_line == "30 jours : **+350 LP**  •  7 jours : **−30 LP**"
     assert peak_line.startswith("🏔️ Pic : **Gold I 80 LP** (")
-    assert embed.footer.text.startswith("Courbe : Classée Solo/Duo")
+    assert embed.footer.text is None
     assert embed.image.url == "attachment://lp.png"
     assert "lp.png" in files_of(it.sent[0]) and "champs.png" not in files_of(it.sent[0])
 
 
-async def test_courbe_flex_sans_historique_solo(tracked_bot, cmds, db) -> None:
+async def test_pas_de_courbe_flex(tracked_bot, cmds, db) -> None:
     _history(db, QUEUE_RANKED_FLEX)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.profile, it, "Alice")
-    assert embeds_of(it.sent[0])[0].footer.text.startswith("Courbe : Classée Flex")
+    assert "lp.png" not in files_of(it.sent[0])
+
+
+def test_lp_flex_pas_enregistres(db) -> None:
+    db.add_player("Alice", "EUW", PA, GUILD_ID)
+    (player,) = db.list_players(GUILD_ID)
+    _save_rank(db, player, QUEUE_RANKED_FLEX, Rank("GOLD", "I", 10))
+    _save_rank(db, player, QUEUE_RANKED_SOLO, Rank("GOLD", "I", 10))
+    assert not db.lp_history(PA, QUEUE_RANKED_FLEX)
+    assert db.lp_history(PA, QUEUE_RANKED_SOLO)
 
 
 async def test_courbe_avec_le_bouton_profil(tracked_bot, db) -> None:

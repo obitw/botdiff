@@ -19,9 +19,8 @@ class LpPoint:
 
 @dataclass(frozen=True)
 class LpHistory:
-    """Courbe d'une file classée : au moins deux points, dans l'ordre."""
+    """Courbe Solo/Duo : au moins deux points, dans l'ordre."""
 
-    queue_id: int
     points: list[LpPoint]
     now: int
 

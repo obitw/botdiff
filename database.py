@@ -6,7 +6,7 @@ Tables :
   • match_results    – résultat et stats de chaque partie détectée (classement et awards de la semaine)
   • guild_settings   – langue de chaque serveur
   • goals            – objectif de rang de chaque compte suivi (voir goals.py)
-  • lp_history       – LP de chaque compte après ses classées, par file (courbe de /profile, voir lp_history.py)
+  • lp_history       – LP de chaque compte après ses classées Solo/Duo (courbe de /profile, voir lp_history.py)
 
 tracked_players.session_recap_at : fin de la dernière partie prise en compte par les récaps
 de session (voir sessions.py) ; match_results.duration sert à découper les sessions.
