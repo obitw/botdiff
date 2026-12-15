@@ -36,6 +36,7 @@ disk_cache.py         disk cache (cache.db): games, Riot ID → PUUID, lolalytic
 lolalytics.py         per champion, rank and role averages read from lolalytics.com (/champion)
 models.py             game data (Match, Participant, PlayerRef, LiveGame)
 ranks.py              rank comparison, LP, rank up / down messages
+lp_history.py         LP over time: changes, peak (/profile)
 leaderboard.py        weekly leaderboard: week boundaries, sorting
 goals.py              rank goals: distance, progress, state, deadlines
 sessions.py           play sessions: splitting, verdict ("should have stopped"…)
@@ -46,6 +47,8 @@ embeds/               Discord rendering
   match.py            full alert, "Details" table
   history.py          /history
   profile.py          /profile
+  lp.py               LP in /profile: changes, peak
+  lp_chart.py         LP graph (PIL)
   champion.py         /champion: stats on a champion against lolalytics
   live.py             game started alert
   leaderboard.py      /leaderboard and Monday recap
@@ -128,6 +131,7 @@ Migrations apply on their own at startup. **Watch out for conflicts**: if two PR
 | `match_results` | result of each detected game (leaderboard) |
 | `guild_settings` | language of each server |
 | `goals` | rank goal of each account (target rank, starting LP, deadline) |
+| `lp_history` | LP of each account after its ranked games, per queue (`/profile` graph) |
 
 ## Contributing
 

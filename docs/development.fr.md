@@ -36,6 +36,7 @@ disk_cache.py         cache disque (cache.db) : parties, Riot ID → PUUID, moye
 lolalytics.py         moyennes par champion, rang et poste lues sur lolalytics.com (/champion)
 models.py             données d'un match (Match, Participant, PlayerRef, LiveGame)
 ranks.py              comparaison des rangs, LP, messages de montée / descente
+lp_history.py         évolution des LP : variations, pic (/profile)
 leaderboard.py        classement hebdomadaire : bornes de la semaine, tri
 goals.py              objectifs de rang : distance, progression, état, dates limites
 sessions.py           sessions de jeu : découpage, verdict (« il fallait s'arrêter »…)
@@ -46,6 +47,8 @@ embeds/               rendu Discord
   match.py            alerte complète, tableau « Détails »
   history.py          /history
   profile.py          /profile
+  lp.py               LP dans /profile : variations, pic
+  lp_chart.py         courbe des LP (PIL)
   champion.py         /champion : stats sur un champion face à lolalytics
   live.py             alerte en game
   leaderboard.py      /leaderboard et récap du lundi
@@ -128,6 +131,7 @@ Les migrations s'appliquent toutes seules au démarrage. **Attention aux conflit
 | `match_results` | résultat de chaque partie détectée (classement) |
 | `guild_settings` | langue de chaque serveur |
 | `goals` | objectif de rang de chaque compte (rang visé, LP de départ, date limite) |
+| `lp_history` | LP de chaque compte après ses classées, par file (courbe de `/profile`) |
 
 ## Contribuer
 

@@ -4,17 +4,21 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
+from typing import Any
 
 import discord
 
+from database import Database
 from embeds.champion import PlayerAverages, build_champion_embed, main_position
 from embeds.history import build_history_embed
 from embeds.profile import build_profile_embed
 from embeds.utils import Champion
 from i18n import DEFAULT_LANGUAGE, t
 from lolalytics import Lolalytics, LolalyticsError
+from lp_history import LpHistory, with_current
 from models import QUEUE_RANKED_SOLO, PlayerRef
-from ranks import find_solo_queue
+from ranks import LEAGUE_QUEUE_TYPES, find_solo_queue, ranks_from_entries
 from riot_api import RiotAPI, RiotAPIError
 
 logger = logging.getLogger("botdiff.services")
@@ -68,13 +72,34 @@ async def player_from_puuid(riot: RiotAPI, puuid: str) -> PlayerRef:
     return PlayerRef(account.get("gameName", "?"), account.get("tagLine", "?"), puuid)
 
 
-async def load_profile(riot: RiotAPI, player: PlayerRef, lang: str = DEFAULT_LANGUAGE) -> Message:
+def _lp_history(
+    db: Database, player: PlayerRef, guild_id: int | None, entries: list[dict[str, Any]]
+) -> LpHistory | None:
+    """Courbe Solo/Duo, sinon Flex. None si le joueur n'est pas suivi sur ce serveur ou sans historique."""
+    if guild_id is None or all(p.puuid != player.puuid for p in db.list_players(guild_id)):
+        return None
+    now = int(time.time())
+    ranks = ranks_from_entries(entries)
+    for queue_id in LEAGUE_QUEUE_TYPES:
+        rank = ranks.get(queue_id)
+        points = with_current(db.lp_history(player.puuid, queue_id), rank and rank.total_lp, now)
+        if len(points) >= 2:
+            return LpHistory(queue_id, points, now)
+    return None
+
+
+async def load_profile(
+    riot: RiotAPI, db: Database, player: PlayerRef, guild_id: int | None, lang: str = DEFAULT_LANGUAGE
+) -> Message:
     summoner, league_entries, matches = await asyncio.gather(
         riot.summoner(player.puuid, COMMAND_CACHE_S),
         riot.league_entries(player.puuid, COMMAND_CACHE_S),
         riot.get_recent_matches(player.puuid, PROFILE_MATCH_COUNT, COMMAND_CACHE_S),
     )
-    embed, files, view = await build_profile_embed(player, summoner, league_entries, matches, lang)
+    history = _lp_history(db, player, guild_id, league_entries)
+    embed, files, view = await build_profile_embed(
+        player, summoner, league_entries, matches, lang, lp=history
+    )
     return [embed], files, view
 
 

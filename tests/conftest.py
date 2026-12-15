@@ -173,7 +173,14 @@ class FakeRiot(RiotAPI):
         if puuid in self.flex_ranks:
             flex_tier, flex_rank, flex_lp = self.flex_ranks[puuid]
             entries.append(
-                {"queueType": "RANKED_FLEX_SR", "tier": flex_tier, "rank": flex_rank, "leaguePoints": flex_lp}
+                {
+                    "queueType": "RANKED_FLEX_SR",
+                    "tier": flex_tier,
+                    "rank": flex_rank,
+                    "leaguePoints": flex_lp,
+                    "wins": 5,
+                    "losses": 5,
+                }
             )
         return entries
 

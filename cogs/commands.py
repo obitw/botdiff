@@ -342,7 +342,9 @@ class CommandsCog(commands.Cog):
         await interaction.response.defer(thinking=True)
         player = own or await self._player(interaction, riot_id or "", tag or "")
         with timed("build"):
-            embeds, files, view = await load_profile(self.bot.riot, player, self.lang(interaction))
+            embeds, files, view = await load_profile(
+                self.bot.riot, self.bot.db, player, interaction.guild_id, self.lang(interaction)
+            )
         with timed("send"):
             await interaction.followup.send(embeds=embeds, files=files, view=view)
 

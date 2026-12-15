@@ -366,6 +366,15 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "Impossible de récupérer les moyennes sur lolalytics pour le moment. Réessaie plus tard.",
         "en": "Couldn't get the averages from lolalytics right now. Try again later.",
     },
+    # ── LP dans /profile ───────────────────────────────────
+    "lp_title": {"fr": "📈 Évolution des LP", "en": "📈 LP progress"},
+    "lp_period": {"fr": "{days} jours : {delta}", "en": "{days} days: {delta}"},
+    "lp_since": {"fr": "Depuis le {date} : {delta}", "en": "Since {date}: {delta}"},
+    "lp_peak": {"fr": "🏔️ Pic : **{rank}** ({date})", "en": "🏔️ Peak: **{rank}** ({date})"},
+    "lp_footer": {
+        "fr": "Courbe : {queue}, LP notés par le bot depuis le {date}",
+        "en": "Graph: {queue}, LP recorded by the bot since {date}",
+    },
     "champ_title": {"fr": "📊  {champion} — {player}", "en": "📊  {champion} — {player}"},
     "champ_reference": {
         "fr": "Comparé aux joueurs **{tier}** en **{lane}**",

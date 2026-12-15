@@ -96,7 +96,7 @@ Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for
 | `/link` | `$link Faker` | Link a tracked account to a Discord member |
 | `/unlink` | `$unlink Faker` | Remove that link |
 | `/history` | `$history` | Last 5 games (without a name: your linked account) |
-| `/profile` | `$profile` | Ranks, averages, favorite champions |
+| `/profile` | `$profile` | Ranks, LP graph, averages, favorite champions |
 | `/champion` | `$champion Ahri` | Your stats on a champion against the average at your rank (lolalytics) |
 | `/leaderboard` | `$leaderboard last week` | This week's leaderboard |
 | `/goal` | `$goal set platinum IV 31/12` | Rank goals: set one, see one (`show`), whole server (`all`), give up (`remove`) |
