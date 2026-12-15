@@ -48,9 +48,11 @@ def test_rang_actuel_ajoute_s_il_a_bouge() -> None:
 
 # ── Courbe ──────────────────────────────────────────────────
 def test_lignes_de_repere() -> None:
-    assert grid_levels(1230, 1390) == [1200, 1300, 1400]  # par division
-    assert grid_levels(700, 1650) == [400, 800, 1200, 1600, 2000]  # par tier
-    assert grid_levels(1200, 1200) == [1200, 1300]
+    assert grid_levels(700, 1650) == [400, 800, 1200, 1600, 2000]
+    # Au moins trois tiers, en s'éloignant du bord le plus proche.
+    assert grid_levels(2290, 2420) == [1600, 2000, 2400, 2800]
+    assert grid_levels(1230, 1300) == [800, 1200, 1600, 2000]
+    assert grid_levels(0, 50) == [0, 400, 800, 1200]  # rien sous Iron IV
 
 
 def test_segment_coupe_a_chaque_tier() -> None:
@@ -66,6 +68,14 @@ def test_segment_coupe_a_chaque_tier() -> None:
 def test_image_de_la_courbe(totals) -> None:
     chart = draw_lp_chart([LpPoint(i, total) for i, total in enumerate(totals)], "1", "2")
     assert chart.size == (1000, 440)
+
+
+def test_classees_espacees_regulierement() -> None:
+    """Une pause de plusieurs jours ne change pas le dessin."""
+    totals = (1200, 1220, 1205, 1230)
+    regular = [LpPoint(i * 1800, total) for i, total in enumerate(totals)]
+    paused = [LpPoint(p.at + (5 * DAY if i > 1 else 0), p.total) for i, p in enumerate(regular)]
+    assert draw_lp_chart(regular, "1", "2").tobytes() == draw_lp_chart(paused, "1", "2").tobytes()
 
 
 # ── Base ────────────────────────────────────────────────────

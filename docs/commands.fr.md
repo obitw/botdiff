@@ -134,7 +134,7 @@ $profile Faker#T1
 
 Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et 3 champions les plus joués. Mêmes règles que `/history` pour le pseudo.
 
-Pour un joueur **suivi sur le serveur**, la carte montre aussi ses LP : gains ou pertes sur 30 et 7 jours, pic, et la **courbe des LP**. Chaque ligne pointillée est un tier (ou une division si la courbe tient dans un tier), et la courbe prend la couleur du tier traversé.
+Pour un joueur **suivi sur le serveur**, la carte montre aussi ses LP : gains ou pertes sur 30 et 7 jours, pic, et la **courbe des LP**. Chaque ligne pointillée est un tier, et la courbe prend la couleur du tier traversé. Les classées sont espacées régulièrement, quel que soit le temps passé entre deux.
 
 - Riot ne donne que le rang actuel, pas le passé : la courbe commence quand le bot suit le joueur, et se complète après chaque classée. Tant qu'il n'y a pas 30 jours d'historique, la variation est comptée depuis le premier point.
 - C'est la courbe Solo/Duo, ou Flex si le joueur n'a pas d'historique en Solo/Duo.
