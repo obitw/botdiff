@@ -819,7 +819,7 @@
 <p><img alt="Game started alert" src="../images/live.png" width="560" /></p>
 <h2 id="end-of-game-alert">End-of-game alert<a class="headerlink" href="#end-of-game-alert" title="Permanent link">&para;</a></h2>
 <p>For each finished game, an alert is posted in the alert channel. The sentence above the cards depends on the result: "🏆 GG <strong>Faker#T1</strong>, another one in the bag!" after a win, "💀 <strong>Faker#T1</strong> lost. Jungle's fault, obviously." after a loss. It also takes the performance into account (KDA, share of the team's kills and damage): a carry gets praised, even in a loss, and a 1/11 game gets roasted. If tracked players were on opposite teams, the sentence stays neutral. Some sentences only show up in their mode: LP and climbing in ranked, the bridge and rerolls in ARAM, the top 4 in Arena. Remakes don't get an alert.</p>
-<p>If several tracked players were in <strong>the same game</strong>, there's only one message, with one card per player.</p>
+<p>If several tracked players were in <strong>the same game</strong>, there's only one message, with one card per player. As soon as the game is found for one of them, the bot rereads the others' match history, even if Riot didn't report them as in a game.</p>
 <p>Each card contains:</p>
 <ul>
 <li>the icon of the role played (Top, Jungle, Mid, ADC or Support), under the champion's picture; nothing in modes without roles, such as ARAM and Arena;</li>
