@@ -119,7 +119,7 @@ async def test_guet_arrete_quand_la_partie_est_publiee(
     in_game(riot, PA)
     await ids_requested(tracking, riot, START_S + 120)
     del riot.live_games[PA]
-    riot.match_ids[PA] = ["EUW1_200", *riot.match_ids[PA]]
+    riot.match_ids[PA] = ["EUW1_400", *riot.match_ids[PA]]  # partie sans Bob
     assert await ids_requested(tracking, riot, START_S + 240) == 1
     assert any(m.get("view") for m in channel.sent)  # partie annoncée
     assert await ids_requested(tracking, riot, START_S + 360) == 0  # plus besoin de guetter
