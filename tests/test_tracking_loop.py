@@ -182,8 +182,9 @@ async def test_joueur_sur_deux_serveurs_une_seule_requete(
 
     await tracking.run_cycle()
 
-    # Alice : 1 requête d'historique pour les 2 serveurs ; Bob : 1.
-    assert riot.calls["match_ids"] == 2
+    # Alice : 1 requête d'historique pour les 2 serveurs ; Bob : 1, plus 1 relecture car il était
+    # dans la partie d'Alice sans qu'elle soit encore dans son historique.
+    assert riot.calls["match_ids"] == 3
     assert riot.calls["match_detail"] == 1
     assert riot.calls["league"] == 1
     assert len(channel.sent) == 1 and len(channel_2.sent) == 1

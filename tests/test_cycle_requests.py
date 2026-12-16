@@ -9,7 +9,7 @@ import pytest
 from cogs.tracking import IDLE_RECHECK_SECONDS, MID_GAME_SKIP_SECONDS, RECENT_GAME_WINDOW_SECONDS
 from riot_api import RiotAPIError
 
-from .conftest import PA, PB, make_live_game
+from .conftest import CHANNEL_2, GUILD_2, PA, PB, make_live_game, variants_of
 
 START_S = 1_700_000_000  # début des parties de make_live_game (gameStartTime en ms)
 
@@ -119,7 +119,7 @@ async def test_guet_arrete_quand_la_partie_est_publiee(
     in_game(riot, PA)
     await ids_requested(tracking, riot, START_S + 120)
     del riot.live_games[PA]
-    riot.match_ids[PA] = ["EUW1_200", *riot.match_ids[PA]]
+    riot.match_ids[PA] = ["EUW1_400", *riot.match_ids[PA]]  # partie sans Bob
     assert await ids_requested(tracking, riot, START_S + 240) == 1
     assert any(m.get("view") for m in channel.sent)  # partie annoncée
     assert await ids_requested(tracking, riot, START_S + 360) == 0  # plus besoin de guetter
@@ -131,3 +131,58 @@ async def test_spectator_en_erreur_historique_toujours_demande(
     await ids_requested(tracking, riot, START_S)
     riot.fail_live[PA] = RiotAPIError(503, "down")
     assert await ids_requested(tracking, riot, START_S + 120) == 1
+
+
+# ── Joueurs d'une même partie, dont un que Spectator ne voit pas ──
+async def test_meme_partie_une_seule_alerte_si_spectator_rate_un_joueur(
+    tracked_bot, tracking, riot, idle_skip, channel
+) -> None:
+    await ids_requested(tracking, riot, START_S)
+    in_game(riot, PA)  # Bob joue avec Alice, mais Spectator ne le voit pas
+    await ids_requested(tracking, riot, START_S + 120)
+    del riot.live_games[PA]
+    # Bob a aussi fini une partie sans Alice, découverte en relisant son historique.
+    riot.match_ids = {PA: ["EUW1_200", "EUW1_100"], PB: ["EUW1_300", "EUW1_200", "EUW1_100"]}
+    assert await ids_requested(tracking, riot, START_S + 240) == 2
+
+    alerts = [m for m in channel.sent if m.get("view")]
+    assert [_match_id(m["view"]) for m in alerts] == ["EUW1_200", "EUW1_300"]
+    assert alerts[0]["content"] in variants_of("game_won_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
+
+    await tracking.run_cycle(now=START_S + 240 + IDLE_RECHECK_SECONDS)
+    assert len([m for m in channel.sent if m.get("view")]) == 2  # pas de doublon ensuite
+
+
+async def test_historique_du_coequipier_en_retard_relu_au_cycle_suivant(
+    tracked_bot, tracking, riot, idle_skip, channel
+) -> None:
+    await ids_requested(tracking, riot, START_S)
+    in_game(riot, PA)
+    await ids_requested(tracking, riot, START_S + 120)
+    del riot.live_games[PA]
+    riot.match_ids[PA] = ["EUW1_200", "EUW1_100"]  # pas encore publiée chez Bob
+    await ids_requested(tracking, riot, START_S + 240)
+    riot.match_ids[PB] = ["EUW1_200", "EUW1_100"]
+    assert await ids_requested(tracking, riot, START_S + 360) == 1
+
+    alerts = [m for m in channel.sent if m.get("view")]
+    assert [_match_id(m["view"]) for m in alerts] == ["EUW1_200", "EUW1_200"]
+
+
+async def test_coequipier_relu_une_seule_fois_pour_deux_serveurs(
+    tracked_bot, tracking, riot, db, idle_skip, channel, channel_2
+) -> None:
+    db.add_player("Alice", "EUW", PA, GUILD_2)
+    db.add_player("Bob", "EUW", PB, GUILD_2)
+    db.set_channel(GUILD_2, CHANNEL_2)
+    await ids_requested(tracking, riot, START_S)
+    in_game(riot, PA)
+    await ids_requested(tracking, riot, START_S + 120)
+    del riot.live_games[PA]
+    riot.match_ids = {PA: ["EUW1_200", "EUW1_100"], PB: ["EUW1_200", "EUW1_100"]}
+    assert await ids_requested(tracking, riot, START_S + 240) == 2
+
+    for salon in (channel, channel_2):
+        alerts = [m for m in salon.sent if m.get("view")]
+        assert len(alerts) == 1
+        assert len(alerts[0]["embeds"]) == 2

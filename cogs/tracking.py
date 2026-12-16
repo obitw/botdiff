@@ -7,7 +7,7 @@ import logging
 import math
 import time
 from collections import defaultdict
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import replace
 from datetime import datetime
 from datetime import time as dtime
@@ -131,6 +131,19 @@ class CycleCache:
 
         return await self._get(("ids", puuid), fetch)
 
+    async def refresh_match_ids(self, puuid: str) -> None:
+        """Relit l'historique d'un joueur vu dans la partie d'un autre (une fois par cycle au plus)."""
+
+        async def fetch() -> list[str]:
+            # Guetté aux cycles suivants si Riot n'a pas encore publié la partie dans son historique.
+            self.activity.last_in_game[puuid] = self.now
+            ids = await self.bot.riot.recent_match_ids(puuid, RECENT_MATCH_COUNT)
+            self.activity.ids_checked[puuid] = self.now
+            return ids
+
+        await self._get(("fresh_ids", puuid), fetch)
+        self._results[("ids", puuid)] = self._results[("fresh_ids", puuid)]
+
     async def match(self, match_id: str) -> Match:
         return await self._get(("match", match_id), lambda: self.bot.riot.get_match(match_id))
 
@@ -157,6 +170,31 @@ class CycleCache:
             *(self.active_game(p) for p in puuids),
             return_exceptions=True,
         )
+
+
+def _missing_companions(
+    matches: list[Match],
+    players: list[TrackedPlayer],
+    new_matches: dict[str, list[TrackedPlayer]],
+    refreshed: set[str],
+) -> list[TrackedPlayer]:
+    """Joueurs suivis présents dans ces parties, mais dont le bot n'a pas encore vu la partie.
+
+    Spectator ne signale pas toujours un joueur en partie : son historique n'est alors relu que toutes
+    les IDLE_RECHECK_SECONDS, bien après celui des joueurs avec qui il vient de jouer.
+    """
+    return [
+        player
+        for player in players
+        if player.puuid not in refreshed
+        and player.last_match_id is not None  # sinon : premier passage, jamais d'alerte
+        and any(
+            match.participant(player.puuid) is not None
+            and player not in new_matches[match.match_id]
+            and match_sort_key(match.match_id) > match_sort_key(player.last_match_id)
+            for match in matches
+        )
+    ]
 
 
 class TrackingCog(commands.Cog):
@@ -328,17 +366,30 @@ class TrackingCog(commands.Cog):
             except Exception:
                 logger.exception("Erreur inattendue pour %s", player.ref.display)
 
-        # 2. Détail des matchs, demandés en même temps, rangés dans l'ordre chronologique.
-        match_ids = sorted(new_matches, key=match_sort_key)
-        results = await asyncio.gather(*(cache.match(mid) for mid in match_ids), return_exceptions=True)
-        matches: list[Match] = []
-        for match_id, result in zip(match_ids, results, strict=True):
-            if isinstance(result, RiotAPIError):
-                logger.error("Impossible de récupérer le match %s : %s", match_id, result)
-            elif isinstance(result, BaseException):
-                logger.error("Erreur inattendue pour le match %s", match_id, exc_info=result)
-            else:
-                matches.append(result)
+        # 2. Détail des matchs, puis joueurs suivis de ces mêmes parties pas encore détectés : leur
+        # historique est relu tout de suite, pour une seule alerte par partie.
+        matches = await self._fetch_matches(new_matches, cache)
+        fetched = set(new_matches)
+        refreshed: set[str] = set()
+        pending = matches
+        while companions := _missing_companions(pending, players, new_matches, refreshed):
+            refreshed.update(p.puuid for p in companions)
+            await asyncio.gather(
+                *(cache.refresh_match_ids(p.puuid) for p in companions), return_exceptions=True
+            )
+            for player in companions:
+                try:
+                    for match_id in await self._new_match_ids(player, cache):
+                        new_matches[match_id].append(player)
+                except RiotAPIError as exc:
+                    logger.error("Erreur API pour %s : %s", player.ref.display, exc)
+                except Exception:
+                    logger.exception("Erreur inattendue pour %s", player.ref.display)
+            # Ces joueurs ont pu finir d'autres parties, avec d'autres joueurs suivis.
+            pending = await self._fetch_matches(set(new_matches) - fetched, cache)
+            fetched = set(new_matches)
+            matches += pending
+        matches.sort(key=lambda m: match_sort_key(m.match_id))
 
         # Les LP de Riot sont ceux d'après la dernière classée de chaque file (Solo/Duo, Flex) :
         # on ne les affiche que sur celle-là.
@@ -390,6 +441,20 @@ class TrackingCog(commands.Cog):
                 await self._check_goal(player, channel, lang)
             except Exception:
                 logger.exception("Erreur inattendue (objectif) pour %s", player.ref.display)
+
+    async def _fetch_matches(self, match_ids: Iterable[str], cache: CycleCache) -> list[Match]:
+        """Détail des matchs, demandés en même temps ; ceux en erreur sont journalisés et ignorés."""
+        ids = sorted(match_ids, key=match_sort_key)
+        results = await asyncio.gather(*(cache.match(mid) for mid in ids), return_exceptions=True)
+        matches: list[Match] = []
+        for match_id, result in zip(ids, results, strict=True):
+            if isinstance(result, RiotAPIError):
+                logger.error("Impossible de récupérer le match %s : %s", match_id, result)
+            elif isinstance(result, BaseException):
+                logger.error("Erreur inattendue pour le match %s", match_id, exc_info=result)
+            else:
+                matches.append(result)
+        return matches
 
     async def _refresh_riot_ids(self, players: list[TrackedPlayer], now: float) -> None:
         """Relit le Riot ID des comptes pas vérifiés depuis un jour (quelques-uns par cycle)."""
