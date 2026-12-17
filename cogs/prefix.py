@@ -3,6 +3,8 @@
 Le message est converti en appel de la commande slash du même nom : même code, mêmes
 réponses (postées dans le salon), mêmes erreurs. Nécessite l'intent « Message Content ».
 
+Une simple mention du bot renvoie vers /help.
+
 Riot ID : « $history Hide on bush#KR1 » ou « $history Faker T1 ». Les guillemets
 regroupent un argument : « $add "Hide on bush" KR1 ».
 """
@@ -224,7 +226,13 @@ class PrefixCog(commands.Cog):
 
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message) -> None:
-        if message.author.bot or message.guild is None or not message.content.startswith(PREFIX):
+        if message.author.bot or message.guild is None:
+            return
+        if self._is_bare_mention(message.content):
+            lang = self.bot.db.get_language(message.guild.id)
+            await message.channel.send(t(lang, "help_mention"), reference=message, mention_author=False)
+            return
+        if not message.content.startswith(PREFIX):
             return
         name, _, text = message.content[len(PREFIX) :].strip().partition(" ")
         command = self.bot.tree.get_command(name.lower())
@@ -244,6 +252,16 @@ class PrefixCog(commands.Cog):
         if not isinstance(command, app_commands.Command):
             return  # pas une commande du bot (ou un « $ » sans rapport)
         await self.run(message, command, text.strip())
+
+    def _is_bare_mention(self, content: str) -> bool:
+        """« @BotDiff » seul, ou « @BotDiff help » : on renvoie vers /help.
+
+        Discord transmet le contenu de ces messages même sans l'intent « Message Content ».
+        """
+        match = MENTION.match(content.strip())
+        if match is None or self.bot.user is None or int(match[1]) != self.bot.user.id:
+            return False
+        return content.strip()[match.end() :].strip().lower() in ("", "help")
 
     async def run(self, message: discord.Message, command: app_commands.Command, text: str) -> None:
         interaction = MessageInteraction(self.bot, message, command)

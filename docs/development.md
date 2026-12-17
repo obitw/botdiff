@@ -51,6 +51,7 @@ embeds/               Discord rendering
   lp_chart.py         LP graph (PIL)
   champion.py         /champion: stats on a champion against lolalytics
   live.py             game started alert
+  help.py             /help: getting started, commands by group
   leaderboard.py      /leaderboard and Monday recap
   goals.py            goals (/goal, daily check)
   session.py          session recap
@@ -79,7 +80,7 @@ Each screenshot is made in English (`images/x.png`, used by the English pages an
 2. Description and parameters **in English**, wrapped in `_()` (`from discord.app_commands import locale_str as _`), and their French translation in `COMMAND_TEXTS_FR` (`i18n.py`). A test fails if one is missing.
 3. Messages sent go through `t(lang, "key")` (see below), with `lang = self.lang(interaction)`.
 4. For a restricted command: `@app_commands.default_permissions(manage_guild=True)`. The `$` version checks the same permission.
-5. Add its name in `tests/test_startup.py`, tests in `tests/`, and a line in [Commands](commands.md) (English and French pages).
+5. Add its name in `COMMAND_GROUPS` (`embeds/help.py`, for `/help`) and in `tests/test_startup.py`, tests in `tests/`, and a line in [Commands](commands.md) (English and French pages).
 6. Nothing to do for Discord: at startup, the bot sees that the commands changed (new command, option, description or translation) and sends them. Otherwise it doesn't resend them.
 
 ## Texts and translations

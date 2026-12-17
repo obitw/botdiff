@@ -111,6 +111,58 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "🌐 Le bot parle maintenant français.",
         "en": "🌐 The bot now speaks English.",
     },
+    # ── Aide (/help) ───────────────────────────────────────
+    "help_title": {"fr": "👋  BotDiff, mode d'emploi", "en": "👋  How BotDiff works"},
+    "help_about": {
+        "fr": (
+            "Je surveille des comptes League of Legends et je poste une alerte dans ton serveur à chaque partie : "
+            "champion, KDA, dégâts, LP gagnés ou perdus. J'annonce aussi les changements de rang, les séries "
+            "et les tilts, et je tiens le classement de la semaine."
+        ),
+        "en": (
+            "I follow League of Legends accounts and post an alert in your server for every game: "
+            "champion, KDA, damage, LP gained or lost. I also announce rank changes, streaks "
+            "and tilts, and keep a weekly leaderboard."
+        ),
+    },
+    "help_start_title": {"fr": "🚀 Pour commencer", "en": "🚀 Getting started"},
+    "help_start": {
+        "fr": (
+            "**1.** `/setup_channel` dans le salon qui recevra les alertes\n"
+            "**2.** `/add riot_id:Faker tag:T1` pour chaque joueur à suivre\n"
+            "**3.** `/test_alert riot_id:Faker tag:T1` pour voir tout de suite à quoi ressemble une alerte\n"
+            "Les étapes 1 et 3 demandent la permission « Gérer le serveur »."
+        ),
+        "en": (
+            "**1.** `/setup_channel` in the channel that will receive the alerts\n"
+            "**2.** `/add riot_id:Faker tag:T1` for each player to follow\n"
+            "**3.** `/test_alert riot_id:Faker tag:T1` to see right away what an alert looks like\n"
+            'Steps 1 and 3 require the "Manage Server" permission.'
+        ),
+    },
+    "help_group_players": {"fr": "👥 Joueurs suivis", "en": "👥 Tracked players"},
+    "help_group_stats": {"fr": "📊 Stats et objectifs", "en": "📊 Stats and goals"},
+    "help_group_admin": {
+        "fr": "🔒 Réglages (permission « Gérer le serveur »)",
+        "en": '🔒 Settings ("Manage Server" permission)',
+    },
+    "help_more_title": {"fr": "💡 Bon à savoir", "en": "💡 Good to know"},
+    "help_more": {
+        "fr": (
+            "🌐 `/language` change la langue du bot (français ou anglais).\n"
+            "⌨️ Chaque commande marche aussi avec `$` : `$history Faker#T1`.\n"
+            "📖 Documentation complète : {docs}"
+        ),
+        "en": (
+            "🌐 `/language` changes the bot's language (English or French).\n"
+            "⌨️ Every command also works with `$`: `$history Faker#T1`.\n"
+            "📖 Full documentation: {docs}"
+        ),
+    },
+    "help_mention": {
+        "fr": "👋 Tape `/help` pour voir comment je marche et la liste de mes commandes.",
+        "en": "👋 Type `/help` to see how I work and the list of my commands.",
+    },
     "no_linked_account": {
         "fr": "Aucun compte n'est lié à toi sur ce serveur : précise un pseudo, ou lie ton compte avec `/link`.",
         "en": "No account is linked to you on this server: give a name, or link your account with `/link`.",
@@ -535,6 +587,9 @@ def format_day(lang: str, d: date) -> str:
 
 # ── Commandes slash : textes de base en anglais, traduits pour les clients en français ──
 COMMAND_TEXTS_FR = {
+    "How the bot works: getting started and list of commands.": (
+        "Comment marche le bot : démarrage et liste des commandes."
+    ),
     "Track a LoL player.": "Ajouter un joueur LoL à la surveillance.",
     "Stop tracking a player.": "Retirer un joueur de la surveillance.",
     "Show the tracked players.": "Afficher la liste des joueurs surveillés.",
@@ -602,6 +657,12 @@ COMMAND_TEXTS_FR = {
         "Tagline (facultatif si le pseudo est suivi et unique sur le serveur)"
     ),
 }
+
+
+def command_text(lang: str, text: str) -> str:
+    """Texte d'une commande slash (description…) dans la langue `lang`, pour l'afficher dans un message."""
+    return COMMAND_TEXTS_FR.get(text, text) if lang == "fr" else text
+
 
 FRENCH_LOCALES = {discord.Locale.french}
 

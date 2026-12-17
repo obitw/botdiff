@@ -82,7 +82,7 @@ The bot speaks English or French: it picks the Discord language of the person wh
 2. In the channel where you want the alerts, type **`/setup_channel`**.
 3. Add each player to follow with **`/add`**, for example `/add riot_id:Faker tag:T1`.
 
-That's it: the next game finished by a tracked player will show up in the channel.
+That's it: the next game finished by a tracked player will show up in the channel. Lost? Type **`/help`**.
 
 !!! warning "Private channel: add the BotDiff role"
     If the alert channel is private (padlock next to its name), add the **BotDiff** role to its members:

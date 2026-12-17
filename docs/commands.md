@@ -11,6 +11,7 @@ Both do exactly the same thing, with the same replies. **Every** command in the 
 
 | Slash | With `$` | What it does | Who can use it |
 | --- | --- | --- | --- |
+| `/help` | `$help` | How the bot works and list of commands | everyone |
 | `/add` | `$add Faker#T1` | Track a player | everyone |
 | `/remove` | `$remove Faker` | Stop tracking a player | everyone |
 | `/list` | `$list` | List the tracked players | everyone |
@@ -26,6 +27,17 @@ Both do exactly the same thing, with the same replies. **Every** command in the 
 | `/test_alert` | `$test_alert Faker#T1 session` | Preview an alert (end of game or session recap) | managers |
 
 "Managers": members with the **Manage Server** permission. For slash commands, these permissions can be changed in *Server Settings → Integrations → BotDiff*; `$` commands always check "Manage Server".
+
+## `/help` — help
+
+```
+/help
+$help
+```
+
+What the bot does, how to get started, the list of commands and a link to this documentation. Works for everyone, in private messages too (slash version), even before the server is set up. With the slash version, only you see the reply.
+
+Mentioning the bot on its own (`@BotDiff`) also works: it points you to `/help`.
 
 ## Writing a Riot ID with `$`
 

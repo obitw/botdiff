@@ -16,6 +16,7 @@ from discord.ext import commands
 from database import TrackedPlayer
 from embeds import utils as embed_utils
 from embeds.goals import build_goals_embed
+from embeds.help import build_help_embed
 from embeds.leaderboard import build_week_embeds
 from embeds.match import build_match_embed, intro_key
 from embeds.players import build_list_embed
@@ -105,6 +106,15 @@ class CommandsCog(commands.Cog):
             await interaction.followup.send(message, allowed_mentions=NO_PING)
         else:
             await interaction.response.send_message(message, ephemeral=True, allowed_mentions=NO_PING)
+
+    # ── Aide ────────────────────────────────────────────────
+    # Pas de guild_only : marche partout, même en message privé et sur un serveur pas encore configuré.
+    @app_commands.command(
+        name="help", description=_("How the bot works: getting started and list of commands.")
+    )
+    async def help(self, interaction: discord.Interaction) -> None:
+        embed = build_help_embed(self.get_app_commands(), self.lang(interaction))
+        await interaction.response.send_message(embed=embed, ephemeral=True)
 
     # ── Gestion des joueurs suivis ──────────────────────────
     @app_commands.guild_only()

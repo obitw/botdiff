@@ -11,6 +11,7 @@ Les deux font exactement la même chose, avec les mêmes réponses. **Toutes** l
 
 | Slash | Avec `$` | À quoi ça sert | Qui peut |
 | --- | --- | --- | --- |
+| `/help` | `$help` | Comment marche le bot et liste des commandes | tout le monde |
 | `/add` | `$add Faker#T1` | Suivre un joueur | tout le monde |
 | `/remove` | `$remove Faker` | Ne plus suivre un joueur | tout le monde |
 | `/list` | `$list` | Liste des joueurs suivis | tout le monde |
@@ -26,6 +27,17 @@ Les deux font exactement la même chose, avec les mêmes réponses. **Toutes** l
 | `/test_alert` | `$test_alert Faker#T1 session` | Tester le rendu d'une alerte (fin de partie ou récap de session) | gestionnaires |
 
 « Gestionnaires » : membres qui ont la permission **Gérer le serveur**. Pour les commandes slash, ces permissions se changent dans *Paramètres du serveur → Intégrations → BotDiff* ; les commandes `$` vérifient toujours « Gérer le serveur ».
+
+## `/help` — aide
+
+```
+/help
+$help
+```
+
+Ce que fait le bot, comment démarrer, la liste des commandes et un lien vers cette documentation. Utilisable par tout le monde, aussi en message privé (en slash), même avant la configuration du serveur. En slash, toi seul vois la réponse.
+
+Mentionner simplement le bot (`@BotDiff`) marche aussi : il renvoie vers `/help`.
 
 ## Écrire un Riot ID avec `$`
 

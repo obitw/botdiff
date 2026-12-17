@@ -115,6 +115,12 @@ class BotDiff(commands.Bot):
     ) -> None:
         log_command(interaction, command_name(command), source="slash")
 
+    async def on_message(self, message: discord.Message) -> None:
+        """Pas de commandes discord.py classiques : les messages sont traités par cogs/prefix.py.
+
+        Sinon « @BotDiff help » afficherait en plus l'aide intégrée de discord.py, vide ici (voir /help).
+        """
+
     async def on_ready(self) -> None:
         logger.info("Connecté en tant que %s (ID: %s)", self.user, self.user and self.user.id)
 

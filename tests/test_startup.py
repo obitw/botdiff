@@ -15,6 +15,7 @@ async def test_chargement_des_extensions(bot) -> None:
             "add",
             "champion",
             "goal",
+            "help",
             "history",
             "language",
             "leaderboard",
