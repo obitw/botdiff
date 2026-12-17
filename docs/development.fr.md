@@ -29,7 +29,6 @@ messages/             messages à variantes : une centaine de formulations par s
 cogs/commands.py      commandes slash
 cogs/prefix.py        commandes « $ » : convertit le message en appel de la commande slash
 cogs/backup.py        sauvegarde de la base dans un salon Discord (4 h et au démarrage)
-cogs/retention.py     suppression automatique : serveurs quittés, vieilles sauvegardes, parties en cache (5 h et au démarrage)
 cogs/tracking.py      boucle de suivi (toutes les 2 min), alertes, rangs, tilt, récap du lundi, point objectifs de 19 h, récaps de session
 services.py           chargement profil / historique, erreurs montrées à l'utilisateur
 riot_api.py           client de l'API Riot : limiteur de débit, cache des parties

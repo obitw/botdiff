@@ -64,18 +64,6 @@ BACKUP_WEBHOOK=https://discord.com/api/webhooks/...
 
 ⚠️ Cette URL permet à n'importe qui de poster dans le salon : ne la mets jamais dans le dépôt (il est public). Le salon doit rester privé, car la base contient les identifiants Discord des membres et les comptes Riot suivis.
 
-### Suppression automatique
-
-Chaque jour à 5 h, et à chaque démarrage, le bot supprime :
-
-- les **sauvegardes** de plus de 30 jours, dans le salon et dans `/app/data/backups/`. Les 7 plus récentes sont toujours gardées, même vieilles ;
-- les données des **serveurs qu'il a quittés** depuis au moins 30 jours. Une réinvitation l'annule, et une panne de Discord ne compte pas comme un départ : le bot redemande confirmation à Discord juste avant de supprimer ;
-- les **parties en cache** téléchargées il y a plus de 90 jours.
-
-Le bot retient les sauvegardes qu'il envoie. Celles envoyées par les versions précédentes ne sont retrouvées que s'il peut lire le salon des sauvegardes (permissions « Voir le salon » et « Voir les anciens messages ») ; sinon, supprime les anciennes à la main, une fois.
-
-Ces durées sont annoncées dans la [politique de confidentialité](privacy.md) : à changer ensemble (`cogs/retention.py`, `cogs/backup.py`).
-
 ### Restaurer une sauvegarde
 
 Sur le VPS, dans le dossier du bot, après avoir téléchargé le fichier voulu depuis le salon :
@@ -103,7 +91,7 @@ Il faut environ deux requêtes par compte : le bot est hors ligne pendant ce tem
 - **Arrêt au milieu** : le démarrage suivant reprend là où il en était. Si Riot est en panne, le bot démarre et réessaie toutes les 10 minutes.
 - **PUUID toujours reconnus** (même clé, par exemple) : rien ne change.
 
-Pour revenir en arrière, remettre l'ancienne clé : le bot fait la même opération dans l'autre sens.
+Le fichier de `/app/data/backups/` n'est jamais supprimé automatiquement. Pour revenir en arrière, remettre l'ancienne clé : le bot fait la même opération dans l'autre sens.
 
 ## Déploiement automatique (GitHub Actions)
 

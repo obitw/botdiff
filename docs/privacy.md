@@ -59,25 +59,22 @@ The bot's database is on the server that runs it.
 | Tracked account, games, rank, goal | until the account is removed with `/remove` |
 | LP history | until no server tracks the account anymore |
 | Link with a Discord member | until `/unlink`, or the account's removal |
-| Server settings | as long as the bot is on the server |
-| All the data of a server the bot has left | 30 days after it leaves |
-| Details of finished games (cache) | 90 days after being downloaded |
+| Server settings | no automatic deletion |
+| Details of finished games (cache) | no automatic deletion |
 | Riot ID and region (cache) | used for 24 hours, then refreshed on the next request; the old entry isn't always erased right away |
-| Backups | 30 days, except the 7 most recent ones, always kept |
+| Backups | no automatic deletion |
 | Technical logs | no duration set by the bot |
 
-**Backups**: a copy of the database (not of the cache) is sent every night, and each time the bot starts, to a private Discord channel. Another copy is made when the bot changes its Riot API key, and also stays on its server. Data that has just been deleted therefore remains in the earlier backups, until they are deleted in turn.
+**Backups**: a copy of the database (not of the cache) is sent every night, and each time the bot starts, to a private Discord channel. Another copy is made when the bot changes its Riot API key, and also stays on its server. Data that has just been deleted therefore remains in the earlier backups.
 
-**When the bot is removed from a server**, that server's data is deleted 30 days later: tracked accounts, games, goals, links with members and settings. If the bot is invited back before then, nothing is deleted. To delete the accounts right away, use `/remove` before removing the bot.
-
-These deletions run once a day; if Discord is down, they wait until it is back.
+**Removing the bot from a server does not delete that server's data.** Remove the accounts with `/remove` first.
 
 ## Having your data deleted
 
 - **Stop an account from being tracked**: `/remove` on each server that tracks it. Its games, its rank and its goal on that server are deleted from the database immediately. If the server restricts `/remove`, ask one of its managers.
 - **Remove the link with your Discord account**: `/unlink`. You can always do it for yourself.
 - **Remove only a goal**: `/goal`, action *Give up my goal*.
-- **Everything else** (backups and cache before these dates, logs, or an account tracked on a server you aren't in): there is no command for it, [contact us](#contact).
+- **Everything else** (backups, cache, logs, settings of a server the bot has left, or an account tracked on a server you aren't in): there is no command for it, [contact us](#contact).
 
 Depending on where you live, the law may also give you the right to access your data, correct it, or object to its use, and to complain to your data protection authority (in France, the [CNIL](https://www.cnil.fr/en)).
 

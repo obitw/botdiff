@@ -26,7 +26,7 @@ from storage import storage_report
 
 logger = logging.getLogger("botdiff.bot")
 
-EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.prefix", "cogs.backup", "cogs.retention")
+EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.prefix", "cogs.backup")
 RIOT_STATS_INTERVAL_S = 60
 STORAGE_INTERVAL_S = 600
 KEY_CHANGE_RETRY_S = 600
@@ -81,7 +81,7 @@ class BotDiff(commands.Bot):
         backups = BackupCog(self)
         try:
             report = await key_change.update_puuids(
-                self.riot, self.db, self.disk, backups.backup_before_key_change
+                self.riot, self.db, self.disk, lambda: backups.backup_before_key_change(DATA_DIR / "backups")
             )
         except Exception:  # le bot démarre quand même
             logger.exception("Mise à jour des PUUID interrompue")
