@@ -617,6 +617,7 @@ embeds/               rendu Discord
   lp_chart.py         courbe des LP (PIL)
   champion.py         /champion : stats sur un champion face à lolalytics
   live.py             alerte en game
+  help.py             /help : démarrage, commandes par groupe
   leaderboard.py      /leaderboard et récap du lundi
   goals.py            objectifs (/goal, point quotidien)
   session.py          récap de session
@@ -639,7 +640,7 @@ tests/                tests pytest
 <li>Description et paramètres <strong>en anglais</strong>, entourés de <code>_()</code> (<code>from discord.app_commands import locale_str as _</code>), et leur traduction française dans <code>COMMAND_TEXTS_FR</code> (<code>i18n.py</code>). Un test échoue s'il en manque une.</li>
 <li>Les messages envoyés passent par <code>t(lang, "clé")</code> (voir ci-dessous), avec <code>lang = self.lang(interaction)</code>.</li>
 <li>Pour une commande réservée : <code>@app_commands.default_permissions(manage_guild=True)</code>. La version <code>$</code> vérifie la même permission.</li>
-<li>Ajoute son nom dans <code>tests/test_startup.py</code>, des tests dans <code>tests/</code>, et une ligne dans <a href="../commands/">Commandes</a> (pages anglaise et française).</li>
+<li>Ajoute son nom dans <code>COMMAND_GROUPS</code> (<code>embeds/help.py</code>, pour <code>/help</code>) et dans <code>tests/test_startup.py</code>, des tests dans <code>tests/</code>, et une ligne dans <a href="../commands/">Commandes</a> (pages anglaise et française).</li>
 <li>Rien à faire côté Discord : au démarrage, le bot voit que les commandes ont changé (nouvelle commande, option, description ou traduction) et les envoie. Sinon, il ne les renvoie pas.</li>
 </ol>
 <h2 id="textes-et-traductions">Textes et traductions<a class="headerlink" href="#textes-et-traductions" title="Permanent link">&para;</a></h2>

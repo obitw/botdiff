@@ -617,6 +617,7 @@ embeds/               Discord rendering
   lp_chart.py         LP graph (PIL)
   champion.py         /champion: stats on a champion against lolalytics
   live.py             game started alert
+  help.py             /help: getting started, commands by group
   leaderboard.py      /leaderboard and Monday recap
   goals.py            goals (/goal, daily check)
   session.py          session recap
@@ -639,7 +640,7 @@ tests/                pytest tests
 <li>Description and parameters <strong>in English</strong>, wrapped in <code>_()</code> (<code>from discord.app_commands import locale_str as _</code>), and their French translation in <code>COMMAND_TEXTS_FR</code> (<code>i18n.py</code>). A test fails if one is missing.</li>
 <li>Messages sent go through <code>t(lang, "key")</code> (see below), with <code>lang = self.lang(interaction)</code>.</li>
 <li>For a restricted command: <code>@app_commands.default_permissions(manage_guild=True)</code>. The <code>$</code> version checks the same permission.</li>
-<li>Add its name in <code>tests/test_startup.py</code>, tests in <code>tests/</code>, and a line in <a href="../commands/">Commands</a> (English and French pages).</li>
+<li>Add its name in <code>COMMAND_GROUPS</code> (<code>embeds/help.py</code>, for <code>/help</code>) and in <code>tests/test_startup.py</code>, tests in <code>tests/</code>, and a line in <a href="../commands/">Commands</a> (English and French pages).</li>
 <li>Nothing to do for Discord: at startup, the bot sees that the commands changed (new command, option, description or translation) and sends them. Otherwise it doesn't resend them.</li>
 </ol>
 <h2 id="texts-and-translations">Texts and translations<a class="headerlink" href="#texts-and-translations" title="Permanent link">&para;</a></h2>
