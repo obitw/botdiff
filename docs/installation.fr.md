@@ -89,6 +89,14 @@ docker compose start botdiff
 
 Les droits du fichier sont remis en place au démarrage. Si la sauvegarde vient d'une version plus ancienne du bot, les migrations manquantes s'appliquent toutes seules. Avant de restaurer, garde une copie de la base actuelle : `docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./botdiff-avant-restauration.db`.
 
+## Logs
+
+Les logs contiennent des noms et des identifiants Discord et Riot : ils sont gardés **30 jours au plus**. Docker ne peut les limiter que par taille, donc `docker-compose.yml` en garde 14 Mo (`logging`). Même sans activité, le bot écrit environ 0,5 Mo par jour : la limite est atteinte en moins de 30 jours, et plus vite sur un bot actif (environ 10 jours). `tests/test_log_retention.py` vérifie ce calcul.
+
+- Chaque déploiement qui modifie le bot crée un nouveau conteneur, et supprime donc les logs précédents.
+- Si le bot est arrêté longtemps, ses logs ne tournent plus : `docker compose down` les supprime (pas la base).
+- Un outil qui recopie ces logs (monitoring) doit appliquer sa propre limite de 30 jours.
+
 ## Changer de clé Riot
 
 Riot chiffre les identifiants des comptes (PUUID) pour chaque clé : avec une autre, ceux de la base peuvent être refusés. Rien à faire à la main : mettre la nouvelle clé dans le `.env`, puis redémarrer (`docker compose up -d`). Avant de se connecter à Discord, le bot vérifie un PUUID enregistré avec la clé actuelle. S'il n'est pas reconnu :

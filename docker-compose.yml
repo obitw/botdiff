@@ -6,6 +6,13 @@ services:
       - .env
     volumes:
       - botdiff_data:/app/data
+    # Logs gardés 30 jours au plus (politique de confidentialité). Docker ne limite que par taille : même
+    # sans activité, le bot écrit environ 0,5 Mo par jour, donc 14 Mo couvrent moins de 30 jours.
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "7"
 
 volumes:
   botdiff_data:

@@ -89,6 +89,14 @@ docker compose start botdiff
 
 File permissions are restored at startup. If the backup comes from an older version of the bot, the missing migrations apply on their own. Before restoring, keep a copy of the current database: `docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./botdiff-before-restore.db`.
 
+## Logs
+
+Logs contain Discord and Riot names and IDs: they are kept for **30 days at most**. Docker can only limit them by size, so `docker-compose.yml` keeps 14 MB (`logging`). Even with no activity, the bot writes about 0.5 MB a day: the limit is reached in less than 30 days, and sooner on an active bot (about 10 days). `tests/test_log_retention.py` checks this calculation.
+
+- Each deployment that changes the bot creates a new container, and so deletes the earlier logs.
+- If the bot is stopped for a long time, its logs no longer rotate: `docker compose down` deletes them (not the database).
+- A tool that copies these logs (monitoring) must apply its own limit of 30 days.
+
 ## Changing the Riot API key
 
 Riot encrypts the accounts' identifiers (PUUIDs) for each key: with another one, those in the database can be refused. Nothing to do by hand: put the new key in the `.env`, then restart (`docker compose up -d`). Before connecting to Discord, the bot checks one saved PUUID with the current key. If it isn't recognized:

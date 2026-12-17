@@ -28,7 +28,7 @@ Anyone who can use `/add` on a server can have an account tracked there, includi
 
 To recognize `$` commands, the bot receives the messages of the channels it can see. It ignores the others, and does not save messages in its database.
 
-Its technical logs contain, for each command: the command and its arguments, the date, the server's ID and name, the user's Discord ID and display name, and any error. They also contain the events of the bot, such as the alerts sent and the Riot IDs concerned. They are used to fix problems and follow how the bot is running.
+Its technical logs contain, for each command: the command and its arguments, the date, the server's ID and name, the user's Discord ID and display name, and any error. They also contain the events of the bot, such as the alerts sent and the Riot IDs concerned. They are used to fix problems and follow how the bot is running. A monitoring tool that we run keeps a copy of the command history.
 
 ## Cache
 
@@ -64,7 +64,7 @@ The bot's database is on the server that runs it.
 | Details of finished games (cache) | 90 days after being downloaded |
 | Riot ID and region (cache) | used for 24 hours, then refreshed on the next request; the old entry isn't always erased right away |
 | Backups | 30 days, except the 7 most recent ones, always kept |
-| Technical logs | no duration set by the bot |
+| Technical logs, and their copy in our monitoring tool | 30 days at most |
 
 **Backups**: a copy of the database (not of the cache) is sent every night, and each time the bot starts, to a private Discord channel. Another copy is made when the bot changes its Riot API key, and also stays on its server. Data that has just been deleted therefore remains in the earlier backups, until they are deleted in turn.
 

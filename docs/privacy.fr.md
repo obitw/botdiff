@@ -28,7 +28,7 @@ Toute personne qui peut utiliser `/add` sur un serveur peut y faire suivre un co
 
 Pour reconnaître les commandes `$`, le bot reçoit les messages des salons qu'il peut voir. Il ignore les autres, et n'enregistre pas les messages dans sa base.
 
-Ses logs techniques contiennent, pour chaque commande : la commande et ses arguments, la date, l'ID et le nom du serveur, l'ID Discord et le nom affiché de l'utilisateur, et l'erreur éventuelle. Ils contiennent aussi les événements du bot, comme les alertes envoyées et les Riot ID concernés. Ils servent à corriger les problèmes et à suivre le fonctionnement du bot.
+Ses logs techniques contiennent, pour chaque commande : la commande et ses arguments, la date, l'ID et le nom du serveur, l'ID Discord et le nom affiché de l'utilisateur, et l'erreur éventuelle. Ils contiennent aussi les événements du bot, comme les alertes envoyées et les Riot ID concernés. Ils servent à corriger les problèmes et à suivre le fonctionnement du bot. Un outil de suivi que nous gérons garde une copie de l'historique des commandes.
 
 ## Cache
 
@@ -64,7 +64,7 @@ La base de données du bot se trouve sur le serveur qui le fait tourner.
 | Détail des parties terminées (cache) | 90 jours après leur téléchargement |
 | Riot ID et région (cache) | utilisés 24 heures, puis actualisés à la demande suivante ; l'ancienne entrée n'est pas toujours effacée tout de suite |
 | Sauvegardes | 30 jours, sauf les 7 plus récentes, toujours gardées |
-| Logs techniques | pas de durée fixée par le bot |
+| Logs techniques, et leur copie dans notre outil de suivi | 30 jours au plus |
 
 **Sauvegardes** : une copie de la base (pas du cache) est envoyée chaque nuit, et à chaque démarrage du bot, dans un salon Discord privé. Une autre est faite quand le bot change de clé Riot, et reste aussi sur son serveur. Une donnée qui vient d'être supprimée reste donc dans les sauvegardes précédentes, jusqu'à ce qu'elles soient supprimées à leur tour.
 
