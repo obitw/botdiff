@@ -23,8 +23,9 @@ def no_riot(riot, monkeypatch):
     async def forbidden(*args, **_kwargs):
         raise AssertionError(f"appel à Riot : {args}")
 
-    for name in ("_request", "get_puuid", "get_match_ids", "get_match_detail", "get_active_region"):
-        monkeypatch.setattr(riot, name, forbidden)
+    for name in dir(riot):
+        if name == "_request" or name.startswith("get_"):
+            monkeypatch.setattr(riot, name, forbidden)
 
 
 async def test_sans_joueur(bot, cmds, db, no_riot) -> None:
