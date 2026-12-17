@@ -513,6 +513,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#automatic-deletion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic deletion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#restore-a-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -745,6 +756,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#automatic-deletion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic deletion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#restore-a-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -952,6 +974,15 @@ git<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp
 <div class="highlight"><pre><span></span><code>BACKUP_WEBHOOK=https://discord.com/api/webhooks/...
 </code></pre></div>
 <p>⚠️ This URL lets anyone post in the channel: never put it in the repository (it's public). The channel must stay private, because the database contains members' Discord IDs and the tracked Riot accounts.</p>
+<h3 id="automatic-deletion">Automatic deletion<a class="headerlink" href="#automatic-deletion" title="Permanent link">&para;</a></h3>
+<p>Every day at 5:00, and on every start, the bot deletes:</p>
+<ul>
+<li>the <strong>backups</strong> older than 30 days, in the channel and in <code>/app/data/backups/</code>. The 7 most recent ones are always kept, even old ones;</li>
+<li>the data of the <strong>servers it left</strong> 30 days ago or more. Being invited back cancels it, and a Discord outage doesn't count as leaving: the bot asks Discord for confirmation again just before deleting;</li>
+<li>the <strong>cached games</strong> downloaded more than 90 days ago.</li>
+</ul>
+<p>The bot remembers the backups it sends. Those sent by versions before this feature are found only if it can read the backup channel ("View Channel" and "Read Message History" permissions); otherwise, delete the old ones by hand once.</p>
+<p>These durations are announced in the <a href="../privacy/">privacy policy</a>: change both together (<code>cogs/retention.py</code>, <code>cogs/backup.py</code>).</p>
 <h3 id="restore-a-backup">Restore a backup<a class="headerlink" href="#restore-a-backup" title="Permanent link">&para;</a></h3>
 <p>On the VPS, in the bot's folder, after downloading the file you want from the channel:</p>
 <div class="highlight"><pre><span></span><code>gunzip<span class="w"> </span>botdiff-2026-12-03-0400.db.gz<span class="w">                            </span><span class="c1"># → botdiff-2026-12-03-0400.db</span>
@@ -973,7 +1004,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w
 <li><strong>Stopped halfway</strong>: the next start picks up where it left off. If Riot is down, the bot starts and tries again every 10 minutes.</li>
 <li><strong>PUUIDs still recognized</strong> (same key, for example): nothing changes.</li>
 </ul>
-<p>The file in <code>/app/data/backups/</code> is never deleted automatically. To go back, put the old key back: the bot does the same operation the other way round.</p>
+<p>To go back, put the old key back: the bot does the same operation the other way round.</p>
 <h2 id="automatic-deployment-github-actions">Automatic deployment (GitHub Actions)<a class="headerlink" href="#automatic-deployment-github-actions" title="Permanent link">&para;</a></h2>
 <p>The <code>.github/workflows/deploy.yml</code> workflow:</p>
 <ol>
