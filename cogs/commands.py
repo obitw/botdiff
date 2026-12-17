@@ -39,7 +39,7 @@ from goals import (
 )
 from i18n import LANGUAGES, format_day, plural, t
 from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
-from models import PlayerRef
+from models import PlayerRef, name_key
 from ranks import APEX_TIERS, Rank, find_solo_queue
 from services import (
     COMMAND_CACHE_S,
@@ -736,7 +736,7 @@ class CommandsCog(commands.Cog):
             return tag
         tags = list(
             dict.fromkeys(
-                p.tag for p in self.bot.db.list_players(guild_id) if p.riot_id.lower() == riot_id.lower()
+                p.tag for p in self.bot.db.list_players(guild_id) if name_key(p.riot_id) == name_key(riot_id)
             )
         )
         if len(tags) == 1:
@@ -759,7 +759,7 @@ class CommandsCog(commands.Cog):
         if interaction.guild_id is None:
             return []
         names = dict.fromkeys(p.riot_id for p in self.bot.db.list_players(interaction.guild_id))
-        return [app_commands.Choice(name=n, value=n) for n in names if current.lower() in n.lower()][
+        return [app_commands.Choice(name=n, value=n) for n in names if name_key(current) in name_key(n)][
             :AUTOCOMPLETE_LIMIT
         ]
 
@@ -775,11 +775,11 @@ class CommandsCog(commands.Cog):
     ) -> list[app_commands.Choice[str]]:
         if interaction.guild_id is None:
             return []
-        riot_id = (getattr(interaction.namespace, "riot_id", None) or "").lower()
+        riot_id = name_key(getattr(interaction.namespace, "riot_id", None) or "")
         tags = dict.fromkeys(
             p.tag
             for p in self.bot.db.list_players(interaction.guild_id)
-            if not riot_id or p.riot_id.lower() == riot_id
+            if not riot_id or name_key(p.riot_id) == riot_id
         )
         return [app_commands.Choice(name=t, value=t) for t in tags if current.lower() in t.lower()][
             :AUTOCOMPLETE_LIMIT

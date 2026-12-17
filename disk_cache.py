@@ -20,7 +20,7 @@ import zlib
 from pathlib import Path
 from typing import Any
 
-from models import PlayerRef
+from models import PlayerRef, riot_key
 
 logger = logging.getLogger("botdiff.disk_cache")
 
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS matches (
     saved_at REAL NOT NULL
 );
 CREATE TABLE IF NOT EXISTS riot_ids (
-    riot_key  TEXT PRIMARY KEY,   -- "nom#tag" en minuscules
+    riot_key  TEXT PRIMARY KEY,   -- models.riot_key
     puuid     TEXT NOT NULL,
     game_name TEXT NOT NULL,      -- nom et tag exacts, tels que Riot les donne
     tag_line  TEXT NOT NULL,
@@ -52,10 +52,6 @@ def _pack(value: Any) -> bytes:
 
 def _unpack(blob: bytes) -> Any:
     return json.loads(zlib.decompress(blob))
-
-
-def riot_key(game_name: str, tag_line: str) -> str:
-    return f"{game_name.strip().casefold()}#{tag_line.strip().casefold()}"
 
 
 class DiskCache:

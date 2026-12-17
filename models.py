@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
@@ -41,6 +42,19 @@ def game_mode_of(queue_id: int, game_mode: str = "") -> str | None:
     return None
 
 
+def name_key(text: str) -> str:
+    """Pseudo ou tag réduit à ce que Riot compare : sans casse (accents compris) ni espaces.
+
+    « hideonbush » = « Hide on bush », « élan » = « Élan ». À utiliser partout où l'on compare un pseudo
+    tapé : le LOWER() de SQLite ne connaît que l'ASCII (voir riot_key dans database.py).
+    """
+    return "".join(unicodedata.normalize("NFC", text).split()).casefold()
+
+
+def riot_key(riot_id: str, tag: str) -> str:
+    return f"{name_key(riot_id)}#{name_key(tag)}"
+
+
 @dataclass(frozen=True)
 class PlayerRef:
     """Un joueur identifié par son Riot ID et son PUUID."""
@@ -54,12 +68,8 @@ class PlayerRef:
         return f"{self.riot_id}#{self.tag}"
 
     def same_name(self, other: PlayerRef) -> bool:
-        """Même Riot ID à la casse et aux espaces près (Riot les ignore : « hideonbush#kr1 »)."""
-
-        def key(ref: PlayerRef) -> str:
-            return "".join(ref.display.split()).casefold()
-
-        return key(self) == key(other)
+        """Même Riot ID à la casse et aux espaces près (voir name_key)."""
+        return riot_key(self.riot_id, self.tag) == riot_key(other.riot_id, other.tag)
 
 
 @dataclass(frozen=True)

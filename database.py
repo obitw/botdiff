@@ -27,7 +27,7 @@ from pathlib import Path
 
 from i18n import DEFAULT_LANGUAGE
 from lp_history import LpPoint
-from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, PlayerRef
+from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, PlayerRef, riot_key
 from ranks import Rank
 from sessions import SessionGame
 
@@ -361,6 +361,8 @@ class Database:
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(str(path))
         self.conn.row_factory = sqlite3.Row
+        # Comparaison des pseudos dans les requêtes, la même qu'en Python (casse des accents, espaces).
+        self.conn.create_function("riot_key", 2, riot_key, deterministic=True)
         # Attend jusqu'à 5 s qu'un verrou se libère au lieu d'échouer aussitôt (« database is locked »)
         self.conn.execute("PRAGMA busy_timeout = 5000")
         if str(path) != ":memory:":
@@ -397,23 +399,18 @@ class Database:
             return False
 
     def remove_player(self, riot_id: str, tag: str, guild_id: int) -> bool:
-        """Retire un joueur (insensible à la casse), ses résultats et son objectif. False s'il n'existait pas."""
+        """Retire un joueur (voir find_player), ses résultats et son objectif. False s'il n'existait pas."""
+        player = self.find_player(riot_id, tag, guild_id)
+        if player is None:
+            return False
         with self.conn:
-            for table in ("match_results", "goals"):
+            for table in ("match_results", "goals", "tracked_players"):
                 self.conn.execute(
-                    f"DELETE FROM {table} WHERE guild_id=? AND puuid IN ("
-                    " SELECT puuid FROM tracked_players"
-                    " WHERE LOWER(riot_id)=LOWER(?) AND LOWER(tag)=LOWER(?) AND guild_id=?)",
-                    (guild_id, riot_id, tag, guild_id),
+                    f"DELETE FROM {table} WHERE guild_id=? AND puuid=?", (guild_id, player.puuid)
                 )
-            cursor = self.conn.execute(
-                "DELETE FROM tracked_players"
-                " WHERE LOWER(riot_id)=LOWER(?) AND LOWER(tag)=LOWER(?) AND guild_id=?",
-                (riot_id, tag, guild_id),
-            )
             # LP communs à tous les serveurs : effacés quand plus aucun ne suit le compte.
             self.conn.execute("DELETE FROM lp_history WHERE puuid NOT IN (SELECT puuid FROM tracked_players)")
-        return cursor.rowcount > 0
+        return True
 
     def list_players(self, guild_id: int) -> list[TrackedPlayer]:
         rows = self.conn.execute(
@@ -423,11 +420,10 @@ class Database:
         return [TrackedPlayer(**dict(r)) for r in rows]
 
     def find_player(self, riot_id: str, tag: str, guild_id: int) -> TrackedPlayer | None:
-        """Joueur suivi sur ce serveur (Riot ID insensible à la casse)."""
+        """Joueur suivi sur ce serveur (Riot ID à la casse et aux espaces près, comme PlayerRef.same_name)."""
         row = self.conn.execute(
-            f"SELECT {_PLAYER_COLUMNS} FROM tracked_players"
-            " WHERE LOWER(riot_id)=LOWER(?) AND LOWER(tag)=LOWER(?) AND guild_id=?",
-            (riot_id, tag, guild_id),
+            f"SELECT {_PLAYER_COLUMNS} FROM tracked_players WHERE guild_id=? AND riot_key(riot_id, tag)=?",
+            (guild_id, riot_key(riot_id, tag)),
         ).fetchone()
         return TrackedPlayer(**dict(row)) if row else None
 
