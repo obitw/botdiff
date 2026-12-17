@@ -433,7 +433,7 @@ async def test_bouton_profil_d_un_ancien_message(bot, filled, monkeypatch) -> No
 
 async def test_au_demarrage_du_bot(filled, disk, tmp_path, monkeypatch) -> None:
     """Sauvegarde restaurable sur le disque, puis une partie jouée pendant l'arrêt est bien annoncée."""
-    monkeypatch.setattr(bot_module, "DATA_DIR", tmp_path)
+    monkeypatch.setattr("cogs.backup.BACKUP_DIR", tmp_path / "backups")
     monkeypatch.delenv("BACKUP_WEBHOOK", raising=False)
     bot = BotDiff(riot_api=KeyedRiot(NEW, disk), db=filled, disk=disk)
     before = dump(filled)
@@ -456,7 +456,7 @@ async def test_au_demarrage_du_bot(filled, disk, tmp_path, monkeypatch) -> None:
 
 
 async def test_verification_refaite_si_riot_etait_en_panne(filled, tmp_path, monkeypatch) -> None:
-    monkeypatch.setattr(bot_module, "DATA_DIR", tmp_path)
+    monkeypatch.setattr("cogs.backup.BACKUP_DIR", tmp_path / "backups")
     monkeypatch.setattr(bot_module, "KEY_CHANGE_RETRY_S", 0)
     monkeypatch.delenv("BACKUP_WEBHOOK", raising=False)
     bot = BotDiff(riot_api=KeyedRiot(NEW), db=filled)

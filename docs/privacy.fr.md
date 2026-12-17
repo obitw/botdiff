@@ -59,22 +59,25 @@ La base de données du bot se trouve sur le serveur qui le fait tourner.
 | Compte suivi, parties, rang, objectif | jusqu'au retrait du compte avec `/remove` |
 | Historique des LP | jusqu'à ce que plus aucun serveur ne suive le compte |
 | Lien avec un membre Discord | jusqu'à `/unlink`, ou au retrait du compte |
-| Réglages du serveur | pas de suppression automatique |
-| Détail des parties terminées (cache) | pas de suppression automatique |
+| Réglages du serveur | tant que le bot est sur le serveur |
+| Toutes les données d'un serveur que le bot a quitté | 30 jours après son départ |
+| Détail des parties terminées (cache) | 90 jours après leur téléchargement |
 | Riot ID et région (cache) | utilisés 24 heures, puis actualisés à la demande suivante ; l'ancienne entrée n'est pas toujours effacée tout de suite |
-| Sauvegardes | pas de suppression automatique |
+| Sauvegardes | 30 jours, sauf les 7 plus récentes, toujours gardées |
 | Logs techniques | pas de durée fixée par le bot |
 
-**Sauvegardes** : une copie de la base (pas du cache) est envoyée chaque nuit, et à chaque démarrage du bot, dans un salon Discord privé. Une autre est faite quand le bot change de clé Riot, et reste aussi sur son serveur. Une donnée qui vient d'être supprimée reste donc dans les sauvegardes précédentes.
+**Sauvegardes** : une copie de la base (pas du cache) est envoyée chaque nuit, et à chaque démarrage du bot, dans un salon Discord privé. Une autre est faite quand le bot change de clé Riot, et reste aussi sur son serveur. Une donnée qui vient d'être supprimée reste donc dans les sauvegardes précédentes, jusqu'à ce qu'elles soient supprimées à leur tour.
 
-**Retirer le bot d'un serveur ne supprime pas les données de ce serveur.** Retirez d'abord les comptes avec `/remove`.
+**Quand le bot est retiré d'un serveur**, les données de ce serveur sont supprimées 30 jours après : comptes suivis, parties, objectifs, liens avec les membres et réglages. Si le bot est réinvité avant, rien n'est supprimé. Pour effacer les comptes tout de suite, utilisez `/remove` avant de retirer le bot.
+
+Ces suppressions sont faites une fois par jour ; si Discord est en panne, elles attendent son retour.
 
 ## Faire supprimer ses données
 
 - **Ne plus faire suivre un compte** : `/remove` sur chaque serveur qui le suit. Ses parties, son rang et son objectif sur ce serveur sont effacés de la base immédiatement. Si le serveur restreint `/remove`, demandez à l'un de ses gérants.
 - **Retirer le lien avec votre compte Discord** : `/unlink`. Vous pouvez toujours le faire pour vous-même.
 - **Retirer seulement un objectif** : `/goal`, action *Abandonner mon objectif*.
-- **Tout le reste** (sauvegardes, cache, logs, réglages d'un serveur que le bot a quitté, ou compte suivi sur un serveur où vous n'êtes pas) : il n'y a pas de commande, [contactez-nous](#contact).
+- **Tout le reste** (sauvegardes et cache avant ces dates, logs, ou compte suivi sur un serveur où vous n'êtes pas) : il n'y a pas de commande, [contactez-nous](#contact).
 
 Selon votre lieu de résidence, la loi peut aussi vous donner le droit d'accéder à vos données, de les corriger ou de vous opposer à leur utilisation, et de saisir l'autorité de protection des données (en France, la [CNIL](https://www.cnil.fr/fr)).
 
