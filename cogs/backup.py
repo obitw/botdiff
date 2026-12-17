@@ -1,5 +1,7 @@
 """Sauvegarde de la base : chaque nuit (et à chaque démarrage), envoyée dans un salon Discord.
 
+Une sauvegarde de plus de 30 jours est supprimée, sauf si elle fait partie des 7 plus récentes.
+
 La copie est faite avec l'API de sauvegarde de SQLite (cohérente même pendant que le bot
 écrit), compressée en gzip, puis postée par webhook dans un salon privé (#saves sur le
 serveur de dev). Sans la variable BACKUP_WEBHOOK, rien n'est envoyé.
@@ -13,9 +15,10 @@ import gzip
 import io
 import logging
 import os
+import re
 import sqlite3
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from datetime import time as dtime
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -24,6 +27,7 @@ import aiohttp
 import discord
 from discord.ext import commands, tasks
 
+from database import DATA_DIR
 from embeds import utils as embed_utils
 from leaderboard import TIMEZONE
 
@@ -34,6 +38,10 @@ if TYPE_CHECKING:
 logger = logging.getLogger("botdiff.backup")
 
 BACKUP_TIME = dtime(hour=4, tzinfo=TIMEZONE)
+BACKUP_DIR = DATA_DIR / "backups"  # sauvegardes faites avant un changement de clé Riot
+KEEP_DAYS = 30
+KEEP_LAST = 7
+FILENAME = re.compile(r"botdiff-(\d{4}-\d{2}-\d{2}-\d{4})\.db\.gz")
 MAX_FILE_BYTES = 10 * 1024 * 1024  # limite d'un fichier envoyé par webhook
 
 
@@ -134,9 +142,9 @@ class BackupCog(commands.Cog):
             self._startup_done = True
             await self.send_backup("au démarrage")
 
-    async def backup_before_key_change(self, folder: Path) -> None:
+    async def backup_before_key_change(self) -> None:
         """Sur le disque du bot (une erreur doit arrêter la mise à jour), et dans le salon s'il est configuré."""
-        path = save_backup(make_backup(self.bot.db, datetime.now(TIMEZONE)), folder)
+        path = save_backup(make_backup(self.bot.db, datetime.now(TIMEZONE)), BACKUP_DIR)
         logger.info("Base sauvegardée avant le changement de clé Riot : %s", path)
         if self.webhook_url:
             await self.send_backup("avant le changement de clé Riot")
@@ -163,16 +171,91 @@ class BackupCog(commands.Cog):
             return False
         try:
             webhook = discord.Webhook.from_url(self.webhook_url, session=embed_utils.get_session())
-            await webhook.send(
+            message = await webhook.send(
                 backup_message(backup, reason),
                 file=discord.File(io.BytesIO(backup.data), filename=backup.filename),
                 allowed_mentions=discord.AllowedMentions.none(),
+                wait=True,  # pour connaître l'identifiant du message, et pouvoir le supprimer plus tard
             )
         except (discord.HTTPException, aiohttp.ClientError, TimeoutError, ValueError) as exc:
             logger.error("Impossible d'envoyer la sauvegarde : %s", exc)
             return False
+        self.bot.db.add_backup_message(message.id)
         logger.info("Sauvegarde envoyée (%s, %s).", backup.filename, _size(len(backup.data)))
         return True
+
+    # ── Anciennes sauvegardes ───────────────────────────────
+    async def prune(self, now: datetime) -> int:
+        """Supprime les sauvegardes de plus de 30 jours, sur Discord et sur le disque, sauf les 7 plus récentes.
+
+        Une erreur de Discord arrête tout (exception) : on ne supprime rien sans être sûr de ce qui reste.
+        """
+        found: list[tuple[datetime, int | Path]] = [
+            (datetime.strptime(m[1], "%Y-%m-%d-%H%M").replace(tzinfo=TIMEZONE), path)
+            for path in (BACKUP_DIR.iterdir() if BACKUP_DIR.is_dir() else ())
+            if (m := FILENAME.fullmatch(path.name))
+        ]
+        webhook = None
+        if self.webhook_url:
+            webhook = discord.Webhook.from_url(self.webhook_url, session=embed_utils.get_session())
+            ids = self.bot.db.backup_messages() | await self._backups_in_channel(webhook)
+            found += [(discord.utils.snowflake_time(i), i) for i in ids]
+        found.sort(key=lambda backup: backup[0], reverse=True)
+
+        limit = now - timedelta(days=KEEP_DAYS)
+        if not any(at < limit for at, _ in found[KEEP_LAST:]):
+            return 0
+        kept = deleted = 0
+        for at, backup in found:
+            if kept < KEEP_LAST:
+                # Une sauvegarde supprimée à la main ne compte pas parmi les 7.
+                kept += await self._exists(webhook, backup)
+            elif at < limit:
+                await self._delete(webhook, backup)
+                deleted += 1
+        if deleted:
+            logger.info("%d sauvegarde(s) de plus de %d jours supprimée(s).", deleted, KEEP_DAYS)
+        return deleted
+
+    async def _exists(self, webhook: discord.Webhook | None, backup: int | Path) -> bool:
+        if isinstance(backup, Path):
+            return backup.exists()
+        assert webhook is not None
+        try:
+            await webhook.fetch_message(backup)
+        except discord.NotFound:
+            self.bot.db.forget_backup_message(backup)
+            return False
+        return True
+
+    async def _delete(self, webhook: discord.Webhook | None, backup: int | Path) -> None:
+        if isinstance(backup, Path):
+            backup.unlink(missing_ok=True)
+            return
+        assert webhook is not None
+        try:
+            await webhook.delete_message(backup)
+        except discord.NotFound:
+            pass  # déjà supprimée à la main
+        self.bot.db.forget_backup_message(backup)
+
+    async def _backups_in_channel(self, webhook: discord.Webhook) -> set[int]:
+        """Sauvegardes trouvées dans le salon : celles envoyées avant que le bot ne retienne leurs messages.
+
+        Il faut que le bot puisse lire le salon et son historique ; sinon, il s'en tient à celles qu'il connaît.
+        """
+        channel = self.bot.get_channel((await webhook.fetch()).channel_id or 0)
+        if not isinstance(channel, discord.TextChannel):
+            return set()
+        perms = channel.permissions_for(channel.guild.me)
+        if not (perms.view_channel and perms.read_message_history):
+            return set()
+        return {
+            message.id
+            async for message in channel.history(limit=None)
+            if message.webhook_id == webhook.id
+            and any(FILENAME.fullmatch(a.filename) for a in message.attachments)
+        }
 
 
 async def setup(bot: BotDiff) -> None:

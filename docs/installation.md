@@ -64,6 +64,18 @@ BACKUP_WEBHOOK=https://discord.com/api/webhooks/...
 
 ⚠️ This URL lets anyone post in the channel: never put it in the repository (it's public). The channel must stay private, because the database contains members' Discord IDs and the tracked Riot accounts.
 
+### Automatic deletion
+
+Every day at 5:00, and on every start, the bot deletes:
+
+- the **backups** older than 30 days, in the channel and in `/app/data/backups/`. The 7 most recent ones are always kept, even old ones;
+- the data of the **servers it left** 30 days ago or more. Being invited back cancels it, and a Discord outage doesn't count as leaving: the bot asks Discord for confirmation again just before deleting;
+- the **cached games** downloaded more than 90 days ago.
+
+The bot remembers the backups it sends. Those sent by versions before this feature are found only if it can read the backup channel ("View Channel" and "Read Message History" permissions); otherwise, delete the old ones by hand once.
+
+These durations are announced in the [privacy policy](privacy.md): change both together (`cogs/retention.py`, `cogs/backup.py`).
+
 ### Restore a backup
 
 On the VPS, in the bot's folder, after downloading the file you want from the channel:
@@ -91,7 +103,7 @@ This takes about two requests per account: the bot is offline in the meantime (a
 - **Stopped halfway**: the next start picks up where it left off. If Riot is down, the bot starts and tries again every 10 minutes.
 - **PUUIDs still recognized** (same key, for example): nothing changes.
 
-The file in `/app/data/backups/` is never deleted automatically. To go back, put the old key back: the bot does the same operation the other way round.
+To go back, put the old key back: the bot does the same operation the other way round.
 
 ## Automatic deployment (GitHub Actions)
 
