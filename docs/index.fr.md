@@ -1,5 +1,4 @@
 ---
-title: BotDiff
 template: home.html
 hide:
   - navigation
