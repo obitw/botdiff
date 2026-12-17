@@ -664,6 +664,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /settings — server settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#test_alert-preview-an-alert" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1029,6 +1040,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /settings — server settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#test_alert-preview-an-alert" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1092,13 +1114,13 @@
 <td><code>/add</code></td>
 <td><code>$add Faker#T1</code></td>
 <td>Track a player</td>
-<td>everyone</td>
+<td>everyone (<a href="#settings">can be restricted</a>)</td>
 </tr>
 <tr>
 <td><code>/remove</code></td>
 <td><code>$remove Faker</code></td>
 <td>Stop tracking a player</td>
-<td>everyone</td>
+<td>everyone (<a href="#settings">can be restricted</a>)</td>
 </tr>
 <tr>
 <td><code>/list</code></td>
@@ -1158,6 +1180,12 @@
 <td><code>/language</code></td>
 <td><code>$language en</code></td>
 <td>Bot language on the server</td>
+<td>managers</td>
+</tr>
+<tr>
+<td><code>/settings</code></td>
+<td><code>$settings managers_only on</code></td>
+<td>See or change the server's settings</td>
 <td>managers</td>
 </tr>
 <tr>
@@ -1387,6 +1415,30 @@ $language en          $language English
 $language fr          $language Français
 </code></pre></div>
 <p>Switches all the bot's messages to English or French, for the whole server. Without this command, the server's language is the one saved by the first <code>/setup_channel</code> (<a href="../how-it-works/#language">details</a>). The slash command descriptions follow each member's Discord language.</p>
+<h3 id="settings"><code>/settings</code> — server settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/settings                                   → show the settings
+/settings setting:Only managers can add and remove players value:On
+$settings
+$settings managers_only on
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>With <code>$</code></th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only managers can add and remove players</td>
+<td><code>managers_only</code></td>
+<td>off</td>
+<td><code>/add</code> and <code>/remove</code> (and <code>$add</code>, <code>$remove</code>) require the "Manage Server" permission. Useful on a large server</td>
+</tr>
+</tbody>
+</table>
 <h3 id="test_alert-preview-an-alert"><code>/test_alert</code> — preview an alert<a class="headerlink" href="#test_alert-preview-an-alert" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/test_alert riot_id:Faker tag:T1 [alert:End of game|Session recap]
 $test_alert Faker#T1

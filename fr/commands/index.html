@@ -664,6 +664,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /settings — réglages du serveur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#test_alert-tester-une-alerte" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1029,6 +1040,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /settings — réglages du serveur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#test_alert-tester-une-alerte" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1092,13 +1114,13 @@
 <td><code>/add</code></td>
 <td><code>$add Faker#T1</code></td>
 <td>Suivre un joueur</td>
-<td>tout le monde</td>
+<td>tout le monde (<a href="#settings">peut être réservé</a>)</td>
 </tr>
 <tr>
 <td><code>/remove</code></td>
 <td><code>$remove Faker</code></td>
 <td>Ne plus suivre un joueur</td>
-<td>tout le monde</td>
+<td>tout le monde (<a href="#settings">peut être réservé</a>)</td>
 </tr>
 <tr>
 <td><code>/list</code></td>
@@ -1158,6 +1180,12 @@
 <td><code>/language</code></td>
 <td><code>$language en</code></td>
 <td>Langue du bot sur le serveur</td>
+<td>gestionnaires</td>
+</tr>
+<tr>
+<td><code>/settings</code></td>
+<td><code>$settings managers_only on</code></td>
+<td>Voir ou changer les réglages du serveur</td>
 <td>gestionnaires</td>
 </tr>
 <tr>
@@ -1387,6 +1415,30 @@ $language en          $language English
 $language fr          $language Français
 </code></pre></div>
 <p>Passe tous les messages du bot en anglais ou en français, pour tout le serveur. Sans cette commande, la langue du serveur est celle enregistrée par le premier <code>/setup_channel</code> (<a href="../how-it-works/#langue">détails</a>). Les descriptions des commandes slash, elles, suivent la langue du Discord de chacun.</p>
+<h3 id="settings"><code>/settings</code> — réglages du serveur<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/settings                                   → affiche les réglages
+/settings réglage:Ajout et retrait réservés aux gestionnaires valeur:Activé
+$settings
+$settings managers_only on
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Avec <code>$</code></th>
+<th>Par défaut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ajout et retrait réservés aux gestionnaires</td>
+<td><code>managers_only</code></td>
+<td>désactivé</td>
+<td><code>/add</code> et <code>/remove</code> (et <code>$add</code>, <code>$remove</code>) demandent la permission « Gérer le serveur ». Utile sur un gros serveur</td>
+</tr>
+</tbody>
+</table>
 <h3 id="test_alert-tester-une-alerte"><code>/test_alert</code> — tester une alerte<a class="headerlink" href="#test_alert-tester-une-alerte" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/test_alert riot_id:Faker tag:T1 [alert:Fin de partie|Récap de session]
 $test_alert Faker#T1
