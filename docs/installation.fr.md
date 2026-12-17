@@ -77,6 +77,22 @@ docker compose start botdiff
 
 Les droits du fichier sont remis en place au démarrage. Si la sauvegarde vient d'une version plus ancienne du bot, les migrations manquantes s'appliquent toutes seules. Avant de restaurer, garde une copie de la base actuelle : `docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./botdiff-avant-restauration.db`.
 
+## Changer de clé Riot
+
+Riot chiffre les identifiants des comptes (PUUID) pour chaque clé : avec une autre, ceux de la base peuvent être refusés. Rien à faire à la main : mettre la nouvelle clé dans le `.env`, puis redémarrer (`docker compose up -d`). Avant de se connecter à Discord, le bot vérifie un PUUID enregistré avec la clé actuelle. S'il n'est pas reconnu :
+
+1. il sauvegarde la base dans `/app/data/backups/` (volume `botdiff_data`), et dans le salon des sauvegardes s'il y en a un. Si la sauvegarde ne peut pas être écrite, rien n'est changé ;
+2. il vide la partie Riot de son cache, qui se retélécharge au besoin ;
+3. il retrouve chaque joueur par son Riot ID et remplace son PUUID partout. LP, séries, objectifs, classement et liens Discord sont gardés.
+
+Il faut environ deux requêtes par compte : le bot est hors ligne pendant ce temps (quelques secondes, ou plusieurs minutes avec beaucoup de joueurs et une clé de développement).
+
+- **Joueur introuvable** : pseudo changé juste avant la clé, ou repris par un autre compte (le bot compare avec la dernière partie connue). Ses données sont gardées, mais ses alertes sont en pause : il est nommé dans les logs et dans le salon des sauvegardes, et marqué ⚠️ dans `/list`. Le bot réessaie à chaque démarrage.
+- **Arrêt au milieu** : le démarrage suivant reprend là où il en était. Si Riot est en panne, le bot démarre et réessaie toutes les 10 minutes.
+- **PUUID toujours reconnus** (même clé, par exemple) : rien ne change.
+
+Le fichier de `/app/data/backups/` n'est jamais supprimé automatiquement. Pour revenir en arrière, remettre l'ancienne clé : le bot fait la même opération dans l'autre sens.
+
 ## Déploiement automatique (GitHub Actions)
 
 Le workflow `.github/workflows/deploy.yml` :

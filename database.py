@@ -323,6 +323,15 @@ def _migration_14_guild_options(conn: sqlite3.Connection) -> None:
     )
 
 
+def _migration_15_key_change(conn: sqlite3.Connection) -> None:
+    # Changement de clé Riot (voir key_change.py) : joueurs dont le PUUID reste à remplacer, et anciens
+    # PUUID, encore présents dans les boutons des messages déjà envoyés.
+    conn.execute("CREATE TABLE IF NOT EXISTS stale_puuids (puuid TEXT PRIMARY KEY, reason TEXT)")
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS puuid_aliases (old_puuid TEXT PRIMARY KEY, current_puuid TEXT NOT NULL)"
+    )
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -339,7 +348,11 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_12_lp_history,
     _migration_13_keep_french,
     _migration_14_guild_options,
+    _migration_15_key_change,
 ]
+
+# Tables à mettre à jour quand un PUUID change (un test vérifie qu'il n'en manque pas).
+PUUID_TABLES = ("tracked_players", "match_results", "lp_history", "goals")
 
 _GOAL_COLUMNS = (
     "puuid, guild_id, target_tier, target_division, start_lp, last_lp, deadline,"
@@ -409,7 +422,14 @@ class Database:
                     f"DELETE FROM {table} WHERE guild_id=? AND puuid=?", (guild_id, player.puuid)
                 )
             # LP communs à tous les serveurs : effacés quand plus aucun ne suit le compte.
-            self.conn.execute("DELETE FROM lp_history WHERE puuid NOT IN (SELECT puuid FROM tracked_players)")
+            for table, column in (
+                ("lp_history", "puuid"),
+                ("stale_puuids", "puuid"),
+                ("puuid_aliases", "current_puuid"),
+            ):
+                self.conn.execute(
+                    f"DELETE FROM {table} WHERE {column} NOT IN (SELECT puuid FROM tracked_players)"
+                )
         return True
 
     def list_players(self, guild_id: int) -> list[TrackedPlayer]:
@@ -462,6 +482,63 @@ class Database:
     def get_all_players(self) -> list[TrackedPlayer]:
         rows = self.conn.execute(f"SELECT {_PLAYER_COLUMNS} FROM tracked_players ORDER BY rowid").fetchall()
         return [TrackedPlayer(**dict(r)) for r in rows]
+
+    # ── Changement de clé Riot (voir key_change.py) ─────────
+    def stale_puuids(self) -> dict[str, str | None]:
+        """PUUID d'une ancienne clé, à remplacer → raison s'il n'a pas pu l'être (joueur introuvable)."""
+        return {r["puuid"]: r["reason"] for r in self.conn.execute("SELECT puuid, reason FROM stale_puuids")}
+
+    def mark_all_stale(self) -> None:
+        with self.conn:
+            self.conn.execute(
+                "INSERT OR REPLACE INTO stale_puuids (puuid, reason) SELECT DISTINCT puuid, NULL FROM tracked_players"
+            )
+
+    def set_stale_reason(self, puuid: str, reason: str) -> None:
+        with self.conn:
+            self.conn.execute("UPDATE stale_puuids SET reason=? WHERE puuid=?", (reason, puuid))
+
+    def replace_puuid(self, old: str, new: str) -> None:
+        """Remplace un PUUID partout, en une transaction : tout ou rien, même si le bot s'arrête au milieu."""
+        with self.conn:
+            self.conn.execute("DELETE FROM stale_puuids WHERE puuid=?", (old,))
+            if old == new:
+                return
+            self._merge_duplicates(old, new)
+            for table in PUUID_TABLES:
+                # OR IGNORE : une partie ou un point de LP déjà enregistré avec le nouveau PUUID est le même.
+                self.conn.execute(f"UPDATE OR IGNORE {table} SET puuid=? WHERE puuid=?", (new, old))
+                self.conn.execute(f"DELETE FROM {table} WHERE puuid=?", (old,))
+            self.conn.execute("UPDATE puuid_aliases SET current_puuid=? WHERE current_puuid=?", (new, old))
+            self.conn.execute("INSERT OR REPLACE INTO puuid_aliases VALUES (?, ?)", (old, new))
+            self.conn.execute("DELETE FROM puuid_aliases WHERE old_puuid = current_puuid")
+
+    def _merge_duplicates(self, old: str, new: str) -> None:
+        """Joueur ajouté une deuxième fois sur un serveur avant la mise à jour de son PUUID : on garde la
+        première ligne (série, rang), avec le lien Discord de l'autre s'il lui manque, et le dernier objectif."""
+        pair = (old, new)
+        self.conn.execute(
+            "UPDATE tracked_players AS p SET discord_id = (SELECT q.discord_id FROM tracked_players q"
+            "  WHERE q.guild_id = p.guild_id AND q.puuid IN (?, ?) AND q.discord_id IS NOT NULL)"
+            " WHERE p.puuid IN (?, ?) AND p.discord_id IS NULL",
+            pair * 2,
+        )
+        for table, newer in (
+            ("tracked_players", "q.rowid < t.rowid"),
+            ("goals", "(q.created_at, q.rowid) > (t.created_at, t.rowid)"),
+        ):
+            self.conn.execute(
+                f"DELETE FROM {table} AS t WHERE t.puuid IN (?, ?) AND EXISTS (SELECT 1 FROM {table} q"
+                f" WHERE q.guild_id = t.guild_id AND q.puuid IN (?, ?) AND q.puuid <> t.puuid AND {newer})",
+                pair * 2,
+            )
+
+    def current_puuid(self, puuid: str) -> str:
+        """PUUID actuel d'un compte : les boutons des anciens messages portent celui de l'ancienne clé."""
+        row = self.conn.execute(
+            "SELECT current_puuid FROM puuid_aliases WHERE old_puuid=?", (puuid,)
+        ).fetchone()
+        return row[0] if row else puuid
 
     def update_last_match_id(self, puuid: str, guild_id: int, match_id: str) -> None:
         with self.conn:

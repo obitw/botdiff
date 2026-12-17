@@ -249,7 +249,8 @@ class CommandsCog(commands.Cog):
         if not players:
             await interaction.response.send_message(t(lang, "list_empty"))
             return
-        await interaction.response.send_message(embed=build_list_embed(players, lang))
+        unreachable = {puuid for puuid, reason in self.bot.db.stale_puuids().items() if reason}
+        await interaction.response.send_message(embed=build_list_embed(players, lang, unreachable))
 
     @app_commands.guild_only()
     @app_commands.command(

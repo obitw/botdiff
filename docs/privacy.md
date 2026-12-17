@@ -65,7 +65,7 @@ The bot's database is on the server that runs it.
 | Backups | no automatic deletion |
 | Technical logs | no duration set by the bot |
 
-**Backups**: a copy of the database (not of the cache) is sent every night, and each time the bot starts, to a private Discord channel. Data that has just been deleted therefore remains in the earlier backups.
+**Backups**: a copy of the database (not of the cache) is sent every night, and each time the bot starts, to a private Discord channel. Another copy is made when the bot changes its Riot API key, and also stays on its server. Data that has just been deleted therefore remains in the earlier backups.
 
 **Removing the bot from a server does not delete that server's data.** Remove the accounts with `/remove` first.
 

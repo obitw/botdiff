@@ -51,7 +51,7 @@ class ProfileButton(
         lang = bot.language_for(interaction)
         await interaction.response.defer(thinking=True)
         try:
-            player = await player_from_puuid(bot.riot, self.puuid)
+            player = await player_from_puuid(bot.riot, bot.db.current_puuid(self.puuid))
             embeds, files, view = await load_profile(bot.riot, bot.db, player, interaction.guild_id, lang)
         except Exception as exc:
             logger.exception("Erreur du bouton Profil")
