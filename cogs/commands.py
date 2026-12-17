@@ -15,6 +15,7 @@ from discord.ext import commands
 
 from database import GUILD_OPTIONS, TrackedPlayer
 from embeds import utils as embed_utils
+from embeds.example import build_example_alert, build_example_session
 from embeds.goals import build_goals_embed
 from embeds.help import build_help_embed
 from embeds.leaderboard import build_week_embeds
@@ -346,7 +347,9 @@ class CommandsCog(commands.Cog):
     )
     @app_commands.rename(alerte=_("alert"))
     @app_commands.describe(
-        riot_id=RIOT_ID_DESC, tag=TAG_DESC, alerte=_("Alert to simulate (end of game by default)")
+        riot_id=_("Riot name of the player (empty: example with a made-up game)"),
+        tag=TAG_OPTIONAL_DESC,
+        alerte=_("Alert to simulate (end of game by default)"),
     )
     @app_commands.choices(
         alerte=[
@@ -358,19 +361,28 @@ class CommandsCog(commands.Cog):
     async def test_alert(
         self,
         interaction: discord.Interaction,
-        riot_id: str,
-        tag: str,
+        riot_id: str | None = None,
+        tag: str | None = None,
         alerte: app_commands.Choice[str] | None = None,
     ) -> None:
+        assert interaction.guild_id is not None
         lang = self.lang(interaction)
+        session = alerte is not None and alerte.value == "session"
+        if not riot_id:
+            await interaction.response.defer(thinking=True)
+            await self._send_example(interaction, t(lang, "test_alert_example"), session, lang)
+            return
+        tag = self._tracked_tag(interaction.guild_id, riot_id, tag)
         await interaction.response.defer(thinking=True)
         player = await self._player(interaction, riot_id, tag)
-        if alerte is not None and alerte.value == "session":
+        if session:
             await self._test_session(interaction, player, lang)
             return
         match_ids = await self.bot.riot.recent_match_ids(player.puuid, 1, COMMAND_CACHE_S)
         if not match_ids:
-            raise UserFacingError("no_recent_game", player=player.display)
+            notice = t(lang, "test_alert_no_game", player=player.display)
+            await self._send_example(interaction, notice, False, lang)
+            return
         match = await self.bot.riot.get_match(match_ids[0])
         embeds, files, view = await build_match_embed(match, [player], lang=lang)
         await interaction.followup.send(
@@ -382,13 +394,27 @@ class CommandsCog(commands.Cog):
             view=view,
         )
 
+    async def _send_example(
+        self, interaction: discord.Interaction, notice: str, session: bool, lang: str
+    ) -> None:
+        """Alerte d'exemple (joueur et partie fictifs, sans appel à Riot), précédée d'une ligne qui le dit."""
+        assert interaction.guild_id is not None
+        if session:
+            embed = build_example_session(interaction.guild_id, self.bot.variants, lang)
+            await interaction.followup.send(notice, embed=embed)
+            return
+        intro, embeds, files, view = await build_example_alert(interaction.guild_id, self.bot.variants, lang)
+        await interaction.followup.send(f"{notice}\n\n{intro}", embeds=embeds, files=files, view=view)
+
     async def _test_session(self, interaction: discord.Interaction, player: PlayerRef, lang: str) -> None:
         """Récap de la dernière session du joueur (même en cours), d'après ses parties chez Riot."""
         assert interaction.guild_id is not None
         matches = await self.bot.riot.get_recent_matches(player.puuid, TEST_SESSION_MATCHES, COMMAND_CACHE_S)
         sessions = split_sessions(games_from_matches(matches, player.puuid, COUNTED_QUEUES))
         if not sessions:
-            raise UserFacingError("no_recent_game", player=player.display)
+            notice = t(lang, "test_alert_no_game", player=player.display)
+            await self._send_example(interaction, notice, True, lang)
+            return
         tracked = TrackedPlayer(player.riot_id, player.tag, player.puuid, interaction.guild_id, None)
         embed = build_session_embed(tracked, sessions[-1], lang, self.bot.variants)
         await interaction.followup.send(embed=embed)
