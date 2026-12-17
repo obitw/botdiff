@@ -80,7 +80,7 @@ BotDiff prévient quand un joueur lance une partie, puis, à la fin de chaque pa
 2. Dans le salon où vous voulez les alertes, tapez **`/setup_channel`**.
 3. Ajoutez chaque joueur à suivre avec **`/add`**, par exemple `/add riot_id:Faker tag:T1`.
 
-C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le salon.
+C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le salon. Un doute ? Tapez **`/help`**.
 
 !!! warning "Salon privé : ajoutez le rôle BotDiff"
     Si le salon des alertes est privé (cadenas à côté du nom), ajoutez le rôle **BotDiff** à ses membres :

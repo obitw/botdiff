@@ -51,6 +51,7 @@ embeds/               rendu Discord
   lp_chart.py         courbe des LP (PIL)
   champion.py         /champion : stats sur un champion face à lolalytics
   live.py             alerte en game
+  help.py             /help : démarrage, commandes par groupe
   leaderboard.py      /leaderboard et récap du lundi
   goals.py            objectifs (/goal, point quotidien)
   session.py          récap de session
@@ -79,7 +80,7 @@ Chaque capture existe en anglais (`images/x.png`, pour les pages anglaises et le
 2. Description et paramètres **en anglais**, entourés de `_()` (`from discord.app_commands import locale_str as _`), et leur traduction française dans `COMMAND_TEXTS_FR` (`i18n.py`). Un test échoue s'il en manque une.
 3. Les messages envoyés passent par `t(lang, "clé")` (voir ci-dessous), avec `lang = self.lang(interaction)`.
 4. Pour une commande réservée : `@app_commands.default_permissions(manage_guild=True)`. La version `$` vérifie la même permission.
-5. Ajoute son nom dans `tests/test_startup.py`, des tests dans `tests/`, et une ligne dans [Commandes](commands.md) (pages anglaise et française).
+5. Ajoute son nom dans `COMMAND_GROUPS` (`embeds/help.py`, pour `/help`) et dans `tests/test_startup.py`, des tests dans `tests/`, et une ligne dans [Commandes](commands.md) (pages anglaise et française).
 6. Rien à faire côté Discord : au démarrage, le bot voit que les commandes ont changé (nouvelle commande, option, description ou traduction) et les envoie. Sinon, il ne les renvoie pas.
 
 ## Textes et traductions
