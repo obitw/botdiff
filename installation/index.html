@@ -831,6 +831,11 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <td>Key rate limits (<code>requests:seconds</code>, comma-separated)</td>
 </tr>
 <tr>
+<td><code>MAX_PLAYERS_PER_GUILD</code></td>
+<td><code>25</code></td>
+<td>Maximum number of tracked players on each Discord server (<code>0</code>: no limit). Servers already above it keep their players but can't add more</td>
+</tr>
+<tr>
 <td><code>BOTDIFF_DATA_DIR</code></td>
 <td><code>/app/data</code></td>
 <td>Folder of the SQLite database and the cache (<code>cache.db</code>, <code>cache/images/</code>)</td>

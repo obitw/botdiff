@@ -1243,6 +1243,7 @@ $add Faker#T1
 $add Faker#T1 @Someone
 </code></pre></div>
 <p>The bot checks that the account exists at Riot, then adds it to this server's tracking. With a member, the account is also linked to them (see <code>/link</code>). The tag is required here, since the player isn't tracked yet.</p>
+<p>Each server can track up to <strong>25 players</strong> (limit set by whoever hosts the bot, see <a href="../installation/#configuration-env">Installation</a>). Beyond that, remove one with <code>/remove</code> first.</p>
 <p>From then on, every game this player finishes triggers an alert in the channel chosen with <code>/setup_channel</code>. Games played <strong>before</strong> the player was added are not fetched.</p>
 <h3 id="remove-stop-tracking-a-player"><code>/remove</code> — stop tracking a player<a class="headerlink" href="#remove-stop-tracking-a-player" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/remove riot_id:Faker [tag:T1]
