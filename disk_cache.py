@@ -114,15 +114,6 @@ class DiskCache:
 
         self._safe(None, write)
 
-    def prune_matches(self, before: float) -> int:
-        """Supprime les parties téléchargées avant cet instant ; renvoie leur nombre."""
-
-        def purge() -> int:
-            with self.conn:
-                return self.conn.execute("DELETE FROM matches WHERE saved_at < ?", (before,)).rowcount
-
-        return self._safe(0, purge)
-
     def match_count(self) -> int:
         return self._safe(0, lambda: self.conn.execute("SELECT COUNT(*) FROM matches").fetchone()[0])
 

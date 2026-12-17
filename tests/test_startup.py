@@ -9,7 +9,7 @@ async def test_chargement_des_extensions(bot) -> None:
     for ext in EXTENSIONS:
         await bot.load_extension(ext)
     try:
-        assert set(bot.cogs) == {"TrackingCog", "CommandsCog", "PrefixCog", "BackupCog", "RetentionCog"}
+        assert set(bot.cogs) == {"TrackingCog", "CommandsCog", "PrefixCog", "BackupCog"}
         names = sorted(c.name for c in bot.tree.get_commands())
         assert names == [
             "add",

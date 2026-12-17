@@ -332,9 +332,9 @@ def _migration_15_key_change(conn: sqlite3.Connection) -> None:
     )
 
 
-def _migration_16_retention(conn: sqlite3.Connection) -> None:
-    # Suppression automatique (voir cogs/retention.py) : serveurs quittés, et messages des sauvegardes
-    # envoyées sur Discord (un webhook peut supprimer ses messages, mais pas les lister).
+def _migration_16_unused(conn: sqlite3.Connection) -> None:
+    # Tables de la suppression automatique (v1.13.0), retirée depuis : plus utilisées. La migration reste,
+    # car des bases sont déjà en version 16 : sans elle, la prochaine migration y serait sautée.
     conn.execute(
         "CREATE TABLE IF NOT EXISTS left_guilds (guild_id INTEGER PRIMARY KEY, left_at INTEGER NOT NULL)"
     )
@@ -358,13 +358,11 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_13_keep_french,
     _migration_14_guild_options,
     _migration_15_key_change,
-    _migration_16_retention,
+    _migration_16_unused,
 ]
 
 # Tables à mettre à jour quand un PUUID change (un test vérifie qu'il n'en manque pas).
 PUUID_TABLES = ("tracked_players", "match_results", "lp_history", "goals")
-# Tables à vider pour un serveur que le bot a quitté (même vérification).
-GUILD_TABLES = ("tracked_players", "match_results", "goals", "config", "guild_settings", "guild_options")
 
 _GOAL_COLUMNS = (
     "puuid, guild_id, target_tier, target_division, start_lp, last_lp, deadline,"
@@ -434,60 +432,15 @@ class Database:
                     f"DELETE FROM {table} WHERE guild_id=? AND puuid=?", (guild_id, player.puuid)
                 )
             # LP communs à tous les serveurs : effacés quand plus aucun ne suit le compte.
-            self._delete_untracked()
+            for table, column in (
+                ("lp_history", "puuid"),
+                ("stale_puuids", "puuid"),
+                ("puuid_aliases", "current_puuid"),
+            ):
+                self.conn.execute(
+                    f"DELETE FROM {table} WHERE {column} NOT IN (SELECT puuid FROM tracked_players)"
+                )
         return True
-
-    def _delete_untracked(self) -> None:
-        for table, column in (
-            ("lp_history", "puuid"),
-            ("stale_puuids", "puuid"),
-            ("puuid_aliases", "current_puuid"),
-        ):
-            self.conn.execute(
-                f"DELETE FROM {table} WHERE {column} NOT IN (SELECT puuid FROM tracked_players)"
-            )
-
-    # ── Serveurs quittés (voir cogs/retention.py) ───────────
-    def guild_ids(self) -> list[int]:
-        """Serveurs dont la base garde quelque chose."""
-        union = " UNION ".join(f"SELECT guild_id FROM {table}" for table in GUILD_TABLES)
-        return [r[0] for r in self.conn.execute(f"{union} ORDER BY guild_id")]
-
-    def mark_guild_left(self, guild_id: int, at: int) -> bool:
-        """False si le départ était déjà noté : sa date ne change pas."""
-        with self.conn:
-            cursor = self.conn.execute("INSERT OR IGNORE INTO left_guilds VALUES (?, ?)", (guild_id, at))
-        return cursor.rowcount > 0
-
-    def unmark_guild_left(self, guild_id: int) -> bool:
-        with self.conn:
-            cursor = self.conn.execute("DELETE FROM left_guilds WHERE guild_id=?", (guild_id,))
-        return cursor.rowcount > 0
-
-    def guild_left_at(self, guild_id: int) -> int | None:
-        row = self.conn.execute("SELECT left_at FROM left_guilds WHERE guild_id=?", (guild_id,)).fetchone()
-        return row[0] if row else None
-
-    def delete_guild(self, guild_id: int) -> int:
-        """Efface tout ce qui concerne un serveur. Renvoie le nombre de joueurs qu'il suivait."""
-        players = len(self.list_players(guild_id))
-        with self.conn:
-            for table in (*GUILD_TABLES, "left_guilds"):
-                self.conn.execute(f"DELETE FROM {table} WHERE guild_id=?", (guild_id,))
-            self._delete_untracked()
-        return players
-
-    # ── Sauvegardes envoyées sur Discord (voir cogs/backup.py) ──
-    def backup_messages(self) -> set[int]:
-        return {r[0] for r in self.conn.execute("SELECT message_id FROM backup_messages")}
-
-    def add_backup_message(self, message_id: int) -> None:
-        with self.conn:
-            self.conn.execute("INSERT OR IGNORE INTO backup_messages VALUES (?)", (message_id,))
-
-    def forget_backup_message(self, message_id: int) -> None:
-        with self.conn:
-            self.conn.execute("DELETE FROM backup_messages WHERE message_id=?", (message_id,))
 
     def list_players(self, guild_id: int) -> list[TrackedPlayer]:
         rows = self.conn.execute(

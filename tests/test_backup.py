@@ -5,7 +5,6 @@ from __future__ import annotations
 import gzip
 import sqlite3
 from datetime import datetime
-from types import SimpleNamespace
 from typing import Any
 
 import discord
@@ -25,12 +24,11 @@ class FakeWebhook:
         self.sent: list[dict[str, Any]] = []
         self.fail = fail
 
-    async def send(self, content: str, **kwargs: Any) -> SimpleNamespace:
+    async def send(self, content: str, **kwargs: Any) -> None:
         if self.fail:
             raise discord.HTTPException(type("R", (), {"status": 500, "reason": "boom"})(), "boom")
         kwargs["content"] = content
         self.sent.append(kwargs)
-        return SimpleNamespace(id=1000 + len(self.sent))
 
 
 @pytest.fixture
@@ -71,7 +69,6 @@ async def test_envoi_dans_le_salon(tracked_bot, webhook) -> None:
     assert webhook.urls == [WEBHOOK]
     assert sent["content"].startswith("💾 **Sauvegarde quotidienne** · 2 joueur(s) suivi(s) sur 1 serveur(s)")
     assert sent["file"].filename.endswith(".db.gz")
-    assert tracked_bot.db.backup_messages() == {1001}  # retenu, pour le supprimer plus tard
     assert "username" not in sent  # nom et avatar : ceux du webhook, réglés dans Discord
 
 
