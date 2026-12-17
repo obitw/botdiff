@@ -72,6 +72,8 @@ $add Faker#T1 @Quelqu'un
 
 Le bot vérifie que le compte existe chez Riot, puis l'ajoute au suivi de ce serveur. Avec un membre, le compte lui est aussi lié (voir `/link`). Le tag est obligatoire ici, puisque le joueur n'est pas encore suivi.
 
+Chaque serveur peut suivre jusqu'à **25 joueurs** (limite fixée par l'hébergeur du bot, voir [Installation](installation.md#configuration-env)). Au-delà, il faut d'abord en retirer un avec `/remove`.
+
 À partir de là, chaque partie terminée par ce joueur déclenche une alerte dans le salon choisi avec `/setup_channel`. Les parties jouées **avant** l'ajout ne sont pas récupérées.
 
 ### `/remove` — ne plus suivre un joueur

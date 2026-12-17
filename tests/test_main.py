@@ -21,10 +21,12 @@ def started(monkeypatch):
     monkeypatch.setattr(main, "Database", lambda: None)
     monkeypatch.setattr(main, "DiskCache", lambda path: None)
     monkeypatch.setattr(main.images, "configure_disk_cache", lambda directory: None)
-    monkeypatch.setattr(main.BotDiff, "run", lambda self, *a, **k: None)
+    monkeypatch.setattr(
+        main.BotDiff, "run", lambda self, *a, **k: created.update(max_players=self.max_players)
+    )
     monkeypatch.setenv("DISCORD_TOKEN", "t")
     monkeypatch.setenv("RIOT_API_KEY", "k")
-    for var in ("RIOT_PLATFORM", "RIOT_REGION", "RIOT_RATE_LIMITS"):
+    for var in ("RIOT_PLATFORM", "RIOT_REGION", "RIOT_RATE_LIMITS", "MAX_PLAYERS_PER_GUILD"):
         monkeypatch.delenv(var, raising=False)
     return created
 
@@ -66,3 +68,18 @@ def test_sans_intent_message_content_le_bot_demarre_quand_meme(started, monkeypa
     monkeypatch.setattr(main.BotDiff, "run", run)
     main.main()
     assert attempts == [True, False]
+
+
+@pytest.mark.parametrize(("value", "expected"), [(None, 25), ("", 25), ("100", 100), ("0", 0)])
+def test_limite_de_joueurs(started, monkeypatch, value, expected) -> None:
+    if value is not None:
+        monkeypatch.setenv("MAX_PLAYERS_PER_GUILD", value)
+    main.main()
+    assert started["max_players"] == expected
+
+
+@pytest.mark.parametrize("value", ["beaucoup", "-1", "2.5"])
+def test_limite_de_joueurs_invalide(started, monkeypatch, value) -> None:
+    monkeypatch.setenv("MAX_PLAYERS_PER_GUILD", value)
+    with pytest.raises(SystemExit, match="MAX_PLAYERS_PER_GUILD invalide"):
+        main.main()

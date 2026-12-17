@@ -31,6 +31,16 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "⚠️ **{player}** est déjà dans la liste de surveillance.",
         "en": "⚠️ **{player}** is already being tracked.",
     },
+    "player_limit": {
+        "fr": (
+            "Ce serveur suit déjà {count} joueurs, et la limite est de {limit}. "
+            "Retire-en un avec `/remove` avant d'en ajouter un autre."
+        ),
+        "en": (
+            "This server already tracks {count} players, and the limit is {limit}. "
+            "Remove one with `/remove` before adding another."
+        ),
+    },
     "removed": {
         "fr": "🗑️ **{player}** a été retiré de la surveillance.",
         "en": "🗑️ **{player}** is no longer being tracked.",
