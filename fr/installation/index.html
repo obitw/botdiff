@@ -513,17 +513,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#suppression-automatique" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Suppression automatique
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#restaurer-une-sauvegarde" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -756,17 +745,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#suppression-automatique" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Suppression automatique
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#restaurer-une-sauvegarde" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -974,15 +952,6 @@ git<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp
 <div class="highlight"><pre><span></span><code>BACKUP_WEBHOOK=https://discord.com/api/webhooks/...
 </code></pre></div>
 <p>⚠️ Cette URL permet à n'importe qui de poster dans le salon : ne la mets jamais dans le dépôt (il est public). Le salon doit rester privé, car la base contient les identifiants Discord des membres et les comptes Riot suivis.</p>
-<h3 id="suppression-automatique">Suppression automatique<a class="headerlink" href="#suppression-automatique" title="Permanent link">&para;</a></h3>
-<p>Chaque jour à 5 h, et à chaque démarrage, le bot supprime :</p>
-<ul>
-<li>les <strong>sauvegardes</strong> de plus de 30 jours, dans le salon et dans <code>/app/data/backups/</code>. Les 7 plus récentes sont toujours gardées, même vieilles ;</li>
-<li>les données des <strong>serveurs qu'il a quittés</strong> depuis au moins 30 jours. Une réinvitation l'annule, et une panne de Discord ne compte pas comme un départ : le bot redemande confirmation à Discord juste avant de supprimer ;</li>
-<li>les <strong>parties en cache</strong> téléchargées il y a plus de 90 jours.</li>
-</ul>
-<p>Le bot retient les sauvegardes qu'il envoie. Celles envoyées par les versions précédentes ne sont retrouvées que s'il peut lire le salon des sauvegardes (permissions « Voir le salon » et « Voir les anciens messages ») ; sinon, supprime les anciennes à la main, une fois.</p>
-<p>Ces durées sont annoncées dans la <a href="../privacy/">politique de confidentialité</a> : à changer ensemble (<code>cogs/retention.py</code>, <code>cogs/backup.py</code>).</p>
 <h3 id="restaurer-une-sauvegarde">Restaurer une sauvegarde<a class="headerlink" href="#restaurer-une-sauvegarde" title="Permanent link">&para;</a></h3>
 <p>Sur le VPS, dans le dossier du bot, après avoir téléchargé le fichier voulu depuis le salon :</p>
 <div class="highlight"><pre><span></span><code>gunzip<span class="w"> </span>botdiff-2026-12-03-0400.db.gz<span class="w">                            </span><span class="c1"># → botdiff-2026-12-03-0400.db</span>
@@ -1004,7 +973,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w
 <li><strong>Arrêt au milieu</strong> : le démarrage suivant reprend là où il en était. Si Riot est en panne, le bot démarre et réessaie toutes les 10 minutes.</li>
 <li><strong>PUUID toujours reconnus</strong> (même clé, par exemple) : rien ne change.</li>
 </ul>
-<p>Pour revenir en arrière, remettre l'ancienne clé : le bot fait la même opération dans l'autre sens.</p>
+<p>Le fichier de <code>/app/data/backups/</code> n'est jamais supprimé automatiquement. Pour revenir en arrière, remettre l'ancienne clé : le bot fait la même opération dans l'autre sens.</p>
 <h2 id="deploiement-automatique-github-actions">Déploiement automatique (GitHub Actions)<a class="headerlink" href="#deploiement-automatique-github-actions" title="Permanent link">&para;</a></h2>
 <p>Le workflow <code>.github/workflows/deploy.yml</code> :</p>
 <ol>
