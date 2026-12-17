@@ -21,6 +21,7 @@ Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte
 - Pas d'alerte pour les parties personnalisées, l'outil d'entraînement et les tutoriels.
 - Le poste n'est pas affiché : Riot ne le donne qu'une fois la partie terminée.
 - Une partie déjà commencée quand on ajoute le joueur (ou quand le bot démarre) est annoncée aussi.
+- Un serveur peut couper cette alerte avec `/settings` ([détails](commands.md#settings)). Quand elle est réactivée, les parties déjà en cours ne sont pas annoncées.
 
 ![Alerte en game](images/live.png){ width="560" }
 

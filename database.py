@@ -37,6 +37,7 @@ DB_PATH = DATA_DIR / "botdiff.db"
 # Réglages oui/non d'un serveur (/settings) et leur valeur tant que personne n'y a touché.
 GUILD_OPTIONS: dict[str, bool] = {
     "managers_only": False,  # /add et /remove réservés à « Gérer le serveur »
+    "live_alerts": True,  # alerte quand un joueur suivi lance une partie
 }
 
 

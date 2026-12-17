@@ -294,6 +294,7 @@ $settings managers_only on
 | Réglage | Avec `$` | Par défaut | Effet |
 | --- | --- | --- | --- |
 | Ajout et retrait réservés aux gestionnaires | `managers_only` | désactivé | `/add` et `/remove` (et `$add`, `$remove`) demandent la permission « Gérer le serveur ». Utile sur un gros serveur |
+| Alertes de début de partie | `live_alerts` | activé | Désactivé : plus d'alerte quand un joueur lance une partie. Les alertes de fin de partie et le reste ne changent pas |
 
 ### `/test_alert` — tester une alerte
 

@@ -636,6 +636,11 @@ class TrackingCog(commands.Cog):
                 games[game.game_id] = game
                 new_players[game.game_id].append(player)
 
+        if not self.bot.db.get_option(guild_id, "live_alerts"):
+            # Les parties restent repérées et retenues : elles servent au suivi (historique à relire), et
+            # réactiver l'alerte n'annonce pas celles déjà en cours.
+            return
+
         lang = self.bot.db.get_language(guild_id)
         for game_id, game in games.items():
             game_players = new_players[game_id]

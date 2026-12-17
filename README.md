@@ -103,7 +103,7 @@ Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for
 | `/goal` | `$goal set platinum IV 31/12` | Rank goals: set one, see one (`show`), whole server (`all`), give up (`remove`) |
 | `/setup_channel` 🔒 | `$setup_channel` | Choose the alert channel |
 | `/language` 🔒 | `$language en` | Bot language on the server |
-| `/settings` 🔒 | `$settings managers_only on` | Server settings: who can add and remove players |
+| `/settings` 🔒 | `$settings managers_only on` | Server settings: who can add and remove players, game started alerts |
 | `/test_alert` 🔒 | `$test_alert Faker#T1 session` | Preview an alert (end of game or session recap) |
 
 🔒: restricted to members with the "Manage Server" permission. **Every** command works with `$`.

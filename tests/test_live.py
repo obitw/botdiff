@@ -185,3 +185,41 @@ def test_texte_de_serie_traduit() -> None:
     assert streak_text(4, "fr") == "🔥 4 victoires d'affilée"
     assert streak_text(-3, "en") == "🥶 3-game losing streak"
     assert streak_text(2, "fr") is None and streak_text(-2, "en") is None
+
+
+async def test_alerte_coupee_par_le_serveur(tracked_bot, tracking, riot, channel, db) -> None:
+    db.set_option(GUILD_ID, "live_alerts", False)
+    riot.live_games[PA] = make_live_game(1, [(PA, AHRI, 100)])
+    await tracking.run_cycle()
+    assert channel.sent == []
+
+    # Réactivée pendant la partie : seule la suivante est annoncée.
+    db.set_option(GUILD_ID, "live_alerts", True)
+    await tracking.run_cycle()
+    assert channel.sent == []
+    riot.live_games[PA] = make_live_game(2, [(PA, AHRI, 100)])
+    await tracking.run_cycle()
+    assert len(channel.sent) == 1
+
+
+async def test_alerte_coupee_sur_un_seul_serveur(tracked_bot, tracking, riot, channel, channel_2, db) -> None:
+    db.add_player("Alice", "EUW", PA, GUILD_2)
+    db.set_channel(GUILD_2, CHANNEL_2)
+    db.set_option(GUILD_ID, "live_alerts", False)
+    riot.live_games[PA] = make_live_game(1, [(PA, AHRI, 100)])
+    await tracking.run_cycle()
+    assert channel.sent == [] and len(channel_2.sent) == 1
+
+
+async def test_alerte_de_fin_gardee_quand_celle_du_debut_est_coupee(
+    tracked_bot, tracking, riot, channel, db
+) -> None:
+    db.set_option(GUILD_ID, "live_alerts", False)
+    await tracking.run_cycle()  # état initial
+    riot.live_games[PA] = make_live_game(1, [(PA, AHRI, 100)])
+    await tracking.run_cycle()
+    riot.live_games = {}
+    riot.match_ids[PA] = ["EUW1_400", "EUW1_100"]
+    await tracking.run_cycle()
+    (alert,) = channel.sent
+    assert "Victoire" in embeds_of(alert)[0].description
