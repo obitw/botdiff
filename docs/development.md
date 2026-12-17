@@ -156,4 +156,6 @@ pip install -r requirements-docs.txt
 mkdocs serve   # http://127.0.0.1:8000
 ```
 
+The homepage has its own layout: `overrides/home.html` and `docs/stylesheets/home.css`. Its texts are in the header of `docs/index.md` and `docs/index.fr.md` (`home:`); the Markdown below it (steps, FAQ) is written like any other page.
+
 A new page goes in `docs/` (both `page.md` and `page.fr.md`), then in the `nav` section of `mkdocs.yml`, with its French title in `nav_translations`.

@@ -1,0 +1,97 @@
+{#
+  Accueil du site (docs/index.md et index.fr.md, « template: home.html »).
+  Les textes sont dans l'en-tête des pages (home:), la mise en forme dans docs/stylesheets/home.css.
+  Le Markdown des pages s'affiche sous les fonctions : étapes, FAQ, liens.
+#}
+{% extends "main.html" %}
+{% set home = page.meta.home %}
+
+{% macro invite(label) %}
+  <a class="bd-button bd-button--primary" href="{{ config.extra.invite_url }}">
+    {% include ".icons/fontawesome/brands/discord.svg" %}<span>{{ label }}</span>
+  </a>
+{% endmacro %}
+
+{% macro message(time) %}
+  <li class="bd-message">
+    <img class="bd-message__avatar" src="{{ 'images/avatar.png' | url }}" alt="" width="40" height="40">
+    <div class="bd-message__body">
+      <div class="bd-message__author">BotDiff <span class="bd-message__app">APP</span> <small>{{ time }}</small></div>
+      {{ caller() }}
+    </div>
+  </li>
+{% endmacro %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+  <link rel="stylesheet" href="{{ 'stylesheets/home.css' | url }}">
+{% endblock %}
+
+{% block hero %}
+  <section class="bd-hero">
+    <div class="bd-wrap bd-hero__grid">
+      <div class="bd-hero__text">
+        <h1>{% for line in home.title %}<span>{{ line }}</span> {% endfor %}</h1>
+        <p class="bd-lead">{{ home.lead }}</p>
+        <p class="bd-actions">
+          {{ invite(home.invite) }}
+          <a class="bd-button" href="commands/">{{ home.commands }}</a>
+        </p>
+        <p class="bd-note">{{ home.note }}</p>
+      </div>
+
+      {% set demo = home.demo %}
+      <div class="bd-discord" role="group" aria-label="{{ demo.label }}">
+        <div class="bd-discord__channel"><span>#</span> {{ demo.channel }}</div>
+        <ul>
+          {% call message(demo.start.time) %}
+            <p>{{ demo.start.text }}</p>
+            <div class="bd-embed bd-embed--live">
+              <img class="bd-embed__champion" src="{{ 'images/home-yasuo.png' | url }}" alt="Yasuo" width="64" height="64">
+              <strong class="bd-embed__title">{{ demo.start.title }}</strong>
+              <p>{{ demo.start.line }}</p>
+              <small>{{ demo.start.footer }}</small>
+            </div>
+          {% endcall %}
+          {% call message(demo.end.time) %}
+            <p>{{ demo.end.text }}</p>
+            <div class="bd-embed bd-embed--loss">
+              <img class="bd-embed__champion" src="{{ 'images/home-yasuo.png' | url }}" alt="Yasuo" width="64" height="64">
+              <strong class="bd-embed__title">{{ demo.end.title }}</strong>
+              {% for line in demo.end.lines %}<p>{{ line }}</p>{% endfor %}
+              <img class="bd-embed__build" src="{{ 'images/home-build.png' | url }}" alt="" width="550" height="48">
+              <small>{{ demo.end.footer }}</small>
+            </div>
+          {% endcall %}
+          {% call message(demo.tilt.time) %}
+            <p>{{ demo.tilt.text }}</p>
+          {% endcall %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-wrap bd-features">
+    <h2>{{ home.features_title }}</h2>
+    <div class="bd-features__grid">
+      {% for column in home.features %}
+        <div>
+          {% for feature in column %}
+            <article class="bd-card">
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.text }}</p>
+              <img src="images/{{ feature.image }}.png" alt="{{ feature.alt }}" loading="lazy">
+            </article>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
+
+{% block content %}
+  {{ page.content }}
+  <p class="bd-actions bd-actions--end">{{ invite(home.invite) }}</p>
+{% endblock %}

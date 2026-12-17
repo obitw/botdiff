@@ -1,88 +1,84 @@
 ---
+title: BotDiff
+template: home.html
 hide:
   - navigation
+  - toc
+home:
+  title:
+    - Your friends feed.
+    - The whole server knows.
+  lead: >-
+    BotDiff follows your friends' League of Legends games and tells your Discord server everything:
+    wins, promotions, and above all the 1/11 Yasuos.
+  invite: Add to Discord
+  commands: See the commands
+  note: Free and open source, in English and French.
+  demo:
+    label: Example of BotDiff messages in a Discord channel
+    channel: lol-alerts
+    start:
+      time: Today at 21:12
+      text: "🎮 <b>Tobi#EUW</b> started a game. LP doesn't farm itself."
+      title: "🎮 Game in progress"
+      line: "🔹 <b>Tobi#EUW</b> — Yasuo • Silver I"
+      footer: "Ranked Solo/Duo"
+    end:
+      time: Today at 21:40
+      text: "💀 <b>Tobi#EUW</b> gave everything. Mostly gold."
+      title: "💀 Yasuo — Defeat"
+      lines:
+        - "📉 <b>−18 LP</b> • Silver I (70 LP)"
+        - "🥶 4-game losing streak"
+        - "<b>1 / 11 / 3</b> (0.36 KDA)"
+        - "CS 142 (5.4/min) • 9,800 damage • 👁️ 9"
+      footer: "Ranked Solo/Duo • 26m 10s"
+    tilt:
+      time: Today at 21:40
+      text: "🚨 4 losses in a row: <b>Tobi#EUW</b>, the ranked queue says go to bed 😴"
+  features_title: Everything your server needs to judge
+  features:
+    - - title: An alert for every game
+        text: Champion, KDA, CS, damage, items and LP. Friends who played together share one alert.
+        image: alerte
+        alt: End-of-game alert for two players who won together
+      - title: Promotions and demotions
+        text: The climb gets its moment. So does the fall.
+        image: rang
+        alt: Announcement of a move from Gold I to Platinum IV
+      - title: The session recap
+        text: When a player stops, BotDiff tells how the evening went.
+        image: session
+        alt: "Session recap: 2 wins, 4 losses"
+      - title: The whole game in one click
+        text: The 📊 Details button, under every alert, shows all ten players.
+        image: details
+        alt: Champions, KDA and damage of the ten players in a game
+    - - title: The weekly leaderboard
+        text: Who played the most, who won the most, and who should have stopped.
+        image: leaderboard
+        alt: Weekly leaderboard, by games and by wins
+      - title: Rank goals
+        text: Everyone announces a target with /goal, and the server follows the progress.
+        image: goals
+        alt: Progress of three players towards their rank goal
+      - title: Your stats against your rank
+        text: /champion compares your games with the average of players at your level.
+        image: champion
+        alt: Stats on Ahri compared with the average for the rank
+      - title: The latest games
+        text: /history shows a player's last five games.
+        image: history
+        alt: A player's last five games
 ---
-
-<p align="center" markdown>![](images/avatar.png){ width="128" }</p>
-
-# BotDiff { style="text-align:center" }
-
-<p align="center"><strong>The Discord bot that follows your friends' League of Legends games.</strong></p>
-
-<p align="center" markdown>
-[:fontawesome-brands-discord: Add BotDiff to my server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
-[See the commands](commands.md){ .md-button }
-</p>
-
-BotDiff tells you when a player starts a game, then, at the end of every game, posts an alert in a channel of your server: champion, KDA, CS, damage, items and LP gained or lost. It announces rank ups and rank downs, win and lose streaks, spots tilts, tells the story of everyone's session when they stop playing, keeps a weekly leaderboard and tracks rank goals.
-
-<p align="center" markdown>![End-of-game alert](images/alerte.png){ width="560" }</p>
-
-## What BotDiff does
-
-<div class="grid" markdown>
-
-<figure markdown>
-![Game started alert](images/live.png)
-<figcaption>Alert when a friend starts a game</figcaption>
-</figure>
-
-<figure markdown>
-![/champion](images/champion.png)
-<figcaption><code>/champion</code>: your stats on a champion against your rank</figcaption>
-</figure>
-
-<figure markdown>
-![Player profile](images/profile.png)
-<figcaption><code>/profile</code>: ranks, averages, favorite champions</figcaption>
-</figure>
-
-<figure markdown>
-![Match history](images/history.png)
-<figcaption><code>/history</code>: the last 5 games</figcaption>
-</figure>
-
-<figure markdown>
-![Weekly leaderboard](images/leaderboard.png)
-<figcaption><code>/leaderboard</code>: this week's leaderboard</figcaption>
-</figure>
-
-<figure markdown>
-![Rank goals](images/goals.png)
-<figcaption><code>/goal</code>: set yourself a rank goal</figcaption>
-</figure>
-
-<figure markdown>
-![Rank change](images/rang.png)
-<figcaption>Rank change announcements</figcaption>
-</figure>
-
-<figure markdown>
-![Session recap](images/session.png)
-<figcaption>Session recap when a player stops</figcaption>
-</figure>
-
-<figure markdown>
-![Tilt alert](images/tilt.png)
-<figcaption>Tilt alert after a bad streak</figcaption>
-</figure>
-
-<figure markdown>
-![Game details](images/details.png)
-<figcaption>📊 Details button under every alert</figcaption>
-</figure>
-
-</div>
-
-The bot speaks English or French: it picks the Discord language of the person who runs `/setup_channel`, and `/language` changes it at any time.
 
 ## Get started in 3 steps
 
 1. [**Invite BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands) to your server (you need the "Manage Server" permission).
 2. In the channel where you want the alerts, type **`/setup_channel`**.
-3. Add each player to follow with **`/add`**, for example `/add riot_id:Faker tag:T1`.
+3. Add each player to follow with **`/add`**, for example `/add riot_id:Hide on bush tag:KR1`.
 
-That's it: the next game finished by a tracked player will show up in the channel. Lost? Type **`/help`**.
+That's it: the next game finished by a tracked player will show up in the channel. To see right away what an alert looks like, type **`/test_alert`**. Lost? Type **`/help`**.
 
 !!! warning "Private channel: add the BotDiff role"
     If the alert channel is private (padlock next to its name), add the **BotDiff** role to its members:
@@ -91,13 +87,25 @@ That's it: the next game finished by a tracked player will show up in the channe
     Without it, `/` commands still reply (Discord shows them without checking the bot's access),
     but alerts and `$` commands never arrive. To check: type `$list` in the channel, the bot should reply.
 
-!!! tip "Slash or `$`, your choice"
-    Every command works as a slash command (`/history`) or with the `$` prefix, like Mudae (`$history Faker#T1`).
-    The bot speaks English or French: `/language`.
+## Frequently asked questions
 
-<p align="center" markdown>
-[:fontawesome-brands-discord: Add BotDiff to my server](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
-</p>
+??? question "Is it free?"
+    Yes. The [source code](https://github.com/obitw/botdiff) is public too, and you can [host the bot yourself](installation.md).
+
+??? question "Which permissions does it ask for?"
+    View channels, send messages, embed links, attach files and use slash commands. It doesn't ask to be an administrator.
+
+??? question "Can I stop everyone from adding players?"
+    Yes: `/settings` restricts `/add` and `/remove` to the people who manage the server. It also turns off the alert sent when a game starts.
+
+??? question "Which language does the bot speak?"
+    English or French: it picks the Discord language of the person who runs `/setup_channel`, and `/language` changes it at any time.
+
+??? question "Do I have to use slash commands?"
+    No. Every command also works with the `$` prefix, like Mudae: `$history Hide on bush#KR1`.
+
+??? question "How do I stop following a player?"
+    With `/remove`. The player's games and goal on your server are deleted from the bot's database.
 
 ## Learn more
 
