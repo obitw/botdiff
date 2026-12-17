@@ -73,6 +73,7 @@ MEMBER_DESC = _("Discord member to link (defaults to you)")
 # Noms des réglages de /settings (clés de database.GUILD_OPTIONS).
 SETTING_NAMES = {
     "managers_only": _("Only managers can add and remove players"),
+    "live_alerts": _("Game started alerts"),
 }
 
 # Les messages citent des membres sans les notifier.

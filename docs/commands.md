@@ -294,6 +294,7 @@ $settings managers_only on
 | Setting | With `$` | Default | Effect |
 | --- | --- | --- | --- |
 | Only managers can add and remove players | `managers_only` | off | `/add` and `/remove` (and `$add`, `$remove`) require the "Manage Server" permission. Useful on a large server |
+| Game started alerts | `live_alerts` | on | Off: no more alert when a player starts a game. End-of-game alerts and the rest don't change |
 
 ### `/test_alert` — preview an alert
 

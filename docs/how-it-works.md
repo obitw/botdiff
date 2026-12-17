@@ -21,6 +21,7 @@ When a tracked player starts a game, the bot says so in the alert channel (Riot 
 - No alert for custom games, the practice tool and tutorials.
 - The role isn't shown: Riot only gives it once the game is over.
 - A game that has already started when the player is added (or when the bot starts) is announced too.
+- A server can turn this alert off with `/settings` ([details](commands.md#settings)). When it is turned back on, games already in progress aren't announced.
 
 ![Game started alert](images/live.png){ width="560" }
 
