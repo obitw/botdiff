@@ -17,7 +17,7 @@ DOCS_URL = "https://obitw.github.io/botdiff/"
 COMMAND_GROUPS: dict[str, tuple[str, ...]] = {
     "help_group_players": ("add", "remove", "list", "link", "unlink"),
     "help_group_stats": ("history", "profile", "champion", "leaderboard", "goal"),
-    "help_group_admin": ("setup_channel", "language", "test_alert"),
+    "help_group_admin": ("setup_channel", "language", "settings", "test_alert"),
 }
 
 

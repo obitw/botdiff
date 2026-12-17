@@ -131,6 +131,7 @@ Migrations apply on their own at startup. **Watch out for conflicts**: if two PR
 | `config` | alert channel of each server |
 | `match_results` | result of each detected game (leaderboard) |
 | `guild_settings` | language of each server |
+| `guild_options` | on/off settings of each server (`/settings`), only the ones that were changed; defaults in `GUILD_OPTIONS` |
 | `goals` | rank goal of each account (target rank, starting LP, deadline) |
 | `lp_history` | LP of each account after its Solo/Duo ranked games (`/profile` graph) |
 

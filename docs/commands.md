@@ -12,8 +12,8 @@ Both do exactly the same thing, with the same replies. **Every** command in the 
 | Slash | With `$` | What it does | Who can use it |
 | --- | --- | --- | --- |
 | `/help` | `$help` | How the bot works and list of commands | everyone |
-| `/add` | `$add Faker#T1` | Track a player | everyone |
-| `/remove` | `$remove Faker` | Stop tracking a player | everyone |
+| `/add` | `$add Faker#T1` | Track a player | everyone ([can be restricted](#settings)) |
+| `/remove` | `$remove Faker` | Stop tracking a player | everyone ([can be restricted](#settings)) |
 | `/list` | `$list` | List the tracked players | everyone |
 | `/link` | `$link Faker` | Link a tracked account to a Discord member | everyone (to themselves) |
 | `/unlink` | `$unlink Faker` | Remove that link | the linked member, or a manager |
@@ -24,6 +24,7 @@ Both do exactly the same thing, with the same replies. **Every** command in the 
 | `/goal` | `$goal set gold II` | Rank goals: set, show, whole server, give up | see [Rank goals](#rank-goals) |
 | `/setup_channel` | `$setup_channel` | Choose the alert channel | managers |
 | `/language` | `$language en` | Bot language on the server | managers |
+| `/settings` | `$settings managers_only on` | See or change the server's settings | managers |
 | `/test_alert` | `$test_alert Faker#T1 session` | Preview an alert (end of game or session recap) | managers |
 
 "Managers": members with the **Manage Server** permission. For slash commands, these permissions can be changed in *Server Settings → Integrations → BotDiff*; `$` commands always check "Manage Server".
@@ -280,6 +281,19 @@ $language fr          $language Français
 ```
 
 Switches all the bot's messages to English or French, for the whole server. Without this command, the server's language is the one saved by the first `/setup_channel` ([details](how-it-works.md#language)). The slash command descriptions follow each member's Discord language.
+
+### `/settings` — server settings { #settings }
+
+```
+/settings                                   → show the settings
+/settings setting:Only managers can add and remove players value:On
+$settings
+$settings managers_only on
+```
+
+| Setting | With `$` | Default | Effect |
+| --- | --- | --- | --- |
+| Only managers can add and remove players | `managers_only` | off | `/add` and `/remove` (and `$add`, `$remove`) require the "Manage Server" permission. Useful on a large server |
 
 ### `/test_alert` — preview an alert
 
