@@ -141,7 +141,13 @@ The bot's messages mention members without notifying them, except the "goal reac
 
 ## Language
 
-All the bot's messages (replies, errors, alerts, leaderboard, buttons) are in **French** by default. `/language` switches them to English (or back to French) for the whole server.
+All the bot's messages (replies, errors, alerts, leaderboard, buttons) are in **English** or **French**. The language is set for the whole server:
+
+- **Before the server is set up**, replies to slash commands follow the Discord language of the person using them: French for a French Discord, English otherwise.
+- **The first `/setup_channel`** saves that language for the server: automatic alerts use it, and so do all replies from then on.
+- **`/language`** changes it at any time.
+
+`$` commands don't tell the bot the user's language: as long as no language is saved, they reply in French, and `$setup_channel` saves French. Mentioning the bot (`@BotDiff`) gets a reply in both languages until then.
 
 The **slash command descriptions** follow each member's Discord language: French for a French Discord, English otherwise. Discord doesn't allow setting them per server.
 

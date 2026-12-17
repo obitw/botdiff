@@ -17,7 +17,7 @@ from disk_cache import DiskCache
 from embeds import images
 from embeds import utils as embed_utils
 from embeds.views import MatchDetailsButton, ProfileButton
-from i18n import CommandTranslator, VariantPicker
+from i18n import DEFAULT_LANGUAGE, CommandTranslator, VariantPicker, language_of_locale
 from lolalytics import Lolalytics
 from riot_api import RiotAPI
 from storage import storage_report
@@ -61,6 +61,18 @@ class BotDiff(commands.Bot):
         self._riot_stats_task = asyncio.create_task(self._publish_riot_stats())
         self._warm_task = asyncio.create_task(self._warm_caches())
         self._storage_task = asyncio.create_task(self._publish_storage())
+
+    def language_for(self, interaction: discord.Interaction) -> str:
+        """Langue de la réponse : celle du serveur, sinon celle du client Discord de l'utilisateur.
+
+        Pas de guild.preferred_locale : il vaut en-US par défaut, même sur beaucoup de serveurs français.
+        Une commande « $ » n'a pas de locale : français.
+        """
+        saved = self.db.saved_language(interaction.guild_id)
+        if saved is not None:
+            return saved
+        locale = getattr(interaction, "locale", None)
+        return language_of_locale(locale) if locale is not None else DEFAULT_LANGUAGE
 
     async def _warm_caches(self) -> None:
         """Au démarrage, en tâche de fond : icônes (champions, objets, sorts) sur disque, valeurs expirées purgées."""

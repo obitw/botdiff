@@ -74,7 +74,7 @@ BotDiff tells you when a player starts a game, then, at the end of every game, p
 
 </div>
 
-The bot speaks French by default: switch it to English with `/language en`.
+The bot speaks English or French: it picks the Discord language of the person who runs `/setup_channel`, and `/language` changes it at any time.
 
 ## Get started in 3 steps
 

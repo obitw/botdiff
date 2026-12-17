@@ -295,6 +295,14 @@ def _migration_12_lp_history(conn: sqlite3.Connection) -> None:
         conn.execute(insert, (puuid, QUEUE_RANKED_FLEX, now, Rank(tier, division, lp).total_lp))
 
 
+def _migration_13_keep_french(conn: sqlite3.Connection) -> None:
+    # Un serveur sans langue enregistrée suit maintenant la langue Discord de chacun : ceux qui étaient
+    # déjà configurés, en français par défaut jusqu'ici, y restent.
+    conn.execute(
+        "INSERT OR IGNORE INTO guild_settings (guild_id, language) SELECT guild_id, 'fr' FROM config"
+    )
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -309,6 +317,7 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_10_live_game,
     _migration_11_flex_and_queue,
     _migration_12_lp_history,
+    _migration_13_keep_french,
 ]
 
 _GOAL_COLUMNS = (
@@ -676,13 +685,18 @@ class Database:
                 (guild_id, language),
             )
 
-    def get_language(self, guild_id: int | None) -> str:
+    def saved_language(self, guild_id: int | None) -> str | None:
+        """Langue enregistrée pour ce serveur (/language ou premier /setup_channel), None sinon."""
         if guild_id is None:
-            return DEFAULT_LANGUAGE
+            return None
         row = self.conn.execute(
             "SELECT language FROM guild_settings WHERE guild_id=?", (guild_id,)
         ).fetchone()
-        return row["language"] if row else DEFAULT_LANGUAGE
+        return row["language"] if row else None
+
+    def get_language(self, guild_id: int | None) -> str:
+        """Langue du serveur hors d'une interaction (alertes, commandes « $ ») : français si rien n'est enregistré."""
+        return self.saved_language(guild_id) or DEFAULT_LANGUAGE
 
     def close(self) -> None:
         self.conn.close()
