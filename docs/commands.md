@@ -70,7 +70,7 @@ $add Faker#T1
 $add Faker#T1 @Someone
 ```
 
-The bot checks that the account exists at Riot, then adds it to this server's tracking. With a member, the account is also linked to them (see `/link`). The tag is required here, since the player isn't tracked yet.
+The bot checks that the account exists at Riot, then adds it to this server's tracking. With a member, the account is also linked to them (see `/link`). The tag is required here, since the player isn't tracked yet. Upper or lower case doesn't matter: the bot uses the exact name given by Riot.
 
 Each server can track up to **25 players** (limit set by whoever hosts the bot, see [Installation](installation.md#configuration-env)). Beyond that, remove one with `/remove` first.
 

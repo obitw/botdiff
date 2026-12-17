@@ -48,7 +48,7 @@ async def test_profil_d_un_joueur_suivi_sans_appel_account(tracked_bot, cmds, ri
         puuid_calls.append((name, tag))
         raise AssertionError("le PUUID d'un joueur suivi vient de la base")
 
-    monkeypatch.setattr(riot, "get_puuid", no_lookup)
+    monkeypatch.setattr(riot, "get_player", no_lookup)
     await invoke(cmds, cmds.profile, FakeInteraction(tracked_bot), "Alice", None)
     await invoke(cmds, cmds.history, FakeInteraction(tracked_bot), "Alice", None)
     assert puuid_calls == []

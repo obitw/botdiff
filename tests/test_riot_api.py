@@ -103,13 +103,13 @@ async def test_serveur_injoignable_converti_en_riot_api_error(client) -> None:
     assert exc.value.status == 0
 
 
-async def test_get_puuid_encode_le_riot_id(server, client, monkeypatch) -> None:
+async def test_get_player_encode_le_riot_id(server, client, monkeypatch) -> None:
     monkeypatch.setattr(
         riot_api,
         "ACCOUNT_V1_URL",
         server["base"] + "/riot/account/v1/accounts/by-riot-id/{game_name}/{tag_line}",
     )
-    assert await client.get_puuid("Héro/Test ?", "EU W") == "PUUID-123"
+    assert (await client.get_player("Héro/Test ?", "EU W")).puuid == "PUUID-123"
     assert server["paths"][-1] == ("/riot/account/v1/accounts/by-riot-id/H%C3%A9ro%2FTest%20%3F/EU%20W")
 
 

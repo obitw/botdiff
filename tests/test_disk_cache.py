@@ -11,6 +11,7 @@ import lolalytics
 from disk_cache import DiskCache
 from embeds import images
 from lolalytics import ChampionAverages, Lolalytics
+from models import PlayerRef
 from riot_api import RiotAPI, RiotAPIError
 
 from .conftest import FakeRiot
@@ -70,22 +71,41 @@ def test_fichier_abime_recree_vide(tmp_path) -> None:
 
 
 # ── Comptes ─────────────────────────────────────────────────
-async def test_puuid_garde_un_jour(disk, monkeypatch) -> None:
+async def test_compte_garde_un_jour(disk, monkeypatch) -> None:
     calls = []
 
     async def request(url, params=None):
         calls.append(url)
-        return {"puuid": "P-1"}
+        return {"puuid": "P-1", "gameName": "Faker", "tagLine": "KR1"}
 
+    exact = PlayerRef("Faker", "KR1", "P-1")
     riot = RiotAPI("K", disk=disk)
     monkeypatch.setattr(riot, "_request", request)
-    assert await riot.get_puuid("Faker", "KR1") == "P-1"
-    assert await RiotAPI("K", disk=disk).get_puuid("faker ", "kr1") == "P-1"  # casse et espaces ignorés
+    assert await riot.get_player("FAKER", "kr1") == exact
+    # Depuis le cache aussi : le nom exact, pas celui tapé (casse et espaces autour ignorés).
+    assert await RiotAPI("K", disk=disk).get_player("faker ", "kr1") == exact
     assert len(calls) == 1
 
     monkeypatch.setattr(RiotAPI, "ACCOUNT_CACHE_S", 0)
-    await riot.get_puuid("Faker", "KR1")
+    await riot.get_player("Faker", "KR1")
     assert len(calls) == 2  # trop ancien : redemandé
+
+
+def test_ancien_cache_des_comptes_remplace(tmp_path) -> None:
+    import sqlite3
+
+    path = tmp_path / "cache.db"
+    conn = sqlite3.connect(path)
+    conn.execute("CREATE TABLE accounts (riot_key TEXT PRIMARY KEY, puuid TEXT, saved_at REAL)")
+    conn.execute("INSERT INTO accounts VALUES ('faker#kr1', 'P-1', 9999999999)")
+    conn.commit()
+    conn.close()
+
+    cache = DiskCache(path)
+    assert cache.get_player("Faker", "KR1", 3600) is None  # nom exact inconnu : redemandé à Riot
+    cache.put_player("faker", "kr1", PlayerRef("Faker", "KR1", "P-1"))
+    assert cache.get_player("FAKER", "KR1", 3600) == PlayerRef("Faker", "KR1", "P-1")
+    cache.close()
 
 
 # ── Valeurs avec expiration ─────────────────────────────────

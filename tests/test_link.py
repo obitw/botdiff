@@ -133,7 +133,7 @@ async def test_history_et_profile_sans_pseudo_utilisent_le_compte_lie(tracked_bo
     async def no_lookup(*_args):
         raise AssertionError("le compte lié ne doit pas être recherché chez Riot")
 
-    riot.get_puuid = no_lookup
+    riot.get_player = no_lookup
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.history, it, None, None)

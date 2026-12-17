@@ -28,7 +28,7 @@ from bot import BotDiff  # noqa: E402
 from cogs.commands import CommandsCog  # noqa: E402
 from cogs.tracking import TrackingCog  # noqa: E402
 from database import Database  # noqa: E402
-from models import LiveGame  # noqa: E402
+from models import LiveGame, PlayerRef  # noqa: E402
 from riot_api import RiotAPI, RiotAPIError  # noqa: E402
 
 PA, PB = "puuid-A", "puuid-B"
@@ -184,10 +184,10 @@ class FakeRiot(RiotAPI):
             )
         return entries
 
-    async def get_puuid(self, game_name: str, tag_line: str) -> str:
-        for puuid, (name, _tag) in self.accounts.items():
+    async def get_player(self, game_name: str, tag_line: str) -> PlayerRef:
+        for puuid, (name, tag) in self.accounts.items():
             if name.lower() == game_name.lower():
-                return puuid
+                return PlayerRef(name, tag, puuid)
         raise RiotAPIError(404, "Data not found")
 
     async def get_account_by_puuid(self, puuid: str):
