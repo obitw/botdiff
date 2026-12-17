@@ -1190,7 +1190,7 @@
 </tr>
 <tr>
 <td><code>/test_alert</code></td>
-<td><code>$test_alert Faker#T1 session</code></td>
+<td><code>$test_alert</code></td>
 <td>Preview an alert (end of game or session recap)</td>
 <td>managers</td>
 </tr>
@@ -1447,10 +1447,13 @@ $settings managers_only on
 </tbody>
 </table>
 <h3 id="test_alert-preview-an-alert"><code>/test_alert</code> — preview an alert<a class="headerlink" href="#test_alert-preview-an-alert" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>/test_alert riot_id:Faker tag:T1 [alert:End of game|Session recap]
+<div class="highlight"><pre><span></span><code>/test_alert [riot_id:Faker] [tag:T1] [alert:End of game|Session recap]
+$test_alert                    → example with a made-up game
+$test_alert session            → example of a session recap
 $test_alert Faker#T1
 $test_alert Faker#T1 session
 </code></pre></div>
+<p>Without a player, the bot posts an <strong>example</strong> with a made-up player and game: handy to see right away what an alert looks like. If the player has no recent game, the bot says so and shows the example too. The tag is optional if the player is tracked.</p>
 <ul>
 <li><strong>End of game</strong> (default): posts the alert for the player's last game, as if it had just ended. Doesn't count in the leaderboard.</li>
 <li><strong>Session recap</strong>: posts the recap of the player's last session, based on their last 10 games at Riot, even if it isn't over. Without LP (the bot only knows them for games it tracked), and without changing the real recap.</li>

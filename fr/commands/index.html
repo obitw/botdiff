@@ -1190,7 +1190,7 @@
 </tr>
 <tr>
 <td><code>/test_alert</code></td>
-<td><code>$test_alert Faker#T1 session</code></td>
+<td><code>$test_alert</code></td>
 <td>Tester le rendu d'une alerte (fin de partie ou récap de session)</td>
 <td>gestionnaires</td>
 </tr>
@@ -1447,10 +1447,13 @@ $settings managers_only on
 </tbody>
 </table>
 <h3 id="test_alert-tester-une-alerte"><code>/test_alert</code> — tester une alerte<a class="headerlink" href="#test_alert-tester-une-alerte" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>/test_alert riot_id:Faker tag:T1 [alert:Fin de partie|Récap de session]
+<div class="highlight"><pre><span></span><code>/test_alert [riot_id:Faker] [tag:T1] [alert:Fin de partie|Récap de session]
+$test_alert                    → exemple avec une partie fictive
+$test_alert session            → exemple de récap de session
 $test_alert Faker#T1
 $test_alert Faker#T1 session
 </code></pre></div>
+<p>Sans joueur, le bot poste un <strong>exemple</strong> avec un joueur et une partie fictifs : pratique pour voir tout de suite à quoi ressemble une alerte. Si le joueur n'a pas de partie récente, le bot le dit et montre aussi l'exemple. Le tag est facultatif si le joueur est suivi.</p>
 <ul>
 <li><strong>Fin de partie</strong> (par défaut) : poste l'alerte de la dernière partie du joueur, comme si elle venait de se terminer. Ne compte pas dans le classement.</li>
 <li><strong>Récap de session</strong> : poste le récap de la dernière session du joueur, d'après ses 10 dernières parties chez Riot, même si elle n'est pas finie. Sans les LP (le bot ne les connaît que pour les parties qu'il a suivies), et sans rien changer au vrai récap.</li>
