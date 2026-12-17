@@ -25,7 +25,7 @@ Both do exactly the same thing, with the same replies. **Every** command in the 
 | `/setup_channel` | `$setup_channel` | Choose the alert channel | managers |
 | `/language` | `$language en` | Bot language on the server | managers |
 | `/settings` | `$settings managers_only on` | See or change the server's settings | managers |
-| `/test_alert` | `$test_alert Faker#T1 session` | Preview an alert (end of game or session recap) | managers |
+| `/test_alert` | `$test_alert` | Preview an alert (end of game or session recap) | managers |
 
 "Managers": members with the **Manage Server** permission. For slash commands, these permissions can be changed in *Server Settings → Integrations → BotDiff*; `$` commands always check "Manage Server".
 
@@ -301,10 +301,14 @@ $settings managers_only on
 ### `/test_alert` — preview an alert
 
 ```
-/test_alert riot_id:Faker tag:T1 [alert:End of game|Session recap]
+/test_alert [riot_id:Faker] [tag:T1] [alert:End of game|Session recap]
+$test_alert                    → example with a made-up game
+$test_alert session            → example of a session recap
 $test_alert Faker#T1
 $test_alert Faker#T1 session
 ```
+
+Without a player, the bot posts an **example** with a made-up player and game: handy to see right away what an alert looks like. If the player has no recent game, the bot says so and shows the example too. The tag is optional if the player is tracked.
 
 - **End of game** (default): posts the alert for the player's last game, as if it had just ended. Doesn't count in the leaderboard.
 - **Session recap**: posts the recap of the player's last session, based on their last 10 games at Riot, even if it isn't over. Without LP (the bot only knows them for games it tracked), and without changing the real recap.

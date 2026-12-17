@@ -89,10 +89,17 @@ class MatchDetailsButton(
     async def callback(self, interaction: discord.Interaction) -> None:
         from services import user_error_message
 
+        from .example import EXAMPLE_MATCH, EXAMPLE_MATCH_ID, EXAMPLE_PLAYER
         from .match import build_team_details_embed
 
         bot: BotDiff = interaction.client  # type: ignore[assignment]
         lang = bot.language_for(interaction)
+        if self.match_id == EXAMPLE_MATCH_ID:  # alerte d'exemple de /test_alert : partie inconnue de Riot
+            await interaction.response.send_message(
+                content=t(lang, "calculator", user=interaction.user.mention),
+                embed=build_team_details_embed(EXAMPLE_MATCH, {EXAMPLE_PLAYER.puuid}, lang),
+            )
+            return
         try:
             match = await bot.riot.get_match(self.match_id)
         except Exception as exc:

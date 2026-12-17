@@ -188,5 +188,22 @@ async def test_sous_commandes_goal(prefix, db) -> None:
 
 async def test_test_alert_session_en_prefixe(prefix, riot) -> None:
     riot.match_ids[PA] = ["EUW1_100"]  # partie sans horodatage : pas de session
-    (reply,) = await send(prefix, "$test_alert Alice#EUW session", author=member(USER_ID, manage_guild=True))
-    assert reply["content"] == "❌ Aucune partie récente pour **Alice#EUW**."
+    admin = member(USER_ID, manage_guild=True)
+    (reply,) = await send(prefix, "$test_alert Alice#EUW session", author=admin)
+    assert reply["content"].startswith("🧪 Aucune partie récente pour **Alice#EUW**")
+    assert embeds_of(reply)[0].title == "🌙  Fin de session pour BotDiff#DEMO"
+
+
+@pytest.mark.parametrize("text", ["session", "Session recap", "récap de session"])
+async def test_test_alert_session_sans_joueur(prefix, text) -> None:
+    admin = member(USER_ID, manage_guild=True)
+    (reply,) = await send(prefix, f"$test_alert {text}", author=admin)
+    assert reply["content"].startswith("🧪 Exemple")
+    assert embeds_of(reply)[0].title == "🌙  Fin de session pour BotDiff#DEMO"
+
+
+async def test_test_alert_sans_argument(prefix) -> None:
+    (reply,) = await send(prefix, "$test_alert", author=member(USER_ID, manage_guild=True))
+    assert reply["content"].startswith("🧪 Exemple")
+    assert button_labels(reply["view"]) == ["Détails"]
+    assert usage(prefix.bot.tree.get_command("test_alert")) == "$test_alert [Pseudo#TAG] [alert]"

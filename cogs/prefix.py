@@ -137,6 +137,11 @@ def split_arguments(command: app_commands.Command, text: str) -> dict[str, str]:
     """
     params = [p.name for p in command.parameters]
     values: dict[str, str] = {}
+    if _has_riot_id(command) and params[0] == "riot_id" and not command.parameters[0].required:
+        # Sans joueur : « $test_alert session » est le choix d'alerte, pas un pseudo.
+        for p in command.parameters:
+            if any(text.strip().lower() in _choice_labels(choice) for choice in p.choices):
+                return {p.name: text.strip()}
     if _has_riot_id(command) and "#" in text:
         if params[0] == "riot_id":
             name, _, rest = text.partition("#")

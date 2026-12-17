@@ -106,7 +106,7 @@ Each server can track up to 25 players by default; change it with `MAX_PLAYERS_P
 | `/setup_channel` 🔒 | `$setup_channel` | Choose the alert channel |
 | `/language` 🔒 | `$language en` | Bot language on the server |
 | `/settings` 🔒 | `$settings managers_only on` | Server settings: who can add and remove players, game started alerts |
-| `/test_alert` 🔒 | `$test_alert Faker#T1 session` | Preview an alert (end of game or session recap) |
+| `/test_alert` 🔒 | `$test_alert` | Preview an alert: example, or a player's last game or session |
 
 🔒: restricted to members with the "Manage Server" permission. **Every** command works with `$`.
 
