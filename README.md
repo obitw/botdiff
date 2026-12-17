@@ -84,12 +84,13 @@ cp .env.example .env   # fill in DISCORD_TOKEN and RIOT_API_KEY
 docker compose up -d
 ```
 
-Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for each player to follow.
+Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for each player to follow. `/help` sums it all up in Discord.
 
 ## Commands
 
 | Slash | With `$` | What it does |
 | --- | --- | --- |
+| `/help` | `$help` | How the bot works and list of commands |
 | `/add` | `$add Faker#T1` | Track a player |
 | `/remove` | `$remove Faker` | Stop tracking a player |
 | `/list` | `$list` | List the tracked players |

@@ -248,4 +248,6 @@ def test_permissions() -> None:
     assert commands["test_alert"].default_permissions == admin
     for name in ("add", "remove", "list", "history", "profile"):
         assert commands[name].default_permissions is None, name
-    assert all(c.guild_only for c in commands.values())
+    assert commands["help"].default_permissions is None
+    # /help marche aussi en message privé ; tout le reste a besoin d'un serveur.
+    assert [name for name, c in commands.items() if not c.guild_only] == ["help"]
