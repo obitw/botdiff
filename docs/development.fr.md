@@ -33,6 +33,7 @@ cogs/tracking.py      boucle de suivi (toutes les 2 min), alertes, rangs, tilt, 
 services.py           chargement profil / historique, erreurs montrées à l'utilisateur
 riot_api.py           client de l'API Riot : limiteur de débit, cache des parties
 disk_cache.py         cache disque (cache.db) : parties, Riot ID → PUUID, moyennes lolalytics
+key_change.py         nouvelle clé Riot : remplace les PUUID enregistrés au démarrage
 lolalytics.py         moyennes par champion, rang et poste lues sur lolalytics.com (/champion)
 models.py             données d'un match (Match, Participant, PlayerRef, LiveGame)
 ranks.py              comparaison des rangs, LP, messages de montée / descente

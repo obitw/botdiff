@@ -10,7 +10,9 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+import key_change
 from audit import command_name, log_command, log_riot, log_storage, mark_received
+from cogs.backup import BackupCog
 from command_sync import sync_if_changed
 from database import DATA_DIR, Database
 from disk_cache import DiskCache
@@ -27,6 +29,7 @@ logger = logging.getLogger("botdiff.bot")
 EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.prefix", "cogs.backup")
 RIOT_STATS_INTERVAL_S = 60
 STORAGE_INTERVAL_S = 600
+KEY_CHANGE_RETRY_S = 600
 DEFAULT_MAX_PLAYERS = 25  # joueurs suivis par serveur (MAX_PLAYERS_PER_GUILD)
 
 
@@ -55,6 +58,8 @@ class BotDiff(commands.Bot):
         self.variants = VariantPicker()
 
     async def setup_hook(self) -> None:
+        # Avant la connexion à Discord : aucune commande ni boucle ne tourne pendant le remplacement des PUUID.
+        await self._update_puuids()
         for extension in EXTENSIONS:
             await self.load_extension(extension)
         # Boutons persistants : fonctionnent encore après un redémarrage.
@@ -65,6 +70,31 @@ class BotDiff(commands.Bot):
         self._riot_stats_task = asyncio.create_task(self._publish_riot_stats())
         self._warm_task = asyncio.create_task(self._warm_caches())
         self._storage_task = asyncio.create_task(self._publish_storage())
+
+    async def _update_puuids(self) -> None:
+        """Nouvelle clé Riot : remplace les PUUID enregistrés (voir key_change.py)."""
+        if not await self._try_update_puuids():
+            self._key_change_task = asyncio.create_task(self._retry_update_puuids())
+
+    async def _try_update_puuids(self) -> bool:
+        """False s'il faut réessayer plus tard (Riot en panne). Ce qui reste à faire est noté dans la base."""
+        backups = BackupCog(self)
+        try:
+            report = await key_change.update_puuids(
+                self.riot, self.db, self.disk, lambda: backups.backup_before_key_change(DATA_DIR / "backups")
+            )
+        except Exception:  # le bot démarre quand même
+            logger.exception("Mise à jour des PUUID interrompue")
+            return False
+        if report.started or report.updated:
+            await backups.send_message(report.summary())
+        return not (report.postponed or report.unsure)
+
+    async def _retry_update_puuids(self) -> None:
+        while True:
+            await asyncio.sleep(KEY_CHANGE_RETRY_S)
+            if await self._try_update_puuids():
+                return
 
     def language_for(self, interaction: discord.Interaction) -> str:
         """Langue de la réponse : celle du serveur, sinon celle du client Discord de l'utilisateur.
@@ -129,7 +159,7 @@ class BotDiff(commands.Bot):
         logger.info("Connecté en tant que %s (ID: %s)", self.user, self.user and self.user.id)
 
     async def close(self) -> None:
-        for name in ("_riot_stats_task", "_warm_task", "_storage_task"):
+        for name in ("_riot_stats_task", "_warm_task", "_storage_task", "_key_change_task"):
             task = getattr(self, name, None)
             if task is not None:
                 task.cancel()

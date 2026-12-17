@@ -17,8 +17,10 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import datetime
 from datetime import time as dtime
+from pathlib import Path
 from typing import TYPE_CHECKING
 
+import aiohttp
 import discord
 from discord.ext import commands, tasks
 
@@ -92,6 +94,16 @@ def backup_message(backup: Backup, reason: str) -> str:
     )
 
 
+def save_backup(backup: Backup, folder: Path) -> Path:
+    """Écrit la sauvegarde sur le disque du bot ; le fichier n'apparaît qu'une fois complet."""
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / backup.filename
+    partial = path.with_suffix(".tmp")
+    partial.write_bytes(backup.data)
+    partial.replace(path)
+    return path
+
+
 class BackupCog(commands.Cog):
     def __init__(self, bot: BotDiff, webhook_url: str | None = None) -> None:
         self.bot = bot
@@ -122,6 +134,23 @@ class BackupCog(commands.Cog):
             self._startup_done = True
             await self.send_backup("au démarrage")
 
+    async def backup_before_key_change(self, folder: Path) -> None:
+        """Sur le disque du bot (une erreur doit arrêter la mise à jour), et dans le salon s'il est configuré."""
+        path = save_backup(make_backup(self.bot.db, datetime.now(TIMEZONE)), folder)
+        logger.info("Base sauvegardée avant le changement de clé Riot : %s", path)
+        if self.webhook_url:
+            await self.send_backup("avant le changement de clé Riot")
+
+    async def send_message(self, text: str) -> None:
+        """Message dans le salon des sauvegardes, s'il est configuré."""
+        if not self.webhook_url:
+            return
+        try:
+            webhook = discord.Webhook.from_url(self.webhook_url, session=embed_utils.get_session())
+            await webhook.send(text, allowed_mentions=discord.AllowedMentions.none())
+        except (discord.HTTPException, aiohttp.ClientError, TimeoutError, ValueError) as exc:
+            logger.error("Impossible d'écrire dans le salon des sauvegardes : %s", exc)
+
     async def send_backup(self, reason: str) -> bool:
         """Envoie une sauvegarde dans le salon ; False si elle n'a pas pu partir."""
         try:
@@ -139,7 +168,7 @@ class BackupCog(commands.Cog):
                 file=discord.File(io.BytesIO(backup.data), filename=backup.filename),
                 allowed_mentions=discord.AllowedMentions.none(),
             )
-        except (discord.HTTPException, ValueError) as exc:
+        except (discord.HTTPException, aiohttp.ClientError, TimeoutError, ValueError) as exc:
             logger.error("Impossible d'envoyer la sauvegarde : %s", exc)
             return False
         logger.info("Sauvegarde envoyée (%s, %s).", backup.filename, _size(len(backup.data)))

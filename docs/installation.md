@@ -77,6 +77,22 @@ docker compose start botdiff
 
 File permissions are restored at startup. If the backup comes from an older version of the bot, the missing migrations apply on their own. Before restoring, keep a copy of the current database: `docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./botdiff-before-restore.db`.
 
+## Changing the Riot API key
+
+Riot encrypts the accounts' identifiers (PUUIDs) for each key: with another one, those in the database can be refused. Nothing to do by hand: put the new key in the `.env`, then restart (`docker compose up -d`). Before connecting to Discord, the bot checks one saved PUUID with the current key. If it isn't recognized:
+
+1. it backs up the database to `/app/data/backups/` (`botdiff_data` volume), and to the backup channel if there is one. If the backup can't be written, nothing is changed;
+2. it empties the Riot part of its cache, which is downloaded again as needed;
+3. it looks up each player by Riot ID and replaces their PUUID everywhere. LP, streaks, goals, leaderboard and Discord links are kept.
+
+This takes about two requests per account: the bot is offline in the meantime (a few seconds, or several minutes with many players and a development key).
+
+- **Player not found**: name changed just before the key, or taken over by another account (the bot compares with the last known game). Their data is kept, but their alerts are paused: they are named in the logs and the backup channel, and marked ⚠️ in `/list`. The bot tries again at every start.
+- **Stopped halfway**: the next start picks up where it left off. If Riot is down, the bot starts and tries again every 10 minutes.
+- **PUUIDs still recognized** (same key, for example): nothing changes.
+
+The file in `/app/data/backups/` is never deleted automatically. To go back, put the old key back: the bot does the same operation the other way round.
+
 ## Automatic deployment (GitHub Actions)
 
 The `.github/workflows/deploy.yml` workflow:

@@ -54,6 +54,10 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "📋 No players tracked yet.\nUse `/add` to add one.",
     },
     "list_title": {"fr": "📋  Joueurs surveillés", "en": "📋  Tracked players"},
+    "list_unreachable": {
+        "fr": " · ⚠️ introuvable chez Riot, alertes en pause",
+        "en": " · ⚠️ not found by Riot, alerts paused",
+    },
     "list_footer": {"fr": "{count} joueur(s)", "en": "{count} player(s)"},
     "list_footer_linked": {
         "fr": ", {count} lié(s) à un membre Discord",

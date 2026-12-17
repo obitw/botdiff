@@ -141,6 +141,37 @@ class DiskCache:
 
         self._safe(None, write)
 
+    # ── Changement de clé Riot (voir key_change.py) ─────────
+    def any_puuid(self) -> str | None:
+        """Un PUUID du cache, pour vérifier que la clé actuelle le reconnaît."""
+
+        def read() -> str | None:
+            row = self.conn.execute("SELECT puuid FROM riot_ids LIMIT 1").fetchone()
+            return row[0] if row else None
+
+        return self._safe(None, read)
+
+    def forget_accounts(self) -> bool:
+        def purge() -> bool:
+            with self.conn:
+                self.conn.execute("DELETE FROM riot_ids")
+            return True
+
+        return self._safe(False, purge)
+
+    def forget_riot_data(self) -> bool:
+        """Oublie tout ce qui contient des PUUID : comptes, serveurs de jeu et parties (celles de tous leurs
+        joueurs). Les moyennes lolalytics restent. False si le cache n'a pas pu être vidé."""
+
+        def purge() -> bool:
+            with self.conn:
+                self.conn.execute("DELETE FROM matches")
+                self.conn.execute("DELETE FROM riot_ids")
+                self.conn.execute("DELETE FROM kv WHERE key LIKE 'platform:%'")
+            return True
+
+        return self._safe(False, purge)
+
     # ── Valeurs avec expiration ─────────────────────────────
     def get(self, key: str) -> Any:
         def read() -> Any:

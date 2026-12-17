@@ -65,7 +65,7 @@ La base de données du bot se trouve sur le serveur qui le fait tourner.
 | Sauvegardes | pas de suppression automatique |
 | Logs techniques | pas de durée fixée par le bot |
 
-**Sauvegardes** : une copie de la base (pas du cache) est envoyée chaque nuit, et à chaque démarrage du bot, dans un salon Discord privé. Une donnée qui vient d'être supprimée reste donc dans les sauvegardes précédentes.
+**Sauvegardes** : une copie de la base (pas du cache) est envoyée chaque nuit, et à chaque démarrage du bot, dans un salon Discord privé. Une autre est faite quand le bot change de clé Riot, et reste aussi sur son serveur. Une donnée qui vient d'être supprimée reste donc dans les sauvegardes précédentes.
 
 **Retirer le bot d'un serveur ne supprime pas les données de ce serveur.** Retirez d'abord les comptes avec `/remove`.
 

@@ -305,7 +305,9 @@ class TrackingCog(commands.Cog):
                 db.update_goal(puuid, guild_id, **fields)
 
     async def run_cycle(self, now: float | None = None) -> None:
-        players = self.bot.db.get_all_players()
+        # PUUID d'une ancienne clé Riot, pas encore remplacé : Riot le refuserait à chaque requête.
+        stale = self.bot.db.stale_puuids()
+        players = [p for p in self.bot.db.get_all_players() if p.puuid not in stale]
         if not players:
             return
 
