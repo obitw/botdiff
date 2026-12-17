@@ -139,7 +139,13 @@ Les messages du bot citent les membres sans leur envoyer de notification, sauf l
 
 ## Langue
 
-Tous les messages du bot (réponses, erreurs, alertes, classement, boutons) sont en **français** par défaut. `/language` les passe en anglais (ou les remet en français) pour tout le serveur.
+Tous les messages du bot (réponses, erreurs, alertes, classement, boutons) sont en **français** ou en **anglais**. La langue est réglée pour tout le serveur :
+
+- **Avant la configuration du serveur**, les réponses aux commandes slash suivent la langue du Discord de la personne qui les utilise : français pour un Discord en français, anglais sinon.
+- **Le premier `/setup_channel`** enregistre cette langue pour le serveur : les alertes automatiques l'utilisent, et toutes les réponses aussi à partir de là.
+- **`/language`** la change à tout moment.
+
+Les commandes `$` n'indiquent pas la langue de l'utilisateur : tant qu'aucune langue n'est enregistrée, elles répondent en français, et `$setup_channel` enregistre le français.
 
 Les **descriptions des commandes slash** suivent la langue du Discord de chaque membre : français pour un Discord en français, anglais sinon. Discord ne permet pas de les régler par serveur.
 

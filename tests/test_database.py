@@ -69,7 +69,7 @@ def test_migration_ancienne_base(tmp_path) -> None:
     assert player.last_match_id == "EUW1_1"
     assert player.streak == 0
     assert player.solo_tier is None
-    assert database.schema_version == 12
+    assert database.schema_version == 13
     database.close()
 
 
@@ -97,7 +97,7 @@ def test_reouverture_ne_rejoue_pas_les_migrations(tmp_path) -> None:
     path = tmp_path / "db.db"
     Database(path).close()
     database = Database(path)
-    assert database.schema_version == 12
+    assert database.schema_version == 13
     database.close()
 
 
@@ -124,7 +124,7 @@ def test_base_de_prod_en_version_7_recoit_les_stats_des_awards(tmp_path) -> None
     conn.close()
 
     database = Database(path)
-    assert database.schema_version == 12
+    assert database.schema_version == 13
     columns = {row[1] for row in database.conn.execute("PRAGMA table_info(match_results)")}
     assert {"kills", "deaths", "assists", "vision", "champion", "team_id", "lp_delta"} <= columns
     assert database.conn.execute("SELECT target_tier FROM goals").fetchone()[0] == "GOLD"
@@ -157,3 +157,23 @@ def test_mode_wal_et_sauvegarde(tmp_path) -> None:
     reopened = Database(path)
     assert reopened.find_player("Alice", "EUW", 1) is not None
     reopened.close()
+
+
+def test_migration_garde_les_serveurs_configures_en_francais(tmp_path) -> None:
+    from database import MIGRATIONS
+
+    path = tmp_path / "prod.db"
+    conn = sqlite3.connect(path)
+    for migration in MIGRATIONS[:12]:
+        migration(conn)
+    conn.execute("PRAGMA user_version = 12")
+    conn.executemany("INSERT INTO config (guild_id, channel_id) VALUES (?, 10)", [(1,), (2,)])
+    conn.execute("INSERT INTO guild_settings (guild_id, language) VALUES (2, 'en')")
+    conn.commit()
+    conn.close()
+
+    database = Database(path)
+    assert database.saved_language(1) == "fr"  # configuré, sans langue choisie
+    assert database.saved_language(2) == "en"  # choix conservé
+    assert database.saved_language(3) is None  # nouveau serveur
+    database.close()

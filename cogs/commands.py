@@ -83,7 +83,7 @@ class CommandsCog(commands.Cog):
         self.bot = bot
 
     def lang(self, interaction: discord.Interaction) -> str:
-        return self.bot.db.get_language(interaction.guild_id)
+        return self.bot.language_for(interaction)
 
     async def cog_app_command_error(
         self, interaction: discord.Interaction, error: app_commands.AppCommandError
@@ -249,6 +249,9 @@ class CommandsCog(commands.Cog):
                 t(lang, "channel_missing_perms", perms=", ".join(missing)), ephemeral=True
             )
             return
+        if self.bot.db.saved_language(interaction.guild_id) is None:
+            # Première configuration : les alertes automatiques parleront la langue de cette réponse.
+            self.bot.db.set_language(interaction.guild_id, lang)
         self.bot.db.set_channel(interaction.guild_id, interaction.channel_id)
         await interaction.response.send_message(t(lang, "channel_set", channel=interaction.channel_id))
 

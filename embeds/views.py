@@ -48,7 +48,7 @@ class ProfileButton(
         from services import load_profile, player_from_puuid, user_error_message
 
         bot: BotDiff = interaction.client  # type: ignore[assignment]
-        lang = bot.db.get_language(interaction.guild_id)
+        lang = bot.language_for(interaction)
         await interaction.response.defer(thinking=True)
         try:
             player = await player_from_puuid(bot.riot, self.puuid)
@@ -92,7 +92,7 @@ class MatchDetailsButton(
         from .match import build_team_details_embed
 
         bot: BotDiff = interaction.client  # type: ignore[assignment]
-        lang = bot.db.get_language(interaction.guild_id)
+        lang = bot.language_for(interaction)
         try:
             match = await bot.riot.get_match(self.match_id)
         except Exception as exc:

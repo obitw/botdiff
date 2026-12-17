@@ -226,9 +226,11 @@ class FakeInteraction:
         guild_id: int | None = GUILD_ID,
         user_id: int = USER_ID,
         manage_guild: bool = False,
+        locale: discord.Locale = discord.Locale.french,
         **namespace: Any,
     ) -> None:
         self.client = client
+        self.locale = locale
         self.guild_id = guild_id
         self.guild = types.SimpleNamespace(id=guild_id) if guild_id is not None else None
         self.channel_id = CHANNEL_ID

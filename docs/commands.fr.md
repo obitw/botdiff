@@ -250,6 +250,8 @@ $setup_channel
 À lancer **dans le salon** qui doit recevoir les alertes de fin de partie, les changements de rang et le récap du lundi. Sans salon configuré, le bot ne suit personne sur le serveur.
 Le bot vérifie qu'il peut poster dans le salon : s'il lui manque une permission, il refuse et dit laquelle.
 
+La première fois, le bot enregistre aussi la langue du serveur : français si ton Discord est en français, anglais sinon (toujours français avec `$setup_channel`). `/language` la change.
+
 !!! warning "Salon privé : ajoutez le rôle BotDiff"
     Si le salon des alertes est privé (cadenas à côté du nom), ajoutez le rôle **BotDiff** à ses membres :
     *Modifier le salon → Permissions → Ajouter des membres ou des rôles → BotDiff*, avec « Voir le salon »,
@@ -265,7 +267,7 @@ $language en          $language English
 $language fr          $language Français
 ```
 
-Passe tous les messages du bot en anglais ou en français, pour tout le serveur (français par défaut). Les descriptions des commandes slash, elles, suivent la langue du Discord de chacun.
+Passe tous les messages du bot en anglais ou en français, pour tout le serveur. Sans cette commande, la langue du serveur est celle enregistrée par le premier `/setup_channel` ([détails](how-it-works.md#langue)). Les descriptions des commandes slash, elles, suivent la langue du Discord de chacun.
 
 ### `/test_alert` — tester une alerte
 

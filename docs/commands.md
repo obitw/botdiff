@@ -250,6 +250,8 @@ $setup_channel
 Run it **in the channel** that should receive the game alerts, rank changes and the Monday recap. Without a channel set up, the bot doesn't track anyone on the server.
 The bot checks that it can post in the channel: if a permission is missing, it refuses and says which one.
 
+The first time, the bot also saves the server's language: French if your Discord is in French, English otherwise (always French with `$setup_channel`). `/language` changes it.
+
 !!! warning "Private channel: add the BotDiff role"
     If the alert channel is private (padlock next to its name), add the **BotDiff** role to its members:
     *Edit Channel → Permissions → Add members or roles → BotDiff*, with "View Channel",
@@ -265,7 +267,7 @@ $language en          $language English
 $language fr          $language Français
 ```
 
-Switches all the bot's messages to English or French, for the whole server (French by default). The slash command descriptions follow each member's Discord language.
+Switches all the bot's messages to English or French, for the whole server. Without this command, the server's language is the one saved by the first `/setup_channel` ([details](how-it-works.md#language)). The slash command descriptions follow each member's Discord language.
 
 ### `/test_alert` — preview an alert
 

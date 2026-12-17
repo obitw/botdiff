@@ -1,6 +1,8 @@
 """Traductions des messages du bot (français / anglais).
 
-La langue des messages est choisie par serveur avec /language (français par défaut).
+La langue des messages est enregistrée par serveur : celle de la personne qui lance le premier
+/setup_channel, ou le choix fait avec /language. Avant ça, les réponses aux commandes slash suivent la
+langue Discord de chacun (language_of_locale), et le reste est en français.
 Les noms et descriptions des commandes slash suivent, eux, la langue du client Discord
 de chaque membre : texte de base en anglais, traduit en français par CommandTranslator.
 """
@@ -602,6 +604,11 @@ COMMAND_TEXTS_FR = {
 }
 
 FRENCH_LOCALES = {discord.Locale.french}
+
+
+def language_of_locale(locale: discord.Locale) -> str:
+    """Langue du bot pour un client Discord : français s'il est en français, anglais sinon."""
+    return "fr" if locale in FRENCH_LOCALES else "en"
 
 
 class CommandTranslator(app_commands.Translator):
