@@ -1,86 +1,83 @@
 ---
+template: home.html
 hide:
   - navigation
+  - toc
+home:
+  title:
+    - Vos amis feedent.
+    - Tout le serveur est au courant.
+  lead: >-
+    BotDiff suit les parties League of Legends de vos amis et raconte tout sur votre serveur Discord :
+    les victoires, les montées de rang, et surtout les Yasuo en 1/11.
+  invite: Ajouter à Discord
+  commands: Voir les commandes
+  note: Gratuit et open source, en français et en anglais.
+  demo:
+    label: Exemple de messages de BotDiff dans un salon Discord
+    channel: alertes-lol
+    start:
+      time: Aujourd'hui à 21:12
+      text: "🎮 <b>Tobi#EUW</b> lance une game. Le LP, ça ne se gagne pas tout seul."
+      title: "🎮 Partie en cours"
+      line: "🔹 <b>Tobi#EUW</b> — Yasuo • Silver I"
+      footer: "Classée Solo/Duo"
+    end:
+      time: Aujourd'hui à 21:40
+      text: "💀 <b>Tobi#EUW</b> a tout donné. Surtout des golds."
+      title: "💀 Yasuo — Défaite"
+      lines:
+        - "📉 <b>−18 LP</b> • Silver I (70 LP)"
+        - "🥶 4 défaites d'affilée"
+        - "<b>1 / 11 / 3</b> (0.36 KDA)"
+        - "CS 142 (5.4/min) • 9,800 dégâts • 👁️ 9"
+      footer: "Classée Solo/Duo • 26m 10s"
+    tilt:
+      time: Aujourd'hui à 21:40
+      text: "🚨 4 défaites d'affilée : <b>Tobi#EUW</b>, la file classée te dit d'aller dormir 😴"
+  features_title: Tout ce qu'il faut pour juger vos amis
+  features:
+    - - title: Une alerte à chaque partie
+        text: Champion, KDA, CS, dégâts, objets et LP. Les amis qui jouent ensemble partagent la même alerte.
+        image: alerte
+        alt: Alerte de fin de partie pour deux joueurs qui ont gagné ensemble
+      - title: Les montées et les descentes
+        text: La montée a droit à son annonce. La chute aussi.
+        image: rang
+        alt: Annonce d'un passage de Gold I à Platinum IV
+      - title: Le récap de session
+        text: Quand un joueur s'arrête, BotDiff raconte comment s'est passée la soirée.
+        image: session
+        alt: "Récap de session : 2 victoires, 4 défaites"
+      - title: Toute la partie en un clic
+        text: Le bouton 📊 Détails, sous chaque alerte, montre les dix joueurs.
+        image: details
+        alt: Champions, KDA et dégâts des dix joueurs d'une partie
+    - - title: Le classement de la semaine
+        text: Qui a le plus joué, qui a le plus gagné, et qui aurait dû s'arrêter.
+        image: leaderboard
+        alt: Classement de la semaine, par parties et par victoires
+      - title: Les objectifs de rang
+        text: Chacun annonce son objectif avec /goal, et le serveur suit sa progression.
+        image: goals
+        alt: Progression de trois joueurs vers leur objectif de rang
+      - title: Vos stats face à votre rang
+        text: /champion compare vos parties à la moyenne des joueurs de votre niveau.
+        image: champion
+        alt: Stats sur Ahri comparées à la moyenne du rang
+      - title: Les dernières parties
+        text: /history affiche les cinq dernières parties d'un joueur.
+        image: history
+        alt: Les cinq dernières parties d'un joueur
 ---
-
-<p align="center" markdown>![](images/avatar.png){ width="128" }</p>
-
-# BotDiff { style="text-align:center" }
-
-<p align="center"><strong>Le bot Discord qui suit les parties League of Legends de vos amis.</strong></p>
-
-<p align="center" markdown>
-[:fontawesome-brands-discord: Ajouter BotDiff à mon serveur](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
-[Voir les commandes](commands.md){ .md-button }
-</p>
-
-BotDiff prévient quand un joueur lance une partie, puis, à la fin de chaque partie, poste une alerte dans un salon de votre serveur : champion, KDA, CS, dégâts, objets et LP gagnés ou perdus. Il annonce les montées et descentes de rang, les séries de victoires ou de défaites, repère les tilts, raconte la session de chacun quand il arrête de jouer, tient un classement de la semaine et suit les objectifs de rang.
-
-<p align="center" markdown>![Alerte de fin de partie](images/alerte.png){ width="560" }</p>
-
-## Ce que fait BotDiff
-
-<div class="grid" markdown>
-
-<figure markdown>
-![Alerte en game](images/live.png)
-<figcaption>Alerte quand un ami lance une partie</figcaption>
-</figure>
-
-<figure markdown>
-![/champion](images/champion.png)
-<figcaption><code>/champion</code> : tes stats sur un champion face à ton rang</figcaption>
-</figure>
-
-<figure markdown>
-![Profil d'un joueur](images/profile.png)
-<figcaption><code>/profile</code> : rangs, moyennes, champions favoris</figcaption>
-</figure>
-
-<figure markdown>
-![Historique](images/history.png)
-<figcaption><code>/history</code> : les 5 dernières parties</figcaption>
-</figure>
-
-<figure markdown>
-![Classement de la semaine](images/leaderboard.png)
-<figcaption><code>/leaderboard</code> : le classement de la semaine</figcaption>
-</figure>
-
-<figure markdown>
-![Objectifs de rang](images/goals.png)
-<figcaption><code>/goal</code> : se fixer un objectif de rang</figcaption>
-</figure>
-
-<figure markdown>
-![Changement de rang](images/rang.png)
-<figcaption>Annonce des changements de rang</figcaption>
-</figure>
-
-<figure markdown>
-![Récap de session](images/session.png)
-<figcaption>Récap de session quand un joueur s'arrête</figcaption>
-</figure>
-
-<figure markdown>
-![Alerte tilt](images/tilt.png)
-<figcaption>Alerte tilt après une mauvaise série</figcaption>
-</figure>
-
-<figure markdown>
-![Détails d'une partie](images/details.png)
-<figcaption>Bouton 📊 Détails sous chaque alerte</figcaption>
-</figure>
-
-</div>
 
 ## Démarrer en 3 étapes
 
 1. [**Invitez BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands) sur votre serveur (il faut la permission « Gérer le serveur »).
 2. Dans le salon où vous voulez les alertes, tapez **`/setup_channel`**.
-3. Ajoutez chaque joueur à suivre avec **`/add`**, par exemple `/add riot_id:Faker tag:T1`.
+3. Ajoutez chaque joueur à suivre avec **`/add`**, par exemple `/add riot_id:Hide on bush tag:KR1`.
 
-C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le salon. Un doute ? Tapez **`/help`**.
+C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le salon. Pour voir tout de suite à quoi ressemble une alerte, tapez **`/test_alert`**. Un doute ? Tapez **`/help`**.
 
 !!! warning "Salon privé : ajoutez le rôle BotDiff"
     Si le salon des alertes est privé (cadenas à côté du nom), ajoutez le rôle **BotDiff** à ses membres :
@@ -89,13 +86,25 @@ C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le
     Sans ça, les commandes `/` répondent quand même (Discord les affiche sans vérifier l'accès du bot),
     mais les alertes et les commandes `$` n'arrivent jamais. Pour vérifier : tapez `$list` dans le salon, le bot doit répondre.
 
-!!! tip "Slash ou `$`, au choix"
-    Toutes les commandes marchent en slash (`/history`) ou avec le préfixe `$`, comme Mudae (`$history Faker#T1`).
-    Le bot parle français ou anglais : `/language`.
+## Questions fréquentes
 
-<p align="center" markdown>
-[:fontawesome-brands-discord: Ajouter BotDiff à mon serveur](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands){ .md-button .md-button--primary }
-</p>
+??? question "C'est gratuit ?"
+    Oui. Le [code source](https://github.com/obitw/botdiff) est public lui aussi, et vous pouvez [héberger le bot vous-même](installation.md).
+
+??? question "Quelles permissions demande-t-il ?"
+    Voir les salons, envoyer des messages, intégrer des liens, joindre des fichiers et utiliser les commandes slash. Il ne demande pas à être administrateur.
+
+??? question "Peut-on empêcher tout le monde d'ajouter des joueurs ?"
+    Oui : `/settings` réserve `/add` et `/remove` aux personnes qui gèrent le serveur. Il permet aussi de couper l'alerte de début de partie.
+
+??? question "Quelle langue parle le bot ?"
+    Français ou anglais : il prend la langue Discord de la personne qui lance `/setup_channel`, et `/language` la change à tout moment.
+
+??? question "Faut-il utiliser les commandes slash ?"
+    Non. Toutes les commandes marchent aussi avec le préfixe `$`, comme Mudae : `$history Hide on bush#KR1`.
+
+??? question "Comment arrêter de suivre un joueur ?"
+    Avec `/remove`. Ses parties et son objectif sur votre serveur sont effacés de la base du bot.
 
 ## Pour aller plus loin
 

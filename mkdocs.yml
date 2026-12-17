@@ -12,6 +12,10 @@ copyright: >-
   or anyone officially involved in producing or managing Riot Games properties. Riot Games,
   and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
 
+extra:
+  # Bouton « Ajouter à Discord » de l'accueil (overrides/home.html).
+  invite_url: https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands
+
 extra_css:
   - stylesheets/extra.css
 
@@ -90,6 +94,7 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.highlight
+  - pymdownx.details
   - pymdownx.superfences
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji

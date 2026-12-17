@@ -1,0 +1,130 @@
+/* Accueil (overrides/home.html), chargé sur cette page seulement. Toujours sombre, dans les deux thèmes. */
+[data-md-color-scheme] {
+  --bd-bg: #0a1018;
+  --bd-card: #111a26;
+  --bd-line: #223042;
+  --bd-text: #e9edf2;
+  --bd-muted: #a5b1c0;
+  --bd-gold: #f5b82e;
+  --bd-blue: #4cc3e8;
+  --bd-display: "Bricolage Grotesque", var(--md-text-font, "Roboto"), sans-serif;
+
+  color-scheme: dark;
+  --md-default-bg-color: var(--bd-bg);
+  --md-default-fg-color: var(--bd-text);
+  --md-default-fg-color--light: var(--bd-muted);
+  --md-default-fg-color--lighter: #53627580;
+  --md-default-fg-color--lightest: #53627540;
+  --md-typeset-color: var(--bd-text);
+  --md-typeset-a-color: var(--bd-blue);
+  --md-accent-fg-color: var(--bd-gold);
+  --md-primary-fg-color: var(--bd-bg);
+  --md-primary-bg-color: var(--bd-text);
+  --md-code-bg-color: #182433;
+  --md-code-fg-color: #d7e0ea;
+  --md-admonition-bg-color: var(--bd-card);
+  --md-admonition-fg-color: var(--bd-text);
+  --md-footer-bg-color: #070b11;
+  --md-footer-bg-color--dark: #070b11;
+}
+
+/* Le choix clair / sombre n'a pas d'effet ici. */
+.md-header__option[data-md-component="palette"] { display: none; }
+.md-header, .md-header--shadow { box-shadow: 0 1px 0 var(--bd-line); }
+.md-search__form { background-color: #182433; }
+
+.bd-wrap { max-width: 61rem; margin: 0 auto; padding: 0 1.2rem; }
+.bd-hero *, .bd-features * { box-sizing: border-box; }
+
+/* ── Haut de page ── */
+.bd-hero {
+  background:
+    linear-gradient(transparent 70%, var(--bd-bg)),
+    radial-gradient(42rem 26rem at 78% 30%, #14405a 0, transparent 70%),
+    radial-gradient(30rem 20rem at 10% 100%, #3a2c0c 0, transparent 70%);
+  padding: 3.6rem 0 4rem;
+}
+.bd-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 3rem; align-items: center; }
+.bd-hero h1 {
+  margin: 0; color: var(--bd-text); font: 800 2.7rem/1.04 var(--bd-display);
+  letter-spacing: -0.025em; text-wrap: balance;
+}
+.bd-hero h1 span { display: block; }
+.bd-lead { margin: 1.2rem 0 1.6rem; max-width: 24rem; color: var(--bd-muted); font-size: 0.95rem; line-height: 1.55; }
+.bd-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+.bd-note { margin: 0.9rem 0 0; color: var(--bd-muted); font-size: 0.7rem; }
+
+.bd-button, .md-typeset a.bd-button {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.1rem;
+  border: 1px solid #3a4c62; border-radius: 0.4rem; color: var(--bd-text);
+  font-size: 0.8rem; font-weight: 700; line-height: 1.2; transition: background-color 0.15s, border-color 0.15s;
+}
+.bd-button:hover { border-color: var(--bd-text); }
+.bd-button svg { width: 1.1rem; height: 1.1rem; fill: currentcolor; }
+.bd-button--primary, .md-typeset a.bd-button--primary { background: var(--bd-gold); border-color: var(--bd-gold); color: #14100a; }
+.bd-button--primary:hover { background: #ffcd55; border-color: #ffcd55; }
+.bd-button:focus-visible { outline: 3px solid var(--bd-blue); outline-offset: 3px; }
+
+/* ── Conversation Discord ── */
+.bd-discord {
+  overflow: hidden; border: 1px solid #40444b; border-radius: 0.6rem; background: #313338; color: #dbdee1;
+  font-size: 0.74rem; line-height: 1.45; box-shadow: 0 1.4rem 3rem #0009;
+}
+.bd-discord__channel { padding: 0.6rem 0.9rem; border-bottom: 1px solid #26282c; color: #f2f3f5; font-weight: 700; }
+.bd-discord__channel span { color: #949ba4; }
+.bd-discord ul { display: grid; gap: 0.85rem; margin: 0; padding: 0.9rem; list-style: none; }
+.bd-discord p { margin: 0; }
+.bd-discord small { color: #a3a9b1; font-size: 0.6rem; font-weight: 400; }
+.bd-message { display: flex; gap: 0.7rem; margin: 0; animation: bd-message 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+.bd-message:nth-child(1) { animation-delay: 0.4s; }
+.bd-message:nth-child(2) { animation-delay: 1.7s; }
+.bd-message:nth-child(3) { animation-delay: 3.2s; }
+.bd-message__avatar { flex: none; width: 2rem; height: 2rem; border-radius: 50%; }
+.bd-message__body { flex: 1; min-width: 0; }
+.bd-message__author { color: #f2f3f5; font-weight: 700; }
+.bd-message__app { padding: 0.05rem 0.25rem; border-radius: 0.15rem; background: #5865f2; color: #fff; font-size: 0.5rem; vertical-align: 0.08rem; }
+.bd-embed { max-width: 24rem; margin-top: 0.3rem; padding: 0.6rem 0.75rem; border-left: 0.2rem solid; border-radius: 0.2rem; background: #2b2d31; }
+.bd-embed--live { border-color: #3498db; }
+.bd-embed--loss { border-color: #e74c3c; }
+.bd-embed__title { display: block; margin-bottom: 0.15rem; color: #f2f3f5; font-size: 0.82rem; }
+.bd-embed__champion { float: right; width: 3.2rem; height: 3.2rem; margin-left: 0.6rem; border-radius: 0.2rem; }
+.bd-embed__build { display: block; clear: both; width: 100%; height: auto; margin: 0.4rem 0 0.2rem; }
+@keyframes bd-message { from { opacity: 0; transform: translateY(0.7rem); } }
+
+/* ── Fonctions ── */
+.bd-features { padding-top: 3.2rem; padding-bottom: 1.5rem; }
+.bd-features h2, .md-typeset h2 {
+  margin: 0 0 1.4rem; color: var(--bd-text); font: 700 1.6rem/1.15 var(--bd-display); letter-spacing: -0.015em; text-wrap: balance;
+}
+.bd-features__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.bd-features__grid > div { display: flex; flex-direction: column; gap: 1rem; }
+.bd-card { overflow: hidden; padding: 1.1rem 1.2rem 1.2rem; border: 1px solid var(--bd-line); border-radius: 0.6rem; background: var(--bd-card); }
+.bd-card h3 { margin: 0; color: var(--bd-text); font: 700 1rem/1.25 var(--bd-display); }
+.bd-card p { margin: 0.25rem 0 0.9rem; color: var(--bd-muted); font-size: 0.76rem; line-height: 1.5; }
+.bd-card img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: 0.35rem; }
+
+/* ── Suite de la page (Markdown) ── */
+.md-main .md-content { max-width: 42rem; margin: 0 auto; }
+.md-typeset h2 { margin-top: 2.6rem; }
+.md-typeset details.question { border: 1px solid var(--bd-line); border-radius: 0.4rem; box-shadow: none; font-size: 0.76rem; }
+.md-typeset details.question > summary { padding: 0.6rem 2rem 0.6rem 0.8rem; background: none; }
+.md-typeset details.question > summary::before { display: none; }
+.md-typeset details.question > summary::after { top: 0.6rem; color: var(--bd-gold); }
+.bd-actions--end { justify-content: center; margin: 2.6rem 0 1rem; }
+
+@media screen and (max-width: 59.9375em) {
+  .bd-hero { padding: 2.2rem 0 2.6rem; }
+  .bd-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .bd-hero h1 { font-size: 2.1rem; }
+}
+@media screen and (max-width: 44.9375em) {
+  .bd-features__grid { grid-template-columns: minmax(0, 1fr); }
+  .bd-actions .bd-button { flex: 1 1 100%; justify-content: center; }
+  .bd-discord ul { padding: 0.8rem 0.7rem; }
+  .bd-message { gap: 0.5rem; }
+  .bd-message__avatar { width: 1.6rem; height: 1.6rem; }
+  .bd-card { padding: 1rem 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bd-message { animation: none; }
+}
