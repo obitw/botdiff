@@ -12,7 +12,7 @@ This page covers the public BotDiff bot and this website. BotDiff is run by its 
 
 **About each tracked League of Legends account**, per Discord server:
 
-- Riot ID (name and tag) and PUUID, the identifier Riot gives to the account;
+- Riot ID (name and tag) and PUUID, the identifier Riot gives to the account (and the previous ones, if the bot has changed its Riot API key);
 - Solo/Duo and Flex rank, with LP, and the LP history;
 - games played since the account was added: result, date, duration, queue, champion, kills, deaths, assists, vision score, team, LP won or lost;
 - what the alerts need: current streak, last game seen, game in progress, last session recap;
@@ -20,7 +20,7 @@ This page covers the public BotDiff bot and this website. BotDiff is run by its 
 
 **About Discord members**: the Discord ID of a member linked to a tracked account (`/link`, or `/add` with a member). Nothing is stored in the database for other members.
 
-**About each Discord server**: its ID, the alert channel's ID, the language and the settings.
+**About each Discord server**: its ID, the alert channel's ID, the language and the settings, and the date the bot left if it was removed.
 
 Anyone who can use `/add` on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with `/settings`.
 
@@ -28,14 +28,14 @@ Anyone who can use `/add` on a server can have an account tracked there, includi
 
 To recognize `$` commands, the bot receives the messages of the channels it can see. It ignores the others, and does not save messages in its database.
 
-Its technical logs contain, for each command: the command and its arguments, the date, the server's ID and name, the user's Discord ID and display name, and any error. They also contain the events of the bot, such as the alerts sent and the Riot IDs concerned. They are used to fix problems and follow how the bot is running.
+Its technical logs contain, for each command: the command and its arguments, the date, the server's ID and name, the user's Discord ID and display name, and any error. They also contain the events of the bot, such as the alerts sent and the Riot IDs concerned. They are used to fix problems and follow how the bot is running. A monitoring tool that we run also reads them, for the command history.
 
 ## Cache
 
 To avoid asking Riot for the same thing twice, the bot keeps on its server:
 
-- the details of finished games as Riot provides them, which include the Riot ID, the PUUID and the stats of **all ten players**, even those who aren't tracked;
-- the match between a Riot ID and its PUUID, and the region of the account;
+- the details of finished games as Riot provides them, which include the Riot ID, the PUUID and the stats of **every player in the game**, even those who aren't tracked;
+- the match between a Riot ID and its PUUID, and the region of the account, including for an account only looked up with a command;
 - images and champion averages, which contain no personal data.
 
 ## Why
@@ -48,7 +48,8 @@ Only to run the bot: send alerts, answer commands, compute the leaderboard, the 
 - **Discord** carries the commands and the bot's messages, and hosts the backups (see below).
 - **Riot Games** receives the Riot IDs and PUUIDs needed to look up accounts and games.
 - **lolalytics.com** receives the champion, rank and position to compare for `/champion`, never who is asking or which account is concerned.
-- **DPM.LOL**: the buttons under alerts are links. The site receives nothing from the bot; it is opened only if you click.
+- **CommunityDragon**, and Riot's Data Dragon, provide the images (champions, items, ranks): they only receive the name of the image requested.
+- **DPM.LOL**: the buttons under alerts are links. The site receives nothing from the bot; if you click, it opens on the player's page, whose address contains their Riot ID.
 
 The bot's database is on the server that runs it.
 
@@ -70,7 +71,7 @@ The bot's database is on the server that runs it.
 
 **When the bot is removed from a server**, that server's data is deleted 30 days later: tracked accounts, games, goals, links with members and settings. If the bot is invited back before then, nothing is deleted. To delete the accounts right away, use `/remove` before removing the bot.
 
-These deletions run once a day; if Discord is down, they wait until it is back.
+Automatic deletions run once a day and each time the bot starts. If Discord is down, those of servers and backups wait until it is back.
 
 ## Having your data deleted
 
@@ -83,7 +84,7 @@ Depending on where you live, the law may also give you the right to access your 
 
 ## This website
 
-The site has no advertising or audience measurement. It is hosted by GitHub Pages, and your browser also loads the fonts from Google Fonts and the repository's figures from GitHub: these services receive your IP address. The site remembers the chosen theme (light or dark) in your browser.
+The site has no advertising or audience measurement. It is hosted by GitHub Pages, and your browser also loads the fonts from Google Fonts and the repository's figures from GitHub: these services receive your IP address. The site remembers the chosen theme (light or dark) in your browser and, during your visit, the repository's figures.
 
 ## Contact
 

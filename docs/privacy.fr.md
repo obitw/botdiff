@@ -12,7 +12,7 @@ Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses
 
 **Sur chaque compte League of Legends suivi**, pour chaque serveur Discord :
 
-- le Riot ID (pseudo et tag) et le PUUID, l'identifiant que Riot donne au compte ;
+- le Riot ID (pseudo et tag) et le PUUID, l'identifiant que Riot donne au compte (et les précédents, si le bot a changé de clé Riot) ;
 - le rang Solo/Duo et Flex, avec les LP, et l'historique des LP ;
 - les parties jouées depuis l'ajout du compte : résultat, date, durée, file, champion, éliminations, morts, assistances, score de vision, équipe, LP gagnés ou perdus ;
 - ce qu'il faut pour les alertes : série en cours, dernière partie vue, partie en cours, dernier récap de session ;
@@ -20,7 +20,7 @@ Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses
 
 **Sur les membres Discord** : l'ID Discord d'un membre lié à un compte suivi (`/link`, ou `/add` avec un membre). Rien n'est enregistré dans la base pour les autres membres.
 
-**Sur chaque serveur Discord** : son ID, l'ID du salon des alertes, la langue et les réglages.
+**Sur chaque serveur Discord** : son ID, l'ID du salon des alertes, la langue et les réglages, et la date de départ du bot s'il a été retiré.
 
 Toute personne qui peut utiliser `/add` sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec `/settings`.
 
@@ -28,14 +28,14 @@ Toute personne qui peut utiliser `/add` sur un serveur peut y faire suivre un co
 
 Pour reconnaître les commandes `$`, le bot reçoit les messages des salons qu'il peut voir. Il ignore les autres, et n'enregistre pas les messages dans sa base.
 
-Ses logs techniques contiennent, pour chaque commande : la commande et ses arguments, la date, l'ID et le nom du serveur, l'ID Discord et le nom affiché de l'utilisateur, et l'erreur éventuelle. Ils contiennent aussi les événements du bot, comme les alertes envoyées et les Riot ID concernés. Ils servent à corriger les problèmes et à suivre le fonctionnement du bot.
+Ses logs techniques contiennent, pour chaque commande : la commande et ses arguments, la date, l'ID et le nom du serveur, l'ID Discord et le nom affiché de l'utilisateur, et l'erreur éventuelle. Ils contiennent aussi les événements du bot, comme les alertes envoyées et les Riot ID concernés. Ils servent à corriger les problèmes et à suivre le fonctionnement du bot. Un outil de suivi que nous gérons les lit aussi, pour l'historique des commandes.
 
 ## Cache
 
 Pour ne pas demander deux fois la même chose à Riot, le bot garde sur son serveur :
 
-- le détail des parties terminées tel que Riot le fournit, avec le Riot ID, le PUUID et les stats **des dix joueurs**, même ceux qui ne sont pas suivis ;
-- la correspondance entre un Riot ID et son PUUID, et la région du compte ;
+- le détail des parties terminées tel que Riot le fournit, avec le Riot ID, le PUUID et les stats **de tous les joueurs de la partie**, même ceux qui ne sont pas suivis ;
+- la correspondance entre un Riot ID et son PUUID, et la région du compte, y compris pour un compte seulement cherché avec une commande ;
 - des images et des moyennes par champion, sans donnée personnelle.
 
 ## Pourquoi
@@ -48,7 +48,8 @@ Uniquement pour faire fonctionner le bot : envoyer les alertes, répondre aux co
 - **Discord** transporte les commandes et les messages du bot, et héberge les sauvegardes (voir plus bas).
 - **Riot Games** reçoit les Riot ID et les PUUID nécessaires pour retrouver les comptes et les parties.
 - **lolalytics.com** reçoit le champion, le rang et le poste à comparer pour `/champion`, jamais qui demande ni quel compte est concerné.
-- **DPM.LOL** : les boutons sous les alertes sont des liens. Le site ne reçoit rien du bot ; il ne s'ouvre que si vous cliquez.
+- **CommunityDragon**, et Data Dragon de Riot, fournissent les images (champions, objets, rangs) : ils reçoivent seulement le nom de l'image demandée.
+- **DPM.LOL** : les boutons sous les alertes sont des liens. Le site ne reçoit rien du bot ; si vous cliquez, il s'ouvre sur la page du joueur, dont le Riot ID est dans l'adresse.
 
 La base de données du bot se trouve sur le serveur qui le fait tourner.
 
@@ -70,7 +71,7 @@ La base de données du bot se trouve sur le serveur qui le fait tourner.
 
 **Quand le bot est retiré d'un serveur**, les données de ce serveur sont supprimées 30 jours après : comptes suivis, parties, objectifs, liens avec les membres et réglages. Si le bot est réinvité avant, rien n'est supprimé. Pour effacer les comptes tout de suite, utilisez `/remove` avant de retirer le bot.
 
-Ces suppressions sont faites une fois par jour ; si Discord est en panne, elles attendent son retour.
+Les suppressions automatiques sont faites une fois par jour et à chaque démarrage du bot. Si Discord est en panne, celles des serveurs et des sauvegardes attendent son retour.
 
 ## Faire supprimer ses données
 
@@ -83,7 +84,7 @@ Selon votre lieu de résidence, la loi peut aussi vous donner le droit d'accéde
 
 ## Ce site
 
-Le site n'a ni publicité ni mesure d'audience. Il est hébergé par GitHub Pages, et votre navigateur charge aussi les polices depuis Google Fonts et les chiffres du dépôt depuis GitHub : ces services reçoivent votre adresse IP. Le site retient dans votre navigateur le thème choisi (clair ou sombre).
+Le site n'a ni publicité ni mesure d'audience. Il est hébergé par GitHub Pages, et votre navigateur charge aussi les polices depuis Google Fonts et les chiffres du dépôt depuis GitHub : ces services reçoivent votre adresse IP. Le site retient dans votre navigateur le thème choisi (clair ou sombre) et, le temps de la visite, les chiffres du dépôt.
 
 ## Contact
 
