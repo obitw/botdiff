@@ -529,6 +529,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changer-de-cle-riot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changer de clé Riot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#deploiement-automatique-github-actions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -750,6 +761,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changer-de-cle-riot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changer de clé Riot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#deploiement-automatique-github-actions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -938,6 +960,20 @@ docker<span class="w"> </span>cp<span class="w"> </span>botdiff-2026-12-03-0400.
 docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w"> </span>botdiff
 </code></pre></div>
 <p>Les droits du fichier sont remis en place au démarrage. Si la sauvegarde vient d'une version plus ancienne du bot, les migrations manquantes s'appliquent toutes seules. Avant de restaurer, garde une copie de la base actuelle : <code>docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./botdiff-avant-restauration.db</code>.</p>
+<h2 id="changer-de-cle-riot">Changer de clé Riot<a class="headerlink" href="#changer-de-cle-riot" title="Permanent link">&para;</a></h2>
+<p>Riot chiffre les identifiants des comptes (PUUID) pour chaque clé : avec une autre, ceux de la base peuvent être refusés. Rien à faire à la main : mettre la nouvelle clé dans le <code>.env</code>, puis redémarrer (<code>docker compose up -d</code>). Avant de se connecter à Discord, le bot vérifie un PUUID enregistré avec la clé actuelle. S'il n'est pas reconnu :</p>
+<ol>
+<li>il sauvegarde la base dans <code>/app/data/backups/</code> (volume <code>botdiff_data</code>), et dans le salon des sauvegardes s'il y en a un. Si la sauvegarde ne peut pas être écrite, rien n'est changé ;</li>
+<li>il vide la partie Riot de son cache, qui se retélécharge au besoin ;</li>
+<li>il retrouve chaque joueur par son Riot ID et remplace son PUUID partout. LP, séries, objectifs, classement et liens Discord sont gardés.</li>
+</ol>
+<p>Il faut environ deux requêtes par compte : le bot est hors ligne pendant ce temps (quelques secondes, ou plusieurs minutes avec beaucoup de joueurs et une clé de développement).</p>
+<ul>
+<li><strong>Joueur introuvable</strong> : pseudo changé juste avant la clé, ou repris par un autre compte (le bot compare avec la dernière partie connue). Ses données sont gardées, mais ses alertes sont en pause : il est nommé dans les logs et dans le salon des sauvegardes, et marqué ⚠️ dans <code>/list</code>. Le bot réessaie à chaque démarrage.</li>
+<li><strong>Arrêt au milieu</strong> : le démarrage suivant reprend là où il en était. Si Riot est en panne, le bot démarre et réessaie toutes les 10 minutes.</li>
+<li><strong>PUUID toujours reconnus</strong> (même clé, par exemple) : rien ne change.</li>
+</ul>
+<p>Le fichier de <code>/app/data/backups/</code> n'est jamais supprimé automatiquement. Pour revenir en arrière, remettre l'ancienne clé : le bot fait la même opération dans l'autre sens.</p>
 <h2 id="deploiement-automatique-github-actions">Déploiement automatique (GitHub Actions)<a class="headerlink" href="#deploiement-automatique-github-actions" title="Permanent link">&para;</a></h2>
 <p>Le workflow <code>.github/workflows/deploy.yml</code> :</p>
 <ol>

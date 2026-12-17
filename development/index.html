@@ -653,6 +653,7 @@ cogs/tracking.py      tracking loop (every 2 min), alerts, ranks, tilt, Monday r
 services.py           profile / history loading, errors shown to the user
 riot_api.py           Riot API client: rate limiter, game cache
 disk_cache.py         disk cache (cache.db): games, Riot ID → PUUID, lolalytics averages
+key_change.py         new Riot API key: replaces the saved PUUIDs at startup
 lolalytics.py         per champion, rank and role averages read from lolalytics.com (/champion)
 models.py             game data (Match, Participant, PlayerRef, LiveGame)
 ranks.py              rank comparison, LP, rank up / down messages

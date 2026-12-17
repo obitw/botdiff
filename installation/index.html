@@ -529,6 +529,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changing-the-riot-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the Riot API key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#automatic-deployment-github-actions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -750,6 +761,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#changing-the-riot-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the Riot API key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#automatic-deployment-github-actions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -938,6 +960,20 @@ docker<span class="w"> </span>cp<span class="w"> </span>botdiff-2026-12-03-0400.
 docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w"> </span>botdiff
 </code></pre></div>
 <p>File permissions are restored at startup. If the backup comes from an older version of the bot, the missing migrations apply on their own. Before restoring, keep a copy of the current database: <code>docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./botdiff-before-restore.db</code>.</p>
+<h2 id="changing-the-riot-api-key">Changing the Riot API key<a class="headerlink" href="#changing-the-riot-api-key" title="Permanent link">&para;</a></h2>
+<p>Riot encrypts the accounts' identifiers (PUUIDs) for each key: with another one, those in the database can be refused. Nothing to do by hand: put the new key in the <code>.env</code>, then restart (<code>docker compose up -d</code>). Before connecting to Discord, the bot checks one saved PUUID with the current key. If it isn't recognized:</p>
+<ol>
+<li>it backs up the database to <code>/app/data/backups/</code> (<code>botdiff_data</code> volume), and to the backup channel if there is one. If the backup can't be written, nothing is changed;</li>
+<li>it empties the Riot part of its cache, which is downloaded again as needed;</li>
+<li>it looks up each player by Riot ID and replaces their PUUID everywhere. LP, streaks, goals, leaderboard and Discord links are kept.</li>
+</ol>
+<p>This takes about two requests per account: the bot is offline in the meantime (a few seconds, or several minutes with many players and a development key).</p>
+<ul>
+<li><strong>Player not found</strong>: name changed just before the key, or taken over by another account (the bot compares with the last known game). Their data is kept, but their alerts are paused: they are named in the logs and the backup channel, and marked ⚠️ in <code>/list</code>. The bot tries again at every start.</li>
+<li><strong>Stopped halfway</strong>: the next start picks up where it left off. If Riot is down, the bot starts and tries again every 10 minutes.</li>
+<li><strong>PUUIDs still recognized</strong> (same key, for example): nothing changes.</li>
+</ul>
+<p>The file in <code>/app/data/backups/</code> is never deleted automatically. To go back, put the old key back: the bot does the same operation the other way round.</p>
 <h2 id="automatic-deployment-github-actions">Automatic deployment (GitHub Actions)<a class="headerlink" href="#automatic-deployment-github-actions" title="Permanent link">&para;</a></h2>
 <p>The <code>.github/workflows/deploy.yml</code> workflow:</p>
 <ol>
