@@ -413,6 +413,60 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms of Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -726,6 +780,7 @@ tests/                pytest tests
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-docs.txt
 mkdocs<span class="w"> </span>serve<span class="w">   </span><span class="c1"># http://127.0.0.1:8000</span>
 </code></pre></div>
+<p>The homepage has its own layout: <code>overrides/home.html</code> and <code>docs/stylesheets/home.css</code>. Its texts are in the header of <code>docs/index.md</code> and <code>docs/index.fr.md</code> (<code>home:</code>); the Markdown below it (steps, FAQ) is written like any other page.</p>
 <p>A new page goes in <code>docs/</code> (both <code>page.md</code> and <code>page.fr.md</code>), then in the <code>nav</code> section of <code>mkdocs.yml</code>, with its French title in <code>nav_translations</code>.</p>
 
 
@@ -761,18 +816,21 @@ mkdocs<span class="w"> </span>serve<span class="w">   </span><span class="c1"># 
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      © 2026 the BotDiff contributors · <a href="https://github.com/obitw/botdiff/blob/main/LICENSE">AGPL-3.0</a> · BotDiff isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
-    </div>
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
+      
+
+
+<div class="md-copyright">
+  <div class="md-copyright__highlight">
+    <a href="../terms/">Terms of Service</a> ·
+    <a href="../privacy/">Privacy Policy</a>
+  </div>
+  <div class="md-copyright__highlight">
+    © 2026 the BotDiff contributors · <a href="https://github.com/obitw/botdiff/blob/main/LICENSE">AGPL-3.0</a> · BotDiff isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+  </div>
+  Made with
+  <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+    Material for MkDocs
+  </a>
 </div>
       
     </div>

@@ -36,6 +36,20 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://obitw.github.io/botdiff/fr/installation/"/>
     </url>
     <url>
+        <loc>https://obitw.github.io/botdiff/privacy/</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://obitw.github.io/botdiff/privacy/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://obitw.github.io/botdiff/fr/privacy/"/>
+    </url>
+    <url>
+        <loc>https://obitw.github.io/botdiff/terms/</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://obitw.github.io/botdiff/terms/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://obitw.github.io/botdiff/fr/terms/"/>
+    </url>
+    <url>
         <loc>https://obitw.github.io/botdiff/fr/</loc>
         <lastmod>2026-12-17</lastmod>
         <changefreq>daily</changefreq>
@@ -69,5 +83,19 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://obitw.github.io/botdiff/fr/installation/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://obitw.github.io/botdiff/installation/"/>
+    </url>
+    <url>
+        <loc>https://obitw.github.io/botdiff/fr/privacy/</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://obitw.github.io/botdiff/fr/privacy/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://obitw.github.io/botdiff/privacy/"/>
+    </url>
+    <url>
+        <loc>https://obitw.github.io/botdiff/fr/terms/</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://obitw.github.io/botdiff/fr/terms/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://obitw.github.io/botdiff/terms/"/>
     </url>
 </urlset>
