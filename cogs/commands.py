@@ -131,8 +131,12 @@ class CommandsCog(commands.Cog):
         assert interaction.guild_id is not None
         if membre is not None:
             self._check_can_link(interaction, None, membre.id)
+        # Avant de répondre « réfléchit… » : refus visible seulement par la personne, et sans requête à Riot.
+        self._check_player_limit(interaction.guild_id, riot_id, tag)
         await interaction.response.defer(thinking=True)
         player = await resolve_player(self.bot.riot, riot_id, tag)
+        # Revérifié : d'autres joueurs ont pu être ajoutés pendant la recherche du compte.
+        self._check_player_limit(interaction.guild_id, player.riot_id, player.tag)
         lang = self.lang(interaction)
         added = self.bot.db.add_player(player.riot_id, player.tag, player.puuid, interaction.guild_id)
         message = t(lang, "added" if added else "already_tracked", player=player.display)
@@ -203,6 +207,12 @@ class CommandsCog(commands.Cog):
             raise UserFacingError("link_others_forbidden")
         if player is not None and player.discord_id not in (None, member_id):
             raise UserFacingError("already_linked", player=player.ref.display, member=player.discord_id)
+
+    def _check_player_limit(self, guild_id: int, riot_id: str, tag: str) -> None:
+        """Limite de joueurs suivis. Un joueur déjà suivi passe : /add répond alors qu'il l'est déjà."""
+        limit, count = self.bot.max_players, len(self.bot.db.list_players(guild_id))
+        if limit and count >= limit and self.bot.db.find_player(riot_id, tag, guild_id) is None:
+            raise UserFacingError("player_limit", count=count, limit=limit)
 
     @app_commands.guild_only()
     @app_commands.command(name="list", description=_("Show the tracked players."))

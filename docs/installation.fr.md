@@ -32,6 +32,7 @@ Ensuite, sur le serveur Discord : `/setup_channel` dans le salon des alertes, pu
 | `RIOT_PLATFORM` | `euw1` | Serveur de jeu par défaut (`euw1`, `eun1`, `na1`, `kr`…). Le serveur de chaque joueur est détecté automatiquement ; celui-ci ne sert que si Riot ne le donne pas |
 | `RIOT_REGION` | déduite | Région de routage des recherches de comptes, déduite du serveur (`euw1` → `europe`) |
 | `RIOT_RATE_LIMITS` | `20:1,100:120` | Limites de débit de la clé (`requêtes:secondes`, séparées par des virgules) |
+| `MAX_PLAYERS_PER_GUILD` | `25` | Nombre maximum de joueurs suivis sur chaque serveur Discord (`0` : sans limite). Un serveur déjà au-dessus garde ses joueurs, mais ne peut plus en ajouter |
 | `BOTDIFF_DATA_DIR` | `/app/data` | Dossier de la base SQLite et du cache (`cache.db`, `cache/images/`) |
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Fuseau des semaines du classement et de l'heure du récap du lundi |
 | `BOTDIFF_FORCE_SYNC` | | `1` pour envoyer les commandes slash à Discord au démarrage même si elles n'ont pas changé (normalement fait seulement quand elles changent) |

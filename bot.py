@@ -27,6 +27,7 @@ logger = logging.getLogger("botdiff.bot")
 EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.prefix", "cogs.backup")
 RIOT_STATS_INTERVAL_S = 60
 STORAGE_INTERVAL_S = 600
+DEFAULT_MAX_PLAYERS = 25  # joueurs suivis par serveur (MAX_PLAYERS_PER_GUILD)
 
 
 class BotDiff(commands.Bot):
@@ -36,6 +37,7 @@ class BotDiff(commands.Bot):
         db: Database,
         message_content: bool = True,
         disk: DiskCache | None = None,
+        max_players: int = DEFAULT_MAX_PLAYERS,
         **kwargs: Any,
     ) -> None:
         intents = discord.Intents.default()
@@ -44,6 +46,8 @@ class BotDiff(commands.Bot):
         super().__init__(command_prefix=commands.when_mentioned, intents=intents, **kwargs)
         self.riot = riot_api
         self.db = db
+        # Joueurs suivis par serveur, 0 = sans limite : chacun coûte au moins une requête Riot par cycle.
+        self.max_players = max_players
         # Moyennes par champion et par rang (commande /champion).
         self.disk = disk
         self.lolalytics = Lolalytics(disk)

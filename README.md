@@ -86,6 +86,8 @@ docker compose up -d
 
 Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for each player to follow. `/help` sums it all up in Discord.
 
+Each server can track up to 25 players by default; change it with `MAX_PLAYERS_PER_GUILD` in `.env`.
+
 ## Commands
 
 | Slash | With `$` | What it does |

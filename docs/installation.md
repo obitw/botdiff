@@ -32,6 +32,7 @@ Then, on the Discord server: `/setup_channel` in the alert channel, then `/add` 
 | `RIOT_PLATFORM` | `euw1` | Default game server (`euw1`, `eun1`, `na1`, `kr`…). Each player's server is detected automatically; this one is only used when Riot doesn't give it |
 | `RIOT_REGION` | derived | Routing region for account lookups, derived from the server (`euw1` → `europe`) |
 | `RIOT_RATE_LIMITS` | `20:1,100:120` | Key rate limits (`requests:seconds`, comma-separated) |
+| `MAX_PLAYERS_PER_GUILD` | `25` | Maximum number of tracked players on each Discord server (`0`: no limit). Servers already above it keep their players but can't add more |
 | `BOTDIFF_DATA_DIR` | `/app/data` | Folder of the SQLite database and the cache (`cache.db`, `cache/images/`) |
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Time zone for the leaderboard weeks and the Monday recap time |
 | `BOTDIFF_FORCE_SYNC` | | `1` to send the slash commands to Discord at startup even if they haven't changed (normally only done when they change) |

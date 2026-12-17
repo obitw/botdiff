@@ -9,7 +9,7 @@ import sys
 import discord
 from dotenv import load_dotenv
 
-from bot import BotDiff
+from bot import DEFAULT_MAX_PLAYERS, BotDiff
 from database import DATA_DIR, Database
 from disk_cache import DiskCache
 from embeds import images
@@ -42,6 +42,12 @@ def main() -> None:
         except ValueError:
             sys.exit(f"RIOT_RATE_LIMITS invalide : {spec!r} (format attendu : 20:1,100:120)")
 
+    max_players = DEFAULT_MAX_PLAYERS
+    if raw := os.getenv("MAX_PLAYERS_PER_GUILD", "").strip():
+        if not raw.isdecimal():
+            sys.exit(f"MAX_PLAYERS_PER_GUILD invalide : {raw!r} (nombre attendu, 0 = sans limite)")
+        max_players = int(raw)
+
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s  %(levelname)-8s  %(name)s  %(message)s",
@@ -69,6 +75,7 @@ def main() -> None:
             db=Database(),
             message_content=message_content,
             disk=disk,
+            max_players=max_players,
             activity=activity,
         )
         bot.run(discord_token, log_handler=None)
