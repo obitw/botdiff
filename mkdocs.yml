@@ -67,12 +67,16 @@ plugins:
             Commands: Commandes
             How it works: Fonctionnement
             Host the bot: Héberger le bot
+            Terms of Service: Conditions d'utilisation
+            Privacy Policy: Politique de confidentialité
 
 nav:
   - Home: index.md
   - Commands: commands.md
   - How it works: how-it-works.md
   - Host the bot: installation.md
+  - Terms of Service: terms.md
+  - Privacy Policy: privacy.md
 
 not_in_nav: |
   development.md

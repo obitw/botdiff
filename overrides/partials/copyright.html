@@ -1,0 +1,16 @@
+{# Pied de page : les pages légales dans la langue de la page, puis le copyright (mkdocs.yml). #}
+{% set fr = config.theme.language == "fr" %}
+{% set base = "fr/" if fr else "" %}
+<div class="md-copyright">
+  <div class="md-copyright__highlight">
+    <a href="{{ (base ~ 'terms/') | url }}">{{ "Conditions d'utilisation" if fr else "Terms of Service" }}</a> ·
+    <a href="{{ (base ~ 'privacy/') | url }}">{{ "Politique de confidentialité" if fr else "Privacy Policy" }}</a>
+  </div>
+  <div class="md-copyright__highlight">
+    {{ config.copyright }}
+  </div>
+  Made with
+  <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+    Material for MkDocs
+  </a>
+</div>
