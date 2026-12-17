@@ -905,7 +905,13 @@
 </ul>
 <p>Les messages du bot citent les membres sans leur envoyer de notification, sauf l'alerte « objectif atteint » ou « tout proche ».</p>
 <h2 id="langue">Langue<a class="headerlink" href="#langue" title="Permanent link">&para;</a></h2>
-<p>Tous les messages du bot (réponses, erreurs, alertes, classement, boutons) sont en <strong>français</strong> par défaut. <code>/language</code> les passe en anglais (ou les remet en français) pour tout le serveur.</p>
+<p>Tous les messages du bot (réponses, erreurs, alertes, classement, boutons) sont en <strong>français</strong> ou en <strong>anglais</strong>. La langue est réglée pour tout le serveur :</p>
+<ul>
+<li><strong>Avant la configuration du serveur</strong>, les réponses aux commandes slash suivent la langue du Discord de la personne qui les utilise : français pour un Discord en français, anglais sinon.</li>
+<li><strong>Le premier <code>/setup_channel</code></strong> enregistre cette langue pour le serveur : les alertes automatiques l'utilisent, et toutes les réponses aussi à partir de là.</li>
+<li><strong><code>/language</code></strong> la change à tout moment.</li>
+</ul>
+<p>Les commandes <code>$</code> n'indiquent pas la langue de l'utilisateur : tant qu'aucune langue n'est enregistrée, elles répondent en français, et <code>$setup_channel</code> enregistre le français. Une mention du bot (<code>@BotDiff</code>) reçoit d'ici là une réponse dans les deux langues.</p>
 <p>Les <strong>descriptions des commandes slash</strong> suivent la langue du Discord de chaque membre : français pour un Discord en français, anglais sinon. Discord ne permet pas de les régler par serveur.</p>
 <p>Les noms des commandes (<code>/add</code>, <code>/history</code>…) restent les mêmes dans les deux langues.</p>
 <h2 id="limites-de-lapi-riot">Limites de l'API Riot<a class="headerlink" href="#limites-de-lapi-riot" title="Permanent link">&para;</a></h2>

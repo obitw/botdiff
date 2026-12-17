@@ -906,7 +906,13 @@
 </ul>
 <p>The bot's messages mention members without notifying them, except the "goal reached" and "very close" alerts.</p>
 <h2 id="language">Language<a class="headerlink" href="#language" title="Permanent link">&para;</a></h2>
-<p>All the bot's messages (replies, errors, alerts, leaderboard, buttons) are in <strong>French</strong> by default. <code>/language</code> switches them to English (or back to French) for the whole server.</p>
+<p>All the bot's messages (replies, errors, alerts, leaderboard, buttons) are in <strong>English</strong> or <strong>French</strong>. The language is set for the whole server:</p>
+<ul>
+<li><strong>Before the server is set up</strong>, replies to slash commands follow the Discord language of the person using them: French for a French Discord, English otherwise.</li>
+<li><strong>The first <code>/setup_channel</code></strong> saves that language for the server: automatic alerts use it, and so do all replies from then on.</li>
+<li><strong><code>/language</code></strong> changes it at any time.</li>
+</ul>
+<p><code>$</code> commands don't tell the bot the user's language: as long as no language is saved, they reply in French, and <code>$setup_channel</code> saves French. Mentioning the bot (<code>@BotDiff</code>) gets a reply in both languages until then.</p>
 <p>The <strong>slash command descriptions</strong> follow each member's Discord language: French for a French Discord, English otherwise. Discord doesn't allow setting them per server.</p>
 <p>Command names (<code>/add</code>, <code>/history</code>…) are the same in both languages.</p>
 <h2 id="riot-api-limits">Riot API limits<a class="headerlink" href="#riot-api-limits" title="Permanent link">&para;</a></h2>

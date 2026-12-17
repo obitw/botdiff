@@ -1372,6 +1372,7 @@ $setup_channel
 </code></pre></div>
 <p>Run it <strong>in the channel</strong> that should receive the game alerts, rank changes and the Monday recap. Without a channel set up, the bot doesn't track anyone on the server.
 The bot checks that it can post in the channel: if a permission is missing, it refuses and says which one.</p>
+<p>The first time, the bot also saves the server's language: French if your Discord is in French, English otherwise (always French with <code>$setup_channel</code>). <code>/language</code> changes it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Private channel: add the BotDiff role</p>
 <p>If the alert channel is private (padlock next to its name), add the <strong>BotDiff</strong> role to its members:
@@ -1385,7 +1386,7 @@ but alerts and <code>$</code> commands never arrive. To check: type <code>$list<
 $language en          $language English
 $language fr          $language Français
 </code></pre></div>
-<p>Switches all the bot's messages to English or French, for the whole server (French by default). The slash command descriptions follow each member's Discord language.</p>
+<p>Switches all the bot's messages to English or French, for the whole server. Without this command, the server's language is the one saved by the first <code>/setup_channel</code> (<a href="../how-it-works/#language">details</a>). The slash command descriptions follow each member's Discord language.</p>
 <h3 id="test_alert-preview-an-alert"><code>/test_alert</code> — preview an alert<a class="headerlink" href="#test_alert-preview-an-alert" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/test_alert riot_id:Faker tag:T1 [alert:End of game|Session recap]
 $test_alert Faker#T1
