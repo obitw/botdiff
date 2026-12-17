@@ -46,7 +46,6 @@ from services import (
     load_champion_comparison,
     load_history,
     load_profile,
-    resolve_player,
     user_error_message,
 )
 from sessions import games_from_matches, split_sessions
@@ -141,17 +140,25 @@ class CommandsCog(commands.Cog):
         # Avant de répondre « réfléchit… » : refus visible seulement par la personne, et sans requête à Riot.
         self._check_player_limit(interaction.guild_id, riot_id, tag)
         await interaction.response.defer(thinking=True)
-        player = await resolve_player(self.bot.riot, riot_id, tag)
-        # Revérifié : d'autres joueurs ont pu être ajoutés pendant la recherche du compte.
-        self._check_player_limit(interaction.guild_id, player.riot_id, player.tag)
+        player = await self.bot.riot.get_player(riot_id, tag)
         lang = self.lang(interaction)
-        added = self.bot.db.add_player(player.riot_id, player.tag, player.puuid, interaction.guild_id)
-        message = t(lang, "added" if added else "already_tracked", player=player.display)
+        tracked = self.bot.db.player_by_puuid(player.puuid, interaction.guild_id)
+        if tracked is None:
+            # Revérifié : d'autres joueurs ont pu être ajoutés pendant la recherche du compte.
+            self._check_player_limit(interaction.guild_id, player.riot_id, player.tag)
+            self.bot.db.add_player(player.riot_id, player.tag, player.puuid, interaction.guild_id)
+            message = t(lang, "added", player=player.display)
+        else:
+            # Enregistré avec une autre casse : corrigé. Un nom vraiment différent est laissé à la boucle de
+            # suivi, car celui de /add peut venir du cache et être plus ancien.
+            if tracked.ref.same_name(player):
+                self.bot.db.rename_player(player.puuid, player.riot_id, player.tag)
+            else:
+                player = tracked.ref
+            message = t(lang, "already_tracked", player=player.display)
         if membre is not None:
-            tracked = self.bot.db.find_player(player.riot_id, player.tag, interaction.guild_id)
-            assert tracked is not None
             self._check_can_link(interaction, tracked, membre.id)
-            self.bot.db.link_discord(tracked.puuid, interaction.guild_id, membre.id)
+            self.bot.db.link_discord(player.puuid, interaction.guild_id, membre.id)
             message += "\n" + t(lang, "linked_to", member=membre.id)
         await interaction.followup.send(message, allowed_mentions=NO_PING)
 
@@ -162,8 +169,10 @@ class CommandsCog(commands.Cog):
         assert interaction.guild_id is not None
         self._check_can_track(interaction)
         tag = self._tracked_tag(interaction.guild_id, riot_id, tag)
+        player = self.bot.db.find_player(riot_id, tag, interaction.guild_id)
+        shown = player.ref.display if player else f"{riot_id}#{tag}"  # nom exact plutôt que celui tapé
         key = "removed" if self.bot.db.remove_player(riot_id, tag, interaction.guild_id) else "not_in_list"
-        await interaction.response.send_message(t(self.lang(interaction), key, player=f"{riot_id}#{tag}"))
+        await interaction.response.send_message(t(self.lang(interaction), key, player=shown))
 
     def _check_can_track(self, interaction: discord.Interaction) -> None:
         """/add et /remove : ouverts à tous, sauf si le serveur les réserve (/settings)."""
@@ -686,7 +695,7 @@ class CommandsCog(commands.Cog):
             tracked = self.bot.db.find_player(riot_id, tag, interaction.guild_id)
             if tracked is not None:
                 return tracked.ref
-        return await resolve_player(self.bot.riot, riot_id, tag)
+        return await self.bot.riot.get_player(riot_id, tag)
 
     def _tracked_player(self, guild_id: int, riot_id: str, tag: str | None) -> TrackedPlayer:
         tag = self._tracked_tag(guild_id, riot_id, tag)

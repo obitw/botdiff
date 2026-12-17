@@ -4,7 +4,7 @@ Fichier SQLite à part (cache.db), pour que la sauvegarde quotidienne de botdiff
 Discord reste petite : tout ce qui est ici peut être perdu sans dommage, il sera retéléchargé.
 
   • matches   – détail brut de chaque partie terminée (JSON compressé) : une partie ne change plus
-  • accounts  – Riot ID → PUUID, pour éviter un appel Account-V1 à chaque commande sur un joueur
+  • riot_ids  – Riot ID tapé → PUUID et nom exact, pour éviter un appel Account-V1 à chaque commande sur un joueur
   • kv        – valeurs avec date d'expiration (moyennes lolalytics…)
 
 Le fichier peut être supprimé à tout moment : il est recréé vide au démarrage.
@@ -20,6 +20,8 @@ import zlib
 from pathlib import Path
 from typing import Any
 
+from models import PlayerRef
+
 logger = logging.getLogger("botdiff.disk_cache")
 
 SCHEMA = """
@@ -28,11 +30,14 @@ CREATE TABLE IF NOT EXISTS matches (
     data     BLOB NOT NULL,
     saved_at REAL NOT NULL
 );
-CREATE TABLE IF NOT EXISTS accounts (
+CREATE TABLE IF NOT EXISTS riot_ids (
     riot_key  TEXT PRIMARY KEY,   -- "nom#tag" en minuscules
     puuid     TEXT NOT NULL,
+    game_name TEXT NOT NULL,      -- nom et tag exacts, tels que Riot les donne
+    tag_line  TEXT NOT NULL,
     saved_at  REAL NOT NULL
 );
+DROP TABLE IF EXISTS accounts;    -- ancienne version, sans le nom exact
 CREATE TABLE IF NOT EXISTS kv (
     key        TEXT PRIMARY KEY,
     data       BLOB NOT NULL,
@@ -117,22 +122,25 @@ class DiskCache:
         return self._safe(0, lambda: self.conn.execute("SELECT COUNT(*) FROM matches").fetchone()[0])
 
     # ── Comptes ─────────────────────────────────────────────
-    def get_puuid(self, game_name: str, tag_line: str, max_age: float) -> str | None:
-        def read() -> str | None:
+    def get_player(self, game_name: str, tag_line: str, max_age: float) -> PlayerRef | None:
+        def read() -> PlayerRef | None:
             row = self.conn.execute(
-                "SELECT puuid FROM accounts WHERE riot_key = ? AND saved_at > ?",
+                "SELECT game_name, tag_line, puuid FROM riot_ids WHERE riot_key = ? AND saved_at > ?",
                 (riot_key(game_name, tag_line), time.time() - max_age),
             ).fetchone()
-            return row[0] if row else None
+            return PlayerRef(*row) if row else None
 
         return self._safe(None, read)
 
-    def put_puuid(self, game_name: str, tag_line: str, puuid: str) -> None:
+    def put_player(self, game_name: str, tag_line: str, player: PlayerRef) -> None:
+        """`game_name` et `tag_line` : ce qui a été tapé ; `player` : le compte trouvé par Riot."""
+
         def write() -> None:
             with self.conn:
                 self.conn.execute(
-                    "INSERT OR REPLACE INTO accounts (riot_key, puuid, saved_at) VALUES (?, ?, ?)",
-                    (riot_key(game_name, tag_line), puuid, time.time()),
+                    "INSERT OR REPLACE INTO riot_ids (riot_key, puuid, game_name, tag_line, saved_at)"
+                    " VALUES (?, ?, ?, ?, ?)",
+                    (riot_key(game_name, tag_line), player.puuid, player.riot_id, player.tag, time.time()),
                 )
 
         self._safe(None, write)

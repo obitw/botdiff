@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from models import PlayerRef
+
 from .conftest import CHANNEL_ID, GUILD_2, GUILD_ID, PA, FakeInteraction, invoke
 from .test_prefix import prefix, send  # noqa: F401  (fixture)
 
@@ -45,13 +47,13 @@ async def test_ajouts_simultanes(tracked_bot, cmds, db, riot, monkeypatch) -> No
     """La place se remplit pendant la recherche du compte chez Riot."""
     tracked_bot.max_players = 3
     riot.accounts["puuid-C"] = ("Carol", "EUW")
-    get_puuid = riot.get_puuid
+    get_player = riot.get_player
 
-    async def slow(name: str, tag: str) -> str:
+    async def slow(name: str, tag: str) -> PlayerRef:
         db.add_player("Dave", "EUW", "puuid-D", GUILD_ID)
-        return await get_puuid(name, tag)
+        return await get_player(name, tag)
 
-    monkeypatch.setattr(riot, "get_puuid", slow)
+    monkeypatch.setattr(riot, "get_player", slow)
     it = await add(cmds, tracked_bot, "Carol", "EUW")
     assert "la limite est de 3" in it.sent[0]["content"]
     assert len(db.list_players(GUILD_ID)) == 3

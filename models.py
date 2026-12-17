@@ -53,6 +53,14 @@ class PlayerRef:
     def display(self) -> str:
         return f"{self.riot_id}#{self.tag}"
 
+    def same_name(self, other: PlayerRef) -> bool:
+        """Même Riot ID à la casse et aux espaces près (Riot les ignore : « hideonbush#kr1 »)."""
+
+        def key(ref: PlayerRef) -> str:
+            return "".join(ref.display.split()).casefold()
+
+        return key(self) == key(other)
+
 
 @dataclass(frozen=True)
 class Participant:

@@ -1,0 +1,88 @@
+"""Pseudos affichés avec le nom exact donné par Riot, pas celui tapé (« rebeu2konoha#har »)."""
+
+from __future__ import annotations
+
+import types
+
+import pytest
+
+from models import PlayerRef
+
+from .conftest import GUILD_2, GUILD_ID, PA, USER_ID, FakeInteraction, embeds_of, invoke
+
+EXACT = ("Rebeu2Konoha", "HAR")
+
+
+@pytest.fixture(autouse=True)
+def account(riot) -> None:
+    riot.accounts[PA] = EXACT
+
+
+def names(db, guild_id: int = GUILD_ID) -> list[str]:
+    return [p.ref.display for p in db.list_players(guild_id)]
+
+
+async def add(bot, cmds, riot_id: str, tag: str, *args) -> str:
+    it = FakeInteraction(bot)
+    await invoke(cmds, cmds.add, it, riot_id, tag, *args)
+    return it.sent[0]["content"]
+
+
+def test_meme_nom_a_la_casse_et_aux_espaces_pres() -> None:
+    exact = PlayerRef("Hide on bush", "KR1", "p")
+    assert exact.same_name(PlayerRef("hideonbush", "kr1", "p"))
+    assert not exact.same_name(PlayerRef("Hide on bush", "KR2", "p"))
+
+
+async def test_add_enregistre_et_affiche_le_nom_exact(bot, cmds, db) -> None:
+    assert await add(bot, cmds, "rebeu2konoha", "har") == (
+        "✅ **Rebeu2Konoha#HAR** est maintenant surveillé !"
+    )
+    assert names(db) == ["Rebeu2Konoha#HAR"]
+
+
+async def test_joueur_deja_suivi_avec_une_autre_casse(bot, cmds, db) -> None:
+    for guild_id in (GUILD_ID, GUILD_2):
+        db.add_player("rebeu2konoha", "har", PA, guild_id)
+    db.update_streak(PA, GUILD_ID, 4)
+
+    reply = await add(bot, cmds, "REBEU2KONOHA", "Har")
+
+    assert reply == "⚠️ **Rebeu2Konoha#HAR** est déjà dans la liste de surveillance."
+    assert names(db) == names(db, GUILD_2) == ["Rebeu2Konoha#HAR"]  # corrigé, sans doublon
+    assert db.list_players(GUILD_ID)[0].streak == 4  # suivi conservé
+
+
+async def test_add_ne_remet_pas_un_ancien_pseudo(bot, cmds, db, riot) -> None:
+    """Le nom trouvé par /add peut venir du cache : il ne remplace pas un pseudo plus récent."""
+    db.add_player("NouveauNom", "EUW", PA, GUILD_ID)
+    assert "**NouveauNom#EUW** est déjà" in await add(bot, cmds, "rebeu2konoha", "har")
+    assert names(db) == ["NouveauNom#EUW"]
+
+
+async def test_add_avec_membre_sur_un_joueur_renomme(bot, cmds, db) -> None:
+    db.add_player("NouveauNom", "EUW", PA, GUILD_ID)
+    user = types.SimpleNamespace(id=USER_ID)
+    assert f"<@{USER_ID}>" in await add(bot, cmds, "rebeu2konoha", "har", user)
+    assert db.player_by_puuid(PA, GUILD_ID).discord_id == USER_ID
+
+
+async def test_joueur_non_suivi(bot, cmds) -> None:
+    it = FakeInteraction(bot)
+    await invoke(cmds, cmds.profile, it, "rebeu2konoha", "har")
+    assert embeds_of(it.sent[0])[0].author.name == "Rebeu2Konoha#HAR"
+
+
+async def test_remove_affiche_le_nom_enregistre(bot, cmds, db) -> None:
+    db.add_player(*EXACT, PA, GUILD_ID)
+    it = FakeInteraction(bot)
+    await invoke(cmds, cmds.remove, it, "rebeu2konoha", "har")
+    assert it.sent[0]["content"] == "🗑️ **Rebeu2Konoha#HAR** a été retiré de la surveillance."
+    assert names(db) == []
+
+
+async def test_la_boucle_corrige_les_joueurs_existants(bot, tracking, db) -> None:
+    db.add_player("rebeu2konoha", "har", PA, GUILD_ID)
+    db.set_channel(GUILD_ID, 10)
+    await tracking.run_cycle()
+    assert names(db) == ["Rebeu2Konoha#HAR"]

@@ -431,6 +431,13 @@ class Database:
         ).fetchone()
         return TrackedPlayer(**dict(row)) if row else None
 
+    def player_by_puuid(self, puuid: str, guild_id: int) -> TrackedPlayer | None:
+        """Joueur suivi sur ce serveur, quel que soit le nom sous lequel il a été ajouté."""
+        row = self.conn.execute(
+            f"SELECT {_PLAYER_COLUMNS} FROM tracked_players WHERE puuid=? AND guild_id=?", (puuid, guild_id)
+        ).fetchone()
+        return TrackedPlayer(**dict(row)) if row else None
+
     def players_linked_to(self, guild_id: int, discord_id: int) -> list[TrackedPlayer]:
         """Comptes suivis sur ce serveur et liés à ce membre Discord."""
         rows = self.conn.execute(

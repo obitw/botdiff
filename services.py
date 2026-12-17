@@ -61,11 +61,6 @@ def user_error_message(exc: BaseException, lang: str = DEFAULT_LANGUAGE) -> str:
     return t(lang, "error_internal")
 
 
-async def resolve_player(riot: RiotAPI, riot_id: str, tag: str) -> PlayerRef:
-    puuid = await riot.get_puuid(riot_id, tag)
-    return PlayerRef(riot_id, tag, puuid)
-
-
 async def player_from_puuid(riot: RiotAPI, puuid: str) -> PlayerRef:
     """Riot ID actuel d'un PUUID (suit les changements de pseudo)."""
     account = await riot.get_account_by_puuid(puuid)

@@ -70,7 +70,7 @@ $add Faker#T1
 $add Faker#T1 @Quelqu'un
 ```
 
-Le bot vérifie que le compte existe chez Riot, puis l'ajoute au suivi de ce serveur. Avec un membre, le compte lui est aussi lié (voir `/link`). Le tag est obligatoire ici, puisque le joueur n'est pas encore suivi.
+Le bot vérifie que le compte existe chez Riot, puis l'ajoute au suivi de ce serveur. Avec un membre, le compte lui est aussi lié (voir `/link`). Le tag est obligatoire ici, puisque le joueur n'est pas encore suivi. Majuscules ou minuscules, peu importe : le bot utilise le nom exact donné par Riot.
 
 Chaque serveur peut suivre jusqu'à **25 joueurs** (limite fixée par l'hébergeur du bot, voir [Installation](installation.md#configuration-env)). Au-delà, il faut d'abord en retirer un avec `/remove`.
 

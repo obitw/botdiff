@@ -49,7 +49,7 @@ async def test_cle_api_expiree(bot, cmds, riot, monkeypatch) -> None:
     async def forbidden(*_args):
         raise RiotAPIError(403, '{"status": {"message": "Forbidden"}}')
 
-    monkeypatch.setattr(riot, "get_puuid", forbidden)
+    monkeypatch.setattr(riot, "get_player", forbidden)
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.profile, it, "Alice", "EUW")
     assert it.sent[0]["content"] == "❌ La clé API Riot est invalide ou a expiré."

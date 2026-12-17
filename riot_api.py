@@ -19,7 +19,7 @@ import aiohttp
 
 import audit
 from disk_cache import DiskCache
-from models import LiveGame, Match
+from models import LiveGame, Match, PlayerRef
 
 logger = logging.getLogger("botdiff.riot_api")
 
@@ -317,19 +317,21 @@ class RiotAPI:
             raise RiotAPIError(resp.status, await resp.text())
 
     # ── Account-V1 ──────────────────────────────────────────
-    async def get_puuid(self, game_name: str, tag_line: str) -> str:
-        if self.disk and (puuid := self.disk.get_puuid(game_name, tag_line, self.ACCOUNT_CACHE_S)):
+    async def get_player(self, game_name: str, tag_line: str) -> PlayerRef:
+        """Compte de ce Riot ID, avec son nom exact (casse et espaces), quoi qu'on ait tapé."""
+        if self.disk and (known := self.disk.get_player(game_name, tag_line, self.ACCOUNT_CACHE_S)):
             self.stats.saved("account")
-            return puuid
+            return known
         url = ACCOUNT_V1_URL.format(
             region=self.account_region,
             game_name=quote(game_name, safe=""),
             tag_line=quote(tag_line, safe=""),
         )
         data = await self._request(url)
+        player = PlayerRef(data.get("gameName") or game_name, data.get("tagLine") or tag_line, data["puuid"])
         if self.disk:
-            self.disk.put_puuid(game_name, tag_line, data["puuid"])
-        return data["puuid"]
+            self.disk.put_player(game_name, tag_line, player)
+        return player
 
     async def get_account_by_puuid(self, puuid: str) -> dict[str, Any]:
         url = ACCOUNT_V1_PUUID_URL.format(region=self.account_region, puuid=puuid)
