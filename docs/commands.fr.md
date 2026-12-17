@@ -25,7 +25,7 @@ Les deux font exactement la même chose, avec les mêmes réponses. **Toutes** l
 | `/setup_channel` | `$setup_channel` | Choisir le salon des alertes | gestionnaires |
 | `/language` | `$language en` | Langue du bot sur le serveur | gestionnaires |
 | `/settings` | `$settings managers_only on` | Voir ou changer les réglages du serveur | gestionnaires |
-| `/test_alert` | `$test_alert Faker#T1 session` | Tester le rendu d'une alerte (fin de partie ou récap de session) | gestionnaires |
+| `/test_alert` | `$test_alert` | Tester le rendu d'une alerte (fin de partie ou récap de session) | gestionnaires |
 
 « Gestionnaires » : membres qui ont la permission **Gérer le serveur**. Pour les commandes slash, ces permissions se changent dans *Paramètres du serveur → Intégrations → BotDiff* ; les commandes `$` vérifient toujours « Gérer le serveur ».
 
@@ -301,10 +301,14 @@ $settings managers_only on
 ### `/test_alert` — tester une alerte
 
 ```
-/test_alert riot_id:Faker tag:T1 [alert:Fin de partie|Récap de session]
+/test_alert [riot_id:Faker] [tag:T1] [alert:Fin de partie|Récap de session]
+$test_alert                    → exemple avec une partie fictive
+$test_alert session            → exemple de récap de session
 $test_alert Faker#T1
 $test_alert Faker#T1 session
 ```
+
+Sans joueur, le bot poste un **exemple** avec un joueur et une partie fictifs : pratique pour voir tout de suite à quoi ressemble une alerte. Si le joueur n'a pas de partie récente, le bot le dit et montre aussi l'exemple. Le tag est facultatif si le joueur est suivi.
 
 - **Fin de partie** (par défaut) : poste l'alerte de la dernière partie du joueur, comme si elle venait de se terminer. Ne compte pas dans le classement.
 - **Récap de session** : poste le récap de la dernière session du joueur, d'après ses 10 dernières parties chez Riot, même si elle n'est pas finie. Sans les LP (le bot ne les connaît que pour les parties qu'il a suivies), et sans rien changer au vrai récap.

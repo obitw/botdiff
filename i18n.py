@@ -140,13 +140,13 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": (
             "**1.** `/setup_channel` dans le salon qui recevra les alertes\n"
             "**2.** `/add riot_id:Faker tag:T1` pour chaque joueur à suivre\n"
-            "**3.** `/test_alert riot_id:Faker tag:T1` pour voir tout de suite à quoi ressemble une alerte\n"
+            "**3.** `/test_alert` pour voir tout de suite à quoi ressemble une alerte\n"
             "Les étapes 1 et 3 demandent la permission « Gérer le serveur »."
         ),
         "en": (
             "**1.** `/setup_channel` in the channel that will receive the alerts\n"
             "**2.** `/add riot_id:Faker tag:T1` for each player to follow\n"
-            "**3.** `/test_alert riot_id:Faker tag:T1` to see right away what an alert looks like\n"
+            "**3.** `/test_alert` to see right away what an alert looks like\n"
             'Steps 1 and 3 require the "Manage Server" permission.'
         ),
     },
@@ -207,9 +207,13 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "Plusieurs joueurs suivis s'appellent **{name}** ({tags}) : précise le tag.",
         "en": "Several tracked players are named **{name}** ({tags}): please give the tag.",
     },
-    "no_recent_game": {
-        "fr": "Aucune partie récente pour **{player}**.",
-        "en": "No recent game for **{player}**.",
+    "test_alert_example": {
+        "fr": "🧪 Exemple avec un joueur et une partie fictifs. Ajoute un pseudo et un tag pour voir une vraie partie.",
+        "en": "🧪 Example with a made-up player and game. Add a Riot name and tag to see a real game.",
+    },
+    "test_alert_no_game": {
+        "fr": "🧪 Aucune partie récente pour **{player}** : voici un exemple avec un joueur et une partie fictifs.",
+        "en": "🧪 No recent game for **{player}**: here is an example with a made-up player and game.",
     },
     "no_recent_games": {
         "fr": "Aucune partie récente trouvée pour **{player}**.",
@@ -656,6 +660,9 @@ COMMAND_TEXTS_FR = {
     "language": "langue",
     "Language of the bot's messages": "Langue des messages du bot",
     "Riot name of the player (e.g. Faker)": "Nom Riot du joueur (ex : Faker)",
+    "Riot name of the player (empty: example with a made-up game)": (
+        "Nom Riot du joueur (vide : exemple avec une partie fictive)"
+    ),
     "Riot name of the player (empty: your linked account)": "Nom Riot du joueur (vide : ton compte lié)",
     "Rank goals: set yours and see where everyone stands.": (
         "Objectifs de rang : fixe le tien et vois où chacun en est."

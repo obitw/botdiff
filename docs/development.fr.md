@@ -51,6 +51,7 @@ embeds/               rendu Discord
   lp_chart.py         courbe des LP (PIL)
   champion.py         /champion : stats sur un champion face à lolalytics
   live.py             alerte en game
+  example.py          alertes fictives de /test_alert
   help.py             /help : démarrage, commandes par groupe
   leaderboard.py      /leaderboard et récap du lundi
   goals.py            objectifs (/goal, point quotidien)
