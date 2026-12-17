@@ -91,7 +91,7 @@ Les droits du fichier sont remis en place au démarrage. Si la sauvegarde vient 
 
 ## Logs
 
-Les logs contiennent des noms et des identifiants Discord et Riot : ils sont gardés **30 jours au plus**. Docker ne peut les limiter que par taille, donc `docker-compose.yml` en garde 14 Mo (`logging`). Même sans activité, le bot écrit environ 0,5 Mo par jour : la limite est atteinte en moins de 30 jours, et plus vite sur un bot actif (environ 10 jours). `tests/test_log_retention.py` vérifie ce calcul.
+Les logs contiennent des noms et des identifiants Discord et Riot : ils sont gardés **30 jours au plus**. Docker ne peut les limiter que par taille, donc `docker-compose.yml` en garde 12 Mo (`logging`). Même sans activité, le bot écrit environ 0,5 Mo par jour : la limite est atteinte en 25 jours au plus, et plus vite sur un bot actif (environ une semaine). `tests/test_log_retention.py` vérifie ce calcul.
 
 - Chaque déploiement qui modifie le bot crée un nouveau conteneur, et supprime donc les logs précédents.
 - Si le bot est arrêté longtemps, ses logs ne tournent plus : `docker compose down` les supprime (pas la base).

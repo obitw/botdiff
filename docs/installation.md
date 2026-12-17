@@ -91,7 +91,7 @@ File permissions are restored at startup. If the backup comes from an older vers
 
 ## Logs
 
-Logs contain Discord and Riot names and IDs: they are kept for **30 days at most**. Docker can only limit them by size, so `docker-compose.yml` keeps 14 MB (`logging`). Even with no activity, the bot writes about 0.5 MB a day: the limit is reached in less than 30 days, and sooner on an active bot (about 10 days). `tests/test_log_retention.py` checks this calculation.
+Logs contain Discord and Riot names and IDs: they are kept for **30 days at most**. Docker can only limit them by size, so `docker-compose.yml` keeps 12 MB (`logging`). Even with no activity, the bot writes about 0.5 MB a day: the limit is reached in 25 days at most, and sooner on an active bot (about a week). `tests/test_log_retention.py` checks this calculation.
 
 - Each deployment that changes the bot creates a new container, and so deletes the earlier logs.
 - If the bot is stopped for a long time, its logs no longer rotate: `docker compose down` deletes them (not the database).
