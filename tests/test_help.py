@@ -8,7 +8,7 @@ import pytest
 
 from cogs.commands import CommandsCog
 from embeds.help import COMMAND_GROUPS, DOCS_URL, build_help_embed
-from i18n import COMMAND_TEXTS_FR, LANGUAGES
+from i18n import COMMAND_TEXTS_FR, LANGUAGES, MESSAGES
 
 from .conftest import GUILD_ID, FakeInteraction, embeds_of, invoke
 from .test_prefix import message, prefix, send  # noqa: F401  (fixture)
@@ -91,3 +91,14 @@ async def test_aide_integree_de_discord_py_desactivee(bot, monkeypatch) -> None:
     monkeypatch.setattr(bot, "process_commands", process_commands)
     await bot.on_message(message(f"<@{BOT_ID}> help"))
     assert processed == []
+
+
+async def test_mention_bilingue_tant_que_la_langue_n_est_pas_enregistree(prefix, db) -> None:  # noqa: F811
+    prefix.bot._connection.user = types.SimpleNamespace(id=BOT_ID)
+    fr, en = MESSAGES["help_mention"]["fr"], MESSAGES["help_mention"]["en"]
+    (reply,) = await send(prefix, f"<@{BOT_ID}>")
+    assert reply["content"] == f"{fr}\n{en}"
+    for lang, expected in (("fr", fr), ("en", en)):
+        db.set_language(GUILD_ID, lang)
+        (reply,) = await send(prefix, f"<@{BOT_ID}>")
+        assert reply["content"] == expected

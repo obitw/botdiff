@@ -145,7 +145,7 @@ Tous les messages du bot (réponses, erreurs, alertes, classement, boutons) sont
 - **Le premier `/setup_channel`** enregistre cette langue pour le serveur : les alertes automatiques l'utilisent, et toutes les réponses aussi à partir de là.
 - **`/language`** la change à tout moment.
 
-Les commandes `$` n'indiquent pas la langue de l'utilisateur : tant qu'aucune langue n'est enregistrée, elles répondent en français, et `$setup_channel` enregistre le français.
+Les commandes `$` n'indiquent pas la langue de l'utilisateur : tant qu'aucune langue n'est enregistrée, elles répondent en français, et `$setup_channel` enregistre le français. Une mention du bot (`@BotDiff`) reçoit d'ici là une réponse dans les deux langues.
 
 Les **descriptions des commandes slash** suivent la langue du Discord de chaque membre : français pour un Discord en français, anglais sinon. Discord ne permet pas de les régler par serveur.
 

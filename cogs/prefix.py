@@ -22,7 +22,7 @@ import discord
 from discord import AppCommandOptionType, app_commands
 from discord.ext import commands
 
-from i18n import COMMAND_TEXTS_FR, t
+from i18n import COMMAND_TEXTS_FR, LANGUAGES, t
 
 if TYPE_CHECKING:
     from bot import BotDiff
@@ -229,8 +229,10 @@ class PrefixCog(commands.Cog):
         if message.author.bot or message.guild is None:
             return
         if self._is_bare_mention(message.content):
-            lang = self.bot.db.get_language(message.guild.id)
-            await message.channel.send(t(lang, "help_mention"), reference=message, mention_author=False)
+            # Langue du serveur pas encore enregistrée : un message n'indique pas celle de son auteur, on répond dans toutes.
+            saved = self.bot.db.saved_language(message.guild.id)
+            text = "\n".join(t(lang, "help_mention") for lang in ([saved] if saved else LANGUAGES))
+            await message.channel.send(text, reference=message, mention_author=False)
             return
         if not message.content.startswith(PREFIX):
             return
