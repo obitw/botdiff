@@ -12,8 +12,8 @@ Les deux font exactement la même chose, avec les mêmes réponses. **Toutes** l
 | Slash | Avec `$` | À quoi ça sert | Qui peut |
 | --- | --- | --- | --- |
 | `/help` | `$help` | Comment marche le bot et liste des commandes | tout le monde |
-| `/add` | `$add Faker#T1` | Suivre un joueur | tout le monde |
-| `/remove` | `$remove Faker` | Ne plus suivre un joueur | tout le monde |
+| `/add` | `$add Faker#T1` | Suivre un joueur | tout le monde ([peut être réservé](#settings)) |
+| `/remove` | `$remove Faker` | Ne plus suivre un joueur | tout le monde ([peut être réservé](#settings)) |
 | `/list` | `$list` | Liste des joueurs suivis | tout le monde |
 | `/link` | `$link Faker` | Lier un compte suivi à un membre Discord | tout le monde (soi-même) |
 | `/unlink` | `$unlink Faker` | Retirer cette liaison | le membre lié, ou un gestionnaire |
@@ -24,6 +24,7 @@ Les deux font exactement la même chose, avec les mêmes réponses. **Toutes** l
 | `/goal` | `$goal set gold II` | Objectifs de rang : se fixer, voir, tout le serveur, abandonner | voir [Objectifs de rang](#objectifs-de-rang) |
 | `/setup_channel` | `$setup_channel` | Choisir le salon des alertes | gestionnaires |
 | `/language` | `$language en` | Langue du bot sur le serveur | gestionnaires |
+| `/settings` | `$settings managers_only on` | Voir ou changer les réglages du serveur | gestionnaires |
 | `/test_alert` | `$test_alert Faker#T1 session` | Tester le rendu d'une alerte (fin de partie ou récap de session) | gestionnaires |
 
 « Gestionnaires » : membres qui ont la permission **Gérer le serveur**. Pour les commandes slash, ces permissions se changent dans *Paramètres du serveur → Intégrations → BotDiff* ; les commandes `$` vérifient toujours « Gérer le serveur ».
@@ -280,6 +281,19 @@ $language fr          $language Français
 ```
 
 Passe tous les messages du bot en anglais ou en français, pour tout le serveur. Sans cette commande, la langue du serveur est celle enregistrée par le premier `/setup_channel` ([détails](how-it-works.md#langue)). Les descriptions des commandes slash, elles, suivent la langue du Discord de chacun.
+
+### `/settings` — réglages du serveur { #settings }
+
+```
+/settings                                   → affiche les réglages
+/settings réglage:Ajout et retrait réservés aux gestionnaires valeur:Activé
+$settings
+$settings managers_only on
+```
+
+| Réglage | Avec `$` | Par défaut | Effet |
+| --- | --- | --- | --- |
+| Ajout et retrait réservés aux gestionnaires | `managers_only` | désactivé | `/add` et `/remove` (et `$add`, `$remove`) demandent la permission « Gérer le serveur ». Utile sur un gros serveur |
 
 ### `/test_alert` — tester une alerte
 

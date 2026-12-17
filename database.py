@@ -5,6 +5,7 @@ Tables :
   • config           – paramètres par serveur (salon d'alerte)
   • match_results    – résultat et stats de chaque partie détectée (classement et awards de la semaine)
   • guild_settings   – langue de chaque serveur
+  • guild_options    – réglages oui/non de chaque serveur (/settings), seulement ceux qui ont été changés
   • goals            – objectif de rang de chaque compte suivi (voir goals.py)
   • lp_history       – LP de chaque compte après ses classées Solo/Duo (courbe de /profile, voir lp_history.py)
 
@@ -32,6 +33,11 @@ from sessions import SessionGame
 
 DATA_DIR = Path(os.getenv("BOTDIFF_DATA_DIR", "/app/data"))
 DB_PATH = DATA_DIR / "botdiff.db"
+
+# Réglages oui/non d'un serveur (/settings) et leur valeur tant que personne n'y a touché.
+GUILD_OPTIONS: dict[str, bool] = {
+    "managers_only": False,  # /add et /remove réservés à « Gérer le serveur »
+}
 
 
 @dataclass
@@ -303,6 +309,19 @@ def _migration_13_keep_french(conn: sqlite3.Connection) -> None:
     )
 
 
+def _migration_14_guild_options(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS guild_options (
+            guild_id INTEGER NOT NULL,
+            name     TEXT    NOT NULL,
+            value    INTEGER NOT NULL,
+            PRIMARY KEY (guild_id, name)
+        )
+        """
+    )
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -318,6 +337,7 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_11_flex_and_queue,
     _migration_12_lp_history,
     _migration_13_keep_french,
+    _migration_14_guild_options,
 ]
 
 _GOAL_COLUMNS = (
@@ -697,6 +717,25 @@ class Database:
     def get_language(self, guild_id: int | None) -> str:
         """Langue du serveur hors d'une interaction (alertes, commandes « $ ») : français si rien n'est enregistré."""
         return self.saved_language(guild_id) or DEFAULT_LANGUAGE
+
+    # ── Réglages (/settings) ────────────────────────────────
+    def get_option(self, guild_id: int, name: str) -> bool:
+        row = self.conn.execute(
+            "SELECT value FROM guild_options WHERE guild_id=? AND name=?", (guild_id, name)
+        ).fetchone()
+        return bool(row["value"]) if row else GUILD_OPTIONS[name]
+
+    def set_option(self, guild_id: int, name: str, value: bool) -> None:
+        if name not in GUILD_OPTIONS:
+            raise ValueError(f"Réglage inconnu : {name}")
+        with self.conn:
+            self.conn.execute(
+                """
+                INSERT INTO guild_options (guild_id, name, value) VALUES (?, ?, ?)
+                ON CONFLICT(guild_id, name) DO UPDATE SET value=excluded.value
+                """,
+                (guild_id, name, int(value)),
+            )
 
     def close(self) -> None:
         self.conn.close()

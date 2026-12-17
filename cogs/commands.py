@@ -13,7 +13,7 @@ from discord import app_commands
 from discord.app_commands import locale_str as _
 from discord.ext import commands
 
-from database import TrackedPlayer
+from database import GUILD_OPTIONS, TrackedPlayer
 from embeds import utils as embed_utils
 from embeds.goals import build_goals_embed
 from embeds.help import build_help_embed
@@ -69,6 +69,11 @@ TAG_DESC = _("Tagline (e.g. T1)")
 RIOT_ID_OR_SELF_DESC = _("Riot name of the player (empty: your linked account)")
 TAG_OPTIONAL_DESC = _("Tagline (optional if the name is tracked and unique on the server)")
 MEMBER_DESC = _("Discord member to link (defaults to you)")
+
+# Noms des réglages de /settings (clés de database.GUILD_OPTIONS).
+SETTING_NAMES = {
+    "managers_only": _("Only managers can add and remove players"),
+}
 
 # Les messages citent des membres sans les notifier.
 NO_PING = discord.AllowedMentions.none()
@@ -129,6 +134,7 @@ class CommandsCog(commands.Cog):
         membre: discord.Member | None = None,
     ) -> None:
         assert interaction.guild_id is not None
+        self._check_can_track(interaction)
         if membre is not None:
             self._check_can_link(interaction, None, membre.id)
         await interaction.response.defer(thinking=True)
@@ -149,9 +155,18 @@ class CommandsCog(commands.Cog):
     @app_commands.describe(riot_id=RIOT_ID_DESC, tag=TAG_OPTIONAL_DESC)
     async def remove(self, interaction: discord.Interaction, riot_id: str, tag: str | None = None) -> None:
         assert interaction.guild_id is not None
+        self._check_can_track(interaction)
         tag = self._tracked_tag(interaction.guild_id, riot_id, tag)
         key = "removed" if self.bot.db.remove_player(riot_id, tag, interaction.guild_id) else "not_in_list"
         await interaction.response.send_message(t(self.lang(interaction), key, player=f"{riot_id}#{tag}"))
+
+    def _check_can_track(self, interaction: discord.Interaction) -> None:
+        """/add et /remove : ouverts à tous, sauf si le serveur les réserve (/settings)."""
+        assert interaction.guild_id is not None
+        if self.bot.db.get_option(interaction.guild_id, "managers_only") and not _can_manage_guild(
+            interaction
+        ):
+            raise UserFacingError("tracking_restricted")
 
     # ── Liaison avec les membres Discord ────────────────────
     @app_commands.guild_only()
@@ -275,6 +290,43 @@ class CommandsCog(commands.Cog):
         assert interaction.guild_id is not None
         self.bot.db.set_language(interaction.guild_id, language.value)
         await interaction.response.send_message(t(language.value, "language_set"))
+
+    @app_commands.guild_only()
+    @app_commands.command(name="settings", description=_("See or change the server's settings."))
+    @app_commands.rename(setting=_("setting"), value=_("value"))
+    @app_commands.describe(
+        setting=_("Setting to change (empty: show them all)"), value=_("Turn the setting on or off")
+    )
+    @app_commands.choices(
+        setting=[app_commands.Choice(name=name, value=key) for key, name in SETTING_NAMES.items()],
+        value=[
+            app_commands.Choice(name=_("On"), value="on"),
+            app_commands.Choice(name=_("Off"), value="off"),
+        ],
+    )
+    @app_commands.default_permissions(manage_guild=True)
+    async def settings(
+        self,
+        interaction: discord.Interaction,
+        setting: app_commands.Choice[str] | None = None,
+        value: app_commands.Choice[str] | None = None,
+    ) -> None:
+        assert interaction.guild_id is not None
+        lang = self.lang(interaction)
+        if setting is not None and value is not None:
+            self.bot.db.set_option(interaction.guild_id, setting.value, value.value == "on")
+            await interaction.response.send_message(
+                f"✅ {self._setting_line(interaction.guild_id, setting.value, lang)}"
+            )
+            return
+        lines = [f"• {self._setting_line(interaction.guild_id, name, lang)}" for name in GUILD_OPTIONS]
+        await interaction.response.send_message(
+            "\n".join([t(lang, "settings_title"), *lines, t(lang, "settings_hint")]), ephemeral=True
+        )
+
+    def _setting_line(self, guild_id: int, name: str, lang: str) -> str:
+        state = t(lang, "settings_on" if self.bot.db.get_option(guild_id, name) else "settings_off")
+        return t(lang, "settings_line", label=t(lang, f"setting_{name}"), state=state)
 
     @app_commands.guild_only()
     @app_commands.command(

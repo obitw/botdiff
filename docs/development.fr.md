@@ -131,6 +131,7 @@ Les migrations s'appliquent toutes seules au démarrage. **Attention aux conflit
 | `config` | salon d'alerte de chaque serveur |
 | `match_results` | résultat de chaque partie détectée (classement) |
 | `guild_settings` | langue de chaque serveur |
+| `guild_options` | réglages oui/non de chaque serveur (`/settings`), seulement ceux qui ont été changés ; valeurs par défaut dans `GUILD_OPTIONS` |
 | `goals` | objectif de rang de chaque compte (rang visé, LP de départ, date limite) |
 | `lp_history` | LP de chaque compte après ses classées Solo/Duo (courbe de `/profile`) |
 

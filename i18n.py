@@ -163,6 +163,23 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "👋 Tape `/help` pour voir comment je marche et la liste de mes commandes.",
         "en": "👋 Type `/help` to see how I work and the list of my commands.",
     },
+    # ── Réglages du serveur (/settings) ────────────────────
+    "settings_title": {"fr": "⚙️ **Réglages du serveur**", "en": "⚙️ **Server settings**"},
+    "settings_line": {"fr": "{label} : **{state}**", "en": "{label}: **{state}**"},
+    "settings_on": {"fr": "activé", "en": "on"},
+    "settings_off": {"fr": "désactivé", "en": "off"},
+    "settings_hint": {
+        "fr": "Pour en changer un : `/settings`, avec le réglage et la valeur.",
+        "en": "To change one: `/settings`, with the setting and the value.",
+    },
+    "setting_managers_only": {
+        "fr": "`/add` et `/remove` réservés à la permission « Gérer le serveur »",
+        "en": '`/add` and `/remove` restricted to the "Manage Server" permission',
+    },
+    "tracking_restricted": {
+        "fr": "Sur ce serveur, il faut la permission « Gérer le serveur » pour ajouter ou retirer un joueur.",
+        "en": 'On this server, adding or removing a player requires the "Manage Server" permission.',
+    },
     "no_linked_account": {
         "fr": "Aucun compte n'est lié à toi sur ce serveur : précise un pseudo, ou lie ton compte avec `/link`.",
         "en": "No account is linked to you on this server: give a name, or link your account with `/link`.",
@@ -587,6 +604,14 @@ def format_day(lang: str, d: date) -> str:
 
 # ── Commandes slash : textes de base en anglais, traduits pour les clients en français ──
 COMMAND_TEXTS_FR = {
+    "See or change the server's settings.": "Voir ou changer les réglages du serveur.",
+    "setting": "réglage",
+    "Setting to change (empty: show them all)": "Réglage à changer (vide : tous les afficher)",
+    "value": "valeur",
+    "Turn the setting on or off": "Activer ou désactiver le réglage",
+    "Only managers can add and remove players": "Ajout et retrait réservés aux gestionnaires",
+    "On": "Activé",
+    "Off": "Désactivé",
     "How the bot works: getting started and list of commands.": (
         "Comment marche le bot : démarrage et liste des commandes."
     ),
