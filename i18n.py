@@ -139,13 +139,13 @@ MESSAGES: dict[str, dict[str, str]] = {
     "help_start": {
         "fr": (
             "**1.** `/setup_channel` dans le salon qui recevra les alertes\n"
-            "**2.** `/add riot_id:Faker tag:T1` pour chaque joueur à suivre\n"
+            "**2.** `/add riot_id:Hide on bush tag:KR1` pour chaque joueur à suivre\n"
             "**3.** `/test_alert` pour voir tout de suite à quoi ressemble une alerte\n"
             "Les étapes 1 et 3 demandent la permission « Gérer le serveur »."
         ),
         "en": (
             "**1.** `/setup_channel` in the channel that will receive the alerts\n"
-            "**2.** `/add riot_id:Faker tag:T1` for each player to follow\n"
+            "**2.** `/add riot_id:Hide on bush tag:KR1` for each player to follow\n"
             "**3.** `/test_alert` to see right away what an alert looks like\n"
             'Steps 1 and 3 require the "Manage Server" permission.'
         ),
@@ -160,12 +160,12 @@ MESSAGES: dict[str, dict[str, str]] = {
     "help_more": {
         "fr": (
             "🌐 `/language` change la langue du bot (français ou anglais).\n"
-            "⌨️ Chaque commande marche aussi avec `$` : `$history Faker#T1`.\n"
+            "⌨️ Chaque commande marche aussi avec `$` : `$history Hide on bush#KR1`.\n"
             "📖 Documentation complète : {docs}"
         ),
         "en": (
             "🌐 `/language` changes the bot's language (English or French).\n"
-            "⌨️ Every command also works with `$`: `$history Faker#T1`.\n"
+            "⌨️ Every command also works with `$`: `$history Hide on bush#KR1`.\n"
             "📖 Full documentation: {docs}"
         ),
     },

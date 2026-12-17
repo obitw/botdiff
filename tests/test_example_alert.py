@@ -104,5 +104,10 @@ def test_partie_fictive_coherente() -> None:
 
 @pytest.mark.parametrize("lang", ["fr", "en"])
 def test_help_propose_test_alert_sans_joueur(cmds, lang) -> None:
-    start = build_help_embed(cmds.get_app_commands(), lang).fields[0].value
+    embed = build_help_embed(cmds.get_app_commands(), lang)
+    start = embed.fields[0].value
     assert "**3.** `/test_alert` " in start
+    # Exemples qu'on peut copier : Faker#T1 n'a pas de partie récente.
+    assert "`/add riot_id:Hide on bush tag:KR1`" in start
+    assert "`$history Hide on bush#KR1`" in embed.fields[-1].value
+    assert "Faker" not in str(embed.to_dict())
