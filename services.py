@@ -107,10 +107,22 @@ async def load_champion_comparison(
     player: PlayerRef,
     champion: Champion,
     lang: str = DEFAULT_LANGUAGE,
+    *,
+    tier: str | None = None,
 ) -> discord.Embed:
-    """Parties du joueur sur ce champion (parmi ses dernières classées Solo/Duo) face à lolalytics."""
-    entries, match_ids = await asyncio.gather(
-        riot.league_entries(player.puuid, COMMAND_CACHE_S),
+    """Parties du joueur sur ce champion (parmi ses dernières classées Solo/Duo) face à lolalytics.
+
+    `tier` : rang auquel se comparer ; par défaut, le rang Solo/Duo du joueur (tous rangs s'il n'est pas classé).
+    """
+
+    async def compared_tier() -> str | None:
+        if tier:
+            return tier
+        solo = find_solo_queue(await riot.league_entries(player.puuid, COMMAND_CACHE_S))
+        return solo.get("tier") if solo else None
+
+    reference_tier, match_ids = await asyncio.gather(
+        compared_tier(),
         riot.get_match_ids(player.puuid, count=CHAMPION_MATCH_COUNT, queue=QUEUE_RANKED_SOLO),
     )
     results = await asyncio.gather(*(riot.get_match(mid) for mid in match_ids), return_exceptions=True)
@@ -127,11 +139,9 @@ async def load_champion_comparison(
             "champion_no_games", champion=champion.name, player=player.display, count=CHAMPION_MATCH_COUNT
         )
 
-    solo = find_solo_queue(entries)
-    tier = solo.get("tier") if solo else None
     position = main_position(parts)
     try:
-        reference = await lolalytics.averages(champion.key, tier, position)
+        reference = await lolalytics.averages(champion.key, reference_tier, position)
     except LolalyticsError as exc:
         logger.error("lolalytics indisponible : %s", exc)
         raise UserFacingError("lolalytics_unavailable") from exc
@@ -140,7 +150,7 @@ async def load_champion_comparison(
         champion.name,
         PlayerAverages.of(parts),
         reference,
-        tier=tier,
+        tier=reference_tier,
         position=position,
         scanned=len(match_ids),
         lang=lang,

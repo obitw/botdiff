@@ -5,8 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
+from discord import app_commands
 
 import lolalytics
+from cogs.prefix import split_arguments
 from embeds.champion import compare
 from embeds.utils import Champion, find_champion
 from lolalytics import ChampionAverages, LolalyticsError, champion_slug, parse_averages, tier_param
@@ -129,6 +131,31 @@ async def test_non_classe_compare_a_tous_les_rangs(bot, cmds, riot, ahri_games, 
     await invoke(cmds, cmds.champion, it, "Ahri", "Alice", "EUW")
     assert fake_lola.calls == [("Ahri", None, "MIDDLE")]
     assert embeds_of(it.sent[0])[0].description.startswith("Comparé aux joueurs **tous rangs** en **mid**")
+
+
+async def test_rang_choisi(bot, cmds, ahri_games, fake_lola) -> None:
+    it = FakeInteraction(bot)
+    diamond = app_commands.Choice(name="Diamond", value="DIAMOND")
+    await invoke(cmds, cmds.champion, it, "Ahri", "Alice", "EUW", diamond)
+    assert fake_lola.calls == [("Ahri", "DIAMOND", "MIDDLE")]
+    assert embeds_of(it.sent[0])[0].description.startswith("Comparé aux joueurs **Diamond** en **mid**")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Ahri", {"champion": "Ahri"}),
+        ("Ahri gold", {"champion": "Ahri", "rang": "gold"}),
+        ("Lee Sin Gold", {"champion": "Lee", "riot_id": "Sin", "rang": "Gold"}),
+        ("Ahri Faker T1 gold", {"champion": "Ahri", "riot_id": "Faker", "tag": "T1", "rang": "gold"}),
+        ("Ahri Faker#T1 gold", {"champion": "Ahri", "riot_id": "Faker", "tag": "T1", "rang": "gold"}),
+        ("Lee Sin Faker#T1", {"champion": "Lee Sin", "riot_id": "Faker", "tag": "T1"}),
+        ("Lee Sin Faker#T1 gold", {"champion": "Lee Sin", "riot_id": "Faker", "tag": "T1", "rang": "gold"}),
+        ("Ahri Gold#EUW", {"champion": "Ahri", "riot_id": "Gold", "tag": "EUW"}),
+    ],
+)
+def test_rang_avec_le_prefixe(cmds, text: str, expected: dict[str, str]) -> None:
+    assert split_arguments(cmds.champion, text) == expected
 
 
 def test_morts_plus_bas_c_est_mieux() -> None:
