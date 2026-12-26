@@ -160,18 +160,21 @@ For a player **tracked on the server**, the card also shows their LP: gains or l
 ### `/champion` — your stats on a champion against the average at your rank
 
 ```
-/champion champion:Ahri [riot_id:Faker] [tag:T1]
+/champion champion:Ahri [riot_id:Faker] [tag:T1] [rank:Gold]
 $champion Ahri
 $champion Lee Sin
 $champion Ahri Faker#T1
 $champion "Lee Sin" "Hide on bush#KR1"
+$champion Ahri diamond          → compared with Diamond players
+$champion Ahri Faker#T1 gold
 ```
 
 Compares your per-game averages on the champion with those of players at your Solo/Duo rank, in the role where you play it the most. The averages come from [lolalytics](https://lolalytics.com) (current patch, Solo/Duo).
 
 - **Your games**: those on this champion among your **last 20 Ranked Solo/Duo games** (remakes don't count).
 - **Compared stats**: KDA, kills, deaths, assists, CS, damage to champions, gold. 🟢 better than average, 🔴 worse, ⚪ within 5% (for deaths, lower is better).
-- **Unranked**: compared with all ranks.
+- **Choosing the rank**: `rank` compares you with another rank, from Iron to Challenger. With `$`, put it last; for a player whose name or tag is a rank, write `Gold#EUW`.
+- **Unranked**: without a chosen rank, compared with all ranks.
 - No vision: lolalytics doesn't provide it.
 - Type the champion name however you like: `wukong`, `leesin`, `Lee Sin`, or just the beginning if it's unambiguous (`lee`). With `$`, a name containing spaces goes in quotes.
 

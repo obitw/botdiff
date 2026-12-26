@@ -134,6 +134,7 @@ def split_arguments(command: app_commands.Command, text: str) -> dict[str, str]:
 
     Un Riot ID s'écrit « Pseudo#TAG » (n'importe où, espaces permis s'il vient en premier)
     ou « Pseudo TAG » ; les autres arguments se lisent dans l'ordre des paramètres.
+    Un choix facultatif placé après le Riot ID (« $champion Ahri gold ») se reconnaît à sa valeur, en dernier.
     """
     params = [p.name for p in command.parameters]
     values: dict[str, str] = {}
@@ -158,6 +159,15 @@ def split_arguments(command: app_commands.Command, text: str) -> dict[str, str]:
         params = [name for name in params if name not in values]
     else:
         tokens = _tokens(text)
+    if _has_riot_id(command) and command.parameters[0].name != "riot_id":
+        # Jamais lu par position : « $champion Lee Sin Faker#T1 » ne doit pas prendre « Sin » pour un rang.
+        names = [p.name for p in command.parameters]
+        for p in command.parameters[names.index("tag") + 1 :]:
+            if p.required or not p.choices:
+                continue
+            params.remove(p.name)
+            if len(tokens) > 1 and any(tokens[-1].lower() in _choice_labels(c) for c in p.choices):
+                values[p.name] = tokens.pop()
     if len(tokens) > len(params) and params:
         # Trop de mots : le dernier paramètre prend le reste (« $leaderboard last week »).
         keep = len(params) - 1

@@ -160,18 +160,21 @@ Pour un joueur **suivi sur le serveur**, la carte montre aussi ses LP : gains ou
 ### `/champion` — tes stats sur un champion face à la moyenne de ton rang
 
 ```
-/champion champion:Ahri [riot_id:Faker] [tag:T1]
+/champion champion:Ahri [riot_id:Faker] [tag:T1] [rank:Gold]
 $champion Ahri
 $champion Lee Sin
 $champion Ahri Faker#T1
 $champion "Lee Sin" "Hide on bush#KR1"
+$champion Ahri diamond          → comparé aux joueurs Diamond
+$champion Ahri Faker#T1 gold
 ```
 
 Compare tes moyennes par partie sur le champion à celles des joueurs de ton rang Solo/Duo, au poste où tu le joues le plus. Les moyennes viennent de [lolalytics](https://lolalytics.com) (patch actuel, Solo/Duo).
 
 - **Tes parties** : celles sur ce champion parmi tes **20 dernières classées Solo/Duo** (les remakes ne comptent pas).
 - **Stats comparées** : KDA, kills, morts, assists, CS, dégâts aux champions, or. 🟢 mieux que la moyenne, 🔴 moins bien, ⚪ à moins de 5 % (pour les morts, moins c'est mieux).
-- **Non classé** : comparaison avec tous les rangs.
+- **Choisir le rang** : `rank` (`rang` si ton Discord est en français) compare à un autre rang, d'Iron à Challenger. Avec `$`, il se met en dernier ; pour un joueur dont le pseudo ou le tag est un rang, écris `Gold#EUW`.
+- **Non classé** : sans rang choisi, comparaison avec tous les rangs.
 - Pas de vision : lolalytics ne la donne pas.
 - Le nom du champion se tape comme on veut : `wukong`, `leesin`, `Lee Sin`, ou juste le début s'il n'y a pas d'ambiguïté (`lee`). Avec `$`, un pseudo qui contient des espaces se met entre guillemets.
 

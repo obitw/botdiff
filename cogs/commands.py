@@ -40,7 +40,7 @@ from goals import (
 from i18n import LANGUAGES, format_day, plural, t
 from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
 from models import PlayerRef, name_key
-from ranks import APEX_TIERS, Rank, find_solo_queue
+from ranks import APEX_TIERS, TIER_ORDER, Rank, find_solo_queue
 from services import (
     COMMAND_CACHE_S,
     UserFacingError,
@@ -465,8 +465,15 @@ class CommandsCog(commands.Cog):
         name="champion",
         description=_("Your stats on a champion compared to the average at your rank (lolalytics)."),
     )
+    @app_commands.rename(rang=_("rank"))
     @app_commands.describe(
-        champion=_("Champion (e.g. Ahri)"), riot_id=RIOT_ID_OR_SELF_DESC, tag=TAG_OPTIONAL_DESC
+        champion=_("Champion (e.g. Ahri)"),
+        riot_id=RIOT_ID_OR_SELF_DESC,
+        tag=TAG_OPTIONAL_DESC,
+        rang=_("Rank to compare with (empty: the player's rank)"),
+    )
+    @app_commands.choices(
+        rang=[app_commands.Choice(name=_(tier.title()), value=tier) for tier in TIER_ORDER],
     )
     async def champion(
         self,
@@ -474,6 +481,7 @@ class CommandsCog(commands.Cog):
         champion: str,
         riot_id: str | None = None,
         tag: str | None = None,
+        rang: app_commands.Choice[str] | None = None,
     ) -> None:
         champions = await embed_utils.get_champions()
         if riot_id and not tag and (both := find_champion(f"{champion} {riot_id}", champions)):
@@ -487,7 +495,12 @@ class CommandsCog(commands.Cog):
         player = own or await self._player(interaction, riot_id or "", tag or "")
         with timed("build"):
             embed = await load_champion_comparison(
-                self.bot.riot, self.bot.lolalytics, player, found, self.lang(interaction)
+                self.bot.riot,
+                self.bot.lolalytics,
+                player,
+                found,
+                self.lang(interaction),
+                tier=rang.value if rang else None,
             )
         with timed("send"):
             await interaction.followup.send(embed=embed)

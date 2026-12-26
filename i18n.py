@@ -692,6 +692,8 @@ COMMAND_TEXTS_FR = {
     "Emerald": "Emerald",
     "Diamond": "Diamond",
     "Master": "Master",
+    "Grandmaster": "Grandmaster",
+    "Challenger": "Challenger",
     "IV": "IV",
     "III": "III",
     "II": "II",
@@ -701,6 +703,7 @@ COMMAND_TEXTS_FR = {
         "Tes stats sur un champion comparées à la moyenne de ton rang (lolalytics)."
     ),
     "Champion (e.g. Ahri)": "Champion (ex : Ahri)",
+    "Rank to compare with (empty: the player's rank)": "Rang auquel se comparer (vide : le rang du joueur)",
     "Tagline (optional if the name is tracked and unique on the server)": (
         "Tagline (facultatif si le pseudo est suivi et unique sur le serveur)"
     ),
