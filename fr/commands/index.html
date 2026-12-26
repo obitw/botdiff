@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../../images/avatar.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1352,17 +1352,20 @@ $profile Faker#T1
 </ul>
 <p><img alt="/profile" src="../images/profile.png" width="520" /></p>
 <h3 id="champion-tes-stats-sur-un-champion-face-a-la-moyenne-de-ton-rang"><code>/champion</code> — tes stats sur un champion face à la moyenne de ton rang<a class="headerlink" href="#champion-tes-stats-sur-un-champion-face-a-la-moyenne-de-ton-rang" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1]
+<div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1] [rank:Gold]
 $champion Ahri
 $champion Lee Sin
 $champion Ahri Faker#T1
 $champion "Lee Sin" "Hide on bush#KR1"
+$champion Ahri diamond          → comparé aux joueurs Diamond
+$champion Ahri Faker#T1 gold
 </code></pre></div>
 <p>Compare tes moyennes par partie sur le champion à celles des joueurs de ton rang Solo/Duo, au poste où tu le joues le plus. Les moyennes viennent de <a href="https://lolalytics.com">lolalytics</a> (patch actuel, Solo/Duo).</p>
 <ul>
 <li><strong>Tes parties</strong> : celles sur ce champion parmi tes <strong>20 dernières classées Solo/Duo</strong> (les remakes ne comptent pas).</li>
 <li><strong>Stats comparées</strong> : KDA, kills, morts, assists, CS, dégâts aux champions, or. 🟢 mieux que la moyenne, 🔴 moins bien, ⚪ à moins de 5 % (pour les morts, moins c'est mieux).</li>
-<li><strong>Non classé</strong> : comparaison avec tous les rangs.</li>
+<li><strong>Choisir le rang</strong> : <code>rank</code> (<code>rang</code> si ton Discord est en français) compare à un autre rang, d'Iron à Challenger. Avec <code>$</code>, il se met en dernier ; pour un joueur dont le pseudo ou le tag est un rang, écris <code>Gold#EUW</code>.</li>
+<li><strong>Non classé</strong> : sans rang choisi, comparaison avec tous les rangs.</li>
 <li>Pas de vision : lolalytics ne la donne pas.</li>
 <li>Le nom du champion se tape comme on veut : <code>wukong</code>, <code>leesin</code>, <code>Lee Sin</code>, ou juste le début s'il n'y a pas d'ambiguïté (<code>lee</code>). Avec <code>$</code>, un pseudo qui contient des espaces se met entre guillemets.</li>
 </ul>

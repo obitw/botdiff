@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="../images/avatar.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1352,17 +1352,20 @@ $profile Faker#T1
 </ul>
 <p><img alt="/profile" src="../images/profile.png" width="520" /></p>
 <h3 id="champion-your-stats-on-a-champion-against-the-average-at-your-rank"><code>/champion</code> — your stats on a champion against the average at your rank<a class="headerlink" href="#champion-your-stats-on-a-champion-against-the-average-at-your-rank" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1]
+<div class="highlight"><pre><span></span><code>/champion champion:Ahri [riot_id:Faker] [tag:T1] [rank:Gold]
 $champion Ahri
 $champion Lee Sin
 $champion Ahri Faker#T1
 $champion "Lee Sin" "Hide on bush#KR1"
+$champion Ahri diamond          → compared with Diamond players
+$champion Ahri Faker#T1 gold
 </code></pre></div>
 <p>Compares your per-game averages on the champion with those of players at your Solo/Duo rank, in the role where you play it the most. The averages come from <a href="https://lolalytics.com">lolalytics</a> (current patch, Solo/Duo).</p>
 <ul>
 <li><strong>Your games</strong>: those on this champion among your <strong>last 20 Ranked Solo/Duo games</strong> (remakes don't count).</li>
 <li><strong>Compared stats</strong>: KDA, kills, deaths, assists, CS, damage to champions, gold. 🟢 better than average, 🔴 worse, ⚪ within 5% (for deaths, lower is better).</li>
-<li><strong>Unranked</strong>: compared with all ranks.</li>
+<li><strong>Choosing the rank</strong>: <code>rank</code> compares you with another rank, from Iron to Challenger. With <code>$</code>, put it last; for a player whose name or tag is a rank, write <code>Gold#EUW</code>.</li>
+<li><strong>Unranked</strong>: without a chosen rank, compared with all ranks.</li>
 <li>No vision: lolalytics doesn't provide it.</li>
 <li>Type the champion name however you like: <code>wukong</code>, <code>leesin</code>, <code>Lee Sin</code>, or just the beginning if it's unambiguous (<code>lee</code>). With <code>$</code>, a name containing spaces goes in quotes.</li>
 </ul>
