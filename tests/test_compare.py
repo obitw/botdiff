@@ -16,7 +16,6 @@ from .conftest import (
     PA,
     PB,
     FakeInteraction,
-    cards_of,
     embeds_of,
     files_of,
     invoke,
@@ -30,14 +29,11 @@ ALICE, BOB = PlayerRef("Alice", "EUW", PA), PlayerRef("Bob", "EUW", PB)
 async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob", "Alice")
-    (embed,) = cards_of(it.sent[0])  # une seule carte
-    assert embed.title is None  # les noms sont dans le verdict et sur l'affiche
-    assert embed.image.url == "attachment://versus.jpg"
-    assert files_of(it.sent[0]) == ["versus.jpg"]
-    lines = embed.description.split("\n")
+    assert files_of(it.sent[0]) == ["versus.jpg"]  # une seule carte
+    lines = it.sent[0]["content"].split("\n")
     assert lines[0] == "😏 **Alice#EUW** bat **Bob#EUW** de justesse."
     assert lines[1] == "Face-à-face récents : **1** – **0**"  # la même partie, comptée une fois
-    assert embed.footer.text == "Sur 1 et 1 parties, classées et normales"
+    assert lines[2:] == ["-# Sur 1 et 1 parties, classées et normales"]
     alt = it.sent[0]["files"][0].description.split("\n")[2:]  # après le verdict
     assert alt[0] == "Alice (Ahri · 1 partie) 2 VS Bob (Zed · 1 partie) 0"
     assert alt[1:4] == [

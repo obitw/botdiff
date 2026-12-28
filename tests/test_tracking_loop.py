@@ -15,7 +15,7 @@ from .conftest import (
     PA,
     PB,
     button_labels,
-    cards_of,
+    buttons_of,
     embeds_of,
     files_of,
     make_match,
@@ -55,11 +55,9 @@ async def test_premade_un_seul_message_et_changements_de_rang(tracked_bot, track
     assert alert["content"] in variants_of("game_won_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
     assert len(embeds_of(alert)) == 2
     assert files_of(alert) == ["match_0.jpg", "match_1.jpg"]
-    assert button_labels(alert["view"]) == ["Alice", "Bob", "Détails"]
+    assert button_labels(alert) == ["Alice", "Bob", "Détails"]
     # Changement de tier → bannière image.
-    assert embeds_of(tier_up)[0].description in variants_of(
-        "tier_up", name="**Alice#EUW**", old="Gold I", new="Platinum IV"
-    )
+    assert tier_up["content"] in variants_of("tier_up", name="**Alice#EUW**", old="Gold I", new="Platinum IV")
     assert files_of(tier_up) == ["rank_change.jpg"]
     # Changement de division → simple texte.
     assert division_up["content"] in variants_of(
@@ -87,8 +85,7 @@ async def test_carte_de_partie(tracked_bot, tracking, riot, channel) -> None:
     )
     assert players_by_puuid(tracked_bot)[PA].solo_lp == 72
     assert embed.footer.text == "Classée Solo/Duo · 30m 00s"
-    (card,) = cards_of(channel.sent[0])
-    assert (card.description, card.image.url) == (None, "attachment://match_0.jpg")
+    assert files_of(channel.sent[0]) == ["match_0.jpg"]
 
 
 async def test_remake_ignore(tracked_bot, tracking, riot, channel) -> None:
@@ -98,13 +95,13 @@ async def test_remake_ignore(tracked_bot, tracking, riot, channel) -> None:
 
     await tracking.run_cycle()
 
-    alerts = [m for m in channel.sent if m.get("view") is not None]
+    alerts = [m for m in channel.sent if buttons_of(m)]
     assert [embeds_of(m)[0].description.split("\n")[0] for m in alerts] == [
         "### Lux · Défaite",
         "### Lux · Défaite",
     ]
     assert players_by_puuid(tracked_bot)[PB].streak == -2
-    assert embeds_of(channel.sent[-1])[0].description in variants_of(
+    assert channel.sent[-1]["content"] in variants_of(
         "tier_down", name="**Bob#EUW**", old="Silver II", new="Bronze I"
     )
 
@@ -239,7 +236,7 @@ async def test_lp_seulement_sur_la_derniere_classee_du_cycle(tracked_bot, tracki
 
     await tracking.run_cycle()
 
-    alerts = [embeds_of(m)[0].description for m in channel.sent if m.get("view") is not None]
+    alerts = [embeds_of(m)[0].description for m in channel.sent if buttons_of(m)]
     assert "LP" not in alerts[0]
     assert "**−40 LP**" in alerts[1]
     assert riot.calls["league"] == 3  # 2 au premier passage, 1 pour Bob
@@ -267,7 +264,7 @@ async def test_classee_flex_lp_et_rang_flex(tracked_bot, tracking, riot, db, cha
     alert, tier_up = channel.sent
     assert alert["content"] in variants_of("game_won_ranked", names="**Alice#EUW**")
     assert "**+25 LP** · Gold IV, 5 LP" in embeds_of(alert)[0].description
-    assert embeds_of(tier_up)[0].description in variants_of(
+    assert tier_up["content"] in variants_of(
         "tier_up", name="**Alice#EUW**", old="Silver I (Flex)", new="Gold IV (Flex)"
     )
     alice = players_by_puuid(tracked_bot)[PA]
@@ -321,7 +318,7 @@ async def test_deux_alertes_de_suite_ont_des_phrases_differentes(
 
     await tracking.run_cycle()
 
-    first, second = (m["content"] for m in channel.sent if m.get("view") is not None)
+    first, second = (m["content"] for m in channel.sent if buttons_of(m))
     assert first != second
     assert {first, second} <= variants_of("game_lost_ranked", names="**Bob#EUW**")
 

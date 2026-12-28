@@ -11,7 +11,17 @@ from embeds.example import EXAMPLE_MATCH, EXAMPLE_PLAYER, example_session
 from embeds.help import build_help_embed
 from embeds.views import MatchDetailsButton
 
-from .conftest import GUILD_ID, PA, FakeInteraction, button_labels, embeds_of, files_of, invoke, variants_of
+from .conftest import (
+    GUILD_ID,
+    PA,
+    FakeInteraction,
+    button_labels,
+    buttons_of,
+    embeds_of,
+    files_of,
+    invoke,
+    variants_of,
+)
 
 SESSION = app_commands.Choice(name="Session recap", value="session")
 
@@ -40,14 +50,14 @@ async def test_sans_joueur(bot, cmds, db, no_riot) -> None:
     assert "**11 / 2 / 9** · 7,8/10" in card
     assert "Ahri · Victoire" in card and "+21 LP" in card and "11 / 2 / 9" in card
     assert files_of(msg) == ["match_0.jpg"]
-    assert button_labels(msg["view"]) == ["Détails"]  # ni Profil ni DPM.LOL : le joueur n'existe pas
+    assert button_labels(msg) == ["Détails"]  # ni Profil ni DPM.LOL : le joueur n'existe pas
     assert db.list_players(GUILD_ID) == []
 
 
 async def test_bouton_details_de_l_exemple(bot, cmds, no_riot) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.test_alert, it)
-    (button,) = it.sent[0]["view"].children
+    (button,) = buttons_of(it.sent[0])
     match = re.fullmatch(MatchDetailsButton.__discord_ui_compiled_template__, button.custom_id)
     assert match is not None
     click = FakeInteraction(bot)

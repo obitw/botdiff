@@ -209,14 +209,27 @@ class FakeRiot(RiotAPI):
 
 
 # ── Faux objets Discord ─────────────────────────────────────
+def _received(content: str | None, message: dict[str, Any]) -> dict[str, Any]:
+    """Message enregistré, après les vérifications que ferait Discord sur ses composants.
+
+    `content` : le texte du message, qu'il soit envoyé tel quel ou dans des composants.
+    """
+    if isinstance(view := message.get("view"), discord.ui.LayoutView):
+        assert content is None and not message.get("embeds") and message.get("embed") is None
+        shown = [item.media.url for item in _gallery_items(message)]
+        assert shown == [f"attachment://{name}" for name in files_of(message)]
+        assert view.to_components()
+        content = "\n".join(texts_of(message)) or None
+    return {**message, "content": content}
+
+
 class FakeChannel:
     def __init__(self, channel_id: int = CHANNEL_ID) -> None:
         self.id = channel_id
         self.sent: list[dict[str, Any]] = []
 
     async def send(self, content: str | None = None, **kwargs: Any) -> None:
-        kwargs["content"] = content
-        self.sent.append(kwargs)
+        self.sent.append(_received(content, kwargs))
 
 
 class FakeInteraction:
@@ -251,13 +264,11 @@ class FakeInteraction:
                 it.deferred = True
 
             async def send_message(self, content: str | None = None, **kwargs: Any) -> None:
-                kwargs["content"] = content
-                it.sent.append(kwargs)
+                it.sent.append(_received(content, kwargs))
 
         class _Followup:
             async def send(self, content: str | None = None, **kwargs: Any) -> None:
-                kwargs["content"] = content
-                it.sent.append(kwargs)
+                it.sent.append(_received(content, kwargs))
 
         self.response = _Response()
         self.followup = _Followup()
@@ -270,17 +281,14 @@ def variants_of(key: str, lang: str = "fr", **params: Any) -> set[str]:
     return {text.format(**params) for text in MESSAGE_VARIANTS[key][lang]}
 
 
-# Carte dessinée → (carte, sa version texte) : voir no_network.
+# Image d'une carte → (image, version texte de la carte) : voir no_network.
 _TEXTS: dict[int, tuple[Any, Any]] = {}
 
 
 def embeds_of(message: dict[str, Any]) -> list[Any]:
     """Cartes du message, en version texte : c'est le contenu de l'image, et son texte de remplacement."""
-    return [_TEXTS.get(id(card), (card, card))[1] for card in cards_of(message)]
-
-
-def cards_of(message: dict[str, Any]) -> list[Any]:
-    """Cartes telles qu'elles sont envoyées à Discord."""
+    if isinstance(message.get("view"), discord.ui.LayoutView):
+        return [_TEXTS[id(file)][1] for file in message["files"]]
     if message.get("embeds"):
         return list(message["embeds"])
     if message.get("embed") is not None:
@@ -293,8 +301,26 @@ def files_of(message: dict[str, Any]) -> list[str]:
     return [f.filename for f in files]
 
 
-def button_labels(view: Any) -> list[str]:
-    return [getattr(child, "item", child).label for child in view.children]
+def _items(message: dict[str, Any], kind: type) -> list[Any]:
+    view = message.get("view")
+    return [item for item in view.walk_children() if isinstance(item, kind)] if view else []
+
+
+def _gallery_items(message: dict[str, Any]) -> list[Any]:
+    return [item for gallery in _items(message, discord.ui.MediaGallery) for item in gallery.items]
+
+
+def texts_of(message: dict[str, Any]) -> list[str]:
+    """Textes affichés autour des images, dans l'ordre."""
+    return [text.content for text in _items(message, discord.ui.TextDisplay)]
+
+
+def buttons_of(message: dict[str, Any]) -> list[Any]:
+    return _items(message, (discord.ui.Button, discord.ui.DynamicItem))
+
+
+def button_labels(message: dict[str, Any]) -> list[str]:
+    return [getattr(button, "item", button).label for button in buttons_of(message)]
 
 
 async def invoke(cog: Any, command: app_commands.Command, interaction: FakeInteraction, *args: Any) -> None:
@@ -327,7 +353,7 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     async def recorded(embed: Any, *args: Any) -> Any:
         card, files = await illustrate(embed, *args)
         assert files, "carte non dessinée"  # sinon la version texte de secours cacherait une erreur
-        _TEXTS[id(card)] = (card, embed)
+        _TEXTS[id(files[0])] = (files[0], embed)
         return card, files
 
     _TEXTS.clear()

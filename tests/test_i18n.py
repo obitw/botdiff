@@ -57,7 +57,7 @@ async def test_alertes_en_anglais(tracked_bot, tracking, riot, db, channel) -> N
     alert, tilt = channel.sent
     assert alert["content"] in variants_of("game_lost_ranked", "en", names="**Bob#EUW**")
     assert "Defeat" in embeds_of(alert)[0].description
-    assert button_labels(alert["view"])[:2] == ["Profile", "Details"]
+    assert button_labels(alert)[:2] == ["Profile", "Details"]
     assert tilt["content"] in variants_of("tilt_ranked", "en", player="Bob#EUW", count=4)
 
 

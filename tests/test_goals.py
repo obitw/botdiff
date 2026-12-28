@@ -32,7 +32,6 @@ from .conftest import (
     PB,
     USER_ID,
     FakeInteraction,
-    cards_of,
     embeds_of,
     invoke,
 )
@@ -298,7 +297,7 @@ async def test_goal_show_et_goals(tracked_bot, cmds, db) -> None:
     header, bar = embed.description.split("\n")
     assert (header, bar) == ("**Alice#EUW** · Gold II 40 LP → **Platinum IV**", "`▓▓▓▓▓▓░░░░` 60%")
     # La phrase reste dans le message, au-dessus de l'image.
-    assert cards_of(it.sent[0])[0].description in one_of("goal_state_on_track", wins="8 victoires")
+    assert it.sent[0]["content"] in one_of("goal_state_on_track", wins="8 victoires")
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("show"), None, None, None, "Bob", None)
@@ -391,12 +390,12 @@ async def test_point_quotidien(tracked_bot, tracking, db, channel) -> None:
     await tracking.post_goal_reminders(now=NOW)
 
     (message,) = channel.sent
-    assert message["content"] is None  # pas de mention dans le point quotidien
+    assert message["allowed_mentions"].users is False  # le point quotidien ne notifie personne
     (embed,) = embeds_of(message)
     assert embed.title == "Objectifs du jour"
     alice, bob = embed.description.split("\n\n")
     header, details = alice.split("\n")
-    alice_says, bob_says = cards_of(message)[0].description.split("\n")  # une seule phrase chacun
+    alice_says, bob_says = message["content"].split("\n")  # une seule phrase chacun
     assert header == "**Alice#EUW** · Gold I 85 LP → **Platinum IV**"
     assert details == "`▓▓▓▓▓▓▓▓▓░` 91% · +45 LP depuis hier · J-5"
     assert alice_says.removeprefix("**Alice#EUW** · ") in one_of(
@@ -489,7 +488,7 @@ async def test_point_quotidien_phrases_differentes_pour_le_meme_etat(
 
     await tracking.post_goal_reminders(now=NOW)
 
-    says = [line.split(" · ", 1) for line in cards_of(channel.sent[0])[0].description.split("\n")]
+    says = [line.split(" · ", 1) for line in channel.sent[0]["content"].split("\n")]
     assert {name for name, _ in says} == {"**Alice#EUW**", "**Bob#EUW**"}
     alice_state, bob_state = (phrase for _, phrase in says)
     assert {alice_state, bob_state} <= one_of("goal_state_far", wins="8 victoires")

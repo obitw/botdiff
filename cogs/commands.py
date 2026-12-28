@@ -20,6 +20,7 @@ from embeds.example import build_example_alert, build_example_session
 from embeds.help import HelpView, build_help_embed
 from embeds.leaderboard import build_week_cards
 from embeds.match import alert_text, build_match_embed
+from embeds.message import card_message
 from embeds.players import build_list_embed
 from embeds.session import build_session_card
 from embeds.utils import Champion, champion_choices, find_champion
@@ -274,7 +275,7 @@ class CommandsCog(GoalCommands, commands.Cog):
         title = t(lang, "leaderboard_current" if weeks_ago == 0 else "leaderboard_last")
         await interaction.response.defer(thinking=True)
         embeds, files = await build_week_cards(results, games, week, title, lang)
-        await interaction.followup.send(embeds=embeds, files=files)
+        await interaction.followup.send(**card_message(embeds, files))
 
     # ── Administration ──────────────────────────────────────
     @app_commands.guild_only()
@@ -394,12 +395,8 @@ class CommandsCog(GoalCommands, commands.Cog):
             return
         match = await self.bot.riot.get_match(match_ids[0])
         embeds, files, view = await build_match_embed(match, [player], lang=lang)
-        await interaction.followup.send(
-            content=alert_text(match, [player], self.bot.variants, interaction.guild_id, lang),
-            embeds=embeds,
-            files=files,
-            view=view,
-        )
+        intro = alert_text(match, [player], self.bot.variants, interaction.guild_id, lang)
+        await interaction.followup.send(**card_message(embeds, files, view, intro))
 
     async def _send_example(
         self, interaction: discord.Interaction, notice: str, session: bool, lang: str
@@ -408,10 +405,10 @@ class CommandsCog(GoalCommands, commands.Cog):
         assert interaction.guild_id is not None
         if session:
             embed, files = await build_example_session(interaction.guild_id, self.bot.variants, lang)
-            await interaction.followup.send(notice, embed=embed, files=files)
+            await interaction.followup.send(**card_message([embed], files, content=notice))
             return
         intro, embeds, files, view = await build_example_alert(interaction.guild_id, self.bot.variants, lang)
-        await interaction.followup.send(f"{notice}\n\n{intro}", embeds=embeds, files=files, view=view)
+        await interaction.followup.send(**card_message(embeds, files, view, f"{notice}\n\n{intro}"))
 
     async def _test_session(self, interaction: discord.Interaction, player: PlayerRef, lang: str) -> None:
         """Récap de la dernière session du joueur (même en cours), d'après ses parties chez Riot."""
@@ -424,7 +421,7 @@ class CommandsCog(GoalCommands, commands.Cog):
             return
         tracked = TrackedPlayer(player.riot_id, player.tag, player.puuid, interaction.guild_id, None)
         embed, files = await build_session_card(tracked, sessions[-1], lang, self.bot.variants)
-        await interaction.followup.send(embed=embed, files=files)
+        await interaction.followup.send(**card_message([embed], files))
 
     # ── Consultation ────────────────────────────────────────
     @app_commands.guild_only()
@@ -439,7 +436,7 @@ class CommandsCog(GoalCommands, commands.Cog):
         with timed("build"):
             embeds, files, view = await load_history(self.bot.riot, player, self.lang(interaction))
         with timed("send"):
-            await interaction.followup.send(embeds=embeds, files=files, view=view)
+            await interaction.followup.send(**card_message(embeds, files, view))
 
     @app_commands.guild_only()
     @app_commands.command(name="profile", description=_("Show a player's full profile and stats."))
@@ -455,7 +452,7 @@ class CommandsCog(GoalCommands, commands.Cog):
                 self.bot.riot, self.bot.db, player, interaction.guild_id, self.lang(interaction)
             )
         with timed("send"):
-            await interaction.followup.send(embeds=embeds, files=files, view=view)
+            await interaction.followup.send(**card_message(embeds, files, view))
 
     @app_commands.guild_only()
     @app_commands.command(
@@ -497,7 +494,7 @@ class CommandsCog(GoalCommands, commands.Cog):
                 tier=rang.value if rang else None,
             )
         with timed("send"):
-            await interaction.followup.send(embed=embed, files=files)
+            await interaction.followup.send(**card_message([embed], files))
 
     @champion.autocomplete("champion")
     async def _champion_autocomplete(
@@ -524,7 +521,7 @@ class CommandsCog(GoalCommands, commands.Cog):
         with timed("build"):
             embed, files = await load_comparison(self.bot.riot, left, right, self.lang(interaction))
         with timed("send"):
-            await interaction.followup.send(embed=embed, files=files)
+            await interaction.followup.send(**card_message([embed], files))
 
     @compare.autocomplete("adversaire")
     @compare.autocomplete("riot_id")

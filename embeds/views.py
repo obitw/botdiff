@@ -15,6 +15,7 @@ import discord
 from i18n import DEFAULT_LANGUAGE, t
 from models import PlayerRef
 
+from .message import card_message
 from .utils import dpm_url
 
 if TYPE_CHECKING:
@@ -56,11 +57,7 @@ class ProfileButton(
             logger.exception("Erreur du bouton Profil")
             await interaction.followup.send(user_error_message(exc, lang))
             return
-        await interaction.followup.send(
-            embeds=embeds,
-            files=files,
-            view=view,
-        )
+        await interaction.followup.send(**card_message(embeds, files, view))
 
 
 class MatchDetailsButton(
@@ -95,7 +92,7 @@ class MatchDetailsButton(
             await interaction.response.defer(thinking=True)
             tracked = {EXAMPLE_PLAYER.puuid: EXAMPLE_PLAYER.riot_id}
             embed, files = await build_team_details_card(EXAMPLE_MATCH, tracked, lang)
-            await interaction.followup.send(embed=embed, files=files)
+            await interaction.followup.send(**card_message([embed], files))
             return
         try:
             match = await bot.riot.get_match(self.match_id)
@@ -109,7 +106,7 @@ class MatchDetailsButton(
         if interaction.guild_id is not None:
             tracked = {p.puuid: p.riot_id for p in bot.db.list_players(interaction.guild_id)}
         embed, files = await build_team_details_card(match, tracked, lang)
-        await interaction.followup.send(embed=embed, files=files)
+        await interaction.followup.send(**card_message([embed], files))
 
 
 class MatchDetailsView(discord.ui.View):

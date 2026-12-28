@@ -24,6 +24,7 @@ from embeds.goals import build_goals_card
 from embeds.leaderboard import build_week_cards
 from embeds.live import build_live_card
 from embeds.match import alert_text, build_match_embed
+from embeds.message import card_message
 from embeds.session import build_session_card
 from goals import Goal, GoalStatus, State, evaluate, player_rank, target_label, total_lp
 from i18n import DEFAULT_LANGUAGE, t, variant, variant_key
@@ -58,7 +59,6 @@ IDLE_RECHECK_SECONDS = 10 * 60
 # d'un coup au démarrage.
 RIOT_ID_REFRESH_SECONDS = 24 * 3600
 RIOT_ID_REFRESH_PER_CYCLE = 5
-RANK_BANNER_COLOR = 0xFFD700
 # Nombre de défaites d'affilée qui déclenche l'alerte tilt.
 TILT_STREAK = 4
 # Récap du classement de la semaine écoulée, chaque lundi à cette heure.
@@ -281,7 +281,7 @@ class TrackingCog(commands.Cog):
             lang = self.bot.db.get_language(guild_id)
             games = self.bot.db.games_between(guild_id, week.start, week.end)
             embeds, files = await build_week_cards(results, games, week, t(lang, "leaderboard_last"), lang)
-            if await _send(channel, f"le classement (serveur {guild_id})", embeds=embeds, files=files):
+            if await _send(channel, f"le classement (serveur {guild_id})", **card_message(embeds, files)):
                 log_event("weekly_recap", guild_id=guild_id, players=len(results))
 
     @tasks.loop(time=GOAL_REMINDER_TIME)
@@ -326,7 +326,9 @@ class TrackingCog(commands.Cog):
             embed, files = await build_goals_card(
                 entries, t(lang, "goal_reminder_title"), lang, daily=True, picker=self.bot.variants
             )
-            if not await _send(channel, f"le point objectifs (serveur {guild_id})", embed=embed, files=files):
+            if not await _send(
+                channel, f"le point objectifs (serveur {guild_id})", **card_message([embed], files)
+            ):
                 continue
             log_event("goal_reminder", guild_id=guild_id, players=len(entries))
             for puuid, fields in updates.items():
@@ -354,7 +356,7 @@ class TrackingCog(commands.Cog):
             embed, files = await build_daily_lp_card(
                 days, yesterday, guild_id, self.bot.variants, db.get_language(guild_id)
             )
-            if await _send(channel, f"le bilan LP (serveur {guild_id})", embed=embed, files=files):
+            if await _send(channel, f"le bilan LP (serveur {guild_id})", **card_message([embed], files)):
                 log_event("daily_lp", guild_id=guild_id, players=len(days))
 
     async def run_cycle(self, now: float | None = None) -> None:
@@ -626,7 +628,7 @@ class TrackingCog(commands.Cog):
         )
         intro = alert_text(match, refs, self.bot.variants, players[0].guild_id, lang)
         what = f"l'alerte du match {match.match_id}"
-        if not await _send(channel, what, content=intro, embeds=embeds, files=files, view=view):
+        if not await _send(channel, what, **card_message(embeds, files, view, intro)):
             return
         logger.info("Alerte envoyée pour le match %s (serveur %s).", match.match_id, players[0].guild_id)
         log_event(
@@ -705,9 +707,8 @@ class TrackingCog(commands.Cog):
             key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed, files = await build_live_card(game, game_players, lang)
-            if await _send(
-                channel, f"l'alerte en game (partie {game_id})", content=intro, embed=embed, files=files
-            ):
+            message = card_message([embed], files, content=intro)
+            if await _send(channel, f"l'alerte en game (partie {game_id})", **message):
                 log_event(
                     "live_alert",
                     game_id=game_id,
@@ -733,9 +734,7 @@ class TrackingCog(commands.Cog):
                     continue
                 embed, files = await build_session_card(player, session, lang, self.bot.variants)
                 what = f"le récap de session de {player.ref.display}"
-                if await _send(
-                    channel, what, embed=embed, files=files, allowed_mentions=discord.AllowedMentions.none()
-                ):
+                if await _send(channel, what, **card_message([embed], files)):
                     log_event(
                         "session_recap", guild_id=guild_id, player=player.ref.display, games=session.count
                     )
@@ -814,9 +813,10 @@ class TrackingCog(commands.Cog):
         if banner is None:
             await _send(channel, what, content=text)
             return
-        embed = discord.Embed(description=text, color=RANK_BANNER_COLOR)
+        embed = discord.Embed(description=text)
         embed.set_image(url="attachment://rank_change.jpg")
-        await _send(channel, what, embed=embed, file=discord.File(banner, filename="rank_change.jpg"))
+        files = [discord.File(banner, filename="rank_change.jpg")]
+        await _send(channel, what, **card_message([embed], files))
 
 
 def _stored_rank(player: TrackedPlayer, queue_id: int = QUEUE_RANKED_SOLO) -> Rank | None:
