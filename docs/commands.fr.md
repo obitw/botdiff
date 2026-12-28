@@ -36,7 +36,7 @@ Les deux font exactement la même chose, avec les mêmes réponses. **Toutes** l
 $help
 ```
 
-Ce que fait le bot, comment démarrer, la liste des commandes et un lien vers cette documentation. Utilisable par tout le monde, aussi en message privé (en slash), même avant la configuration du serveur. En slash, toi seul vois la réponse.
+Ce que fait le bot, comment démarrer, la liste des commandes, un lien vers cette documentation et un bouton pour voter pour le bot sur Top.gg. Utilisable par tout le monde, aussi en message privé (en slash), même avant la configuration du serveur. En slash, toi seul vois la réponse.
 
 Mentionner simplement le bot (`@BotDiff`) marche aussi : il renvoie vers `/help`.
 

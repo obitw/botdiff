@@ -285,6 +285,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     # ── Boutons ────────────────────────────────────────────
     "button_profile": {"fr": "Profil", "en": "Profile"},
     "button_details": {"fr": "Détails", "en": "Details"},
+    "button_vote": {"fr": "Voter sur Top.gg", "en": "Vote on Top.gg"},
     "stalking": {
         "fr": "🕵️‍♂️ **{user}** est en train de stalker en cachette...",
         "en": "🕵️‍♂️ **{user}** is secretly stalking...",

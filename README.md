@@ -19,6 +19,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/obitw/botdiff)](https://github.com/obitw/botdiff/commits/main)
 
 [![Add to Discord](https://img.shields.io/badge/➕%20Add%20to%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands)
+[![Top.gg](https://img.shields.io/badge/⬆️%20Top.gg-FF3366?style=for-the-badge)](https://top.gg/bot/1483480810429485146)
 [![Documentation](https://img.shields.io/badge/📖%20Documentation-526CFE?style=for-the-badge)](https://obitw.github.io/botdiff/)
 [![Documentation FR](https://img.shields.io/badge/🇫🇷%20En%20français-0055A4?style=for-the-badge)](https://obitw.github.io/botdiff/fr/)
 

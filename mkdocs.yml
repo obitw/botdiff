@@ -15,6 +15,8 @@ copyright: >-
 extra:
   # Bouton « Ajouter à Discord » de l'accueil (overrides/home.html).
   invite_url: https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands
+  # Bouton « Top.gg » de l'accueil.
+  topgg_url: https://top.gg/bot/1483480810429485146
 
 extra_css:
   - stylesheets/extra.css
