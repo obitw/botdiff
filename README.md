@@ -57,6 +57,10 @@ It tells you when a player starts a game, and at the end of every game it posts 
     <td align="center"><img src="docs/images/session.png" alt="Session recap"><br>Session recap</td>
     <td align="center"><img src="docs/images/tilt.png" alt="Tilt alert"><br>Tilt alert</td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/images/compare.png" alt="/compare"><br><code>/compare</code></td>
+    <td align="center"><img src="docs/images/daily_lp.png" alt="Daily LP recap"><br>Daily LP recap</td>
+  </tr>
 </table>
 
 <sub>Rendered by the bot's own code with fictional players (<code>python -m tools.apercus</code>).</sub>
@@ -70,8 +74,10 @@ It tells you when a player starts a game, and at the end of every game it posts 
 | 🏅 **Ranks** | Promotions and demotions announced in the channel |
 | 🔥 **Streaks & tilt** | Win and lose streaks, and a warning when someone is tilting |
 | 📖 **Session recap** | The story of everyone's session once they stop playing |
+| 🌃 **Daily LP recap** | Who gained and who lost LP, every night |
 | 🏆 **Leaderboard** | Weekly podium of the tracked players, with a Monday recap |
 | 🎯 **Rank goals** | Set a target rank and a deadline, follow everyone's progress |
+| ⚔️ **Face to face** | `/compare` two players: rank, winrate, KDA, damage, rating… and a verdict |
 | 🧪 **Champion stats** | Your stats on a champion against the average at your rank (lolalytics) |
 
 ## Quick start

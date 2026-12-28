@@ -100,6 +100,16 @@ Le verdict ne parle de LP ou de ladder que si toute la session était en classé
 
 Comme le classement, le récap ne compte que les classées et les normales : une ARAM ne prolonge pas une session. Une session terminée depuis plus de 12 h (bot arrêté pendant la nuit, par exemple) n'a pas de récap, et les parties jouées avant la mise en place de la fonctionnalité non plus.
 
+## Bilan LP du jour
+
+Chaque nuit à **0 h 15**, le bot poste les LP gagnés ou perdus dans la journée (de minuit à minuit, fuseau `BOTDIFF_TIMEZONE`) : une ligne par joueur, du plus gros gain à la plus grosse perte, avec ses victoires et défaites, puis le total du serveur.
+
+- Seule la classée **Solo/Duo** compte. Rien n'est posté si personne n'y a joué.
+- Seules les parties détectées par le bot comptent. Un joueur en placements, dont les LP ne sont pas connus, n'apparaît pas.
+- `/settings` coupe ce bilan ([détails](commands.md#settings)).
+
+![Bilan LP du jour](images/daily_lp.png){ width="520" }
+
 ## Des messages qui changent
 
 Les messages qui reviennent souvent ont une centaine de formulations chacun, en français et en anglais, pour ne pas lire deux fois la même phrase de la semaine. Le ton est moqueur, avec des memes et des répliques cultes glissées dans les messages :
@@ -108,7 +118,8 @@ Les messages qui reviennent souvent ont une centaine de formulations chacun, en 
 - les montées et descentes de division et de tier ;
 - l'alerte tilt ;
 - les messages des objectifs de rang ;
-- les verdicts du récap de session.
+- les verdicts du récap de session ;
+- le commentaire du bilan LP du jour (une vingtaine).
 
 La formulation est **tirée au hasard** à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les formulations qui parlent de LP ou de climb ne sortent qu'après une classée (Solo/Duo ou Flex), jamais en ARAM ni en Swiftplay ; l'ARAM et l'Arène ont leurs propres formulations en plus. Les textes sont dans `messages/<langue>/<situation>.txt`, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). Le tirage est fait par `VariantPicker` (`i18n.py`).
 
@@ -184,7 +195,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 - `src` : toujours `slash` (`prefix` dans les logs antérieurs à la version 2.0.0).
 - Durées : `ms` est la durée totale vue par l'utilisateur (du clic à la réponse), `bot_ms` le traitement par le bot (réponse comprise), `discord_ms` le délai entre le clic et la réception par le bot.
 - `status` : `ok`, `user_error` (erreur expliquée à l'utilisateur, compte introuvable compris ; `error` contient la clé du message) ou `error` (bug, le détail est aussi dans les logs `ERROR`).
-- Événements : `match_alert` (alerte de partie envoyée), `live_alert` (alerte en game envoyée), `weekly_recap` (classement hebdo), `goal_reminder` (point objectifs), `session_recap` (récap de session), `riot_id_changed` (pseudo ou tag d'un joueur suivi changé).
+- Événements : `match_alert` (alerte de partie envoyée), `live_alert` (alerte en game envoyée), `weekly_recap` (classement hebdo), `goal_reminder` (point objectifs), `daily_lp` (bilan LP du jour), `session_recap` (récap de session), `riot_id_changed` (pseudo ou tag d'un joueur suivi changé).
 
 Toutes les minutes, une ligne `RIOT {json}` résume l'utilisation de l'API Riot depuis la précédente :
 

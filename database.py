@@ -37,6 +37,7 @@ DB_PATH = DATA_DIR / "botdiff.db"
 # Réglages oui/non d'un serveur (/settings) et leur valeur tant que personne n'y a touché.
 GUILD_OPTIONS: dict[str, bool] = {
     "managers_only": False,  # /add et /remove réservés à « Gérer le serveur »
+    "daily_lp": True,  # bilan LP du jour, posté après minuit
     "live_alerts": True,  # alerte quand un joueur suivi lance une partie
 }
 
@@ -114,6 +115,7 @@ class PlayedGame:
     champion: str | None
     team_id: int | None
     lp_delta: int | None
+    queue_id: int | None = None
 
     @property
     def ref(self) -> PlayerRef:
@@ -656,7 +658,7 @@ class Database:
         rows = self.conn.execute(
             """
             SELECT p.riot_id, p.tag, p.puuid, r.match_id, r.win, r.kills, r.deaths, r.assists,
-                   r.vision, r.champion, r.team_id, r.lp_delta
+                   r.vision, r.champion, r.team_id, r.lp_delta, r.queue_id
             FROM match_results r
             JOIN tracked_players p ON p.puuid = r.puuid AND p.guild_id = r.guild_id
             WHERE r.guild_id = ? AND r.ended_at >= ? AND r.ended_at < ?

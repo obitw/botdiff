@@ -20,6 +20,9 @@ PERFORMANCE_KEYS = {
     for many in ("", "_many")
 }
 
+# Au plus une fois par jour et par serveur : pas besoin de cent formulations.
+DAILY_KEYS = {"daily_lp_up", "daily_lp_down"}
+
 
 def _fields(text: str) -> set[str]:
     return {name for _, name, _, _ in string.Formatter().parse(text) if name}
@@ -39,7 +42,7 @@ def test_fichier_de_messages(key: str) -> None:
     reference = _fields(MESSAGE_VARIANTS[key]["fr"][0])
     for lang, options in MESSAGE_VARIANTS[key].items():
         where = f"messages/{lang}/{key}.txt"
-        minimum = MIN_PERFORMANCE_VARIANTS if key in PERFORMANCE_KEYS else MIN_VARIANTS
+        minimum = MIN_PERFORMANCE_VARIANTS if key in PERFORMANCE_KEYS | DAILY_KEYS else MIN_VARIANTS
         assert len(options) >= minimum, f"{where} : {len(options)} formulations"
         duplicates = {text for text in options if options.count(text) > 1}
         assert not duplicates, f"{where} : doublons {duplicates}"

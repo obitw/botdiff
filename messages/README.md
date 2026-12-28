@@ -46,6 +46,7 @@ Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte
 | `worst_player` | Deuxième ligne de l'alerte de fin de partie : la pire note de la partie, gagnée ou perdue (tous les modes : ni LP, ni lane, ni résultat) | `{name}` (en gras : champion, ou pseudo et champion d'un joueur suivi), `{kda}` (« 1/11/2 »), `{score}` (« 1,2/10 ») |
 | `rank_up` / `rank_down` | Montée / descente de division dans le même tier (Gold II → Gold I) | `{name}` (en gras), `{old}`, `{new}` (« Gold I ») |
 | `tier_up` / `tier_down` | Changement de tier (Gold I → Platinum IV) | `{name}` (en gras), `{old}`, `{new}` |
+| `daily_lp_up` / `daily_lp_down` | Commentaire du bilan LP du jour : total du serveur positif / négatif (au moins 15 formulations, une fois par jour au plus) | `{lp}` (nombre de LP, sans signe) |
 | `tilt` | 4ᵉ défaite d'affilée | `{player}`, `{count}` (nombre de défaites) |
 | `goal_set_easy` | Réponse à `/goal set` : objectif à moins d'une division | `{target}` (« Gold II »), `{wins}` (« 4 victoires ») |
 | `goal_set_reasonable` | … moins de 4 divisions | `{target}`, `{wins}` |

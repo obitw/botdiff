@@ -102,6 +102,16 @@ The verdict only talks about LP or the ladder when the whole session was ranked 
 
 Like the leaderboard, the recap only counts ranked and normal games: an ARAM doesn't extend a session. A session that ended more than 12 h ago (bot down overnight, for example) gets no recap, and neither do games played before the feature was set up.
 
+## Daily LP recap
+
+Every night at **0:15**, the bot posts the LP gained or lost during the day (midnight to midnight, in the `BOTDIFF_TIMEZONE` time zone): one line per player, from the biggest gain to the biggest loss, with their wins and losses, then the server total.
+
+- Only **Solo/Duo** ranked counts. Nothing is posted if nobody played it.
+- Only games detected by the bot count. A player in placements, whose LP aren't known, isn't listed.
+- `/settings` turns this recap off ([details](commands.md#settings)).
+
+![Daily LP recap](images/daily_lp.png){ width="520" }
+
 ## Messages that change
 
 Messages that come back often have about a hundred phrasings each, in French and English, so you don't read the same sentence twice in a week. The tone is mocking, with memes and famous lines slipped into the messages:
@@ -186,7 +196,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 - `src`: always `slash` (`prefix` in logs from before version 2.0.0).
 - Durations: `ms` is the total time seen by the user (from click to reply), `bot_ms` the processing by the bot (reply included), `discord_ms` the delay between the click and the bot receiving it.
 - `status`: `ok`, `user_error` (error explained to the user, account not found included; `error` holds the message key) or `error` (bug, details are also in the `ERROR` logs).
-- Events: `match_alert` (game alert sent), `live_alert` (game started alert sent), `weekly_recap` (weekly leaderboard), `goal_reminder` (goal check), `session_recap` (session recap), `riot_id_changed` (a tracked player's name or tag changed).
+- Events: `match_alert` (game alert sent), `live_alert` (game started alert sent), `weekly_recap` (weekly leaderboard), `goal_reminder` (goal check), `daily_lp` (daily LP recap), `session_recap` (session recap), `riot_id_changed` (a tracked player's name or tag changed).
 
 Every minute, a `RIOT {json}` line sums up Riot API usage since the previous one:
 

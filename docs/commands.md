@@ -256,6 +256,7 @@ Switches all the bot's messages to English or French, for the whole server. With
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Only managers can add and remove players | off | `/add` and `/remove` require the "Manage Server" permission, and so does `/link` for an account that isn't tracked yet. Useful on a large server |
+| Daily LP recap | on | Off: no more [LP recap](how-it-works.md#daily-lp-recap) posted after midnight |
 | Game started alerts | on | Off: no more alert when a player starts a game. End-of-game alerts and the rest don't change |
 
 ### `/test_alert` — preview an alert

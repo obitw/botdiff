@@ -53,6 +53,10 @@ home:
         text: Le bouton 📊 Détails, sous chaque alerte, montre les dix joueurs.
         image: details
         alt: Champions, KDA et dégâts des dix joueurs d'une partie
+      - title: Le bilan LP du jour
+        text: Chaque nuit, qui a gagné des LP, qui en a offert.
+        image: daily_lp
+        alt: LP gagnés et perdus dans la journée par quatre joueurs
     - - title: Le classement de la semaine
         text: Qui a le plus joué, qui a le plus gagné, et qui aurait dû s'arrêter.
         image: leaderboard
@@ -65,6 +69,10 @@ home:
         text: /champion compare vos parties à la moyenne des joueurs de votre niveau.
         image: champion
         alt: Stats sur Ahri comparées à la moyenne du rang
+      - title: Deux joueurs face à face
+        text: /compare règle les débats, chiffres à l'appui.
+        image: compare
+        alt: Comparaison de deux joueurs sur sept points
       - title: Les dernières parties
         text: /history affiche les cinq dernières parties d'un joueur.
         image: history
