@@ -990,7 +990,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 <ul>
 <li><code>src</code> : toujours <code>slash</code> (<code>prefix</code> dans les logs antérieurs à la version 2.0.0).</li>
 <li>Durées : <code>ms</code> est la durée totale vue par l'utilisateur (du clic à la réponse), <code>bot_ms</code> le traitement par le bot (réponse comprise), <code>discord_ms</code> le délai entre le clic et la réception par le bot.</li>
-<li><code>status</code> : <code>ok</code>, <code>user_error</code> (erreur expliquée à l'utilisateur, <code>error</code> contient la clé du message) ou <code>error</code> (bug, le détail est aussi dans les logs <code>ERROR</code>).</li>
+<li><code>status</code> : <code>ok</code>, <code>user_error</code> (erreur expliquée à l'utilisateur, compte introuvable compris ; <code>error</code> contient la clé du message) ou <code>error</code> (bug, le détail est aussi dans les logs <code>ERROR</code>).</li>
 <li>Événements : <code>match_alert</code> (alerte de partie envoyée), <code>live_alert</code> (alerte en game envoyée), <code>weekly_recap</code> (classement hebdo), <code>goal_reminder</code> (point objectifs), <code>session_recap</code> (récap de session), <code>riot_id_changed</code> (pseudo ou tag d'un joueur suivi changé).</li>
 </ul>
 <p>Toutes les minutes, une ligne <code>RIOT {json}</code> résume l'utilisation de l'API Riot depuis la précédente :</p>

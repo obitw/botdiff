@@ -991,7 +991,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 <ul>
 <li><code>src</code>: always <code>slash</code> (<code>prefix</code> in logs from before version 2.0.0).</li>
 <li>Durations: <code>ms</code> is the total time seen by the user (from click to reply), <code>bot_ms</code> the processing by the bot (reply included), <code>discord_ms</code> the delay between the click and the bot receiving it.</li>
-<li><code>status</code>: <code>ok</code>, <code>user_error</code> (error explained to the user, <code>error</code> holds the message key) or <code>error</code> (bug, details are also in the <code>ERROR</code> logs).</li>
+<li><code>status</code>: <code>ok</code>, <code>user_error</code> (error explained to the user, account not found included; <code>error</code> holds the message key) or <code>error</code> (bug, details are also in the <code>ERROR</code> logs).</li>
 <li>Events: <code>match_alert</code> (game alert sent), <code>live_alert</code> (game started alert sent), <code>weekly_recap</code> (weekly leaderboard), <code>goal_reminder</code> (goal check), <code>session_recap</code> (session recap), <code>riot_id_changed</code> (a tracked player's name or tag changed).</li>
 </ul>
 <p>Every minute, a <code>RIOT {json}</code> line sums up Riot API usage since the previous one:</p>
