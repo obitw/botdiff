@@ -196,4 +196,4 @@ async def test_profil_sans_courbe(bot, cmds, db) -> None:
         (embed,) = embeds_of(sent)
         assert "Évolution des LP" not in {f.name for f in embed.fields}
         assert embed.footer.text.startswith("Champions favoris : ")
-        assert files_of(sent) == ["profile.jpg"]
+        assert files_of(sent) == ["profile.png"]

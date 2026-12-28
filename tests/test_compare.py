@@ -32,7 +32,7 @@ ALICE, BOB = PlayerRef("Alice", "EUW", PA), PlayerRef("Bob", "EUW", PB)
 async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob", "Alice")
-    assert files_of(it.sent[0]) == ["versus.jpg"]  # une seule carte
+    assert files_of(it.sent[0]) == ["versus.png"]  # une seule carte
     lines = it.sent[0]["content"].split("\n")
     assert lines[0] == "😏 **Alice#EUW** bat **Bob#EUW** de justesse."
     assert lines[1] == "Face-à-face récents : **1** – **0**"  # la même partie, comptée une fois

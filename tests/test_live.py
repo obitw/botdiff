@@ -39,7 +39,7 @@ async def test_alerte_quand_un_joueur_lance_une_partie(tracked_bot, tracking, ri
     assert embed.title is None  # la phrase le dit déjà
     assert embed.description == "**Ahri** · Gold I · 3 victoires d'affilée"
     assert embed.footer.text == "Classée Solo/Duo"
-    assert files_of(alert) == ["live.jpg"]
+    assert files_of(alert) == ["live.png"]
 
 
 async def test_une_seule_alerte_par_partie(tracked_bot, tracking, riot, channel) -> None:

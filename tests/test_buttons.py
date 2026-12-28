@@ -51,7 +51,7 @@ async def test_bouton_details_apres_redemarrage(tracked_bot) -> None:
     await rebuilt.callback(it)
 
     (embed,) = embeds_of(it.sent[0])
-    assert files_of(it.sent[0]) == ["details.jpg"]
+    assert files_of(it.sent[0]) == ["details.png"]
     assert embed.title == "Détails des équipes"
     lines = embed.description.split("\n")
     # Alice et Bob sont suivis sur ce serveur → en gras ; Garen non.

@@ -49,7 +49,7 @@ async def test_sans_joueur(bot, cmds, db, no_riot) -> None:
     card = embeds_of(msg)[0].description
     assert "**11 / 2 / 9** · 8,0/10" in card
     assert "Ahri · Victoire" in card and "+21 LP" in card and "11 / 2 / 9" in card
-    assert files_of(msg) == ["match_0.jpg"]
+    assert files_of(msg) == ["match_0.png"]
     assert button_labels(msg) == ["Détails"]  # ni Profil ni DPM.LOL : le joueur n'existe pas
     assert db.list_players(GUILD_ID) == []
 

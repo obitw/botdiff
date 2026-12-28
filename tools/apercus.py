@@ -519,8 +519,8 @@ async def generate(lang: str) -> None:
     embed = discord.Embed(description=change.message(LANG))
     files = []
     if banner is not None:
-        embed.set_image(url="attachment://rank_change.jpg")
-        files = [discord.File(banner, filename="rank_change.jpg")]
+        embed.set_image(url="attachment://rank_change.png")
+        files = [discord.File(banner, filename="rank_change.png")]
     page("rang", None, [embed], files)
 
     # 8. Alerte tilt.

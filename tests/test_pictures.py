@@ -92,7 +92,7 @@ def test_objectifs_pseudos_et_rangs_entiers(count, note, monkeypatch) -> None:
 async def test_carte_en_double_resolution_sans_badge_alt() -> None:
     embed = discord.Embed(title="Titre", description="Contenu", color=1)
     card, (file,) = await ILLUSTRATE(embed, "x", lambda: draw.canvas(100), "Phrase")
-    assert (card.description, card.image.url, card.color.value) == ("Phrase", "attachment://x.jpg", 1)
+    assert (card.description, card.image.url, card.color.value) == ("Phrase", "attachment://x.png", 1)
     assert file.description is None  # sinon Discord affiche « ALT » sur l'image
     assert Image.open(file.fp).size == (2000, 200)
 
