@@ -10,7 +10,6 @@ from database import TrackedPlayer
 from goals import (
     DEADLINE_WARNING_DAYS,
     INACTIVE_DAYS,
-    LP_PER_WIN,
     GoalStatus,
     Progress,
     State,
@@ -96,21 +95,20 @@ def goal_entry(
     lang: str,
     daily: bool = False,
     picker: VariantPicker | None = None,
+    comment: bool = True,
 ) -> str:
     picker = picker or VariantPicker()
     current = rank_label(progress.current) if progress.current else t(lang, "unranked")
-    lines = [f"**{player.ref.display}** — {current} → **{_target(progress)}**"]
+    lines = [f"**{player.ref.display}** · {current} → **{_target(progress)}**"]
     if details := _details(progress, lang, daily):
-        lines.append("  •  ".join(details))
-    lines.append(_state_message(progress, lang, picker))
+        lines.append(" · ".join(details))
     active = progress.goal.status == GoalStatus.ACTIVE and progress.state is not State.REACHED
-    if active and progress.inactive_days >= INACTIVE_DAYS:
-        key = "goal_inactive"
-        lines.append(
-            picker.pick(
-                progress.goal.guild_id, lang, key, days=progress.inactive_days, target=_target(progress)
-            )
-        )
+    # Une phrase au plus. Dans la liste du serveur (comment=False), seulement pour un objectif terminé.
+    if active and comment and progress.inactive_days >= INACTIVE_DAYS:
+        days, target = progress.inactive_days, _target(progress)
+        lines.append(picker.pick(progress.goal.guild_id, lang, "goal_inactive", days=days, target=target))
+    elif comment or not active:
+        lines.append(_state_message(progress, lang, picker))
     return "\n".join(lines)
 
 
@@ -128,16 +126,20 @@ def build_goals_embed(
     lang: str,
     daily: bool = False,
     picker: VariantPicker | None = None,
+    comment: bool = True,
 ) -> discord.Embed:
-    """Une entrée par objectif. `picker` : celui du bot, pour varier les phrases d'un message à l'autre."""
+    """Une entrée par objectif, avec une phrase sauf si `comment` est faux.
+
+    `picker` : celui du bot, pour varier les phrases d'un message à l'autre.
+    """
     picker = picker or VariantPicker()
     entries = sorted(entries, key=lambda e: _sort_key(e[1]))[:MAX_ENTRIES]
     embed = discord.Embed(
         title=title,
         description="\n\n".join(
-            goal_entry(player, progress, lang, daily, picker) for player, progress in entries
+            goal_entry(player, progress, lang, daily, picker, comment) for player, progress in entries
         ),
         color=COLOR_INFO,
     )
-    embed.set_footer(text=t(lang, "goal_footer", lp=LP_PER_WIN))
+    embed.set_footer(text="Solo/Duo")
     return embed

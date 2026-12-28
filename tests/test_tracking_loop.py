@@ -54,7 +54,7 @@ async def test_premade_un_seul_message_et_changements_de_rang(tracked_bot, track
     assert alert["content"] in variants_of("game_won_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
     assert len(embeds_of(alert)) == 2
     assert files_of(alert) == ["match_0.png", "match_1.png"]
-    assert button_labels(alert["view"]) == ["Profil", "Profil", "Détails", "DPM.LOL", "DPM.LOL"]
+    assert button_labels(alert["view"]) == ["Alice", "Bob", "Détails"]
     # Changement de tier → bannière image.
     assert embeds_of(tier_up)[0].description in variants_of(
         "tier_up", name="**Alice#EUW**", old="Gold I", new="Platinum IV"
@@ -81,11 +81,11 @@ async def test_carte_de_partie(tracked_bot, tracking, riot, channel) -> None:
 
     embed = embeds_of(channel.sent[0])[0]
     assert embed.description == (
-        "### 🏆 Ahri — Victoire\n📈 **+22 LP**  •  Gold I (72 LP)\n"
-        "**5 / 2 / 7**  (6.00 KDA)\nCS 160 (5.3/min)  •  20,000 dégâts  •  👁 20"
+        "### Ahri · Victoire\n**5 / 2 / 7**\n**+22 LP** · Gold I, 72 LP\n"
+        "-# 5.3 CS/min · 20,000 dégâts · 20 vision"
     )
     assert players_by_puuid(tracked_bot)[PA].solo_lp == 72
-    assert embed.footer.text == "Classée Solo/Duo  •  30m 00s"
+    assert embed.footer.text == "Classée Solo/Duo · 30m 00s"
     assert embed.thumbnail.url.endswith("/99.1.1/img/champion/Ahri.png")
 
 
@@ -98,8 +98,8 @@ async def test_remake_ignore(tracked_bot, tracking, riot, channel) -> None:
 
     alerts = [m for m in channel.sent if m.get("view") is not None]
     assert [embeds_of(m)[0].description.split("\n")[0] for m in alerts] == [
-        "### 💀 Lux — Défaite",
-        "### 💀 Lux — Défaite",
+        "### Lux · Défaite",
+        "### Lux · Défaite",
     ]
     assert players_by_puuid(tracked_bot)[PB].streak == -2
     assert embeds_of(channel.sent[-1])[0].description in variants_of(
@@ -114,7 +114,7 @@ async def test_streak_affiche_a_partir_de_3(tracked_bot, tracking, riot, db, cha
 
     await tracking.run_cycle()
 
-    assert "🥶 3 défaites d'affilée" in embeds_of(channel.sent[0])[0].description
+    assert "3 défaites d'affilée" in embeds_of(channel.sent[0])[0].description
 
 
 async def test_rang_verifie_seulement_apres_une_classee_solo(tracked_bot, tracking, riot, channel) -> None:
@@ -227,7 +227,7 @@ async def test_lp_perdus_meme_en_changeant_de_division(tracked_bot, tracking, ri
 
     await tracking.run_cycle()
 
-    assert "📉 **−75 LP**  •  Silver III (75 LP)" in embeds_of(channel.sent[0])[0].description
+    assert "**−75 LP** · Silver III, 75 LP" in embeds_of(channel.sent[0])[0].description
 
 
 async def test_lp_seulement_sur_la_derniere_classee_du_cycle(tracked_bot, tracking, riot, channel) -> None:
@@ -239,7 +239,7 @@ async def test_lp_seulement_sur_la_derniere_classee_du_cycle(tracked_bot, tracki
 
     alerts = [embeds_of(m)[0].description for m in channel.sent if m.get("view") is not None]
     assert "LP" not in alerts[0]
-    assert "📉 **−40 LP**" in alerts[1]
+    assert "**−40 LP**" in alerts[1]
     assert riot.calls["league"] == 3  # 2 au premier passage, 1 pour Bob
 
 
@@ -264,7 +264,7 @@ async def test_classee_flex_lp_et_rang_flex(tracked_bot, tracking, riot, db, cha
 
     alert, tier_up = channel.sent
     assert alert["content"] in variants_of("game_won_ranked", names="**Alice#EUW**")
-    assert "📈 **+25 LP**  •  Gold IV (5 LP)" in embeds_of(alert)[0].description
+    assert "**+25 LP** · Gold IV, 5 LP" in embeds_of(alert)[0].description
     assert embeds_of(tier_up)[0].description in variants_of(
         "tier_up", name="**Alice#EUW**", old="Silver I (Flex)", new="Gold IV (Flex)"
     )
@@ -284,7 +284,7 @@ async def test_arene_place_finale(tracked_bot, tracking, riot, channel) -> None:
 
     (alert,) = channel.sent
     assert alert["content"] in variants_of("game_won_arena", names="**Alice#EUW**")
-    assert embeds_of(alert)[0].description.startswith("### 🥈 Ahri — 2ᵉ place")
+    assert embeds_of(alert)[0].description.startswith("### Ahri · 2ᵉ place")
 
 
 async def test_alerte_tilt_a_4_defaites(tracked_bot, tracking, riot, db, channel) -> None:

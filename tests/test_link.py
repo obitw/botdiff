@@ -179,8 +179,8 @@ async def test_list_affiche_les_membres_lies(tracked_bot, cmds, db) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.list_players, it)
     (embed,) = embeds_of(it.sent[0])
-    assert embed.description == f"• **Alice#EUW** — <@{USER_ID}>\n• **Bob#EUW**"
-    assert embed.footer.text == "2 joueur(s), 1 lié(s) à un membre Discord"
+    assert embed.description == f"**Alice#EUW** · <@{USER_ID}>\n**Bob#EUW**"
+    assert embed.footer.text == "2 joueurs"
 
 
 def test_liaison_conservee_par_serveur(db) -> None:
@@ -212,11 +212,11 @@ async def test_history_et_profile_sans_pseudo_utilisent_le_compte_lie(tracked_bo
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.history, it, None, None)
-    assert button_labels(it.sent[0]["view"]) == ["DPM.LOL — Alice"]
+    assert button_labels(it.sent[0]["view"]) == ["DPM.LOL"]
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.profile, it, None, None)
-    assert embeds_of(it.sent[0])[0].author.name == "Alice#EUW"
+    assert embeds_of(it.sent[0])[0].author.name.startswith("Alice#EUW · ")
 
 
 async def test_sans_pseudo_ni_compte_lie(tracked_bot, cmds, db) -> None:

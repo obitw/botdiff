@@ -110,8 +110,8 @@ def test_embed(bot, db) -> None:
     session = Session(tuple(games("VVDDDD")))
     embed = build_session_embed(alice, session, "fr", VariantPicker(random.Random(0)))
 
-    assert embed.title == "🌙  Fin de session pour Alice#EUW"
-    first, _, record, icons, playtime, champion = embed.description.split("\n")
+    assert embed.title == "Session de Alice#EUW"
+    first, icons, details = embed.description.split("\n")
     assert first in variants_of(
         "session_should_have_stopped",
         player="Alice#EUW",
@@ -122,18 +122,18 @@ def test_embed(bot, db) -> None:
         losses=4,
         games="6 parties",
     )
-    assert record == "📊 **6 parties** · 2V / 4D (33 %)"
     assert icons == "✅✅❌❌❌❌"
-    assert playtime == "⏱️ 3 h 00 de jeu"
-    assert champion == "🎭 Champion le plus joué : **Ahri** (2V / 4D)"
+    assert details == "3 h 00 · Ahri"
 
 
 def test_marathon(bot, db) -> None:
     db.add_player("Alice", "EUW", PA, GUILD_ID)
     (alice,) = db.list_players(GUILD_ID)
     embed = build_session_embed(alice, Session(tuple(games("VDVDVDVV"))), "en", VariantPicker())
-    marathon = embed.description.split("\n")[1]
-    assert marathon in variants_of("session_marathon", "en", games="8 games", time="4h00")
+    # Une seule phrase : l'endurance remplace le verdict.
+    assert embed.description.split("\n")[0] in variants_of(
+        "session_marathon", "en", games="8 games", time="4h00"
+    )
 
 
 def test_phrases_de_classee_seulement_si_que_des_classees(bot, db) -> None:
@@ -182,8 +182,8 @@ async def test_recap_poste_une_fois_apres_deux_heures(tracked_bot, tracking, db,
     await tracking.run_cycle(now=NOW + 60 + SESSION_GAP)
     (recap,) = channel.sent
     embed = embeds_of(recap)[0]
-    assert embed.title == "🌙  Fin de session pour Alice#EUW"
-    assert "📉 **−60 LP** sur la session" in embed.description
+    assert embed.title == "Session de Alice#EUW"
+    assert "**−60 LP** · " in embed.description
     assert recap["allowed_mentions"].users is False
 
     await tracking.run_cycle(now=NOW + 3 * SESSION_GAP)
@@ -202,7 +202,7 @@ async def test_une_seule_partie_suffit(tracked_bot, tracking, db, channel) -> No
     record(db, PA, games("VVV", end=NOW + 4 * SESSION_GAP))
     await tracking.run_cycle(now=NOW + 6 * SESSION_GAP)
     assert len(channel.sent) == 2
-    assert "3 parties" in embeds_of(channel.sent[1])[0].description
+    assert "✅✅✅" in embeds_of(channel.sent[1])[0].description
 
 
 async def test_parties_d_avant_le_deploiement_ignorees(tracked_bot, tracking, db, channel) -> None:

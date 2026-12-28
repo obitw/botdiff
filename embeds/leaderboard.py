@@ -5,8 +5,8 @@ from __future__ import annotations
 import discord
 
 from database import PlayedGame, PlayerResults
-from i18n import DEFAULT_LANGUAGE, format_day, plural, t
-from leaderboard import MIN_GAMES_AVERAGE, MIN_GAMES_DUO, Week, compute_awards, rank_by_games, rank_by_wins
+from i18n import DEFAULT_LANGUAGE, format_day, t
+from leaderboard import Week, compute_awards, rank_by_games, rank_by_wins
 
 from .utils import COLOR_INFO
 
@@ -33,7 +33,7 @@ def _games_line(i: int, r: PlayerResults, lang: str) -> str:
         "games_line",
         place=_place(i),
         player=r.ref.display,
-        games=plural(lang, r.games, "game"),
+        games=r.games,
         wins=r.wins,
         losses=r.losses,
     )
@@ -45,7 +45,7 @@ def _wins_line(i: int, r: PlayerResults, lang: str) -> str:
         "wins_line",
         place=_place(i),
         player=r.ref.display,
-        wins=plural(lang, r.wins, "win"),
+        wins=r.wins,
         winrate=r.winrate,
     )
 
@@ -77,9 +77,7 @@ def build_awards_embed(lines: list[str], lang: str = DEFAULT_LANGUAGE) -> discor
     """Awards de la semaine, ou None si aucun n'a de gagnant."""
     if not lines:
         return None
-    embed = discord.Embed(title=t(lang, "awards_title"), description="\n".join(lines), color=COLOR_AWARDS)
-    embed.set_footer(text=t(lang, "awards_footer", average=MIN_GAMES_AVERAGE, duo=MIN_GAMES_DUO))
-    return embed
+    return discord.Embed(title=t(lang, "awards_title"), description="\n".join(lines), color=COLOR_AWARDS)
 
 
 def build_week_embeds(

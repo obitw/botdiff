@@ -9,7 +9,7 @@ from i18n import VariantPicker, plural, t, variant_key
 from models import MODE_RANKED
 from sessions import MARATHON_GAMES, Session
 
-from .utils import COLOR_LOSS, COLOR_NEUTRAL, COLOR_WIN
+from .utils import COLOR_LOSS, COLOR_NEUTRAL, COLOR_WIN, signed_lp
 
 
 def format_playtime(lang: str, seconds: int) -> str:
@@ -20,56 +20,41 @@ def format_playtime(lang: str, seconds: int) -> str:
 
 
 def verdict_text(player: TrackedPlayer, session: Session, lang: str, picker: VariantPicker) -> str:
-    verdict = session.verdict()
+    """Une seule phrase : l'endurance à partir de MARATHON_GAMES parties, sinon le verdict."""
     mode = MODE_RANKED if session.is_ranked else None
-    text = picker.pick(
+    games = plural(lang, session.count, "game")
+    if session.count >= MARATHON_GAMES:
+        time = format_playtime(lang, session.playtime)
+        key = variant_key("session_marathon", mode)
+        return picker.pick(player.guild_id, lang, key, games=games, time=time)
+    verdict = session.verdict()
+    return picker.pick(
         player.guild_id,
         lang,
         variant_key(verdict.key, mode),
-        games=plural(lang, session.count, "game"),
+        games=games,
         wins=session.wins,
         losses=session.losses,
         stop=plural(lang, verdict.turning_point, "game"),
         wins_then=verdict.wins_then,
         losses_then=verdict.losses_then,
     )
-    if session.count >= MARATHON_GAMES:
-        marathon = picker.pick(
-            player.guild_id,
-            lang,
-            variant_key("session_marathon", mode),
-            games=plural(lang, session.count, "game"),
-            time=format_playtime(lang, session.playtime),
-        )
-        text = f"{text}\n{marathon}"
-    return text
 
 
 def build_session_embed(
     player: TrackedPlayer, session: Session, lang: str, picker: VariantPicker
 ) -> discord.Embed:
     color = COLOR_WIN if session.balance > 0 else COLOR_LOSS if session.balance < 0 else COLOR_NEUTRAL
-    lines = [
-        verdict_text(player, session, lang, picker),
-        "",
-        t(
-            lang,
-            "session_record",
-            games=plural(lang, session.count, "game"),
-            wins=session.wins,
-            losses=session.losses,
-            winrate=round(100 * session.wins / session.count),
-        ),
-        session.results,
-    ]
+    details = []
     if (lp := session.lp) is not None:
-        lines.append(t(lang, "session_lp_up" if lp >= 0 else "session_lp_down", lp=abs(lp)))
-    lines.append(t(lang, "session_playtime", time=format_playtime(lang, session.playtime)))
+        details.append(f"**{signed_lp(lp)}**")
+    details.append(format_playtime(lang, session.playtime))
     if (top := session.top_champion()) is not None:
-        name, wins, losses = top
-        lines.append(t(lang, "session_champion", champion=name, wins=wins, losses=losses))
+        details.append(top[0])
     return discord.Embed(
         title=t(lang, "session_title", player=player.ref.display),
-        description="\n".join(lines),
+        description="\n".join(
+            [verdict_text(player, session, lang, picker), session.results, " · ".join(details)]
+        ),
         color=color,
     )

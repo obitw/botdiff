@@ -50,7 +50,7 @@ It tells you when a player starts a game, and at the end of every game it posts 
     <td align="center"><img src="docs/images/goals.png" alt="/goals"><br><code>/goals</code></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/details.png" alt="Details button"><br>📊 Details button</td>
+    <td align="center"><img src="docs/images/details.png" alt="Details button"><br>Details button</td>
     <td align="center"><img src="docs/images/rang.png" alt="Rank change"><br>Rank change</td>
   </tr>
   <tr>
@@ -70,7 +70,7 @@ It tells you when a player starts a game, and at the end of every game it posts 
 | | |
 | --- | --- |
 | 🎮 **Live games** | An alert as soon as a tracked player starts a game |
-| 📊 **End-of-game alerts** | Champion, KDA, CS, damage, items, LP gained or lost, a rating out of 10, the worst player of the game, and a 📊 Details button |
+| 📊 **End-of-game alerts** | Champion, KDA, items, LP gained or lost, a rating out of 10, the worst player of the game, and a Details button |
 | 🏅 **Ranks** | Promotions and demotions announced in the channel |
 | 🔥 **Streaks & tilt** | Win and lose streaks, and a warning when someone is tilting |
 | 📖 **Session recap** | The story of everyone's session once they stop playing |

@@ -10,7 +10,6 @@
 💀 {names} lost. It happens. A lot, but it happens.
 💀 {names} just lost. The enemy support says thanks.
 💀 It's a defeat for {names}. Matchmaking strikes again.
-💀 {names} lost. Don't panic, there's always the next one. And the one after.
 💀 Defeat! {names} couldn't do anything. Allegedly.
 💀 {names} lost the game. The stats will name a culprit:
 💀 GG EZ… for the other team. Defeat for {names}.
@@ -34,7 +33,6 @@
 💀 Defeat for {names}. The enemies typed GG, and they meant it.
 💀 {names} lost. Together in victory, together in defeat.
 💀 {names} just lost. The game is clearly rigged.
-💀 That's a loss for {names}. We won't talk about it. Except right below.
 💀 {names} lost a game. Long night ahead.
 💀 Defeat! {names} gave it everything. Mostly kills.
 💀 {names} lost. Shouldn't have queued up.
@@ -61,7 +59,7 @@
 💀 {names} lost. The premade did not work out.
 💀 {names} just lost. Baron got stolen, obviously.
 💀 Defeat for {names}. It came down to nothing. A nothing of 20 kills.
-💀 {names} lost. This is fine. 🔥
+💀 {names} lost. This is fine.
 💀 {names} lost the game. Next one: same script?
 💀 Defeat for {names}. There was a plan. It didn't work.
 💀 {names} lost. Blame the patch.
@@ -88,7 +86,6 @@
 💀 Defeat! The rest of the team betrayed {names}. Official version.
 💀 {names} lost. Third time's the charm?
 💀 {names} just lost. We won't be watching the replay.
-💀 Defeat for {names}. Some days you're the bug, some days you're the windshield.
 💀 {names} lost. Come on, get back up.
 💀 {names} lost a game. Time to rethink the duo.
 💀 Defeat for {names}. The stats don't lie:

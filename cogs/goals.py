@@ -137,7 +137,6 @@ class GoalCommands(AccountLookup):
             player=player.ref.display,
             target=target,
             deadline=t(lang, "goal_set_deadline", date=format_day(lang, deadline)) if deadline else "",
-            start=rank_label(current) if current else t(lang, "unranked"),
         )
         days_left = (deadline - today).days if deadline else None
         key = set_comment_key(current_lp, target_lp, days_left)
@@ -199,7 +198,7 @@ class GoalCommands(AccountLookup):
             await interaction.response.send_message(t(lang, "goals_empty"))
             return
         await interaction.response.send_message(
-            embed=build_goals_embed(entries, t(lang, "goals_title"), lang, picker=self.bot.variants)
+            embed=build_goals_embed(entries, t(lang, "goals_title"), lang, comment=False)
         )
 
     def _goal_progress(

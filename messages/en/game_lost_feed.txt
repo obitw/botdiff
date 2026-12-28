@@ -22,9 +22,7 @@
 💀 We won't be watching {names}'s replay. Out of respect.
 💀 {names} tested every enemy's damage. It works.
 💀 Defeat for {names}. The uninstall button is on the left.
-💀 {names} mixed up kills and deaths. It happens. Not this much, but it happens.
 💀 {names}'s teammates muted everyone. Well, mostly {names}.
-💀 {names} lost. It's all about learning, and there's plenty to learn here.
 💀 Rough game for {names}. And for the other four, as a result.
 💀 Emotional damage for {names}. Also physical, magic and true damage.
 💀 {names}'s stats don't lie. We wish they did:

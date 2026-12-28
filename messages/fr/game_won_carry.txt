@@ -13,9 +13,7 @@
 🏆 Ce n'est plus une victoire, c'est une démonstration de {names}.
 🏆 {names} a tout cassé. Et pour une fois, c'était chez l'ennemi.
 🏆 Faker a appelé, il veut récupérer son compte. {names} ne répond pas.
-🏆 {names} a carry et va en parler pendant trois semaines. C'est mérité.
 🏆 Les mates de {names} ont pris le bus. Le trajet était gratuit.
-🏆 Performance de patron pour {names}. Rien à redire, et pourtant on a cherché.
 🏆 {names} a gagné avec quatre spectateurs aux premières loges.
 🏆 Inspectez ce compte : {names} vient de marcher sur toute la game.
 🏆 {names} a choisi la violence, et ça a payé.

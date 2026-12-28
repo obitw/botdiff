@@ -13,7 +13,7 @@ from .conftest import GUILD_ID, FakeInteraction, invoke
 FR, EN, DE = discord.Locale.french, discord.Locale.american_english, discord.Locale.german
 
 
-@pytest.mark.parametrize(("locale", "start"), [(FR, "📋 Aucun"), (EN, "📋 No"), (DE, "📋 No")])
+@pytest.mark.parametrize(("locale", "start"), [(FR, "Aucun"), (EN, "No"), (DE, "No")])
 async def test_reponse_dans_la_langue_de_l_utilisateur(bot, cmds, db, locale, start) -> None:
     it = FakeInteraction(bot, locale=locale)
     await invoke(cmds, cmds.list_players, it)
@@ -36,7 +36,7 @@ async def test_preferred_locale_ignoree(bot, cmds) -> None:
     it.guild.preferred_locale = EN
     it.guild_locale = EN
     await invoke(cmds, cmds.list_players, it)
-    assert it.sent[0]["content"].startswith("📋 Aucun")
+    assert it.sent[0]["content"].startswith("Aucun")
 
 
 @pytest.mark.parametrize(("locale", "lang"), [(FR, "fr"), (EN, "en"), (DE, "en")])

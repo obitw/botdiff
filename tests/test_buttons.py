@@ -44,7 +44,7 @@ async def test_bouton_details_apres_redemarrage(tracked_bot) -> None:
     await rebuilt.callback(it)
 
     embed = it.sent[0]["embed"]
-    assert embed.title == "📊 Détails des Équipes"
+    assert embed.title == "Détails des équipes"
     lines = embed.description.split("\n")
     # Alice et Bob sont suivis sur ce serveur → en gras ; Garen non.
     assert lines[1].startswith("🔹 **`Ahri")
@@ -68,7 +68,7 @@ async def test_bouton_profil_apres_redemarrage(bot, riot) -> None:
     await rebuilt.callback(it)
 
     assert it.deferred
-    assert embeds_of(it.sent[0])[0].author.name == "BobRenommé#NEW"
+    assert embeds_of(it.sent[0])[0].author.name == "BobRenommé#NEW · niveau 321"
 
 
 async def test_bouton_profil_erreur(bot) -> None:

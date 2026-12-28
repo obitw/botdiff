@@ -39,7 +39,7 @@ async def test_commande_language(tracked_bot, cmds, db) -> None:
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.list_players, it)
-    assert embeds_of(it.sent[0])[0].title == "📋  Tracked players"
+    assert embeds_of(it.sent[0])[0].title == "Tracked players"
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.history, it, "Nobody")

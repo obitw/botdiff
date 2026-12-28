@@ -7,7 +7,6 @@
 🏆 {names} won. The teammates need a chiropractor.
 🏆 A win is a win. Even for {names}, even like that.
 🏆 {names} distracted the enemy while the others won. Strategy.
-🏆 The carry this game was someone other than {names}. Anyone other than {names}.
 🏆 {names} wins. Was the backpack comfy?
 🏆 An honorary victory for {names}.
 🏆 Group project: A+. {names} wrote their name on the cover.
@@ -22,7 +21,6 @@
 🏆 {names} wins by association. It still counts.
 🏆 Participation trophy for {names}. It's shiny, though.
 🏆 {names} fed the enemy, and the enemy still lost. Beautiful.
-🏆 Everyone has a role on a team. {names}'s is still under investigation.
 🏆 {names} won. No causal link has been established.
 🏆 Victory for {names}. The GG is mostly for the other four.
 🏆 {names} got carried all the way. No seatbelt either.

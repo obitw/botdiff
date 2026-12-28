@@ -84,6 +84,11 @@ def queue_name(queue_id: int, lang: str = DEFAULT_LANGUAGE) -> str:
     return QUEUE_NAMES.get(queue_id, f"Queue {queue_id}")
 
 
+def signed_lp(lp: int) -> str:
+    """« +21 LP », « −18 LP », « 0 LP »."""
+    return f"+{lp} LP" if lp > 0 else f"−{-lp} LP" if lp < 0 else "0 LP"
+
+
 def format_duration(seconds: int) -> str:
     m, s = divmod(seconds, 60)
     return f"{m}m {s:02d}s"

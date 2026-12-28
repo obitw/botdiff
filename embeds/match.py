@@ -64,7 +64,7 @@ def alert_text(
         kda=f"{worst.kills}/{worst.deaths}/{worst.assists}",
         score=format_score(score, lang),
     )
-    return f"{text}\n{line}"
+    return f"{text}\n-# {line}"
 
 
 async def build_match_embed(

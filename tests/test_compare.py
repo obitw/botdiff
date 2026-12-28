@@ -30,13 +30,13 @@ async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob", "Alice")
     (embed,) = embeds_of(it.sent[0])  # une seule carte
-    assert embed.title == "⚔️  Alice#EUW vs Bob#EUW"
+    assert embed.title is None  # les noms sont dans le verdict et sur l'affiche
     assert embed.image.url == "attachment://versus.jpg"
     assert files_of(it.sent[0]) == ["versus.jpg"]
     lines = embed.description.split("\n")
-    assert lines[0].startswith("😏 **Alice#EUW** gagne 2 à 0.")
-    assert lines[1] == "🥊 L'un contre l'autre récemment : **1** – **0**"  # la même partie, comptée une fois
-    assert embed.footer.text == "Dernières classées et normales : 1 partie contre 1 partie"
+    assert lines[0] == "😏 **Alice#EUW** bat **Bob#EUW** de justesse."
+    assert lines[1] == "Face-à-face récents : **1** – **0**"  # la même partie, comptée une fois
+    assert embed.footer.text == "Sur 1 et 1 parties, classées et normales"
     alt = it.sent[0]["file"].description.split("\n")
     assert alt[0] == "Alice (Ahri · 1 partie) 2 VS Bob (Zed · 1 partie) 0"
     assert alt[1:4] == [
@@ -54,7 +54,7 @@ async def test_compte_lie_par_defaut(tracked_bot, cmds, db) -> None:
     db.link_discord(PA, it.guild_id, it.user.id)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob")
-    assert embeds_of(it.sent[0])[0].title == "⚔️  Alice#EUW vs Bob#EUW"
+    assert it.sent[0]["file"].description.startswith("Alice (Ahri")
 
 
 async def test_joueurs_non_suivis_avec_tag(bot, cmds) -> None:
@@ -86,16 +86,16 @@ def _form(player: PlayerRef, rank: Rank | None = None, value: float = 1.0, score
     "left, right, start",
     [
         (_form(ALICE), _form(BOB), "🤝 0 partout"),
-        (_form(ALICE), _form(BOB, Rank("IRON", "IV", 0)), "😏 **Bob#EUW** gagne 1 à 0"),
-        (_form(ALICE, score=None), _form(BOB, score=0.0), "😏 **Bob#EUW** gagne 1 à 0"),
-        (_form(ALICE, value=9.0), _form(BOB), "💪 **Alice#EUW** gagne 5 à 0"),
-        (_form(ALICE), _form(BOB, Rank("GOLD", "I", 0), 9.0, 8.0), "💀 **Bob#EUW** gagne 7 à 0"),
+        (_form(ALICE), _form(BOB, Rank("IRON", "IV", 0)), "😏 **Bob#EUW** bat **Alice#EUW** de justesse."),
+        (_form(ALICE, score=None), _form(BOB, score=0.0), "😏 **Bob#EUW** bat **Alice#EUW** de justesse."),
+        (_form(ALICE, value=9.0), _form(BOB), "💪 **Alice#EUW** bat **Bob#EUW** sans trembler."),
+        (_form(ALICE), _form(BOB, Rank("GOLD", "I", 0), 9.0, 8.0), "💀 **Bob#EUW** roule sur **Alice#EUW**."),
     ],
 )
 async def test_verdict(left, right, start) -> None:
     english, _file = await build_compare_embed(left, right, [], "en")
     embed, _file = await build_compare_embed(left, right, [])
-    assert "🥊" not in embed.description + english.description
+    assert "Face-à-face" not in embed.description + english.description
     assert embed.description.startswith(start)
 
 
@@ -112,7 +112,7 @@ def test_moyennes() -> None:
 async def test_meme_equipe_n_est_pas_un_face_a_face() -> None:
     premade = Match.from_api(MATCHES["EUW1_200"])
     embed, _file = await build_compare_embed(_form(ALICE), _form(BOB), [premade])
-    assert "🥊" not in embed.description
+    assert "Face-à-face" not in embed.description
 
 
 def test_champion_le_plus_joue() -> None:

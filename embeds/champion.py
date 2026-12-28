@@ -70,15 +70,11 @@ STATS: tuple[tuple[str, str, str, bool], ...] = (
 )
 
 
-def compare(mine: float, average: float, higher_is_better: bool) -> tuple[str, int]:
-    """Pastille (🟢 mieux, 🔴 moins bien, ⚪ dans la moyenne) et écart en pourcentage."""
-    if average <= 0:
-        return "⚪", 0
-    gap = (mine - average) / average
-    if abs(gap) < EVEN_MARGIN:
-        return "⚪", round(gap * 100)
-    better = gap > 0 if higher_is_better else gap < 0
-    return ("🟢" if better else "🔴"), round(gap * 100)
+def compare(mine: float, average: float, higher_is_better: bool) -> str:
+    """Pastille : 🟢 mieux, 🔴 moins bien, ⚪ dans la moyenne."""
+    if average <= 0 or abs(mine - average) / average < EVEN_MARGIN:
+        return "⚪"
+    return "🟢" if (mine > average) == higher_is_better else "🔴"
 
 
 def build_champion_embed(
@@ -89,40 +85,28 @@ def build_champion_embed(
     *,
     tier: str | None,
     position: str | None,
-    scanned: int,
     lang: str = DEFAULT_LANGUAGE,
 ) -> discord.Embed:
     tier_label = tier.title() if tier else t(lang, "champ_all_tiers")
     lane_label = t(lang, f"lane_{position}") if position else t(lang, "champ_main_lane")
-    reference_line = t(lang, "champ_reference", tier=tier_label, lane=lane_label)
-    if reference.games:
-        reference_line += t(lang, "champ_sample", games=f"{reference.games:,}")
-    lines = [
-        reference_line,
-        t(lang, "champ_yours", games=plural(lang, mine.games, "game"), champion=champion, count=scanned),
-        "",
-    ]
-    better = 0
+    games = plural(lang, mine.games, "game")
+    lines = [t(lang, "champ_reference", games=games, tier=tier_label, lane=lane_label)]
     for label_key, attr, fmt, higher_is_better in STATS:
         mine_value, average = getattr(mine, attr), getattr(reference, attr)
-        icon, gap = compare(mine_value, average, higher_is_better)
-        better += icon == "🟢"
         lines.append(
             t(
                 lang,
                 "champ_line",
-                icon=icon,
+                icon=compare(mine_value, average, higher_is_better),
                 stat=t(lang, label_key),
                 mine=fmt.format(mine_value),
                 average=fmt.format(average),
-                gap=f"{gap:+d} %" if lang == "fr" else f"{gap:+d}%",
             )
         )
-    lines += ["", t(lang, "champ_summary", better=better, total=len(STATS))]
     embed = discord.Embed(
         title=t(lang, "champ_title", champion=champion, player=player.display),
         description="\n".join(lines),
         color=COLOR_INFO,
     )
-    embed.set_footer(text=t(lang, "champ_footer"))
+    embed.set_footer(text="lolalytics.com")
     return embed

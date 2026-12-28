@@ -131,17 +131,15 @@ async def test_tag_ambigu_ou_inconnu(tracked_bot, cmds, db) -> None:
 async def test_list_vide(bot, cmds) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.list_players, it)
-    assert (
-        it.sent[0]["content"] == "📋 Aucun joueur surveillé pour le moment.\nUtilise `/add` pour en ajouter."
-    )
+    assert it.sent[0]["content"] == "Aucun joueur suivi. Ajoute-en un avec `/add`."
 
 
 async def test_list(tracked_bot, cmds) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.list_players, it)
     embed = it.sent[0]["embed"]
-    assert embed.description == "• **Alice#EUW**\n• **Bob#EUW**"
-    assert embed.footer.text == "2 joueur(s)"
+    assert embed.description == "**Alice#EUW**\n**Bob#EUW**"
+    assert embed.footer.text == "2 joueurs"
 
 
 async def test_setup_channel(bot, cmds, db) -> None:
@@ -171,8 +169,8 @@ async def test_history(bot, cmds, riot) -> None:
     desc = embeds_of(msg)[0].description
     assert desc.count("\n-# ") == 2  # une ligne (+ sous-ligne) par partie
     assert "dégâts" not in desc
-    assert files_of(msg) == ["history_banner.png"]
-    assert button_labels(msg["view"]) == ["DPM.LOL — Alice"]
+    assert files_of(msg) == []
+    assert button_labels(msg["view"]) == ["DPM.LOL"]
 
 
 async def test_history_sans_partie(bot, cmds, riot) -> None:
@@ -187,15 +185,13 @@ async def test_profile(bot, cmds, riot) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.profile, it, "Bob", "EUW")
     embed = embeds_of(it.sent[0])[0]
-    assert embed.author.name == "Bob#EUW"
+    assert embed.author.name == "Bob#EUW · niveau 321"
     assert [f.name for f in embed.fields] == [
-        "🏆 Ranked Solo/Duo",
-        "⚔️ Ranked Flex",
-        "📊 Moyennes (2 parties)",
-        "👑 Champions favoris",
+        "Solo/Duo",
+        "Flex",
+        "2 dernières parties",
     ]
-    assert embed.fields[0].value == "**Silver II** (50 LP)\n10W / 8L — 55.6% WR"
-    assert embed.fields[3].value == "**Lux** (2)"
+    assert embed.fields[0].value == "**Silver II** · 50 LP\n10V 8D · 56%"
     assert files_of(it.sent[0]) == ["rank.png", "champs.png"]
 
 
@@ -233,7 +229,7 @@ async def test_test_alert_recap_de_session(bot, cmds, riot, monkeypatch) -> None
         cmds, cmds.test_alert, it, "Alice", "EUW", app_commands.Choice(name="Session recap", value="session")
     )
     embed = embeds_of(it.sent[0])[0]
-    assert embed.title == "🌙  Fin de session pour Alice#EUW"
+    assert embed.title == "Session de Alice#EUW"
     assert embed.description.split("\n")[0] in variants_of(
         "session_bad_ranked", player="Alice#EUW", wins=1, losses=2
     )

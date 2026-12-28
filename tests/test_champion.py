@@ -63,23 +63,19 @@ async def test_comparaison(bot, cmds, ahri_games, fake_lola) -> None:
     # Rang Solo/Duo du joueur (Gold) et poste le plus joué sur le champion (mid).
     assert fake_lola.calls == [("Ahri", "GOLD", "MIDDLE")]
     embed = embeds_of(it.sent[0])[0]
-    assert embed.title == "📊  Ahri — Alice#EUW"
+    assert embed.title == "Ahri · Alice#EUW"
     # 3 parties d'Ahri : 13/11/18 → 4.33 / 3.67 / 6.00 de moyenne, KDA (4.33 + 6) / 3.67 = 2.82.
     assert embed.description == (
-        "Comparé aux joueurs **Gold** en **mid** (189,027 parties sur lolalytics)\n"
-        "**3 parties** sur Ahri parmi les 4 dernières classées Solo/Duo\n"
-        "\n"
-        "🔴 **KDA** : 2.82 · moyenne 3.00 (-6 %)\n"
-        "🔴 **Kills** : 4.3 · moyenne 5.0 (-13 %)\n"
-        "🟢 **Morts** : 3.7 · moyenne 4.0 (-8 %)\n"
-        "🔴 **Assists** : 6.0 · moyenne 7.0 (-14 %)\n"
-        "⚪ **CS** : 160 · moyenne 160 (+0 %)\n"
-        "🟢 **Dégâts** : 22,000 · moyenne 20,000 (+10 %)\n"
-        "🟢 **Or** : 12,000 · moyenne 11,000 (+9 %)\n"
-        "\n"
-        "Au-dessus de la moyenne sur **3** stats sur 7."
+        "3 parties · moyenne **Gold** en mid\n"
+        "🔴 **KDA** 2.82 (moyenne 3.00)\n"
+        "🔴 **Kills** 4.3 (moyenne 5.0)\n"
+        "🟢 **Morts** 3.7 (moyenne 4.0)\n"
+        "🔴 **Assists** 6.0 (moyenne 7.0)\n"
+        "⚪ **CS** 160 (moyenne 160)\n"
+        "🟢 **Dégâts** 22,000 (moyenne 20,000)\n"
+        "🟢 **Or** 12,000 (moyenne 11,000)"
     )
-    assert embed.footer.text == "Moyennes par partie : lolalytics.com · patch actuel · Solo/Duo"
+    assert embed.footer.text == "lolalytics.com"
 
 
 async def test_champion_inconnu(bot, cmds, fake_lola) -> None:
@@ -112,7 +108,7 @@ async def test_non_classe_compare_a_tous_les_rangs(bot, cmds, riot, ahri_games, 
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.champion, it, "Ahri", "Alice", "EUW")
     assert fake_lola.calls == [("Ahri", None, "MIDDLE")]
-    assert embeds_of(it.sent[0])[0].description.startswith("Comparé aux joueurs **tous rangs** en **mid**")
+    assert embeds_of(it.sent[0])[0].description.startswith("3 parties · moyenne **tous rangs** en mid")
 
 
 async def test_rang_choisi(bot, cmds, ahri_games, fake_lola) -> None:
@@ -120,13 +116,13 @@ async def test_rang_choisi(bot, cmds, ahri_games, fake_lola) -> None:
     diamond = app_commands.Choice(name="Diamond", value="DIAMOND")
     await invoke(cmds, cmds.champion, it, "Ahri", "Alice", "EUW", diamond)
     assert fake_lola.calls == [("Ahri", "DIAMOND", "MIDDLE")]
-    assert embeds_of(it.sent[0])[0].description.startswith("Comparé aux joueurs **Diamond** en **mid**")
+    assert embeds_of(it.sent[0])[0].description.startswith("3 parties · moyenne **Diamond** en mid")
 
 
 def test_morts_plus_bas_c_est_mieux() -> None:
-    assert compare(3.0, 4.0, higher_is_better=False) == ("🟢", -25)
-    assert compare(5.0, 4.0, higher_is_better=False) == ("🔴", 25)
-    assert compare(4.1, 4.0, higher_is_better=True) == ("⚪", 2)
+    assert compare(3.0, 4.0, higher_is_better=False) == "🟢"
+    assert compare(5.0, 4.0, higher_is_better=False) == "🔴"
+    assert compare(4.1, 4.0, higher_is_better=True) == "⚪"
 
 
 def test_recherche_de_champion() -> None:

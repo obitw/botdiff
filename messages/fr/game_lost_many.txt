@@ -10,17 +10,13 @@
 💀 {names} ont perdu. Ça arrive. Souvent, mais ça arrive.
 💀 {names} viennent de perdre. Le support ennemi dit merci.
 💀 C'est une défaite pour {names}. Le matchmaking a encore frappé.
-💀 {names} ont perdu. Pas de panique, il reste la prochaine. Et celle d'après.
 💀 Défaite ! {names} n'ont rien pu faire. Paraît-il.
 💀 {names} ont perdu la partie. Les stats vont désigner un coupable :
 💀 GG EZ… pour l'équipe d'en face. Défaite de {names}.
 💀 {names} ont perdu. La duo queue, c'était pas une bonne idée.
-💀 {names} sortent de game avec une défaite. On ne juge pas. Enfin, un peu.
-💀 {names} viennent de perdre. Quelqu'un a pensé à ward ? Non ? Personne ?
 💀 Défaite pour {names}. L'ennemi avait un smurf, forcément.
 💀 {names} ont perdu. L'amitié survivra. Peut-être.
 💀 Loss pour {names}. Une dernière pour se refaire ?
-💀 {names} viennent de perdre. C'est le moment de toucher de l'herbe, ensemble.
 💀 Défaite de {names}. On appelle ça une partie d'apprentissage.
 💀 {names} ont perdu. Il paraît que ça soude un groupe.
 💀 {names} sortent de game et ça ne sent pas bon.
@@ -32,16 +28,13 @@
 💀 {names} ont perdu. À plusieurs, on perd plus vite.
 💀 {names} ont perdu, mais l'important c'est de participer. Non ?
 💀 Défaite de {names}. Les ennemis ont dit GG, c'était sincère.
-💀 {names} ont perdu. Ensemble dans la victoire, ensemble dans la défaite.
 💀 {names} viennent de perdre. Le jeu est clairement truqué.
-💀 C'est perdu pour {names}. On n'en parle plus. Enfin, juste en dessous.
 💀 {names} ont perdu une partie. La fin de soirée s'annonce longue.
 💀 Défaite ! {names} ont tout donné. Surtout des kills.
 💀 {names} ont perdu. Fallait pas lancer la game.
 💀 {names} sortent d'une défaite. Le mental tient ?
 💀 Défaite de {names}. Le tilt collectif n'est pas loin.
 💀 {names} ont perdu. Riot a dû décider que c'était leur tour.
-💀 {names} viennent de perdre. Le reste de la team ? Une catastrophe, évidemment.
 💀 Défaite pour {names}. On espère que c'était au moins drôle.
 💀 {names} ont perdu. Allez, une petite pause ?
 💀 {names} ont perdu. Vous pouvez faire comme si vous n'aviez rien vu.
@@ -52,7 +45,6 @@
 💀 {names} ont perdu. Ce n'était pas le bon jour. Ni la bonne semaine.
 💀 Défaite pour {names}. Le bouton « Rejouer » attend.
 💀 {names} ont perdu. La synergie était en option.
-💀 {names} sortent d'une défaite. C'est le moment de désinstaller. Ou pas.
 💀 Défaite de {names}. L'élo hell existe, la preuve.
 💀 {names} viennent de perdre. Le salon présente ses condoléances.
 💀 C'est une loss pour {names}. Respectez la minute de silence.
@@ -71,7 +63,6 @@
 💀 {names} sortent de game avec une défaite. Ça pique.
 💀 Défaite pour {names}. On a connu des jours meilleurs.
 💀 {names} ont perdu. Les mates étaient des bots, visiblement.
-💀 {names} viennent de perdre. Toutes les games ne peuvent pas être des wins.
 💀 Défaite de {names}. Le nexus ennemi est toujours debout, lui.
 💀 {names} ont perdu. Mais quelle game, hein ? Non ?
 💀 {names} ont perdu. Les reports volent déjà.
@@ -84,7 +75,6 @@
 💀 Défaite de {names}. Le jeu n'aime pas tout le monde.
 💀 {names} ont perdu. Encore une soirée qui commence bien.
 💀 {names} viennent de perdre. Le vocal devait être animé.
-💀 Défaite pour {names}. Tout le monde a le droit de perdre. Même en groupe.
 💀 {names} ont perdu. Le dragon ancestral avait choisi son camp.
 💀 Défaite ! Le reste de l'équipe a trahi {names}. Version officielle.
 💀 {names} ont perdu. Jamais deux sans trois ?

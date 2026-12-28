@@ -155,7 +155,6 @@ async def load_champion_comparison(
         reference,
         tier=reference_tier,
         position=position,
-        scanned=len(match_ids),
         lang=lang,
     )
 

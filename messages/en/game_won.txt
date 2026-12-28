@@ -13,7 +13,6 @@
 🏆 Confirmed: {names} won.
 🏆 {names} emerges victorious from the Rift.
 🏆 Victory! {names} did the work (or watched it get done).
-🏆 {names} won. Pop the champagne. The non-alcoholic one, there are more games to play.
 🏆 Well played {names}, that's a win!
 🏆 {names} just won. The enemy smurf must be on vacation.
 🏆 Victory for {names}. The enemy nexus never saw it coming.
@@ -27,7 +26,6 @@
 🏆 Victory for {names}. Let's see the damage:
 🏆 {names} won. Who paid for the boost?
 🏆 Victory! {names} can hold their head up high.
-🏆 {names} wins. The enemy team is still trying to figure out what happened.
 🏆 {names} just won. The kid is ready.
 🏆 It's a W for {names}. Mental: restored, for now.
 🏆 {names} won. Totally unfair. Or completely fair, actually.

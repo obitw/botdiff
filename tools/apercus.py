@@ -374,7 +374,7 @@ async def generate(lang: str) -> None:
 
     # 2. Bouton Détails.
     details = build_team_details_embed(MAIN, {K.puuid, M.puuid}, LANG)
-    page("details", t(LANG, "calculator", user="<@42>"), [details], [])
+    page("details", None, [details], [])
 
     # 3. Profil.
     entries = [
@@ -408,7 +408,7 @@ async def generate(lang: str) -> None:
         LANG,
         lp=lp_history(int(time.time())),
     )
-    page("profile", t(LANG, "stalking", user="<@42>"), [embed], files, view)
+    page("profile", None, [embed], files, view)
 
     # 4. Historique.
     embeds, files, view = await build_history_embed(K, hist, LANG)
@@ -458,7 +458,7 @@ async def generate(lang: str) -> None:
         ),
     ]
     entries = [(p, evaluate(g, r, now)) for p, g, r in goal_entries]
-    page("goals", None, [build_goals_embed(entries, t(LANG, "goals_title"), LANG)], [])
+    page("goals", None, [build_goals_embed(entries, t(LANG, "goals_title"), LANG, comment=False)], [])
 
     # 7. Changement de tier, avec bannière.
     change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
@@ -533,9 +533,7 @@ async def generate(lang: str) -> None:
     reference = ChampionAverages(
         kills=7.3, deaths=6.2, assists=7.5, cs=196.3, damage=26420, gold=12240, games=346536
     )
-    embed = build_champion_embed(
-        K, "Ahri", mine, reference, tier="GOLD", position="MIDDLE", scanned=20, lang=LANG
-    )
+    embed = build_champion_embed(K, "Ahri", mine, reference, tier="GOLD", position="MIDDLE", lang=LANG)
     page("champion", None, [embed], [])
 
     # 13. /compare.

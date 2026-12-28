@@ -50,18 +50,14 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "⚠️ **{player}** is not in the list.",
     },
     "list_empty": {
-        "fr": "📋 Aucun joueur surveillé pour le moment.\nUtilise `/add` pour en ajouter.",
-        "en": "📋 No players tracked yet.\nUse `/add` to add one.",
+        "fr": "Aucun joueur suivi. Ajoute-en un avec `/add`.",
+        "en": "No tracked players. Add one with `/add`.",
     },
-    "list_title": {"fr": "📋  Joueurs surveillés", "en": "📋  Tracked players"},
+    "list_title": {"fr": "Joueurs suivis", "en": "Tracked players"},
+    "player": {"fr": "joueur", "en": "player"},
     "list_unreachable": {
         "fr": " · ⚠️ introuvable chez Riot, alertes en pause",
         "en": " · ⚠️ not found by Riot, alerts paused",
-    },
-    "list_footer": {"fr": "{count} joueur(s)", "en": "{count} player(s)"},
-    "list_footer_linked": {
-        "fr": ", {count} lié(s) à un membre Discord",
-        "en": ", {count} linked to a Discord member",
     },
     "linked_to": {"fr": "🔗 Lié à <@{member}>.", "en": "🔗 Linked to <@{member}>."},
     "linked": {
@@ -98,11 +94,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "**{player}** n'est pas suivi sur ce serveur : ajoute-le avec `/add`.",
         "en": "**{player}** is not tracked on this server: add them with `/add`.",
     },
-    "leaderboard_current": {"fr": "🏆  Classement de la semaine", "en": "🏆  This week's leaderboard"},
-    "leaderboard_last": {
-        "fr": "📅  Classement de la semaine dernière",
-        "en": "📅  Last week's leaderboard",
-    },
+    "leaderboard_current": {"fr": "Classement de la semaine", "en": "This week's leaderboard"},
+    "leaderboard_last": {"fr": "Classement de la semaine dernière", "en": "Last week's leaderboard"},
     "channel_set": {
         "fr": "📢 Les alertes de fin de partie seront envoyées dans <#{channel}>.",
         "en": "📢 End-of-game alerts will be posted in <#{channel}>.",
@@ -126,56 +119,30 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "🌐 The bot now speaks English.",
     },
     # ── Aide (/help) ───────────────────────────────────────
-    "help_title": {"fr": "👋  BotDiff, mode d'emploi", "en": "👋  How BotDiff works"},
+    "help_title": {"fr": "BotDiff, mode d'emploi", "en": "How BotDiff works"},
     "help_about": {
-        "fr": (
-            "Je surveille des comptes League of Legends et je poste une alerte dans ton serveur à chaque partie : "
-            "champion, KDA, dégâts, LP gagnés ou perdus. J'annonce aussi les changements de rang, les séries "
-            "et les tilts, et je tiens le classement de la semaine."
-        ),
-        "en": (
-            "I follow League of Legends accounts and post an alert in your server for every game: "
-            "champion, KDA, damage, LP gained or lost. I also announce rank changes, streaks "
-            "and tilts, and keep a weekly leaderboard."
-        ),
+        "fr": "Je suis vos comptes League of Legends et je poste une alerte à chaque partie.",
+        "en": "I follow your League of Legends accounts and post an alert for every game.",
     },
-    "help_start_title": {"fr": "🚀 Pour commencer", "en": "🚀 Getting started"},
+    "help_start_title": {"fr": "Pour commencer", "en": "Getting started"},
     "help_start": {
-        "fr": (
-            "**1.** `/setup_channel` dans le salon qui recevra les alertes\n"
-            "**2.** `/add riot_id:Hide on bush tag:KR1` pour chaque joueur à suivre\n"
-            "**3.** `/test_alert` pour voir tout de suite à quoi ressemble une alerte\n"
-            "Les étapes 1 et 3 demandent la permission « Gérer le serveur »."
-        ),
-        "en": (
-            "**1.** `/setup_channel` in the channel that will receive the alerts\n"
-            "**2.** `/add riot_id:Hide on bush tag:KR1` for each player to follow\n"
-            "**3.** `/test_alert` to see right away what an alert looks like\n"
-            'Steps 1 and 3 require the "Manage Server" permission.'
-        ),
+        "fr": "**1.** `/setup_channel` dans le salon des alertes\n**2.** `/add riot_id:Hide on bush tag:KR1` pour chaque joueur à suivre\n**3.** `/test_alert` pour voir une alerte",
+        "en": "**1.** `/setup_channel` in the alert channel\n**2.** `/add riot_id:Hide on bush tag:KR1` for each player to follow\n**3.** `/test_alert` to see an alert",
     },
-    "help_group_players": {"fr": "👥 Joueurs suivis", "en": "👥 Tracked players"},
-    "help_group_stats": {"fr": "📊 Stats et objectifs", "en": "📊 Stats and goals"},
+    "help_group_players": {"fr": "Joueurs suivis", "en": "Tracked players"},
+    "help_group_stats": {"fr": "Stats et objectifs", "en": "Stats and goals"},
     "help_group_admin": {
-        "fr": "🔒 Réglages (permission « Gérer le serveur »)",
-        "en": '🔒 Settings ("Manage Server" permission)',
+        "fr": "Réglages (permission « Gérer le serveur »)",
+        "en": 'Settings ("Manage Server" permission)',
     },
-    "help_more_title": {"fr": "💡 Bon à savoir", "en": "💡 Good to know"},
-    "help_more": {
-        "fr": (
-            "🌐 `/language` change la langue du bot (français ou anglais).\n"
-            "📖 Documentation complète : {docs}"
-        ),
-        "en": (
-            "🌐 `/language` changes the bot's language (English or French).\n📖 Full documentation: {docs}"
-        ),
-    },
+    "help_more_title": {"fr": "Documentation", "en": "Documentation"},
+    "help_more": {"fr": "{docs}", "en": "{docs}"},
     "help_mention": {
-        "fr": "👋 Tape `/help` pour voir comment je marche et la liste de mes commandes.",
-        "en": "👋 Type `/help` to see how I work and the list of my commands.",
+        "fr": "👋 Tape `/help` pour voir mes commandes.",
+        "en": "👋 Type `/help` to see my commands.",
     },
     # ── Réglages du serveur (/settings) ────────────────────
-    "settings_title": {"fr": "⚙️ **Réglages du serveur**", "en": "⚙️ **Server settings**"},
+    "settings_title": {"fr": "**Réglages du serveur**", "en": "**Server settings**"},
     "settings_line": {"fr": "{label} : **{state}**", "en": "{label}: **{state}**"},
     "settings_on": {"fr": "activé", "en": "on"},
     "settings_off": {"fr": "désactivé", "en": "off"},
@@ -210,12 +177,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "Several tracked players are named **{name}** ({tags}): please give the tag.",
     },
     "test_alert_example": {
-        "fr": "🧪 Exemple avec un joueur et une partie fictifs. Ajoute un pseudo et un tag pour voir une vraie partie.",
-        "en": "🧪 Example with a made-up player and game. Add a Riot name and tag to see a real game.",
+        "fr": "🧪 Exemple, avec une partie fictive.",
+        "en": "🧪 Example, with a made-up game.",
     },
     "test_alert_no_game": {
-        "fr": "🧪 Aucune partie récente pour **{player}** : voici un exemple avec un joueur et une partie fictifs.",
-        "en": "🧪 No recent game for **{player}**: here is an example with a made-up player and game.",
+        "fr": "🧪 Aucune partie récente pour **{player}** : voici un exemple.",
+        "en": "🧪 No recent game for **{player}**: here is an example.",
     },
     "no_recent_games": {
         "fr": "Aucune partie récente trouvée pour **{player}**.",
@@ -245,8 +212,8 @@ MESSAGES: dict[str, dict[str, str]] = {
     "error_internal": {"fr": "❌ Une erreur interne est survenue.", "en": "❌ An internal error occurred."},
     # ── Cartes de partie ───────────────────────────────────
     # Série en cours (carte de fin de partie, alerte en game)
-    "win_streak": {"fr": "🔥 {count} victoires d'affilée", "en": "🔥 {count}-game win streak"},
-    "lose_streak": {"fr": "🥶 {count} défaites d'affilée", "en": "🥶 {count}-game losing streak"},
+    "win_streak": {"fr": "{count} victoires d'affilée", "en": "{count}-game win streak"},
+    "lose_streak": {"fr": "{count} défaites d'affilée", "en": "{count}-game losing streak"},
     "victory": {"fr": "Victoire", "en": "Victory"},
     "defeat": {"fr": "Défaite", "en": "Defeat"},
     # Place finale en Arène (8 équipes), à la place de Victoire / Défaite.
@@ -261,90 +228,67 @@ MESSAGES: dict[str, dict[str, str]] = {
     "damage": {"fr": "{damage} dégâts", "en": "{damage} damage"},
     # ── Profil ─────────────────────────────────────────────
     "profile_no_games": {"fr": "Aucune partie récente trouvée.", "en": "No recent games found."},
-    "profile_damage": {"fr": "Dégâts", "en": "Damage"},
-    "profile_averages": {"fr": "📊 Moyennes ({count} parties)", "en": "📊 Averages ({count} games)"},
-    "profile_champions": {"fr": "👑 Champions favoris", "en": "👑 Favorite champions"},
+    "profile_averages": {"fr": "{count} dernières parties", "en": "Last {count} games"},
+    "profile_champions": {"fr": "Champions favoris : {champions}", "en": "Favorite champions: {champions}"},
+    "profile_level": {"fr": "niveau {level}", "en": "level {level}"},
+    "record": {"fr": "{wins}V {losses}D", "en": "{wins}W {losses}L"},
     # ── Boutons ────────────────────────────────────────────
     "button_profile": {"fr": "Profil", "en": "Profile"},
     "button_details": {"fr": "Détails", "en": "Details"},
     "button_vote": {"fr": "Voter sur Top.gg", "en": "Vote on Top.gg"},
-    "stalking": {
-        "fr": "🕵️‍♂️ **{user}** est en train de stalker en cachette...",
-        "en": "🕵️‍♂️ **{user}** is secretly stalking...",
-    },
-    "calculator": {
-        "fr": "🤓 **{user}** sort la calculatrice pour juger qui a fait le moins de dégâts...",
-        "en": "🤓 **{user}** pulls out the calculator to see who did the least damage...",
-    },
-    "team_details": {"fr": "📊 Détails des Équipes", "en": "📊 Team Details"},
+    "team_details": {"fr": "Détails des équipes", "en": "Team details"},
     # ── Classement ─────────────────────────────────────────
     "week": {"fr": "Semaine du {start} au {end}", "en": "Week of {start} – {end}"},
-    "leaderboard_empty": {
-        "fr": "Aucune partie jouée par les joueurs suivis. 😴",
-        "en": "No games played by tracked players. 😴",
-    },
-    "most_games": {"fr": "🎮 Le plus de parties", "en": "🎮 Most games"},
-    "most_wins": {"fr": "🏆 Le plus de victoires", "en": "🏆 Most wins"},
-    "no_wins": {"fr": "Aucune victoire… 💀", "en": "No wins… 💀"},
+    "leaderboard_empty": {"fr": "Aucune partie jouée.", "en": "No games played."},
+    "most_games": {"fr": "Le plus de parties", "en": "Most games"},
+    "most_wins": {"fr": "Le plus de victoires", "en": "Most wins"},
+    "no_wins": {"fr": "Aucune victoire.", "en": "No wins."},
     "games_line": {
-        "fr": "{place} **{player}** — {games} ({wins}V / {losses}D)",
-        "en": "{place} **{player}** — {games} ({wins}W / {losses}L)",
+        "fr": "{place} **{player}** · {games} ({wins}V {losses}D)",
+        "en": "{place} **{player}** · {games} ({wins}W {losses}L)",
     },
     "wins_line": {
-        "fr": "{place} **{player}** — {wins} ({winrate:.0%} de victoires)",
-        "en": "{place} **{player}** — {wins} ({winrate:.0%} win rate)",
+        "fr": "{place} **{player}** · {wins} ({winrate:.0%})",
+        "en": "{place} **{player}** · {wins} ({winrate:.0%})",
     },
     "game": {"fr": "partie", "en": "game"},
     "win": {"fr": "victoire", "en": "win"},
-    "leaderboard_footer": {
-        "fr": "Parties classées et normales, hors remakes",
-        "en": "Ranked and normal games, remakes excluded",
-    },
+    "leaderboard_footer": {"fr": "Classées et normales", "en": "Ranked and normal games"},
     # ── Awards de la semaine ───────────────────────────────
-    "awards_title": {"fr": "🏅  Les Awards de la semaine", "en": "🏅  Awards of the week"},
-    "awards_footer": {
-        "fr": "Moyennes à partir de {average} parties, duos à partir de {duo} parties ensemble",
-        "en": "Averages from {average} games, duos from {duo} games together",
-    },
+    "awards_title": {"fr": "Awards de la semaine", "en": "Awards of the week"},
     "award_climber": {
-        "fr": "📈 **Plus gros grimpeur** : {name} ({lp})",
-        "en": "📈 **Biggest climber**: {name} ({lp})",
+        "fr": "**Plus gros grimpeur** : {name} ({lp})",
+        "en": "**Biggest climber**: {name} ({lp})",
     },
-    "award_faller": {
-        "fr": "📉 **Plus grosse chute** : {name} ({lp})",
-        "en": "📉 **Biggest fall**: {name} ({lp})",
-    },
+    "award_faller": {"fr": "**Plus grosse chute** : {name} ({lp})", "en": "**Biggest fall**: {name} ({lp})"},
     "award_best_duo": {
-        "fr": "🤝 **Meilleur duo** : {names} ({wins}V / {losses}D ensemble)",
-        "en": "🤝 **Best duo**: {names} ({wins}W / {losses}L together)",
+        "fr": "**Meilleur duo** : {names} ({wins}V {losses}D)",
+        "en": "**Best duo**: {names} ({wins}W {losses}L)",
     },
     "award_cursed_duo": {
-        "fr": "💔 **Duo maudit** : {names} ({wins}V / {losses}D ensemble)",
-        "en": "💔 **Cursed duo**: {names} ({wins}W / {losses}L together)",
+        "fr": "**Duo maudit** : {names} ({wins}V {losses}D)",
+        "en": "**Cursed duo**: {names} ({wins}W {losses}L)",
     },
-    "award_kda": {
-        "fr": "🎯 **Meilleur KDA** : {name} ({kda:.2f} KDA sur {games} parties)",
-        "en": "🎯 **Best KDA**: {name} ({kda:.2f} KDA over {games} games)",
-    },
+    "award_kda": {"fr": "**Meilleur KDA** : {name} ({kda:.2f})", "en": "**Best KDA**: {name} ({kda:.2f})"},
     "award_deaths": {
-        "fr": "💀 **Le plus de morts** : {name} ({deaths} morts en {games} parties)",
-        "en": "💀 **Most deaths**: {name} ({deaths} deaths in {games} games)",
+        "fr": "**Le plus de morts** : {name} ({deaths})",
+        "en": "**Most deaths**: {name} ({deaths})",
     },
     "award_vision": {
-        "fr": "🙈 **Pire vision** : {name} ({vision:.1f} de vision par partie)",
-        "en": "🙈 **Worst vision**: {name} ({vision:.1f} vision per game)",
+        "fr": "**Pire vision** : {name} ({vision:.1f})",
+        "en": "**Worst vision**: {name} ({vision:.1f})",
     },
     "award_spam": {
-        "fr": "🔁 **Champion le plus spammé** : {name} ({games} parties sur {champion})",
-        "en": "🔁 **Most spammed champion**: {name} ({games} games on {champion})",
+        "fr": "**Champion le plus joué** : {name} ({champion}, {games} fois)",
+        "en": "**Most played champion**: {name} ({champion}, {games} times)",
     },
     # ── Rangs et tilt ──────────────────────────────────────
     # ── Objectifs de rang ──────────────────────────────────
     "unranked": {"fr": "Non classé", "en": "Unranked"},
     "goal_win": {"fr": "victoire", "en": "win"},
     "goal_need_link": {
-        "fr": "Pour fixer un objectif, lie d'abord ton compte LoL avec `/link` 🔗",
-        "en": "To set a goal, first link your LoL account with `/link` 🔗",
+        "fr": "Pour fixer un objectif, lie d'abord ton compte avec `/link`.",
+        "en": "To set a goal, first link your account with `/link`.",
     },
     "goal_account_not_linked": {
         "fr": "**{player}** n'est lié à aucun membre : lie-le d'abord avec `/link`.",
@@ -361,8 +305,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         ),
     },
     "goal_already_there": {
-        "fr": "**{player}** est déjà **{current}** : vise plus haut que {target} 😏",
-        "en": "**{player}** is already **{current}**: aim higher than {target} 😏",
+        "fr": "**{player}** est déjà **{current}** : vise plus haut que {target}.",
+        "en": "**{player}** is already **{current}**: aim higher than {target}.",
     },
     "goal_rank_missing": {
         "fr": "Précise le rang visé avec l'option `rank` (ex : `/goal action:Fixer mon objectif rank:Gold`).",
@@ -377,70 +321,47 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "The deadline must be today or later.",
     },
     "goal_set": {
-        "fr": "🎯 Objectif fixé pour **{player}** : **{target}**{deadline}.\nDépart : {start}. Point quotidien à 19 h !",
-        "en": "🎯 Goal set for **{player}**: **{target}**{deadline}.\nStarting from: {start}. Daily check at 7 pm!",
+        "fr": "🎯 **{player}** vise **{target}**{deadline}.",
+        "en": "🎯 **{player}** is aiming for **{target}**{deadline}.",
     },
     "goal_set_deadline": {"fr": " avant le {date}", "en": " by {date}"},
     "goal_none": {
-        "fr": "**{player}** n'a pas d'objectif en cours. Fixe-en un avec `/goal set`.",
-        "en": "**{player}** has no goal yet. Set one with `/goal set`.",
+        "fr": "**{player}** n'a pas d'objectif en cours. Fixe-en un avec `/goal`.",
+        "en": "**{player}** has no goal yet. Set one with `/goal`.",
     },
     "goal_none_self": {
-        "fr": "Tu n'as aucun objectif en cours. Fixe-en un avec `/goal set` 🎯",
-        "en": "You have no goal yet. Set one with `/goal set` 🎯",
+        "fr": "Tu n'as aucun objectif en cours. Fixe-en un avec `/goal`.",
+        "en": "You have no goal yet. Set one with `/goal`.",
     },
     "goals_empty": {
-        "fr": "🎯 Aucun objectif sur ce serveur pour l'instant. Lance-toi avec `/goal set` !",
-        "en": "🎯 No goals on this server yet. Get started with `/goal set`!",
+        "fr": "Aucun objectif sur ce serveur. Fixe le tien avec `/goal`.",
+        "en": "No goals on this server. Set yours with `/goal`.",
     },
     "goal_removed": {
-        "fr": "🏳️ **{player}** abandonne son objectif **{target}**. On ne dira rien… ou presque.",
-        "en": "🏳️ **{player}** gives up on **{target}**. We won't say a word… almost.",
+        "fr": "🏳️ **{player}** abandonne son objectif **{target}**.",
+        "en": "🏳️ **{player}** gives up on **{target}**.",
     },
-    "goals_title": {"fr": "🎯  Objectifs du serveur", "en": "🎯  Server goals"},
-    "goal_reminder_title": {"fr": "🎯  Point objectifs du jour", "en": "🎯  Daily goal check"},
-    "goal_footer": {
-        "fr": "Estimation : ~{lp} LP par victoire  •  Solo/Duo uniquement",
-        "en": "Estimate: ~{lp} LP per win  •  Solo/Duo only",
-    },
+    "goals_title": {"fr": "Objectifs du serveur", "en": "Server goals"},
+    "goal_reminder_title": {"fr": "Objectifs du jour", "en": "Daily goal check"},
     # États (rappels et /goals)
-    "goal_state_reached": {"fr": "✅ Objectif atteint !", "en": "✅ Goal reached!"},
-    "goal_delta_up": {"fr": "📈 +{lp} LP depuis hier", "en": "📈 +{lp} LP since yesterday"},
-    "goal_delta_down": {"fr": "📉 −{lp} LP depuis hier", "en": "📉 −{lp} LP since yesterday"},
-    "goal_delta_none": {"fr": "➖ 0 LP depuis hier", "en": "➖ 0 LP since yesterday"},
-    "goal_deadline_today": {"fr": "⏰ Dernier jour !", "en": "⏰ Last day!"},
-    "goal_deadline_soon": {"fr": "⏰ J-{days}", "en": "⏰ {days} days left"},
-    "goal_deadline_date": {"fr": "📅 avant le {date}", "en": "📅 by {date}"},
+    "goal_state_reached": {"fr": "Objectif atteint !", "en": "Goal reached!"},
+    "goal_delta_up": {"fr": "+{lp} LP depuis hier", "en": "+{lp} LP since yesterday"},
+    "goal_delta_down": {"fr": "−{lp} LP depuis hier", "en": "−{lp} LP since yesterday"},
+    "goal_delta_none": {"fr": "0 LP depuis hier", "en": "0 LP since yesterday"},
+    "goal_deadline_today": {"fr": "dernier jour", "en": "last day"},
+    "goal_deadline_soon": {"fr": "J-{days}", "en": "{days} days left"},
+    "goal_deadline_date": {"fr": "avant le {date}", "en": "by {date}"},
     "goal_achieved_on": {"fr": "le {date}", "en": "on {date}"},
     # Alertes immédiates (après une classée)
     # ── Bilan LP du jour ───────────────────────────────────
-    "daily_lp_title": {"fr": "🌃  Bilan LP du {date}", "en": "🌃  LP recap for {date}"},
+    "daily_lp_title": {"fr": "Bilan LP du {date}", "en": "LP recap for {date}"},
     "daily_lp_line": {
-        "fr": "{icon} **{player}** : **{lp}** · {wins}V / {losses}D",
-        "en": "{icon} **{player}**: **{lp}** · {wins}W / {losses}L",
+        "fr": "**{player}** · {lp} ({wins}V {losses}D)",
+        "en": "**{player}** · {lp} ({wins}W {losses}L)",
     },
-    "daily_lp_total": {"fr": "🧮 Total du serveur : **{lp}**", "en": "🧮 Server total: **{lp}**"},
-    "daily_lp_even": {
-        "fr": "0 LP au total. Toute une journée pour rester exactement au même endroit.",
-        "en": "0 LP overall. A whole day to stay in the exact same place.",
-    },
-    "daily_lp_footer": {
-        "fr": "Solo/Duo, de minuit à minuit  •  /settings pour couper ce bilan",
-        "en": "Solo/Duo, midnight to midnight  •  /settings to turn this recap off",
-    },
+    "daily_lp_even": {"fr": "0 LP au total. Tout ça pour ça.", "en": "0 LP overall. All that for nothing."},
     # ── Récap de session ───────────────────────────────────
-    "session_title": {"fr": "🌙  Fin de session pour {player}", "en": "🌙  Session over for {player}"},
-    "session_record": {
-        "fr": "📊 **{games}** · {wins}V / {losses}D ({winrate} %)",
-        "en": "📊 **{games}** · {wins}W / {losses}L ({winrate}%)",
-    },
-    "session_lp_up": {"fr": "📈 **+{lp} LP** sur la session", "en": "📈 **+{lp} LP** this session"},
-    "session_lp_down": {"fr": "📉 **−{lp} LP** sur la session", "en": "📉 **−{lp} LP** this session"},
-    "session_playtime": {"fr": "⏱️ {time} de jeu", "en": "⏱️ {time} of play"},
-    "session_champion": {
-        "fr": "🎭 Champion le plus joué : **{champion}** ({wins}V / {losses}D)",
-        "en": "🎭 Most played: **{champion}** ({wins}W / {losses}L)",
-    },
+    "session_title": {"fr": "Session de {player}", "en": "{player}'s session"},
     # ── /champion : stats sur un champion comparées à lolalytics ─
     "champion_unknown": {
         "fr": "Champion inconnu : **{champion}**.",
@@ -455,33 +376,20 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "Couldn't get the averages from lolalytics right now. Try again later.",
     },
     # ── LP dans /profile ───────────────────────────────────
-    "lp_title": {"fr": "📈 Évolution des LP", "en": "📈 LP progress"},
+    "lp_title": {"fr": "Évolution des LP", "en": "LP progress"},
     "lp_period": {"fr": "{days} jours : {delta}", "en": "{days} days: {delta}"},
     "lp_since": {"fr": "Depuis le {date} : {delta}", "en": "Since {date}: {delta}"},
-    "lp_peak": {"fr": "🏔️ Pic : **{rank}** ({date})", "en": "🏔️ Peak: **{rank}** ({date})"},
-    "champ_title": {"fr": "📊  {champion} — {player}", "en": "📊  {champion} — {player}"},
+    "lp_peak": {"fr": "pic {rank} ({date})", "en": "peak {rank} ({date})"},
+    "champ_title": {"fr": "{champion} · {player}", "en": "{champion} · {player}"},
     "champ_reference": {
-        "fr": "Comparé aux joueurs **{tier}** en **{lane}**",
-        "en": "Compared to **{tier}** players in **{lane}**",
-    },
-    "champ_sample": {"fr": " ({games} parties sur lolalytics)", "en": " ({games} games on lolalytics)"},
-    "champ_yours": {
-        "fr": "**{games}** sur {champion} parmi les {count} dernières classées Solo/Duo",
-        "en": "**{games}** on {champion} in the last {count} Ranked Solo/Duo games",
+        "fr": "{games} · moyenne **{tier}** en {lane}",
+        "en": "{games} · **{tier}** average in {lane}",
     },
     "champ_all_tiers": {"fr": "tous rangs", "en": "all ranks"},
     "champ_main_lane": {"fr": "poste principal", "en": "main role"},
     "champ_line": {
-        "fr": "{icon} **{stat}** : {mine} · moyenne {average} ({gap})",
-        "en": "{icon} **{stat}**: {mine} · average {average} ({gap})",
-    },
-    "champ_summary": {
-        "fr": "Au-dessus de la moyenne sur **{better}** stats sur {total}.",
-        "en": "Above average on **{better}** of {total} stats.",
-    },
-    "champ_footer": {
-        "fr": "Moyennes par partie : lolalytics.com · patch actuel · Solo/Duo",
-        "en": "Per-game averages: lolalytics.com · current patch · Solo/Duo",
+        "fr": "{icon} **{stat}** {mine} (moyenne {average})",
+        "en": "{icon} **{stat}** {mine} (average {average})",
     },
     "champ_stat_kda": {"fr": "KDA", "en": "KDA"},
     "champ_stat_kills": {"fr": "Kills", "en": "Kills"},
@@ -496,10 +404,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     "lane_BOTTOM": {"fr": "ADC", "en": "ADC"},
     "lane_UTILITY": {"fr": "support", "en": "support"},
     # ── /compare : deux joueurs face à face ────────────────
-    "compare_same_player": {
-        "fr": "**{player}** contre **{player}** : même là, il y aurait un perdant. Choisis deux joueurs différents.",
-        "en": "**{player}** against **{player}**: even then, someone would lose. Pick two different players.",
-    },
+    "compare_same_player": {"fr": "Choisis deux joueurs différents.", "en": "Pick two different players."},
     "compare_no_games": {
         "fr": "Aucune classée ni normale dans les {count} dernières parties de **{player}**.",
         "en": "No ranked or normal game in **{player}**'s last {count} games.",
@@ -510,43 +415,33 @@ MESSAGES: dict[str, dict[str, str]] = {
     "compare_vision": {"fr": "Vision", "en": "Vision"},
     "compare_score": {"fr": "Note", "en": "Rating"},
     "compare_direct": {
-        "fr": "🥊 L'un contre l'autre récemment : **{left}** – **{right}**",
-        "en": "🥊 Against each other recently: **{left}** – **{right}**",
+        "fr": "Face-à-face récents : **{left}** – **{right}**",
+        "en": "Recent encounters: **{left}** – **{right}**",
     },
     "compare_verdict_even": {
-        "fr": "🤝 {points} partout. Deux joueurs, un seul niveau, et il n'est pas fou.",
-        "en": "🤝 {points} all. Two players, one skill level, and it isn't a great one.",
+        "fr": "🤝 {points} partout entre **{winner}** et **{loser}**.",
+        "en": "🤝 {points} all between **{winner}** and **{loser}**.",
     },
     "compare_verdict_close": {
-        "fr": "😏 **{winner}** gagne {points} à {other}. **{loser}** va demander une revanche.",
-        "en": "😏 **{winner}** wins {points} to {other}. **{loser}** will want a rematch.",
+        "fr": "😏 **{winner}** bat **{loser}** de justesse.",
+        "en": "😏 **{winner}** edges out **{loser}**.",
     },
     "compare_verdict_clear": {
-        "fr": "💪 **{winner}** gagne {points} à {other}. **{loser}** peut encore dire que c'est la faute des mates.",
-        "en": "💪 **{winner}** wins {points} to {other}. **{loser}** can still blame the teammates.",
+        "fr": "💪 **{winner}** bat **{loser}** sans trembler.",
+        "en": "💪 **{winner}** beats **{loser}** comfortably.",
     },
     "compare_verdict_crushing": {
-        "fr": "💀 **{winner}** gagne {points} à {other}. Ce n'est plus une comparaison, c'est un constat d'accident.",
-        "en": "💀 **{winner}** wins {points} to {other}. That's not a comparison, that's an accident report.",
+        "fr": "💀 **{winner}** roule sur **{loser}**.",
+        "en": "💀 **{winner}** crushes **{loser}**.",
     },
     "compare_footer": {
-        "fr": "Dernières classées et normales : {left} contre {right}",
-        "en": "Latest ranked and normal games: {left} vs {right}",
+        "fr": "Sur {left} et {right} parties, classées et normales",
+        "en": "Over {left} and {right} ranked and normal games",
     },
-    # ── Note de performance (carte d'une partie) ───────────
-    "score_line": {"fr": "📝 **{score}** · {comment}", "en": "📝 **{score}** · {comment}"},
-    "score_masterclass": {"fr": "masterclass, à encadrer", "en": "masterclass, frame it"},
-    "score_great": {"fr": "le taf, et celui des autres", "en": "did the job, and everyone else's"},
-    "score_good": {"fr": "propre, rien à dire (dommage)", "en": "clean, nothing to roast (sadly)"},
-    "score_average": {"fr": "a participé", "en": "was there"},
-    "score_weak": {"fr": "vu de loin, ça bougeait", "en": "from a distance, it was moving"},
-    "score_bad": {"fr": "sponsor officiel d'en face", "en": "official sponsor of the enemy team"},
-    "score_disaster": {"fr": "l'écran gris, version longue", "en": "gray screen, extended cut"},
     # ── Alerte « en game » ─────────────────────────────────
-    "live_title": {"fr": "🎮  Partie en cours", "en": "🎮  Game in progress"},
     "live_unranked": {"fr": "Non classé", "en": "Unranked"},
     "rank_flex": {"fr": "{rank} (Flex)", "en": "{rank} (Flex)"},
-    "live_opposite_teams": {"fr": "⚔️ Dans des équipes opposées", "en": "⚔️ On opposite teams"},
+    "live_opposite_teams": {"fr": "Dans des équipes opposées", "en": "On opposite teams"},
     # ── Files de jeu ───────────────────────────────────────
     "queue_420": {"fr": "Classée Solo/Duo", "en": "Ranked Solo/Duo"},
     "queue_440": {"fr": "Classée Flex", "en": "Ranked Flex"},

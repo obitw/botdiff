@@ -97,7 +97,6 @@ def _verdict(left: Form, right: Form, points: tuple[int, int], lang: str) -> str
         winner=winner.player.display,
         loser=loser.player.display,
         points=max(points),
-        other=min(points),
     )
 
 
@@ -152,17 +151,9 @@ async def build_compare_embed(
         lines.append(t(lang, "compare_direct", left=wins[0], right=wins[1]))
     # Une seule carte : deux cartes n'ont pas la même largeur dans Discord.
     embed = discord.Embed(
-        title=f"⚔️  {left.player.display} vs {right.player.display}",
         description="\n".join(lines),
         color=COLOR_INFO,
     )
     embed.set_image(url="attachment://versus.jpg")
-    embed.set_footer(
-        text=t(
-            lang,
-            "compare_footer",
-            left=plural(lang, left.games, "game"),
-            right=plural(lang, right.games, "game"),
-        )
-    )
+    embed.set_footer(text=t(lang, "compare_footer", left=left.games, right=right.games))
     return embed, file

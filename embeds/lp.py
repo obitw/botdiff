@@ -14,6 +14,7 @@ from lp_history import LpHistory, changes, peak
 from ranks import rank_from_total
 
 from .lp_chart import draw_lp_chart
+from .utils import signed_lp
 
 
 def _day(at: int, lang: str) -> str:
@@ -21,8 +22,7 @@ def _day(at: int, lang: str) -> str:
 
 
 def _delta(value: int) -> str:
-    sign = "+" if value > 0 else "−" if value < 0 else ""
-    return f"**{sign}{abs(value)} LP**"
+    return f"**{signed_lp(value)}**"
 
 
 def add_lp_field(embed: discord.Embed, history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> None:
@@ -39,7 +39,7 @@ def add_lp_field(embed: discord.Embed, history: LpHistory, lang: str = DEFAULT_L
     best = t(lang, "lp_peak", rank=rank_label(rank_from_total(top.total)), date=_day(top.at, lang))
     # Un seul champ sur toute la largeur : Discord met trois champs « inline » par ligne, et les rangs
     # en occupent déjà deux.
-    embed.add_field(name=t(lang, "lp_title"), value="  •  ".join(parts) + f"\n{best}", inline=False)
+    embed.add_field(name=t(lang, "lp_title"), value=" · ".join([*parts, best]), inline=False)
 
 
 def lp_chart(history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> Image.Image:

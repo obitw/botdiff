@@ -1,7 +1,6 @@
 # Alerte « en game » : plusieurs joueurs suivis dans la même partie. {names} : pseudos en gras, séparés par des virgules.
 🎮 {names} lancent une partie ensemble !
 🎮 {names} sont en game. Que la synergie soit avec eux.
-🎮 {names} partent en Faille ensemble. Qu'est-ce qui pourrait mal tourner ?
 🎮 Partie en groupe pour {names}. Le salon retient son souffle.
 🎮 {names} sont en jeu. Les paris sont ouverts.
 🎮 {names} lancent une game. L'union fait la force, paraît-il.
@@ -18,7 +17,6 @@
 🎮 {names} lancent une partie. Faites vos jeux, rien ne va plus.
 🎮 {names} sont sur la Faille. Silence dans le salon.
 🎮 {names} sont en game. Qui sera le boulet ? Réponse dans 30 minutes.
-🎮 {names} lancent une game ensemble. Ça sent l'amitié mise à l'épreuve.
 🎮 {names} sont en partie. Le jungler adverse est prévenu.
 🎮 {names} sont en jeu. Ensemble, tout devient possible. Même perdre.
 🎮 {names} sont en game. Un pour tous, tous pour un.
@@ -45,7 +43,6 @@
 🎮 {names} sont en partie. Le salon envoie ses ondes positives.
 🎮 {names} sont en game. Tous les espoirs sont permis.
 🎮 {names} lancent une game. On verra bien qui portera qui.
-🎮 {names} sont en jeu. Les adversaires ne savent pas ce qui les attend.
 🎮 {names} sont en partie. Ce soir, on écrit l'histoire. Ou pas.
 🎮 {names} sont en game. Advienne que pourra.
 🎮 {names} lancent une partie. Le salon est à l'écoute.
@@ -66,7 +63,6 @@
 🎮 {names} sont en game. C'est maintenant ou jamais.
 🎮 {names} lancent une partie. Allez, on y croit.
 🎮 {names} sont en jeu. Le salon est en alerte rouge.
-🎮 {names} sont en partie. Les statistiques ne mentent pas, on verra bien.
 🎮 {names} sont en game. Le mental est prêt ? Pas sûr.
 🎮 {names} lancent une game. Le salon passe en direct.
 🎮 {names} sont en jeu. Rien ne sera plus jamais comme avant.
@@ -74,7 +70,6 @@
 🎮 {names} sont en game. Qui va flame qui ? Suspense.
 🎮 {names} lancent une partie ensemble. Que l'amitié survive.
 🎮 {names} sont en jeu. Le ping du vocal va exploser.
-🎮 {names} sont en partie. On compte sur vous pour ne pas vous disputer.
 🎮 {names} sont en game. L'équipe de rêve. Ou de cauchemar.
 🎮 {names} lancent une game. Coordination : à vérifier.
 🎮 {names} sont en jeu. Pendant ce temps, le salon attend.
@@ -84,7 +79,6 @@
 🎮 {names} sont en game. Une nouvelle aventure commence.
 🎮 {names} lancent une game ensemble. Le salon a hâte de voir ça.
 🎮 {names} sont en partie. Le compte à rebours commence.
-🎮 {names} sont en game. Personne n'a le droit de rejeter la faute sur l'autre.
 🎮 {names} lancent une partie. Il n'y a plus de retour possible.
 🎮 {names} sont en jeu. Sans peur et sans reproche.
 🎮 {names} sont en partie. Pas de panique.
