@@ -74,7 +74,7 @@ Aucun texte destiné aux utilisateurs n'est écrit en dur : tout est dans `MESSA
 
 ```python
 await interaction.followup.send(t(lang, "added", player=player.display))
-raise UserFacingError("clé", param=...)   # erreur montrée à l'utilisateur
+raise UserFacingError("clé", param=...)  # erreur montrée à l'utilisateur
 ```
 
 Les logs restent en français.

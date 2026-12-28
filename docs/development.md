@@ -74,7 +74,7 @@ No user-facing text is hard-coded: everything is in `MESSAGES` (`i18n.py`), in `
 
 ```python
 await interaction.followup.send(t(lang, "added", player=player.display))
-raise UserFacingError("key", param=...)   # error shown to the user
+raise UserFacingError("key", param=...)  # error shown to the user
 ```
 
 Logs stay in French.
