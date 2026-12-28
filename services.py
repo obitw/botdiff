@@ -11,13 +11,15 @@ import discord
 
 from database import Database
 from embeds.champion import PlayerAverages, build_champion_embed, main_position
+from embeds.compare import Form, build_compare_embed
 from embeds.history import build_history_embed
 from embeds.profile import build_profile_embed
 from embeds.utils import Champion
 from i18n import DEFAULT_LANGUAGE, t
+from leaderboard import counts_for_leaderboard
 from lolalytics import Lolalytics, LolalyticsError
 from lp_history import LpHistory, with_current
-from models import QUEUE_RANKED_SOLO, PlayerRef
+from models import QUEUE_RANKED_SOLO, Match, PlayerRef
 from ranks import find_solo_queue, ranks_from_entries
 from riot_api import RiotAPI, RiotAPIError
 
@@ -28,6 +30,7 @@ PROFILE_MATCH_COUNT = 10
 COMMAND_CACHE_S = 150
 HISTORY_MATCH_COUNT = 5
 CHAMPION_MATCH_COUNT = 20  # classées Solo/Duo parcourues par /champion
+COMPARE_MATCH_COUNT = 20  # dernières parties parcourues pour chaque joueur par /compare
 
 Message = tuple[list[discord.Embed], list[discord.File], discord.ui.View]
 
@@ -155,3 +158,31 @@ async def load_champion_comparison(
         scanned=len(match_ids),
         lang=lang,
     )
+
+
+async def load_comparison(
+    riot: RiotAPI, left: PlayerRef, right: PlayerRef, lang: str = DEFAULT_LANGUAGE
+) -> discord.Embed:
+    """Deux joueurs face à face : rang Solo/Duo et moyennes sur leurs dernières classées et normales."""
+    if left.puuid == right.puuid:
+        raise UserFacingError("compare_same_player", player=left.display)
+
+    async def load(player: PlayerRef) -> tuple[Form, list[Match]]:
+        entries, matches = await asyncio.gather(
+            riot.league_entries(player.puuid, COMMAND_CACHE_S),
+            riot.get_recent_matches(player.puuid, COMPARE_MATCH_COUNT, COMMAND_CACHE_S),
+        )
+        # Comme le classement : l'ARAM et l'Arène fausseraient les CS et les dégâts.
+        kept = [
+            m
+            for m in matches
+            if counts_for_leaderboard(m)
+            and (part := m.participant(player.puuid)) is not None
+            and not m.is_remake(part)
+        ]
+        if not kept:
+            raise UserFacingError("compare_no_games", player=player.display, count=COMPARE_MATCH_COUNT)
+        return Form.of(player, ranks_from_entries(entries).get(QUEUE_RANKED_SOLO), kept), kept
+
+    (a, a_matches), (b, b_matches) = await asyncio.gather(load(left), load(right))
+    return build_compare_embed(a, b, a_matches + b_matches, lang)

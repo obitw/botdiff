@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from datetime import datetime
 from typing import TYPE_CHECKING
@@ -31,6 +32,7 @@ from services import (
     COMMAND_CACHE_S,
     UserFacingError,
     load_champion_comparison,
+    load_comparison,
     load_history,
     load_profile,
     user_error_message,
@@ -502,6 +504,37 @@ class CommandsCog(GoalCommands, commands.Cog):
             current, await embed_utils.get_champions(), AUTOCOMPLETE_LIMIT
         )
         return [app_commands.Choice(name=c.name, value=c.name) for c in found]
+
+    @app_commands.guild_only()
+    @app_commands.command(name="compare", description=_("Two players face to face."))
+    @app_commands.rename(adversaire=_("opponent"))
+    @app_commands.describe(
+        adversaire=_("Riot name of the opponent (e.g. Faker or Faker#T1)"), riot_id=RIOT_ID_OR_SELF_DESC
+    )
+    async def compare(
+        self, interaction: discord.Interaction, adversaire: str, riot_id: str | None = None
+    ) -> None:
+        # Pas de paramètre « tag » : il en faudrait deux. Il se met dans le nom (Faker#T1).
+        accounts = (self._account(interaction, riot_id, None), self._account(interaction, adversaire, None))
+        await interaction.response.defer(thinking=True)
+        left, right = await asyncio.gather(*(self._player(account) for account in accounts))
+        with timed("build"):
+            embed = await load_comparison(self.bot.riot, left, right, self.lang(interaction))
+        with timed("send"):
+            await interaction.followup.send(embed=embed)
+
+    @compare.autocomplete("adversaire")
+    @compare.autocomplete("riot_id")
+    async def _full_name_autocomplete(
+        self, interaction: discord.Interaction, current: str
+    ) -> list[app_commands.Choice[str]]:
+        """Joueurs suivis, avec leur tag."""
+        if interaction.guild_id is None:
+            return []
+        names = [p.ref.display for p in self.bot.db.list_players(interaction.guild_id)]
+        return [app_commands.Choice(name=n, value=n) for n in names if name_key(current) in name_key(n)][
+            :AUTOCOMPLETE_LIMIT
+        ]
 
     # ── Autocomplétion : joueurs suivis sur le serveur ─────
     @remove.autocomplete("riot_id")

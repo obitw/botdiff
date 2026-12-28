@@ -17,6 +17,7 @@ Un Riot ID, c'est un pseudo et un tag (`Faker#T1`), à mettre dans deux paramèt
 | `/history` | 5 dernières parties | tout le monde |
 | `/profile` | Rangs, courbe des LP, moyennes, champions favoris | tout le monde |
 | `/champion` | Tes stats sur un champion face à la moyenne de ton rang | tout le monde |
+| `/compare` | Deux joueurs face à face | tout le monde |
 | `/leaderboard` | Classement de la semaine | tout le monde |
 | `/goal` | Objectifs de rang : se fixer, voir, tout le serveur, abandonner | voir [Objectifs de rang](#objectifs-de-rang) |
 | `/setup_channel` | Choisir le salon des alertes | gestionnaires |
@@ -140,6 +141,21 @@ Compare tes moyennes par partie sur le champion à celles des joueurs de ton ran
 Si lolalytics est injoignable ou change sa page, la commande le dit au lieu d'afficher des chiffres faux.
 
 ![/champion](images/champion.png){ width="520" }
+
+### `/compare` — deux joueurs face à face
+
+```
+/compare opponent:Faker#T1 [riot_id:Caps#EUW]
+```
+
+Compare deux joueurs sur sept points : rang Solo/Duo, winrate, KDA, CS/min, dégâts, vision et [note moyenne](how-it-works.md#alerte-de-fin-de-partie). La flèche et le gras montrent le meilleur, et le bot rend son verdict.
+
+- Sans `riot_id`, c'est **ton compte lié** contre l'adversaire (`adversaire` si ton Discord est en français).
+- Le tag se met dans le nom (`Faker#T1`). Il est facultatif pour un joueur suivi dont le pseudo est unique sur le serveur.
+- **Parties comptées** : les classées et les normales parmi les **20 dernières parties** de chacun. Ni ARAM, ni Arène, ni remakes.
+- S'ils se sont affrontés dans ces parties, le score de leurs face-à-face est affiché.
+
+![/compare](images/compare.png){ width="520" }
 
 ### `/leaderboard` — classement de la semaine
 

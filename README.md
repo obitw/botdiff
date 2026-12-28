@@ -102,6 +102,7 @@ Each server can track up to 25 players by default; change it with `MAX_PLAYERS_P
 | `/history` | Last 5 games (without a name: your linked account) |
 | `/profile` | Ranks, LP graph, averages, favorite champions |
 | `/champion` | Your stats on a champion against the average at your rank (lolalytics) |
+| `/compare` | Two players face to face |
 | `/leaderboard` | This week's leaderboard |
 | `/goal` | Rank goals: set one, see one (`show`), whole server (`all`), give up (`remove`) |
 | `/setup_channel` 🔒 | Choose the alert channel |

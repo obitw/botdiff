@@ -14,6 +14,7 @@ async def test_chargement_des_extensions(bot) -> None:
         assert names == [
             "add",
             "champion",
+            "compare",
             "goal",
             "help",
             "history",
