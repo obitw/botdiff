@@ -31,6 +31,7 @@ from PIL import Image, ImageChops
 from database import PlayerResults, TrackedPlayer
 from embeds import utils as eutils
 from embeds.champion import PlayerAverages, build_champion_embed
+from embeds.compare import Form, build_compare_embed
 from embeds.goals import build_goals_embed
 from embeds.history import build_history_embed
 from embeds.leaderboard import build_leaderboard_embed
@@ -534,6 +535,11 @@ async def generate(lang: str) -> None:
         K, "Ahri", mine, reference, tier="GOLD", position="MIDDLE", scanned=20, lang=LANG
     )
     page("champion", None, [embed], [])
+
+    # 13. /compare.
+    left = Form(K, Rank("GOLD", "I", 12), 18, 61.1, 3.42, 6.9, 28940, 21, 6.8)
+    right = Form(M, Rank("GOLD", "IV", 62), 16, 56.3, 2.87, 7.6, 25310, 17, 6.1)
+    page("compare", None, [build_compare_embed(left, right, [], LANG)], [])
 
 
 async def main() -> None:

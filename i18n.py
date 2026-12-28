@@ -479,6 +479,45 @@ MESSAGES: dict[str, dict[str, str]] = {
     "lane_MIDDLE": {"fr": "mid", "en": "mid"},
     "lane_BOTTOM": {"fr": "ADC", "en": "ADC"},
     "lane_UTILITY": {"fr": "support", "en": "support"},
+    # ── /compare : deux joueurs face à face ────────────────
+    "compare_same_player": {
+        "fr": "**{player}** contre **{player}** : même là, il y aurait un perdant. Choisis deux joueurs différents.",
+        "en": "**{player}** against **{player}**: even then, someone would lose. Pick two different players.",
+    },
+    "compare_no_games": {
+        "fr": "Aucune classée ni normale dans les {count} dernières parties de **{player}**.",
+        "en": "No ranked or normal game in **{player}**'s last {count} games.",
+    },
+    "compare_line": {"fr": "{icon} {stat} : {left} · {right}", "en": "{icon} {stat}: {left} · {right}"},
+    "compare_rank": {"fr": "Rang Solo/Duo", "en": "Solo/Duo rank"},
+    "compare_winrate": {"fr": "Winrate", "en": "Winrate"},
+    "compare_cs": {"fr": "CS/min", "en": "CS/min"},
+    "compare_vision": {"fr": "Vision", "en": "Vision"},
+    "compare_score": {"fr": "Note moyenne", "en": "Average rating"},
+    "compare_direct": {
+        "fr": "🥊 L'un contre l'autre récemment : **{left}** – **{right}**",
+        "en": "🥊 Against each other recently: **{left}** – **{right}**",
+    },
+    "compare_verdict_even": {
+        "fr": "🤝 {points} partout. Deux joueurs, un seul niveau, et il n'est pas fou.",
+        "en": "🤝 {points} all. Two players, one skill level, and it isn't a great one.",
+    },
+    "compare_verdict_close": {
+        "fr": "😏 **{winner}** gagne {points} à {other}. **{loser}** va demander une revanche.",
+        "en": "😏 **{winner}** wins {points} to {other}. **{loser}** will want a rematch.",
+    },
+    "compare_verdict_clear": {
+        "fr": "💪 **{winner}** gagne {points} à {other}. **{loser}** peut encore dire que c'est la faute des mates.",
+        "en": "💪 **{winner}** wins {points} to {other}. **{loser}** can still blame the teammates.",
+    },
+    "compare_verdict_crushing": {
+        "fr": "💀 **{winner}** gagne {points} à {other}. Ce n'est plus une comparaison, c'est un constat d'accident.",
+        "en": "💀 **{winner}** wins {points} to {other}. That's not a comparison, that's an accident report.",
+    },
+    "compare_footer": {
+        "fr": "Dernières classées et normales : {left} contre {right}",
+        "en": "Latest ranked and normal games: {left} vs {right}",
+    },
     # ── Note de performance (carte d'une partie) ───────────
     "score_line": {"fr": "📝 **{score}** · {comment}", "en": "📝 **{score}** · {comment}"},
     "score_masterclass": {"fr": "masterclass, à encadrer", "en": "masterclass, frame it"},
@@ -697,6 +736,9 @@ COMMAND_TEXTS_FR = {
     "Your stats on a champion compared to the average at your rank (lolalytics).": (
         "Tes stats sur un champion comparées à la moyenne de ton rang (lolalytics)."
     ),
+    "Two players face to face.": "Deux joueurs face à face.",
+    "opponent": "adversaire",
+    "Riot name of the opponent (e.g. Faker or Faker#T1)": "Nom Riot de l'adversaire (ex : Faker ou Faker#T1)",
     "Champion (e.g. Ahri)": "Champion (ex : Ahri)",
     "Rank to compare with (empty: the player's rank)": "Rang auquel se comparer (vide : le rang du joueur)",
     "Tagline (optional if the name is tracked and unique on the server)": (

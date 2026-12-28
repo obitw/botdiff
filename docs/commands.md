@@ -17,6 +17,7 @@ A Riot ID is a name and a tag (`Faker#T1`), in two parameters (`riot_id:Faker ta
 | `/history` | Last 5 games | everyone |
 | `/profile` | Ranks, LP graph, averages, favorite champions | everyone |
 | `/champion` | Your stats on a champion against the average at your rank | everyone |
+| `/compare` | Two players face to face | everyone |
 | `/leaderboard` | This week's leaderboard | everyone |
 | `/goal` | Rank goals: set, show, whole server, give up | see [Rank goals](#rank-goals) |
 | `/setup_channel` | Choose the alert channel | managers |
@@ -140,6 +141,21 @@ Compares your per-game averages on the champion with those of players at your So
 If lolalytics can't be reached or changes its page, the command says so instead of showing wrong numbers.
 
 ![/champion](images/champion.png){ width="520" }
+
+### `/compare` — two players face to face
+
+```
+/compare opponent:Faker#T1 [riot_id:Caps#EUW]
+```
+
+Compares two players on seven points: Solo/Duo rank, winrate, KDA, CS/min, damage, vision and [average rating](how-it-works.md#end-of-game-alert). The arrow and the bold text show who is better, and the bot gives its verdict.
+
+- Without `riot_id`, it's **your linked account** against the opponent.
+- The tag goes in the name (`Faker#T1`). It is optional for a tracked player whose name is unique on the server.
+- **Games counted**: ranked and normal games among each player's **last 20 games**. No ARAM, Arena or remakes.
+- If they played against each other in those games, the score of their encounters is shown.
+
+![/compare](images/compare.png){ width="520" }
 
 ### `/leaderboard` — this week's leaderboard
 
