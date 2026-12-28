@@ -1,0 +1,20 @@
+📉 {old} ➔ **{new}**. {name} commence à apercevoir {below} en dessous.
+🫠 {name} fond doucement vers **{new}**. En dessous, {below} prépare la serpillière.
+📉 {name} redescend en **{new}**. En bas, on commence à distinguer {below}.
+📉 **{new}** pour {name}. Prochain arrêt : {below}.
+📉 {name} glisse en **{new}**. Dernière marche avant {below}.
+📉 {name} chute en **{new}**. Par la fenêtre, vue imprenable sur {below}.
+🔭 {name} est en **{new}**. Plus besoin de longue-vue pour voir {below}.
+📉 {old} ➔ **{new}**. {name}, ne regarde pas en bas : il y a {below}.
+📉 {name} recule en **{new}**. {below} a déjà mis un couvert de plus.
+📉 {name} retombe en **{new}**. Encore une division et c'est {below}.
+📉 {name} est en **{new}**. Le téléphone capte déjà {below}.
+📉 {old} ➔ **{new}**. {name} entend déjà les pings depuis {below}.
+📉 {name} s'accroche à **{new}**. Sous ses pieds : {below}.
+📉 {name} descend en **{new}**. Le GPS annonce déjà {below}.
+📉 {name} perd {old}. **{new}**, c'est joli, mais ça donne sur {below}.
+📉 {name} tombe en **{new}**. En bas, {below} fait coucou.
+🧗 {name} se retient à **{new}**. En dessous, c'est {below}, et ça glisse.
+📉 {old} ➔ **{new}**. {name} a une place réservée en {below}, côté fenêtre.
+📉 {name} atterrit en **{new}**. Attention à la marche : après, c'est {below}.
+📉 **{new}** pour {name}. À ce rythme, {below} sera là pour le dîner.

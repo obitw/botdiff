@@ -146,7 +146,18 @@ class RankChange:
     def key(self) -> str:
         if self.promoted:
             return "tier_up" if self.tier_changed else "rank_up"
-        return "tier_down" if self.tier_changed else "rank_down"
+        if self.tier_changed:
+            return "tier_down"
+        return "rank_down_last" if self.below else "rank_down"
+
+    @property
+    def below(self) -> str:
+        """« Platinum » pour Emerald IV : tier juste en dessous. Vide hors division IV, et en Iron."""
+        tier = self.new.tier.upper()
+        order = TIER_ORDER.get(tier, 0)
+        if self.new.division != "IV" or tier in APEX_TIERS or order == 0:
+            return ""
+        return list(TIER_ORDER)[order - 1].title()
 
     def label(self, rank: Rank, lang: str) -> str:
         """« Gold II », ou « Gold II (Flex) » pour le rang Flex."""
@@ -163,6 +174,7 @@ class RankChange:
             name=f"**{self.player.display}**",
             old=self.label(self.old, lang),
             new=self.label(self.new, lang),
+            below=self.below,
         )
 
     async def banner(self) -> io.BytesIO | None:

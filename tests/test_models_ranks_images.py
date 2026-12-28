@@ -96,6 +96,7 @@ def test_pas_de_changement() -> None:
         (Rank("GOLD", "II"), Rank("GOLD", "I"), "rank_up"),
         (Rank("GOLD", "IV"), Rank("SILVER", "I"), "tier_down"),
         (Rank("GOLD", "I"), Rank("GOLD", "II"), "rank_down"),
+        (Rank("IRON", "III"), Rank("IRON", "IV"), "rank_down"),  # rien en dessous
     ],
 )
 def test_messages_de_changement(old, new, key) -> None:
@@ -106,6 +107,15 @@ def test_messages_de_changement(old, new, key) -> None:
     # Toutes les formulations sont atteignables, et toutes citent le nouveau rang.
     assert {change.message(index=i) for i in range(len(expected))} == expected
     assert all(f"**{new.label}**" in text for text in expected)
+
+
+def test_descente_en_division_iv_cite_le_tier_en_dessous() -> None:
+    change = detect_rank_change(ALICE, Rank("EMERALD", "III"), Rank("EMERALD", "IV"))
+    assert change.key == "rank_down_last"
+    params = {"name": "**Alice#EUW**", "old": "Emerald III", "new": "Emerald IV", "below": "Platinum"}
+    expected = variants_of("rank_down_last", **params)
+    assert {change.message(index=i) for i in range(len(expected))} == expected
+    assert all("**Emerald IV**" in text and "Platinum" in text for text in expected)
 
 
 async def test_banniere_seulement_si_le_tier_change() -> None:
