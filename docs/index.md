@@ -80,11 +80,9 @@ home:
 That's it: the next game finished by a tracked player will show up in the channel. To see right away what an alert looks like, type **`/test_alert`**. Lost? Type **`/help`**.
 
 !!! warning "Private channel: add the BotDiff role"
-    If the alert channel is private (padlock next to its name), add the **BotDiff** role to its members:
-    *Edit Channel → Permissions → Add members or roles → BotDiff*, with "View Channel",
+    In *Edit Channel → Permissions*, add the **BotDiff** role, with "View Channel",
     "Send Messages", "Embed Links" and "Attach Files".
-    Without it, `/` commands still reply (Discord shows them without checking the bot's access),
-    but alerts never arrive. To check: run `/setup_channel` again in the channel, the bot says if a permission is missing.
+    Without it, commands reply but alerts never arrive.
 
 ## Frequently asked questions
 

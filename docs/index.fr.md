@@ -80,11 +80,9 @@ home:
 C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le salon. Pour voir tout de suite à quoi ressemble une alerte, tapez **`/test_alert`**. Un doute ? Tapez **`/help`**.
 
 !!! warning "Salon privé : ajoutez le rôle BotDiff"
-    Si le salon des alertes est privé (cadenas à côté du nom), ajoutez le rôle **BotDiff** à ses membres :
-    *Modifier le salon → Permissions → Ajouter des membres ou des rôles → BotDiff*, avec « Voir le salon »,
+    Dans *Modifier le salon → Permissions*, ajoutez le rôle **BotDiff**, avec « Voir le salon »,
     « Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
-    Sans ça, les commandes `/` répondent quand même (Discord les affiche sans vérifier l'accès du bot),
-    mais les alertes n'arrivent jamais. Pour vérifier : relancez `/setup_channel` dans le salon, le bot dit s'il lui manque une permission.
+    Sans ça, les commandes répondent mais les alertes n'arrivent jamais.
 
 ## Questions fréquentes
 
