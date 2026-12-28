@@ -17,7 +17,7 @@ from database import GUILD_OPTIONS, TrackedPlayer
 from embeds import utils as embed_utils
 from embeds.example import build_example_alert, build_example_session
 from embeds.goals import build_goals_embed
-from embeds.help import build_help_embed
+from embeds.help import HelpView, build_help_embed
 from embeds.leaderboard import build_week_embeds
 from embeds.match import build_match_embed, intro_key
 from embeds.players import build_list_embed
@@ -119,8 +119,9 @@ class CommandsCog(commands.Cog):
         name="help", description=_("How the bot works: getting started and list of commands.")
     )
     async def help(self, interaction: discord.Interaction) -> None:
-        embed = build_help_embed(self.get_app_commands(), self.lang(interaction))
-        await interaction.response.send_message(embed=embed, ephemeral=True)
+        lang = self.lang(interaction)
+        embed = build_help_embed(self.get_app_commands(), lang)
+        await interaction.response.send_message(embed=embed, view=HelpView(lang), ephemeral=True)
 
     # ── Gestion des joueurs suivis ──────────────────────────
     @app_commands.guild_only()

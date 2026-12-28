@@ -7,7 +7,7 @@ import types
 import pytest
 
 from cogs.commands import CommandsCog
-from embeds.help import COMMAND_GROUPS, DOCS_URL, build_help_embed
+from embeds.help import COMMAND_GROUPS, DOCS_URL, VOTE_URL, build_help_embed
 from i18n import COMMAND_TEXTS_FR, LANGUAGES, MESSAGES
 
 from .conftest import GUILD_ID, FakeInteraction, embeds_of, invoke
@@ -55,6 +55,15 @@ async def test_help_en_anglais(bot, cmds, db) -> None:
     assert "Getting started" in text and "`/add` · Track a LoL player." in text
 
 
+@pytest.mark.parametrize(("lang", "label"), [("fr", "Voter sur Top.gg"), ("en", "Vote on Top.gg")])
+async def test_bouton_de_vote(bot, cmds, db, lang, label) -> None:
+    db.set_language(GUILD_ID, lang)
+    it = FakeInteraction(bot)
+    await invoke(cmds, cmds.help, it)
+    (button,) = it.sent[0]["view"].children
+    assert (button.label, button.url) == (label, VOTE_URL)
+
+
 async def test_help_en_message_prive(bot, cmds) -> None:
     it = FakeInteraction(bot, guild_id=None)
     await invoke(cmds, cmds.help, it)
@@ -64,6 +73,7 @@ async def test_help_en_message_prive(bot, cmds) -> None:
 async def test_help_avec_le_prefixe(prefix) -> None:  # noqa: F811
     (reply,) = await send(prefix, "$help")
     assert DOCS_URL in _text(embeds_of(reply)[0])
+    assert reply["view"].children[0].url == VOTE_URL
     assert "ephemeral" not in reply  # n'existe pas pour un message normal
 
 

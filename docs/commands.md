@@ -36,7 +36,7 @@ Both do exactly the same thing, with the same replies. **Every** command in the 
 $help
 ```
 
-What the bot does, how to get started, the list of commands and a link to this documentation. Works for everyone, in private messages too (slash version), even before the server is set up. With the slash version, only you see the reply.
+What the bot does, how to get started, the list of commands, a link to this documentation and a button to vote for the bot on Top.gg. Works for everyone, in private messages too (slash version), even before the server is set up. With the slash version, only you see the reply.
 
 Mentioning the bot on its own (`@BotDiff`) also works: it points you to `/help`.
 
