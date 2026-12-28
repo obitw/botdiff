@@ -18,7 +18,7 @@ from itertools import groupby
 from pathlib import Path
 
 import discord
-from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 logger = logging.getLogger("botdiff.embeds.draw")
 
@@ -26,6 +26,7 @@ SCALE = 2  # pixels par unité
 WIDTH = 1000
 MARGIN = 44
 EDGE = 8  # barre de couleur au bord gauche
+SHARPEN = ImageFilter.UnsharpMask(radius=1.5 * SCALE, percent=40, threshold=2)
 SMOOTH = 2  # formes dessinées plus grandes puis réduites, pour lisser les bords
 
 Color = tuple[int, int, int]
@@ -34,7 +35,7 @@ INK: Color = (13, 15, 23)
 INK_TOP: Color = (25, 29, 43)
 PANEL: Color = (255, 255, 255)  # posé avec peu d'opacité
 WHITE: Color = (247, 248, 252)
-MUTED: Color = (160, 168, 188)
+MUTED: Color = (180, 188, 206)
 WIN: Color = (70, 217, 130)
 LOSS: Color = (255, 92, 92)
 AMBER: Color = (255, 196, 84)
@@ -275,8 +276,10 @@ def paint_edge(img: Image.Image, color: Color) -> None:
 
 # ── De l'image au message ───────────────────────────────────
 def to_jpeg(img: Image.Image) -> io.BytesIO:
+    """Un peu accentuée : Discord l'affiche en 600 px sur un ordinateur, ce qui l'adoucit."""
     buf = io.BytesIO()
-    img.convert("RGB").save(buf, format="JPEG", quality=92, subsampling=0)  # couleurs nettes sur les textes
+    sharp = img.convert("RGB").filter(SHARPEN)
+    sharp.save(buf, format="JPEG", quality=92, subsampling=0)  # couleurs nettes sur les textes
     buf.seek(0)
     return buf
 
