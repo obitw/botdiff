@@ -22,7 +22,7 @@ Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses
 
 **Sur chaque serveur Discord** : son ID, l'ID du salon des alertes, la langue et les réglages.
 
-Toute personne qui peut utiliser `/add` sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec `/settings`.
+Toute personne qui peut utiliser `/add` ou `/link` sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec `/settings`.
 
 ## Messages et logs
 

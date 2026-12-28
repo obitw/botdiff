@@ -5,6 +5,9 @@ from __future__ import annotations
 import types
 
 import discord
+import pytest
+
+from models import split_riot_id
 
 from .conftest import (
     GUILD_2,
@@ -62,10 +65,82 @@ async def test_link_compte_deja_lie_a_quelqu_un_d_autre(tracked_bot, cmds, db) -
     assert linked_id(db) == USER_ID
 
 
-async def test_link_joueur_non_suivi(tracked_bot, cmds) -> None:
+async def test_link_ajoute_un_compte_pas_encore_suivi(bot, cmds, db) -> None:
+    it = FakeInteraction(bot)
+    await invoke(cmds, cmds.link, it, "Alice", "EUW", None)
+    assert it.sent[0]["content"] == f"✅ **Alice#EUW** est maintenant surveillé !\n🔗 Lié à <@{USER_ID}>."
+    assert linked_id(db) == USER_ID
+
+
+async def test_link_non_suivi_respecte_les_regles_d_add(tracked_bot, cmds, db, riot) -> None:
+    riot.accounts["puuid-C"] = ("Carol", "EUW")
+
+    async def refused(*args, **kwargs) -> str:
+        it = FakeInteraction(tracked_bot, **kwargs)
+        await invoke(cmds, cmds.link, it, *args)
+        (reply,) = it.sent
+        assert reply["ephemeral"] is True
+        assert len(db.list_players(GUILD_ID)) == 2  # rien n'est ajouté
+        return reply["content"]
+
+    assert "précise son tag" in await refused("Carol")
+    assert "à quelqu'un d'autre" in await refused("Carol", "EUW", member(OTHER_USER_ID))
+    tracked_bot.max_players = 2
+    assert "la limite est de 2" in await refused("Carol", "EUW")
+    tracked_bot.max_players = 25
+    db.set_option(GUILD_ID, "managers_only", True)
+    assert "ajouter ou retirer un joueur" in await refused("Carol", "EUW")
+    # Lier un compte déjà suivi reste possible.
+    await invoke(cmds, cmds.link, FakeInteraction(tracked_bot), "Alice", "EUW", None)
+    assert linked_id(db) == USER_ID
+
+
+async def test_link_compte_renomme_et_deja_lie(tracked_bot, cmds, db, riot) -> None:
+    """Le nouveau pseudo n'est pas encore connu du bot, mais le compte est celui d'un autre membre."""
+    db.link_discord(PA, GUILD_ID, OTHER_USER_ID)
+    riot.accounts[PA] = ("NouveauNom", "EUW")
     it = FakeInteraction(tracked_bot)
-    await invoke(cmds, cmds.link, it, "Zed", "EUW", None)
-    assert it.sent[0]["content"] == "❌ **Zed#EUW** n'est pas suivi sur ce serveur : ajoute-le avec `/add`."
+    await invoke(cmds, cmds.link, it, "NouveauNom", "EUW", None)
+    assert "est déjà lié à" in it.sent[0]["content"]
+    assert linked_id(db) == OTHER_USER_ID
+
+
+@pytest.mark.parametrize(
+    ("args", "expected"),
+    [
+        (("Hide on bush#KR1", None), ("Hide on bush", "KR1")),
+        ((" Faker # T1 ", ""), ("Faker", "T1")),
+        (("Faker", "#T1"), ("Faker", "T1")),
+        (("Faker#EUW", "T1"), ("Faker", "T1")),
+        (("Faker#", None), ("Faker", None)),
+        (("Faker", None), ("Faker", None)),
+    ],
+)
+def test_split_riot_id(args, expected) -> None:
+    assert split_riot_id(*args) == expected
+
+
+async def test_riot_id_complet_dans_le_pseudo(bot, cmds, db) -> None:
+    async def run(command, *args) -> dict:
+        it = FakeInteraction(bot)
+        await invoke(cmds, command, it, *args)
+        return it.sent[0]
+
+    assert (await run(cmds.add, "Alice#EUW"))["content"].startswith("✅ **Alice#EUW**")
+    assert (await run(cmds.link, "Alice#EUW"))["content"].startswith("🔗 **Alice#EUW**")
+    assert embeds_of(await run(cmds.history, "Alice#EUW"))
+    assert embeds_of(await run(cmds.profile, "Alice#EUW"))
+    assert embeds_of(await run(cmds.history, "Bob#EUW"))  # pas suivi : demandé à Riot
+    assert (await run(cmds.unlink, "Alice#EUW"))["content"].startswith("✂️")
+    assert (await run(cmds.remove, "Alice#EUW"))["content"].startswith("🗑️ **Alice#EUW**")
+    assert db.list_players(GUILD_ID) == []
+
+
+async def test_autocompletion_avec_un_riot_id_complet(tracked_bot, cmds) -> None:
+    choices = await cmds._riot_id_autocomplete(FakeInteraction(tracked_bot), "alice#eu")
+    assert [c.value for c in choices] == ["Alice"]
+    choices = await cmds._tag_autocomplete(FakeInteraction(tracked_bot, riot_id="Alice#EUW"), "")
+    assert [c.value for c in choices] == ["EUW"]
 
 
 async def test_unlink(tracked_bot, cmds, db) -> None:

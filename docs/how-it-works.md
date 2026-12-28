@@ -132,7 +132,7 @@ Anyone can set themselves a Solo/Duo rank to reach (`/goal`, action "Set my goal
 
 ## Accounts linked to Discord members
 
-A tracked account can be linked to a Discord member (`/link`, or `/add … member`). It's used to:
+An account can be linked to a Discord member (`/link`, which starts tracking it if needed, or `/add … member`). It's used to:
 
 - run `/history`, `/profile` or `/goal` without typing anything: the bot uses your account;
 - set yourself a rank goal (required);

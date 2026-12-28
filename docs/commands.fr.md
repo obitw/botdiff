@@ -2,7 +2,7 @@
 
 Tape `/` dans Discord : il propose les commandes et remplit les paramètres un par un.
 
-Un Riot ID, c'est un pseudo et un tag (`Faker#T1`), à mettre chacun dans son paramètre : `riot_id:Faker tag:T1`. Pour un joueur **déjà suivi**, le tag est facultatif : le bot le retrouve. Si plusieurs joueurs suivis ont le même pseudo, il demande de préciser.
+Un Riot ID, c'est un pseudo et un tag (`Faker#T1`), à mettre dans deux paramètres (`riot_id:Faker tag:T1`) ou dans un seul (`riot_id:Faker#T1`). Pour un joueur **déjà suivi**, le tag est facultatif : le bot le retrouve. Si plusieurs joueurs suivis ont le même pseudo, il demande de préciser.
 
 ## Vue d'ensemble
 
@@ -12,7 +12,7 @@ Un Riot ID, c'est un pseudo et un tag (`Faker#T1`), à mettre chacun dans son pa
 | `/add` | Suivre un joueur | tout le monde ([peut être réservé](#settings)) |
 | `/remove` | Ne plus suivre un joueur | tout le monde ([peut être réservé](#settings)) |
 | `/list` | Liste des joueurs suivis | tout le monde |
-| `/link` | Lier un compte suivi à un membre Discord | tout le monde (soi-même) |
+| `/link` | Lier un compte à un membre Discord | tout le monde (soi-même) |
 | `/unlink` | Retirer cette liaison | le membre lié, ou un gestionnaire |
 | `/history` | 5 dernières parties | tout le monde |
 | `/profile` | Rangs, courbe des LP, moyennes, champions favoris | tout le monde |
@@ -44,7 +44,7 @@ Mentionner simplement le bot (`@BotDiff`) marche aussi : il renvoie vers `/help`
 /add riot_id:Faker tag:T1 [member:@Quelqu'un]
 ```
 
-Le bot vérifie que le compte existe chez Riot, puis l'ajoute au suivi de ce serveur. Avec un membre, le compte lui est aussi lié (voir `/link`). Le tag est obligatoire ici, puisque le joueur n'est pas encore suivi. Majuscules ou minuscules, peu importe : le bot utilise le nom exact donné par Riot.
+Le bot vérifie que le compte existe chez Riot, puis l'ajoute au suivi de ce serveur. Avec un membre, le compte lui est aussi lié (voir `/link`). Le tag (à part, ou dans `Faker#T1`) est obligatoire ici, puisque le joueur n'est pas encore suivi. Majuscules ou minuscules, peu importe : le bot utilise le nom exact donné par Riot.
 
 Chaque serveur peut suivre jusqu'à **25 joueurs** (limite fixée par l'hébergeur du bot, voir [Installation](installation.md#configuration-env)). Au-delà, il faut d'abord en retirer un avec `/remove`.
 
@@ -73,6 +73,8 @@ Affiche les joueurs suivis sur le serveur, avec le membre Discord lié à chacun
 ```
 /link riot_id:Faker [tag:T1] [member:@Quelqu'un]
 ```
+
+Pas encore suivi ? Le compte est ajouté en même temps, avec les mêmes règles que `/add` (tag obligatoire, limite de joueurs, réglages du serveur). Pas besoin de lancer `/add` avant.
 
 Un compte lié permet d'utiliser `/history` et `/profile` sans rien taper. Règles :
 
@@ -237,7 +239,7 @@ Passe tous les messages du bot en anglais ou en français, pour tout le serveur.
 
 | Réglage | Par défaut | Effet |
 | --- | --- | --- |
-| Ajout et retrait réservés aux gestionnaires | désactivé | `/add` et `/remove` demandent la permission « Gérer le serveur ». Utile sur un gros serveur |
+| Ajout et retrait réservés aux gestionnaires | désactivé | `/add` et `/remove` demandent la permission « Gérer le serveur », comme `/link` pour un compte pas encore suivi. Utile sur un gros serveur |
 | Alertes de début de partie | activé | Désactivé : plus d'alerte quand un joueur lance une partie. Les alertes de fin de partie et le reste ne changent pas |
 
 ### `/test_alert` — tester une alerte

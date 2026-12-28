@@ -39,7 +39,7 @@ from goals import (
 )
 from i18n import LANGUAGES, format_day, plural, t
 from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
-from models import PlayerRef, name_key
+from models import PlayerRef, name_key, split_riot_id
 from ranks import APEX_TIERS, TIER_ORDER, Rank, find_solo_queue
 from riot_api import RiotAPIError
 from services import (
@@ -65,8 +65,8 @@ TEST_SESSION_MATCHES = 10  # parties lues chez Riot pour /test_alert alert:Sessi
 ALERT_PERMISSIONS = ("view_channel", "send_messages", "embed_links", "attach_files")
 
 # Textes des commandes : en anglais, traduits pour les clients Discord en français (i18n.CommandTranslator).
-RIOT_ID_DESC = _("Riot name of the player (e.g. Faker)")
-TAG_DESC = _("Tagline (e.g. T1)")
+RIOT_ID_DESC = _("Riot name of the player (e.g. Faker or Faker#T1)")
+TAG_DESC = _("Tagline, e.g. T1 (empty if already in the name: Faker#T1)")
 RIOT_ID_OR_SELF_DESC = _("Riot name of the player (empty: your linked account)")
 TAG_OPTIONAL_DESC = _("Tagline (optional if the name is tracked and unique on the server)")
 MEMBER_DESC = _("Discord member to link (defaults to you)")
@@ -136,13 +136,21 @@ class CommandsCog(commands.Cog):
         self,
         interaction: discord.Interaction,
         riot_id: str,
-        tag: str,
+        tag: str | None = None,
         membre: discord.Member | None = None,
     ) -> None:
         assert interaction.guild_id is not None
+        riot_id, tag = self._full_riot_id(interaction.guild_id, riot_id, tag)
+        await self._track(interaction, riot_id, tag, membre.id if membre else None)
+
+    async def _track(
+        self, interaction: discord.Interaction, riot_id: str, tag: str, member_id: int | None
+    ) -> None:
+        """Suit un joueur (/add, ou /link d'un compte pas encore suivi) et le lie à un membre s'il y en a un."""
+        assert interaction.guild_id is not None
         self._check_can_track(interaction)
-        if membre is not None:
-            self._check_can_link(interaction, None, membre.id)
+        if member_id is not None:
+            self._check_can_link(interaction, None, member_id)
         # Avant de répondre « réfléchit… » : refus visible seulement par la personne, et sans requête à Riot.
         self._check_player_limit(interaction.guild_id, riot_id, tag)
         await interaction.response.defer(thinking=True)
@@ -162,10 +170,10 @@ class CommandsCog(commands.Cog):
             else:
                 player = tracked.ref
             message = t(lang, "already_tracked", player=player.display)
-        if membre is not None:
-            self._check_can_link(interaction, tracked, membre.id)
-            self.bot.db.link_discord(player.puuid, interaction.guild_id, membre.id)
-            message += "\n" + t(lang, "linked_to", member=membre.id)
+        if member_id is not None:
+            self._check_can_link(interaction, tracked, member_id)
+            self.bot.db.link_discord(player.puuid, interaction.guild_id, member_id)
+            message += "\n" + t(lang, "linked_to", member=member_id)
         await interaction.followup.send(message, allowed_mentions=NO_PING)
 
     @app_commands.guild_only()
@@ -174,7 +182,7 @@ class CommandsCog(commands.Cog):
     async def remove(self, interaction: discord.Interaction, riot_id: str, tag: str | None = None) -> None:
         assert interaction.guild_id is not None
         self._check_can_track(interaction)
-        tag = self._tracked_tag(interaction.guild_id, riot_id, tag)
+        riot_id, tag = self._full_riot_id(interaction.guild_id, riot_id, tag)
         player = self.bot.db.find_player(riot_id, tag, interaction.guild_id)
         shown = player.ref.display if player else f"{riot_id}#{tag}"  # nom exact plutôt que celui tapé
         key = "removed" if self.bot.db.remove_player(riot_id, tag, interaction.guild_id) else "not_in_list"
@@ -190,7 +198,9 @@ class CommandsCog(commands.Cog):
 
     # ── Liaison avec les membres Discord ────────────────────
     @app_commands.guild_only()
-    @app_commands.command(name="link", description=_("Link a tracked LoL account to a Discord member."))
+    @app_commands.command(
+        name="link", description=_("Link a LoL account to a Discord member (tracks it if needed).")
+    )
     @app_commands.rename(membre=_("member"))
     @app_commands.describe(riot_id=RIOT_ID_DESC, tag=TAG_OPTIONAL_DESC, membre=MEMBER_DESC)
     async def link(
@@ -201,8 +211,12 @@ class CommandsCog(commands.Cog):
         membre: discord.Member | None = None,
     ) -> None:
         assert interaction.guild_id is not None
-        player = self._tracked_player(interaction.guild_id, riot_id, tag)
         member_id = (membre or interaction.user).id
+        riot_id, tag = self._full_riot_id(interaction.guild_id, riot_id, tag)
+        player = self.bot.db.find_player(riot_id, tag, interaction.guild_id)
+        if player is None:
+            await self._track(interaction, riot_id, tag, member_id)
+            return
         self._check_can_link(interaction, player, member_id)
         self.bot.db.link_discord(player.puuid, interaction.guild_id, member_id)
         await interaction.response.send_message(
@@ -387,9 +401,9 @@ class CommandsCog(commands.Cog):
             await interaction.response.defer(thinking=True)
             await self._send_example(interaction, t(lang, "test_alert_example"), session, lang)
             return
-        tag = self._tracked_tag(interaction.guild_id, riot_id, tag)
+        account = self._account(interaction, riot_id, tag)
         await interaction.response.defer(thinking=True)
-        player = await self._player(interaction, riot_id, tag)
+        player = await self._player(account)
         if session:
             await self._test_session(interaction, player, lang)
             return
@@ -441,9 +455,9 @@ class CommandsCog(commands.Cog):
     async def history(
         self, interaction: discord.Interaction, riot_id: str | None = None, tag: str | None = None
     ) -> None:
-        own, tag = self._own_or_tracked_tag(interaction, riot_id, tag)
+        account = self._account(interaction, riot_id, tag)
         await interaction.response.defer(thinking=True)
-        player = own or await self._player(interaction, riot_id or "", tag or "")
+        player = await self._player(account)
         with timed("build"):
             embeds, files, view = await load_history(self.bot.riot, player, self.lang(interaction))
         with timed("send"):
@@ -455,9 +469,9 @@ class CommandsCog(commands.Cog):
     async def profile(
         self, interaction: discord.Interaction, riot_id: str | None = None, tag: str | None = None
     ) -> None:
-        own, tag = self._own_or_tracked_tag(interaction, riot_id, tag)
+        account = self._account(interaction, riot_id, tag)
         await interaction.response.defer(thinking=True)
-        player = own or await self._player(interaction, riot_id or "", tag or "")
+        player = await self._player(account)
         with timed("build"):
             embeds, files, view = await load_profile(
                 self.bot.riot, self.bot.db, player, interaction.guild_id, self.lang(interaction)
@@ -492,9 +506,9 @@ class CommandsCog(commands.Cog):
         found = find_champion(champion, champions)
         if found is None:
             raise UserFacingError("champion_unknown", champion=champion)
-        own, tag = self._own_or_tracked_tag(interaction, riot_id, tag)
+        account = self._account(interaction, riot_id, tag)
         await interaction.response.defer(thinking=True)
-        player = own or await self._player(interaction, riot_id or "", tag or "")
+        player = await self._player(account)
         with timed("build"):
             embed = await load_champion_comparison(
                 self.bot.riot,
@@ -700,14 +714,7 @@ class CommandsCog(commands.Cog):
         """Compte dont on modifie l'objectif : il doit être lié, à soi (ou « Gérer le serveur »)."""
         assert interaction.guild_id is not None
         if not riot_id:
-            accounts = self.bot.db.players_linked_to(interaction.guild_id, interaction.user.id)
-            if not accounts:
-                raise UserFacingError("goal_need_link")
-            if len(accounts) > 1:
-                raise UserFacingError(
-                    "several_linked_accounts", players=", ".join(f"**{p.ref.display}**" for p in accounts)
-                )
-            return accounts[0]
+            return self._own_account(interaction, "goal_need_link")
         player = self._tracked_player(interaction.guild_id, riot_id, tag)
         if player.discord_id is None:
             raise UserFacingError("goal_account_not_linked", player=player.ref.display)
@@ -715,48 +722,52 @@ class CommandsCog(commands.Cog):
             raise UserFacingError("goal_forbidden", player=player.ref.display, member=player.discord_id)
         return player
 
-    def _own_or_tracked_tag(
+    def _account(
         self, interaction: discord.Interaction, riot_id: str | None, tag: str | None
-    ) -> tuple[PlayerRef | None, str | None]:
-        """Sans pseudo : le compte lié à l'utilisateur. Sinon : le tag à utiliser pour ce pseudo."""
+    ) -> PlayerRef | tuple[str, str]:
+        """Compte demandé : lié à l'utilisateur (sans pseudo) ou suivi ici, sinon (pseudo, tag) à demander à Riot."""
         assert interaction.guild_id is not None
-        if riot_id:
-            return None, self._tracked_tag(interaction.guild_id, riot_id, tag)
+        if not riot_id:
+            return self._own_account(interaction, "no_linked_account").ref
+        riot_id, tag = self._full_riot_id(interaction.guild_id, riot_id, tag)
+        tracked = self.bot.db.find_player(riot_id, tag, interaction.guild_id)
+        return tracked.ref if tracked else (riot_id, tag)
+
+    async def _player(self, account: PlayerRef | tuple[str, str]) -> PlayerRef:
+        """Joueur d'un compte trouvé par _account : demandé à Riot seulement s'il n'est pas suivi ici."""
+        return account if isinstance(account, PlayerRef) else await self.bot.riot.get_player(*account)
+
+    def _own_account(self, interaction: discord.Interaction, missing: str) -> TrackedPlayer:
+        """Le seul compte lié à l'utilisateur ; `missing` : message s'il n'y en a pas."""
+        assert interaction.guild_id is not None
         accounts = self.bot.db.players_linked_to(interaction.guild_id, interaction.user.id)
         if not accounts:
-            raise UserFacingError("no_linked_account")
+            raise UserFacingError(missing)
         if len(accounts) > 1:
             raise UserFacingError(
                 "several_linked_accounts", players=", ".join(f"**{p.ref.display}**" for p in accounts)
             )
-        return accounts[0].ref, None
-
-    async def _player(self, interaction: discord.Interaction, riot_id: str, tag: str) -> PlayerRef:
-        """Joueur suivi sur ce serveur : PUUID depuis la base (pas d'appel Riot). Sinon : demandé à Riot."""
-        if interaction.guild_id is not None and tag:
-            tracked = self.bot.db.find_player(riot_id, tag, interaction.guild_id)
-            if tracked is not None:
-                return tracked.ref
-        return await self.bot.riot.get_player(riot_id, tag)
+        return accounts[0]
 
     def _tracked_player(self, guild_id: int, riot_id: str, tag: str | None) -> TrackedPlayer:
-        tag = self._tracked_tag(guild_id, riot_id, tag)
+        riot_id, tag = self._full_riot_id(guild_id, riot_id, tag)
         player = self.bot.db.find_player(riot_id, tag, guild_id)
         if player is None:
             raise UserFacingError("not_tracked", player=f"{riot_id}#{tag}")
         return player
 
-    def _tracked_tag(self, guild_id: int, riot_id: str, tag: str | None) -> str:
-        """Tag donné, sinon celui du joueur suivi de ce pseudo s'il est le seul."""
+    def _full_riot_id(self, guild_id: int, riot_id: str, tag: str | None) -> tuple[str, str]:
+        """(pseudo, tag). Sans tag, ni dans « Pseudo#TAG » : celui du joueur suivi de ce pseudo s'il est le seul."""
+        riot_id, tag = split_riot_id(riot_id, tag)
         if tag:
-            return tag
+            return riot_id, tag
         tags = list(
             dict.fromkeys(
                 p.tag for p in self.bot.db.list_players(guild_id) if name_key(p.riot_id) == name_key(riot_id)
             )
         )
         if len(tags) == 1:
-            return tags[0]
+            return riot_id, tags[0]
         if not tags:
             raise UserFacingError("tag_unknown", name=riot_id)
         raise UserFacingError("tag_ambiguous", name=riot_id, tags=", ".join(f"#{tag}" for tag in tags))
@@ -774,6 +785,7 @@ class CommandsCog(commands.Cog):
     ) -> list[app_commands.Choice[str]]:
         if interaction.guild_id is None:
             return []
+        current, _tag = split_riot_id(current, None)
         names = dict.fromkeys(p.riot_id for p in self.bot.db.list_players(interaction.guild_id))
         return [app_commands.Choice(name=n, value=n) for n in names if name_key(current) in name_key(n)][
             :AUTOCOMPLETE_LIMIT
@@ -791,7 +803,7 @@ class CommandsCog(commands.Cog):
     ) -> list[app_commands.Choice[str]]:
         if interaction.guild_id is None:
             return []
-        riot_id = name_key(getattr(interaction.namespace, "riot_id", None) or "")
+        riot_id = name_key(split_riot_id(getattr(interaction.namespace, "riot_id", None) or "", None)[0])
         tags = dict.fromkeys(
             p.tag
             for p in self.bot.db.list_players(interaction.guild_id)

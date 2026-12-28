@@ -97,7 +97,7 @@ Each server can track up to 25 players by default; change it with `MAX_PLAYERS_P
 | `/add` | Track a player |
 | `/remove` | Stop tracking a player |
 | `/list` | List the tracked players |
-| `/link` | Link a tracked account to a Discord member |
+| `/link` | Link an account to a Discord member (tracks it if needed) |
 | `/unlink` | Remove that link |
 | `/history` | Last 5 games (without a name: your linked account) |
 | `/profile` | Ranks, LP graph, averages, favorite champions |

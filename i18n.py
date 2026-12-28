@@ -638,14 +638,16 @@ COMMAND_TEXTS_FR = {
     "Show a player's last 5 games.": "Afficher les 5 dernières parties d'un joueur.",
     "Show a player's full profile and stats.": "Afficher le profil complet et les statistiques d'un joueur.",
     "Change the bot's language on this server.": "Changer la langue du bot sur ce serveur.",
-    "Link a tracked LoL account to a Discord member.": "Lier un compte LoL suivi à un membre Discord.",
+    "Link a LoL account to a Discord member (tracks it if needed).": (
+        "Lier un compte LoL à un membre Discord (le suit si besoin)."
+    ),
     "Unlink a tracked LoL account from its Discord member.": "Délier un compte LoL suivi de son membre Discord.",
     "member": "membre",
     "Discord member to link (defaults to you)": "Membre Discord à lier (par défaut, toi)",
     "Discord member to link (optional)": "Membre Discord à lier (facultatif)",
     "language": "langue",
     "Language of the bot's messages": "Langue des messages du bot",
-    "Riot name of the player (e.g. Faker)": "Nom Riot du joueur (ex : Faker)",
+    "Riot name of the player (e.g. Faker or Faker#T1)": "Nom Riot du joueur (ex : Faker ou Faker#T1)",
     "Riot name of the player (empty: example with a made-up game)": (
         "Nom Riot du joueur (vide : exemple avec une partie fictive)"
     ),
@@ -680,7 +682,9 @@ COMMAND_TEXTS_FR = {
     "III": "III",
     "II": "II",
     "I": "I",
-    "Tagline (e.g. T1)": "Tagline (ex : T1)",
+    "Tagline, e.g. T1 (empty if already in the name: Faker#T1)": (
+        "Tagline, ex : T1 (vide s'il est déjà dans le nom : Faker#T1)"
+    ),
     "Your stats on a champion compared to the average at your rank (lolalytics).": (
         "Tes stats sur un champion comparées à la moyenne de ton rang (lolalytics)."
     ),

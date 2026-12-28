@@ -130,7 +130,7 @@ Chacun peut se fixer un rang Solo/Duo à atteindre (`/goal`, action « Fixer mon
 
 ## Comptes liés aux membres Discord
 
-Un compte suivi peut être lié à un membre Discord (`/link`, ou `/add … member`). Ça sert à :
+Un compte peut être lié à un membre Discord (`/link`, qui l'ajoute au suivi si besoin, ou `/add … member`). Ça sert à :
 
 - lancer `/history`, `/profile` ou `/goal` sans rien taper : le bot prend ton compte ;
 - se fixer un objectif de rang (obligatoire) ;

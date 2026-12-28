@@ -2,7 +2,7 @@
 
 Type `/` in Discord: it suggests the commands and fills in the parameters one by one.
 
-A Riot ID is a name and a tag (`Faker#T1`), each in its own parameter: `riot_id:Faker tag:T1`. For a player who is **already tracked**, the tag is optional: the bot finds it. If several tracked players share the same name, it asks you to be more specific.
+A Riot ID is a name and a tag (`Faker#T1`), in two parameters (`riot_id:Faker tag:T1`) or in a single one (`riot_id:Faker#T1`). For a player who is **already tracked**, the tag is optional: the bot finds it. If several tracked players share the same name, it asks you to be more specific.
 
 ## Overview
 
@@ -12,7 +12,7 @@ A Riot ID is a name and a tag (`Faker#T1`), each in its own parameter: `riot_id:
 | `/add` | Track a player | everyone ([can be restricted](#settings)) |
 | `/remove` | Stop tracking a player | everyone ([can be restricted](#settings)) |
 | `/list` | List the tracked players | everyone |
-| `/link` | Link a tracked account to a Discord member | everyone (to themselves) |
+| `/link` | Link an account to a Discord member | everyone (to themselves) |
 | `/unlink` | Remove that link | the linked member, or a manager |
 | `/history` | Last 5 games | everyone |
 | `/profile` | Ranks, LP graph, averages, favorite champions | everyone |
@@ -44,7 +44,7 @@ Mentioning the bot on its own (`@BotDiff`) also works: it points you to `/help`.
 /add riot_id:Faker tag:T1 [member:@Someone]
 ```
 
-The bot checks that the account exists at Riot, then adds it to this server's tracking. With a member, the account is also linked to them (see `/link`). The tag is required here, since the player isn't tracked yet. Upper or lower case doesn't matter: the bot uses the exact name given by Riot.
+The bot checks that the account exists at Riot, then adds it to this server's tracking. With a member, the account is also linked to them (see `/link`). The tag (separate, or in `Faker#T1`) is required here, since the player isn't tracked yet. Upper or lower case doesn't matter: the bot uses the exact name given by Riot.
 
 Each server can track up to **25 players** (limit set by whoever hosts the bot, see [Installation](installation.md#configuration-env)). Beyond that, remove one with `/remove` first.
 
@@ -73,6 +73,8 @@ Shows the players tracked on the server, with the Discord member linked to each 
 ```
 /link riot_id:Faker [tag:T1] [member:@Someone]
 ```
+
+Not tracked yet? The account is added at the same time, with the same rules as `/add` (tag required, player limit, server settings). No need to run `/add` first.
 
 A linked account lets you use `/history` and `/profile` without typing anything. Rules:
 
@@ -237,7 +239,7 @@ Switches all the bot's messages to English or French, for the whole server. With
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Only managers can add and remove players | off | `/add` and `/remove` require the "Manage Server" permission. Useful on a large server |
+| Only managers can add and remove players | off | `/add` and `/remove` require the "Manage Server" permission, and so does `/link` for an account that isn't tracked yet. Useful on a large server |
 | Game started alerts | on | Off: no more alert when a player starts a game. End-of-game alerts and the rest don't change |
 
 ### `/test_alert` — preview an alert
