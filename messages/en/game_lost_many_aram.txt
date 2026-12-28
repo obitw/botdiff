@@ -5,6 +5,5 @@
 💀 {names} lose on the bridge. The final teamfight was… a teamfight.
 💀 {names} lost in ARAM. The champ trade was a mistake.
 💀 ARAM defeat for {names}. The snowballs missed.
-💀 {names} lose the ARAM. The health relic got stolen, and not by the enemy.
 💀 {names} lost on the Howling Abyss. Cold hands, cold result.
 💀 ARAM lost by {names}. Forced champs, owned defeat.

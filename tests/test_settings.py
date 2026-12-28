@@ -52,7 +52,7 @@ async def test_afficher_puis_changer(bot, cmds, db) -> None:
 async def test_reglage_sans_valeur_ne_change_rien(bot, cmds, db) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.settings, it, choice("managers_only"))
-    assert it.sent[0]["content"].startswith("⚙️")
+    assert it.sent[0]["content"].startswith("**Réglages du serveur**")
     assert db.get_option(GUILD_ID, "managers_only") is False
 
 

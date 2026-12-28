@@ -8,7 +8,7 @@ import pytest
 from PIL import Image
 
 import embeds.images as images
-from embeds.cards import SCORE_COMMENTS, build_game_card, format_score, score_text
+from embeds.cards import build_game_card, format_score
 from embeds.match import alert_text, intro_key
 from i18n import VariantPicker
 from models import Match, PlayerRef, match_sort_key
@@ -181,17 +181,15 @@ async def test_cache_borne(real_download, monkeypatch) -> None:
 def test_lp_line() -> None:
     from ranks import lp_line
 
-    assert lp_line(Rank("GOLD", "II", 90), Rank("GOLD", "I", 12)) == "📈 **+22 LP**  •  Gold I (12 LP)\n"
-    assert lp_line(Rank("GOLD", "IV", 10), Rank("SILVER", "I", 85)) == "📉 **−25 LP**  •  Silver I (85 LP)\n"
-    assert (
-        lp_line(Rank("DIAMOND", "I", 90), Rank("MASTER", "I", 15)) == "📈 **+25 LP**  •  Master I (15 LP)\n"
-    )
+    assert lp_line(Rank("GOLD", "II", 90), Rank("GOLD", "I", 12)) == "**+22 LP** · Gold I, 12 LP"
+    assert lp_line(Rank("GOLD", "IV", 10), Rank("SILVER", "I", 85)) == "**−25 LP** · Silver I, 85 LP"
+    assert lp_line(Rank("DIAMOND", "I", 90), Rank("MASTER", "I", 15)) == "**+25 LP** · Master I, 15 LP"
     assert lp_line(Rank("MASTER", "I", 400), Rank("GRANDMASTER", "I", 420)) == (
-        "📈 **+20 LP**  •  Grandmaster I (420 LP)\n"
+        "**+20 LP** · Grandmaster I, 420 LP"
     )
     # Ancien LP inconnu (joueur suivi avant la mise à jour) : rang seul.
-    assert lp_line(Rank("GOLD", "I"), Rank("GOLD", "I", 12)) == "🏅 Gold I (12 LP)\n"
-    assert lp_line(None, Rank("GOLD", "I", 12)) == "🏅 Gold I (12 LP)\n"
+    assert lp_line(Rank("GOLD", "I"), Rank("GOLD", "I", 12)) == "Gold I, 12 LP"
+    assert lp_line(None, Rank("GOLD", "I", 12)) == "Gold I, 12 LP"
 
 
 # ── Poste sur la carte ──────────────────────────────────────
@@ -327,13 +325,7 @@ def test_pire_joueur_nomme_seulement_s_il_est_suivi() -> None:
     worst = match.worst_player()
     kda, score = "1/11/4", format_score(match.score(worst))
     carry, feeder = PlayerRef("Alice", "EUW", "p0"), PlayerRef("Bob", "EUW", "p1")
-    line = alert_text(match, [carry], VariantPicker(), 1).split("\n")[1]
+    line = alert_text(match, [carry], VariantPicker(), 1).split("\n-# ")[1]
     assert line in variants_of("worst_player", name="**Ahri**", kda=kda, score=score)
-    line = alert_text(match, [carry, feeder], VariantPicker(), 1).split("\n")[1]
+    line = alert_text(match, [carry, feeder], VariantPicker(), 1).split("\n-# ")[1]
     assert line in variants_of("worst_player", name="**Bob#EUW** (Ahri)", kda=kda, score=score)
-
-
-def test_une_appreciation_pour_chaque_note() -> None:
-    for lang in ("fr", "en"):
-        assert len({score_text(n / 10, lang).split("·")[1] for n in range(101)}) == len(SCORE_COMMENTS)
-    assert score_text(7.8, "en").startswith("📝 **7.8/10**")

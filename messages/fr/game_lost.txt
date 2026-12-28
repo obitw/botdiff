@@ -10,12 +10,10 @@
 💀 {names} a perdu. Ça arrive. Souvent, mais ça arrive.
 💀 {names} vient de perdre. Le support ennemi dit merci.
 💀 C'est une défaite pour {names}. Le matchmaking a encore frappé.
-💀 {names} a perdu. Pas de panique, il reste la prochaine. Et celle d'après.
 💀 Défaite ! {names} n'a rien pu faire. Paraît-il.
 💀 {names} a perdu la partie. Les stats vont parler, malheureusement :
 💀 GG EZ… pour l'équipe d'en face. Défaite de {names}.
 💀 {names} a perdu. Le mute all n'a pas suffi.
-💀 {names} sort de game avec une défaite. On ne juge pas. Enfin, un peu.
 💀 {names} vient de perdre. Quelqu'un a pensé à ward ?
 💀 Défaite pour {names}. L'ennemi avait un smurf, forcément.
 💀 {names} a perdu, et la team a sûrement voté le ff à 15.
@@ -34,7 +32,6 @@
 💀 Défaite de {names}. Les ennemis ont dit GG, c'était sincère.
 💀 {names} a perdu. Encore une victoire de canard.
 💀 {names} vient de perdre. Le jeu est clairement truqué.
-💀 C'est perdu pour {names}. On n'en parle plus. Enfin, juste en dessous.
 💀 {names} a perdu une partie. La fin de soirée s'annonce longue.
 💀 Défaite ! {names} a tout donné. Surtout des kills.
 💀 {names} a perdu. Fallait pas lancer la game.
@@ -57,7 +54,6 @@
 💀 {names} vient de perdre. Le salon présente ses condoléances.
 💀 C'est une loss pour {names}. Respectez la minute de silence.
 💀 {names} a perdu. Mais quel beau 0/10, on suppose.
-💀 Défaite ! {names} a sûrement eu le meilleur KDA de l'équipe. Ou pas :
 💀 {names} a perdu. On blâme qui cette fois ?
 💀 {names} a perdu. Gank à 3 minutes, plus jamais revenu.
 💀 {names} vient de perdre. Le baron a été volé, forcément.
@@ -71,7 +67,6 @@
 💀 {names} sort de game avec une défaite. Ça pique.
 💀 Défaite pour {names}. On a connu des jours meilleurs.
 💀 {names} a perdu. Les mates étaient des bots, visiblement.
-💀 {names} vient de perdre. Toutes les games ne peuvent pas être des wins.
 💀 Défaite de {names}. Le nexus ennemi est toujours debout, lui.
 💀 {names} a perdu. Mais quelle game, hein ? Non ?
 💀 {names} a perdu. Le report du support est déjà parti.
@@ -84,7 +79,6 @@
 💀 Défaite de {names}. Le jeu n'aime pas tout le monde.
 💀 {names} a perdu. Encore une soirée qui commence bien.
 💀 {names} vient de perdre. Le chat devait être animé.
-💀 Défaite pour {names}. Tout le monde a le droit de perdre. Même souvent.
 💀 {names} a perdu. Le dragon ancestral avait choisi son camp.
 💀 Défaite ! L'équipe a trahi {names}. Version officielle.
 💀 {names} a perdu. Jamais deux sans trois ?

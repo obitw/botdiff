@@ -27,7 +27,6 @@
 🏆 Victory for {names}. Who did what? Let's look:
 🏆 {names} won. The friendship pact holds.
 🏆 Victory! {names} can hold their heads up high.
-🏆 {names} win. The enemy team is still trying to figure out what happened.
 🏆 {names} won. Nobody flamed anyone in voice chat, a world first.
 🏆 It's a W for {names}. Collective mental: restored.
 🏆 {names} won. Teamwork makes the dream work.

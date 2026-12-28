@@ -8,5 +8,3 @@
 ⚔️ {names} is in the Arena. Prismatic augment when?
 ⚔️ {names} entered the Arena. No lanes, no farming, just fights.
 ⚔️ {names} started an Arena game. The ring is closing in, fast.
-⚔️ {names} is in the Arena. Hoping for a good duo, otherwise good luck.
-⚔️ {names} entered the Arena. Seven other teams are about to regret it. Or not.

@@ -56,15 +56,10 @@ async def test_envoi_apres_minuit(tracked_bot, tracking, db, channel, channel_2)
     await tracking.post_daily_lp(now=NIGHT)
     (msg,) = channel.sent
     embed = embeds_of(msg)[0]
-    assert embed.title == "🌃  Bilan LP du 7 décembre"
+    assert embed.title == "Bilan LP du 7 décembre"
     lines = embed.description.split("\n")
     assert lines[0] in variants_of("daily_lp_down", lp=9)
-    assert lines[2:] == [
-        "📈 **Alice#EUW** : **+21 LP** · 1V / 0D",
-        "📉 **Bob#EUW** : **−30 LP** · 0V / 1D",
-        "",
-        "🧮 Total du serveur : **−9 LP**",
-    ]
+    assert lines[1:] == ["**Alice#EUW** · +21 LP (1V 0D)", "**Bob#EUW** · −30 LP (0V 1D)"]
     assert channel_2.sent == []
 
 
@@ -83,6 +78,6 @@ def test_embed(lang) -> None:
 
     alone = embed(12).description.split("\n")
     assert alone[0] in variants_of("daily_lp_up", lang, lp=12)
-    assert len(alone) == 3  # un seul joueur : pas de total
+    assert len(alone) == 2
     assert embed(5, 0, -5).description.startswith("0 LP")
-    assert embed(*[1] * 60).description.count("📈 **J") == MAX_LINES
+    assert embed(*[1] * 60).description.count("**J") == MAX_LINES

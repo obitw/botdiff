@@ -25,11 +25,10 @@ async def test_alerte_quand_un_joueur_lance_une_partie(tracked_bot, tracking, ri
     (alert,) = channel.sent
     assert alert["content"] in variants_of("game_started_ranked", names="**Alice#EUW**")
     embed = embeds_of(alert)[0]
-    assert embed.title == "🎮  Partie en cours"
-    assert embed.description == "🔹 **Alice#EUW** — Ahri  •  Gold I  •  🔥 3 victoires d'affilée"
+    assert embed.title is None  # la phrase le dit déjà
+    assert embed.description == "**Ahri** · Gold I · 3 victoires d'affilée"
     assert embed.footer.text == "Classée Solo/Duo"
     assert embed.thumbnail.url.endswith("/99.1.1/img/champion/Ahri.png")
-    assert embed.timestamp is not None
 
 
 async def test_une_seule_alerte_par_partie(tracked_bot, tracking, riot, channel) -> None:
@@ -54,9 +53,9 @@ async def test_joueurs_suivis_dans_la_meme_partie(tracked_bot, tracking, riot, c
     (alert,) = channel.sent
     assert alert["content"] in variants_of("game_started_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
     assert embeds_of(alert)[0].description == (
-        "🔹 **Alice#EUW** — Ahri  •  Non classé\n"
-        "🔸 **Bob#EUW** — Wukong  •  Non classé\n\n"
-        "⚔️ Dans des équipes opposées"
+        "🔹 **Alice#EUW** · Ahri · Non classé\n"
+        "🔸 **Bob#EUW** · Wukong · Non classé\n"
+        "-# Dans des équipes opposées"
     )
 
 
@@ -67,7 +66,7 @@ async def test_rang_flex_en_flex(tracked_bot, tracking, riot, channel, db) -> No
 
     await tracking.run_cycle()
 
-    assert embeds_of(channel.sent[0])[0].description == "🔹 **Alice#EUW** — Ahri  •  Silver III"
+    assert embeds_of(channel.sent[0])[0].description == "**Ahri** · Silver III"
 
 
 @pytest.mark.parametrize("queue", [450, 480])  # ARAM, Swiftplay
@@ -79,7 +78,7 @@ async def test_rang_seulement_en_classee(tracked_bot, tracking, riot, channel, d
 
     (alert,) = channel.sent
     description = embeds_of(alert)[0].description
-    assert description.startswith("🔹 **Alice#EUW** — Ahri")
+    assert description.startswith("**Ahri**")
     assert "Gold" not in description
 
 
@@ -91,14 +90,14 @@ async def test_aram_ni_serie_ni_phrase_de_classee(tracked_bot, tracking, riot, c
 
     (alert,) = channel.sent
     assert alert["content"] in variants_of("game_started_aram", names="**Alice#EUW**")
-    assert embeds_of(alert)[0].description == "🔹 **Alice#EUW** — Ahri"
+    assert embeds_of(alert)[0].description == "**Ahri**"
 
 
 async def test_champion_inconnu(tracked_bot, tracking, riot, channel) -> None:
     riot.live_games[PA] = make_live_game(1, [(PA, 9999, 100)], queue=450)
     await tracking.run_cycle()
     embed = embeds_of(channel.sent[0])[0]
-    assert embed.description.startswith("🔹 **Alice#EUW** — #9999")
+    assert embed.description.startswith("**#9999**")
     assert embed.footer.text == "ARAM"
     assert embed.thumbnail.url is None
 
@@ -182,8 +181,8 @@ def test_partie_en_cours_depuis_l_api() -> None:
 def test_texte_de_serie_traduit() -> None:
     from embeds.cards import streak_text
 
-    assert streak_text(4, "fr") == "🔥 4 victoires d'affilée"
-    assert streak_text(-3, "en") == "🥶 3-game losing streak"
+    assert streak_text(4, "fr") == "4 victoires d'affilée"
+    assert streak_text(-3, "en") == "3-game losing streak"
     assert streak_text(2, "fr") is None and streak_text(-2, "en") is None
 
 

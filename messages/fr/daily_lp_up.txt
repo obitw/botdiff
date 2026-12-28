@@ -1,20 +1,15 @@
-📈 {lp} LP de gagnés aujourd'hui. Le serveur grimpe, personne ne sait comment.
-📈 +{lp} LP pour le serveur. Profitez, demain ça repart dans l'autre sens.
-📈 {lp} LP au-dessus de zéro. Quelqu'un a dû jouer sérieusement.
-📈 Le serveur prend {lp} LP. Vérifiez que ce n'est pas un bug d'affichage.
-📈 +{lp} LP. On ouvre le champagne, mais du sans alcool, il y a des ranked demain.
-📈 {lp} LP dans la poche. C'était presque une équipe.
-📈 Bilan positif : {lp} LP. Faites une capture, ça ne se reproduira pas de sitôt.
-📈 Le serveur a gagné {lp} LP. Merci à ceux qui n'ont pas joué.
-📈 +{lp} LP. C'est qui le patron ?
-📈 {lp} LP de mieux qu'hier. Le salon a le droit de se la raconter jusqu'à midi.
-📈 Une journée à +{lp} LP. Les mates étaient bons, pour une fois.
-📈 {lp} LP gagnés. Stonks.
-📈 Le serveur monte de {lp} LP. L'ascenseur marche, ne touchez plus à rien.
-📈 +{lp} LP au compteur. Ça valait bien une journée sans voir le soleil.
-📈 {lp} LP de plus. Arrêtez-vous là. Vraiment. Vous n'allez pas le faire.
-📈 Journée rentable : {lp} LP. Au taux horaire, c'est du bénévolat.
-📈 +{lp} LP. Le climb est lancé, la chute est en préparation.
-📈 Le serveur encaisse {lp} LP. Même les chiffres ont l'air surpris.
-📈 {lp} LP de gagnés. Encore un petit millier de jours et c'est Challenger.
-📈 Bilan du jour : +{lp} LP. Pas mal, non ? C'est français.
+{lp} LP de gagnés aujourd'hui. Le serveur grimpe, personne ne sait comment.
++{lp} LP pour le serveur. Profitez, demain ça repart dans l'autre sens.
+{lp} LP au-dessus de zéro. Quelqu'un a dû jouer sérieusement.
+Le serveur prend {lp} LP. Vérifiez que ce n'est pas un bug d'affichage.
+{lp} LP dans la poche. C'était presque une équipe.
+Le serveur a gagné {lp} LP. Merci à ceux qui n'ont pas joué.
++{lp} LP. C'est qui le patron ?
+Une journée à +{lp} LP. Les mates étaient bons, pour une fois.
+{lp} LP gagnés. Stonks.
++{lp} LP au compteur. Ça valait bien une journée sans voir le soleil.
+{lp} LP de plus. Arrêtez-vous là. Vraiment. Vous n'allez pas le faire.
+Journée rentable : {lp} LP. Au taux horaire, c'est du bénévolat.
++{lp} LP. Le climb est lancé, la chute est en préparation.
+Le serveur encaisse {lp} LP. Même les chiffres ont l'air surpris.
+Bilan du jour : +{lp} LP. Pas mal, non ? C'est français.

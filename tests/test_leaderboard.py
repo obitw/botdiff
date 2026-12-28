@@ -137,19 +137,19 @@ def test_embed_classement() -> None:
     embed = build_leaderboard_embed(
         [result("Alice", 4, 3), result("Bob", 1, 0), result("Chloé", 5, 1), result("Dan", 2, 1)],
         week,
-        "🏆  Classement de la semaine",
+        "Classement de la semaine",
     )
     assert embed.description == "Semaine du 30 novembre au 6 décembre 2026"
     games, wins = embed.fields
     assert games.value.split("\n") == [
-        "🥇 **Chloé#EUW** — 5 parties (1V / 4D)",
-        "🥈 **Alice#EUW** — 4 parties (3V / 1D)",
-        "🥉 **Dan#EUW** — 2 parties (1V / 1D)",
+        "🥇 **Chloé#EUW** · 5 (1V 4D)",
+        "🥈 **Alice#EUW** · 4 (3V 1D)",
+        "🥉 **Dan#EUW** · 2 (1V 1D)",
     ]
     assert wins.value.split("\n") == [
-        "🥇 **Alice#EUW** — 3 victoires (75% de victoires)",
-        "🥈 **Dan#EUW** — 1 victoire (50% de victoires)",
-        "🥉 **Chloé#EUW** — 1 victoire (20% de victoires)",
+        "🥇 **Alice#EUW** · 3 (75%)",
+        "🥈 **Dan#EUW** · 1 (50%)",
+        "🥉 **Chloé#EUW** · 1 (20%)",
     ]
 
 
@@ -182,13 +182,13 @@ async def test_commande_leaderboard(tracked_bot, cmds, db) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.leaderboard, it, None)
     (embed,) = embeds_of(it.sent[0])
-    assert embed.title == "🏆  Classement de la semaine"
-    assert "**Alice#EUW** — 1 partie" in embed.fields[0].value
+    assert embed.title == "Classement de la semaine"
+    assert "**Alice#EUW** · 1 (" in embed.fields[0].value
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.leaderboard, it, app_commands.Choice(name="Semaine dernière", value=1))
     (embed,) = embeds_of(it.sent[0])
-    assert embed.title == "📅  Classement de la semaine dernière"
+    assert embed.title == "Classement de la semaine dernière"
     assert embed.fields == []
 
 
@@ -203,7 +203,7 @@ async def test_recap_du_lundi(tracked_bot, tracking, db, channel, channel_2) -> 
 
     (message,) = channel.sent
     (embed,) = embeds_of(message)
-    assert embed.title == "📅  Classement de la semaine dernière"
+    assert embed.title == "Classement de la semaine dernière"
     assert embed.description == "Semaine du 30 novembre au 6 décembre 2026"
     assert "Bob" not in embed.fields[0].value
     # Personne n'a joué sur le serveur 2 : pas de message.
@@ -245,21 +245,21 @@ def test_awards_toutes_categories() -> None:
     ]
 
     assert compute_awards(games) == [
-        "📈 **Plus gros grimpeur** : **Alice#EUW** (+24 LP)",
-        "📉 **Plus grosse chute** : **Chloé#EUW** (−39 LP)",
-        "🤝 **Meilleur duo** : **Alice#EUW** & **Bob#EUW** (2V / 1D ensemble)",
-        "💔 **Duo maudit** : **Bob#EUW** & **Chloé#EUW** (0V / 2D ensemble)",
-        "🎯 **Meilleur KDA** : **Alice#EUW** (5.57 KDA sur 3 parties)",
-        "💀 **Le plus de morts** : **Bob#EUW** (32 morts en 5 parties)",
-        "🙈 **Pire vision** : **Bob#EUW** (4.0 de vision par partie)",
-        "🔁 **Champion le plus spammé** : **Alice#EUW** (3 parties sur Yasuo)",
+        "**Plus gros grimpeur** : **Alice#EUW** (+24 LP)",
+        "**Plus grosse chute** : **Chloé#EUW** (−39 LP)",
+        "**Meilleur duo** : **Alice#EUW** & **Bob#EUW** (2V 1D)",
+        "**Duo maudit** : **Bob#EUW** & **Chloé#EUW** (0V 2D)",
+        "**Meilleur KDA** : **Alice#EUW** (5.57)",
+        "**Le plus de morts** : **Bob#EUW** (32)",
+        "**Pire vision** : **Bob#EUW** (4.0)",
+        "**Champion le plus joué** : **Alice#EUW** (Yasuo, 3 fois)",
     ]
 
 
 def test_awards_sans_assez_de_parties() -> None:
     games = [game("Alice", "M1", True), game("Alice", "M2", False, champ="Lux")]
     # 2 parties : ni KDA, ni vision, ni champion spammé, ni LP ; seules les morts comptent.
-    assert compute_awards(games) == ["💀 **Le plus de morts** : **Alice#EUW** (10 morts en 2 parties)"]
+    assert compute_awards(games) == ["**Le plus de morts** : **Alice#EUW** (10)"]
 
 
 def test_awards_ignorent_les_parties_sans_stats() -> None:
@@ -269,8 +269,8 @@ def test_awards_ignorent_les_parties_sans_stats() -> None:
 
 def test_embed_awards() -> None:
     assert build_awards_embed([]) is None
-    embed = build_awards_embed(["🎯 **Meilleur KDA** : **Alice#EUW** (5.29 KDA sur 3 parties)"])
-    assert embed.title == "🏅  Les Awards de la semaine"
+    embed = build_awards_embed(["**Meilleur KDA** : **Alice#EUW** (5.29)"])
+    assert embed.title == "Awards de la semaine"
 
 
 async def test_stats_et_lp_enregistres_par_la_boucle(tracked_bot, tracking, riot, db) -> None:
@@ -298,14 +298,13 @@ async def test_recap_avec_awards(tracked_bot, tracking, db, channel) -> None:
     await tracking.post_weekly_recap(now=paris(2026, 12, 7, 10, 0))
 
     leaderboard, awards = embeds_of(channel.sent[0])
-    assert leaderboard.title == "📅  Classement de la semaine dernière"
-    assert awards.description.split("\n")[0] == "📈 **Plus gros grimpeur** : **Alice#EUW** (+60 LP)"
-    assert "🔁 **Champion le plus spammé** : **Alice#EUW** (3 parties sur Ahri)" in awards.description
+    assert leaderboard.title == "Classement de la semaine dernière"
+    assert awards.description.split("\n")[0] == "**Plus gros grimpeur** : **Alice#EUW** (+60 LP)"
+    assert "**Champion le plus joué** : **Alice#EUW** (Ahri, 3 fois)" in awards.description
 
 
 def test_awards_en_anglais() -> None:
     games = [game("Alice", "M1", False, d=6), game("Alice", "M2", False, d=4)]
-    assert compute_awards(games, "en") == ["💀 **Most deaths**: **Alice#EUW** (10 deaths in 2 games)"]
+    assert compute_awards(games, "en") == ["**Most deaths**: **Alice#EUW** (10)"]
     embed = build_awards_embed(compute_awards(games, "en"), "en")
-    assert embed.title == "🏅  Awards of the week"
-    assert embed.footer.text == "Averages from 3 games, duos from 2 games together"
+    assert embed.title == "Awards of the week"

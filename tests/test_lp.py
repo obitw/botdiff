@@ -152,9 +152,9 @@ async def test_courbe_dans_le_profil(tracked_bot, cmds, db) -> None:
     await invoke(cmds, cmds.profile, it, "Alice")
     (embed,) = embeds_of(it.sent[0])
     fields = {f.name: f.value for f in embed.fields}
-    changes_line, peak_line = fields["📈 Évolution des LP"].split("\n")
-    assert changes_line == "30 jours : **+350 LP**  •  7 jours : **−30 LP**"
-    assert peak_line.startswith("🏔️ Pic : **Gold I 80 LP** (")
+    assert fields["Évolution des LP"].startswith(
+        "30 jours : **+350 LP** · 7 jours : **−30 LP** · pic Gold I 80 LP ("
+    )
     assert embed.footer.text is None
     assert embed.image.url == "attachment://lp.png"
     assert "lp.png" in files_of(it.sent[0]) and "champs.png" not in files_of(it.sent[0])

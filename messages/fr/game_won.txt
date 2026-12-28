@@ -1,19 +1,16 @@
 🏆 {names} vient de gagner une partie !
 🏆 Victoire pour {names} !
-🏆 {names} sort de game avec la win. Profitez-en, ça n'arrive pas tous les jours.
 🏆 GG {names}, une de plus dans la poche !
 🏆 {names} a gagné. On note la date, c'est historique.
 🏆 Et c'est gagné pour {names} !
 🏆 {names} ramène la victoire à la maison.
 🏆 Win pour {names}. Les mates ont dû bien jouer.
 🏆 {names} a gagné. Carry ou passager ? Les stats vont trancher :
-🏆 {names} vient de gagner. Pas de panique, c'est normal de temps en temps.
 🏆 Une win pour {names} ! Quelqu'un vérifie que l'ennemi n'a pas AFK ?
 🏆 {names} gagne une game. Le salon peut applaudir.
 🏆 C'est validé : {names} a gagné.
 🏆 {names} sort vainqueur de la Faille.
 🏆 Victoire ! {names} a fait le travail (ou l'a regardé faire).
-🏆 {names} a gagné, on peut sortir le champagne. Sans alcool, il reste des games.
 🏆 Bien joué {names}, la win est là !
 🏆 {names} vient de gagner. Le smurf ennemi devait être en vacances.
 🏆 Victoire pour {names}. Le nexus adverse n'a rien vu venir.
@@ -27,7 +24,6 @@
 🏆 La victoire pour {names}. Montrez-nous les dégâts :
 🏆 {names} a gagné. Qui a payé le boost ?
 🏆 Victoire ! {names} peut relever la tête.
-🏆 {names} gagne. L'équipe adverse doit encore chercher ce qui s'est passé.
 🏆 {names} vient de gagner. L'enfant est prêt.
 🏆 C'est une win pour {names}. Le mental est réparé, pour l'instant.
 🏆 {names} a gagné, c'est pas du jeu. Si, justement.
@@ -49,7 +45,6 @@
 🏆 {names} sort de game avec le sourire.
 🏆 {names} a gagné. C'est donc possible.
 🏆 Victoire pour {names}. Tout s'est passé comme prévu.
-🏆 {names} gagne. « C'est ma team qui me fait perdre » ne marche pas ce soir.
 🏆 Bravo {names}, c'est gagné !
 🏆 {names} a gagné. Le skill finit toujours par payer. Ou la chance.
 🏆 {names} vient de gagner. Qu'on lui apporte une couronne.
@@ -64,7 +59,6 @@
 🏆 {names} vient de gagner. Même le support ennemi a dit GG.
 🏆 {names} a gagné et la team adverse a /all mute tout le monde.
 🏆 Victoire pour {names} ! On veut voir le KDA :
-🏆 {names} a gagné. Pas besoin de remercier la jungle, elle le fera elle-même.
 🏆 {names} sort de game en vainqueur. C'est rare, profitez.
 🏆 Victoire ! {names} n'a pas tout lâché à 20 minutes.
 🏆 {names} a gagné, et sans ff. Respect.
@@ -77,12 +71,10 @@
 🏆 {names} a gagné. Ça méritait bien un petit message.
 🏆 C'est gagné ! {names} peut aller se vanter.
 🏆 {names} a gagné. Les stats disent si c'était mérité :
-🏆 {names} vient de remporter une game. Les ennemis demandent un remake.
 🏆 Victoire de {names}. Rien à redire. Enfin, on va voir.
 🏆 {names} a gagné. Quelle époque.
 🏆 Victoire pour {names} ! Le jeu est enfin juste.
 🏆 {names} a gagné, et ça fait du bien à tout le monde.
-🏆 {names} a remporté le duel au sommet. Ou en bas de l'échelle, peu importe.
 🏆 Win ! {names} ne sera pas dans le tilt aujourd'hui.
 🏆 {names} vient de gagner. Une autre ? Allez, une dernière.
 🏆 Victoire pour {names}. Le score parle de lui-même :

@@ -98,15 +98,12 @@ def lp_line(old: Rank | None, new: Rank) -> str:
     """Ligne « LP » de la carte d'une partie classée : variation et rang actuel."""
     if new.lp is None:
         return ""
-    current = f"{new.label} ({new.lp} LP)"
+    current = f"{new.label}, {new.lp} LP"
     delta = lp_delta(old, new)
     if delta is None:
-        return f"🏅 {current}\n"
-    if delta > 0:
-        return f"📈 **+{delta} LP**  •  {current}\n"
-    if delta < 0:
-        return f"📉 **−{-delta} LP**  •  {current}\n"
-    return f"➖ **0 LP**  •  {current}\n"
+        return current
+    sign = "+" if delta > 0 else "−" if delta < 0 else ""
+    return f"**{sign}{abs(delta)} LP** · {current}"
 
 
 @dataclass(frozen=True)

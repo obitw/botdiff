@@ -1,20 +1,17 @@
-📉 {lp} LP de perdus aujourd'hui. Il y avait un parc, un cinéma, des livres.
-📉 Le serveur lâche {lp} LP. C'est la faute de la jungle, collectivement.
-📉 −{lp} LP. Rien ne va plus, faites vos jeux.
-📉 {lp} LP partis en fumée. On garde une pensée pour les mates.
-📉 Le serveur a perdu {lp} LP. Ne rien faire aurait été plus rentable.
-📉 −{lp} LP en une journée. Une performance d'équipe, enfin.
-📉 {lp} LP offerts aux inconnus d'en face. La générosité n'a pas de prix.
-📉 Bilan : {lp} LP de moins. Mais c'est une catastrophe !
-📉 −{lp} LP. Jusqu'ici tout va bien. L'important, c'est l'atterrissage.
-📉 Le serveur descend de {lp} LP. L'escalator était pourtant dans l'autre sens.
-📉 {lp} LP évaporés. Si quelqu'un les retrouve, prière de les rapporter.
-📉 −{lp} LP. Not stonks.
-📉 Journée à −{lp} LP. Le bouton « Jouer » plaide non coupable.
-📉 {lp} LP de perdus. « Une dernière et j'arrête », acte trois.
-📉 Le serveur rend {lp} LP. Avec les intérêts.
-📉 −{lp} LP. On ne va pas se mentir, on l'a tous vu venir.
-📉 {lp} LP en moins. Demain est un autre jour, avec les mêmes joueurs.
-📉 Le serveur a creusé de {lp} LP. Il reste encore de la place en dessous.
-📉 −{lp} LP. La remontada commence demain, comme tous les jours.
-📉 Une journée de travail pour perdre {lp} LP. À ce tarif, c'est un métier.
+{lp} LP de perdus aujourd'hui. Il y avait un parc, un cinéma, des livres.
+Le serveur lâche {lp} LP. C'est la faute de la jungle, collectivement.
+−{lp} LP. Rien ne va plus, faites vos jeux.
+{lp} LP partis en fumée. On garde une pensée pour les mates.
+Le serveur a perdu {lp} LP. Ne rien faire aurait été plus rentable.
+−{lp} LP en une journée. Une performance d'équipe, enfin.
+{lp} LP offerts aux inconnus d'en face. La générosité n'a pas de prix.
+Bilan : {lp} LP de moins. Mais c'est une catastrophe !
+−{lp} LP. Jusqu'ici tout va bien. L'important, c'est l'atterrissage.
+{lp} LP évaporés. Si quelqu'un les retrouve, prière de les rapporter.
+−{lp} LP. Not stonks.
+Journée à −{lp} LP. Le bouton « Jouer » plaide non coupable.
+{lp} LP de perdus. « Une dernière et j'arrête », acte trois.
+Le serveur rend {lp} LP. Avec les intérêts.
+−{lp} LP. On ne va pas se mentir, on l'a tous vu venir.
+{lp} LP en moins. Demain est un autre jour, avec les mêmes joueurs.
+−{lp} LP. La remontada commence demain, comme tous les jours.

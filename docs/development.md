@@ -25,7 +25,7 @@ main.py               entry point: reads the .env, starts the bot
 bot.py                BotDiff class: loads the cogs, persistent buttons, command translation
 command_sync.py       slash commands sent to Discord only when they change (fingerprint in data/commands.sha256)
 i18n.py               bot texts (fr / en), variant picking, slash command translation
-messages/             variant messages: about a hundred phrasings per situation and language
+messages/             variant messages: dozens of phrasings per situation and language
 cogs/commands.py      slash commands
 cogs/goals.py         /goal command (part of CommandsCog)
 cogs/accounts.py      account a command is about: name and tag, tracked player, linked account
@@ -112,13 +112,13 @@ await interaction.followup.send(t(lang, "added", player=player.display))
 
 ### Variant messages
 
-Messages that come back often (alerts, goals, session recaps) have about a hundred phrasings, in `messages/<language>/<key>.txt`: one per line, the first one contains all the parameters. The bot picks one at random, without reusing the last ones used on the server:
+Messages that come back often (alerts, goals, session recaps) have dozens of phrasings, in `messages/<language>/<key>.txt`: one per line, the first one contains all the parameters. The bot picks one at random, without reusing the last ones used on the server:
 
 ```python
 text = self.bot.variants.pick(guild_id, lang, "tilt", player=..., count=4)
 ```
 
-For a new situation, create both files (`fr` and `en`). The format, the tone and the list of situations are in [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md), and `tests/test_messages.py` checks the files (at least 100 phrasings, no duplicates, known parameters).
+For a new situation, create both files (`fr` and `en`). The format, the tone and the list of situations are in [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md), and `tests/test_messages.py` checks the files (at least 50 phrasings of 120 characters at most, one emoji at most, no duplicates, known parameters).
 
 Phrasings that only make sense in one game mode go in `<key>_<mode>.txt`: `_ranked` (LP, climb, ladder…), `_aram`, `_arena`. In that mode the bot draws from both files (`variant_key(key, match.mode)`, modes in `models.game_mode_of`), otherwise from `<key>.txt` only.
 

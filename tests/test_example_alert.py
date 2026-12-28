@@ -33,13 +33,13 @@ async def test_sans_joueur(bot, cmds, db, no_riot) -> None:
     await invoke(cmds, cmds.test_alert, it)
     (msg,) = it.sent
     notice, text = msg["content"].split("\n\n")
-    intro, worst = text.split("\n")
-    assert notice.startswith("🧪 Exemple avec un joueur et une partie fictifs.")
+    intro, worst = text.split("\n-# ")
+    assert notice.startswith("🧪 Exemple, avec une partie fictive.")
     assert intro in variants_of("game_won_carry", names="**BotDiff#DEMO**")
     assert worst in variants_of("worst_player", name="**Garen**", kda="3/6/2", score="3,1/10")
     card = embeds_of(msg)[0].description
-    assert "📝 **7,8/10** · le taf, et celui des autres" in card
-    assert "Ahri — Victoire" in card and "+21 LP" in card and "11 / 2 / 9" in card
+    assert "**11 / 2 / 9** · 7,8/10" in card
+    assert "Ahri · Victoire" in card and "+21 LP" in card and "11 / 2 / 9" in card
     assert files_of(msg) == ["match_0.png"]
     assert button_labels(msg["view"]) == ["Détails"]  # ni Profil ni DPM.LOL : le joueur n'existe pas
     assert db.list_players(GUILD_ID) == []
@@ -64,7 +64,7 @@ async def test_session_sans_joueur(bot, cmds, no_riot) -> None:
     (msg,) = it.sent
     assert msg["content"].startswith("🧪 Exemple")
     embed = embeds_of(msg)[0]
-    assert embed.title == "🌙  Fin de session pour BotDiff#DEMO"
+    assert embed.title == "Session de BotDiff#DEMO"
     assert "✅✅❌❌❌" in embed.description
 
 
@@ -74,7 +74,7 @@ async def test_joueur_sans_partie_recente(bot, cmds, riot, alert) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.test_alert, it, "Alice", "EUW", alert)
     (msg,) = it.sent
-    assert msg["content"].startswith("🧪 Aucune partie récente pour **Alice#EUW** : voici un exemple")
+    assert msg["content"].startswith("🧪 Aucune partie récente pour **Alice#EUW** : voici un exemple.")
     assert embeds_of(msg)
 
 
@@ -82,8 +82,8 @@ async def test_en_anglais(bot, cmds, db, no_riot) -> None:
     db.set_language(GUILD_ID, "en")
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.test_alert, it)
-    assert it.sent[0]["content"].startswith("🧪 Example with a made-up player and game.")
-    assert "Ahri — Victory" in embeds_of(it.sent[0])[0].description
+    assert it.sent[0]["content"].startswith("🧪 Example, with a made-up game.")
+    assert "Ahri · Victory" in embeds_of(it.sent[0])[0].description
 
 
 async def test_pseudo_sans_tag(tracked_bot, cmds, riot) -> None:

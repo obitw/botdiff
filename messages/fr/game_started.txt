@@ -10,7 +10,6 @@
 🎮 {names} lance « juste une dernière ». On connaît la chanson.
 🎮 {names} est en game. Les paris sont ouverts.
 🎮 Breaking news : {names} vient de cliquer sur « Accepter ».
-🎮 {names} est en jeu. Pensez à ses coéquipiers, ils vont en avoir besoin.
 🎮 {names} repart au charbon.
 🎮 {names} est en partie. On se retrouve à l'alerte de fin.
 🎮 Ça y est, {names} est en jeu. Silence dans le salon.
@@ -37,7 +36,6 @@
 🎮 {names} est en game. Le chrono est lancé.
 🎮 {names} est en jeu. Le salon passe en mode spectateur.
 🎮 {names} relance une partie. La définition même de la persévérance.
-🎮 {names} est en game. Un grand pouvoir implique de grandes responsabilités.
 🎮 {names} lance une partie. L'histoire jugera.
 🎮 {names} est en jeu. Préparez les mouchoirs.
 🎮 {names} repart en Faille, sans peur et sans reproche.
@@ -49,7 +47,6 @@
 🎮 {names} est en jeu. Le matchmaking a parlé.
 🎮 {names} est en game. Pendant ce temps, le salon attend.
 🎮 {names} a cliqué sur « Jouer ». Il n'y a plus de retour possible.
-🎮 {names} est en partie. Les statistiques ne mentent pas, on verra bien.
 🎮 {names} lance une game. Le grind ne s'arrête jamais.
 🎮 {names} est en jeu. Pensée émue pour son écran.
 🎮 {names} retourne au combat. Bon courage aux adversaires.
@@ -87,10 +84,8 @@
 🎮 {names} est en partie. La suite au prochain épisode.
 🎮 {names} lance une game. Le salon passe en direct.
 🎮 {names} est en jeu. Rien ne sera plus jamais comme avant.
-🎮 {names} retourne sur la Faille. On ne change pas une équipe qui perd.
 🎮 {names} est en game. Retenez bien cette heure.
 🎮 {names} lance une partie. Allez, on y croit.
-🎮 {names} est en partie. Ses adversaires ne savent pas ce qui les attend.
 🎮 {names} est en jeu. Que le meilleur gagne.
 🎮 {names} lance une nouvelle game. Encore une.
 🎮 {names} est en game. Le salon envoie toutes ses ondes positives.
@@ -100,4 +95,3 @@
 🎮 {names} vient de cliquer sur « Accepter ». Pas de retour en arrière.
 🎮 {names} est en partie. Silence, ça joue.
 🎮 {names} entre en jeu. Que la force soit avec ses mates.
-🎮 {names} lance une game. Rendez-vous dans une demi-heure pour le verdict.

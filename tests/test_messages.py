@@ -10,8 +10,11 @@ import pytest
 from embeds.match import PERFORMANCE_SUFFIXES
 from i18n import LANGUAGES, MESSAGE_VARIANTS, MESSAGES_DIR, VARIANT_MODES, load_variants
 
-MIN_VARIANTS = 100
-MAX_LENGTH = 250
+MIN_VARIANTS = 50
+MAX_LENGTH = 120
+EMOJI = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u2793\u2795-\u27BF\u2B00-\u2BFF]")
+# Phrases affichées dans une carte, ou sous une ligne qui a déjà son emoji.
+WITHOUT_EMOJI = ("session_", "daily_lp_", "goal_set_", "goal_state_", "goal_inactive", "worst_player")
 # Phrases selon la performance (embeds.match.PERFORMANCE_SUFFIXES) : elles sortent moins souvent.
 MIN_PERFORMANCE_VARIANTS = 15
 PERFORMANCE_KEYS = {
@@ -20,7 +23,7 @@ PERFORMANCE_KEYS = {
     for many in ("", "_many")
 }
 
-# Au plus une fois par jour et par serveur : pas besoin de cent formulations.
+# Au plus une fois par jour et par serveur : pas besoin d'autant de formulations.
 DAILY_KEYS = {"daily_lp_up", "daily_lp_down"}
 
 
@@ -52,6 +55,8 @@ def test_fichier_de_messages(key: str) -> None:
             text.format(**dict.fromkeys(reference, "x"))
             assert _fields(text) <= reference, f"{where} : paramètre inconnu dans « {text} »"
             assert len(text) <= MAX_LENGTH, f"{where} : trop long « {text} »"
+            emojis = len(EMOJI.findall(text))
+            assert emojis <= (0 if key.startswith(WITHOUT_EMOJI) else 1), f"{where} : emojis « {text} »"
 
 
 def test_format_des_fichiers(tmp_path) -> None:

@@ -101,7 +101,7 @@ Allowed for the linked member themselves, or for a manager.
 /history [riot_id:Faker] [tag:T1]
 ```
 
-One line per game: result, champion, KDA, CS, queue, duration and [rating out of 10](how-it-works.md#end-of-game-alert). Button to DPM.LOL.
+For each game: result, champion, KDA, [rating out of 10](how-it-works.md#end-of-game-alert), queue and duration. Button to DPM.LOL.
 
 ![/history](images/history.png){ width="420" }
 
@@ -113,7 +113,7 @@ Without a name, the command uses **your linked account** (if you have several, y
 /profile [riot_id:Faker] [tag:T1]
 ```
 
-Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the last 10 games (KDA, CS/min, damage) and the 3 most played champions. Same rules as `/history` for the name.
+Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the last 10 games (KDA, CS/min, damage) and icons of the 3 most played champions. Same rules as `/history` for the name.
 
 For a player **tracked on the server**, the card also shows their LP: gains or losses over 30 and 7 days, peak, and the **LP graph**. Each dashed line is a tier, and the line takes the color of the tier it goes through. Ranked games are evenly spaced, however much time passed between them.
 
@@ -190,7 +190,7 @@ You first need to **link your account** with `/link`. How it works (daily check,
 - Optional **deadline**: `31/12`, `31/12/2026` or `2026-12-31` (day first).
 - Without a name, the goal is for your linked account (if you have several, say which one). A manager can set the goal of any account, as long as it's linked to a member.
 - Refused if the player has already reached that rank. A new goal replaces the old one.
-- The bot comments on the goal, more and more mocking as the distance grows: formality (less than a division), reasonable, ambitious, "hope springs eternal", crazy, delusional (Iron → Master). An unranked player aiming for Diamond or higher gets called crazy, and an impossible deadline (more than 8 wins a day) has its own comment. About a hundred phrasings per level.
+- The bot comments on the goal, more and more mocking as the distance grows: formality (less than a division), reasonable, ambitious, "hope springs eternal", crazy, delusional (Iron → Master). An unranked player aiming for Diamond or higher gets called crazy, and an impossible deadline (more than 8 wins a day) has its own comment. Dozens of phrasings per level.
 
 ### See a goal
 
@@ -198,7 +198,7 @@ You first need to **link your account** with `/link`. How it works (daily check,
 /goal action:See a goal [riot_id:Faker] [tag:T1]
 ```
 
-Progress, LP left, estimated number of wins, time left before the deadline.
+Current rank, progress, deadline, and a sentence from the bot about what's next.
 
 ### Give up my goal
 

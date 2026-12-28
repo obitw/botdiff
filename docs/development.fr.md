@@ -25,7 +25,7 @@ main.py               point d'entrée : lit le .env, lance le bot
 bot.py                classe BotDiff : charge les cogs, boutons persistants, traduction des commandes
 command_sync.py       commandes slash envoyées à Discord seulement quand elles changent (empreinte dans data/commands.sha256)
 i18n.py               textes du bot (fr / en), tirage des variantes, traduction des commandes slash
-messages/             messages à variantes : une centaine de formulations par situation et par langue
+messages/             messages à variantes : des dizaines de formulations par situation et par langue
 cogs/commands.py      commandes slash
 cogs/goals.py         commande /goal (incluse dans CommandsCog)
 cogs/accounts.py      compte visé par une commande : pseudo et tag, joueur suivi, compte lié
@@ -112,13 +112,13 @@ await interaction.followup.send(t(lang, "added", player=player.display))
 
 ### Messages à variantes
 
-Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont une centaine de formulations, dans `messages/<langue>/<clé>.txt` : une par ligne, la première contient tous les paramètres. Le bot en tire une au hasard, sans reprendre les dernières utilisées sur le serveur :
+Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont des dizaines de formulations, dans `messages/<langue>/<clé>.txt` : une par ligne, la première contient tous les paramètres. Le bot en tire une au hasard, sans reprendre les dernières utilisées sur le serveur :
 
 ```python
 text = self.bot.variants.pick(guild_id, lang, "tilt", player=..., count=4)
 ```
 
-Pour une nouvelle situation, crée les deux fichiers (`fr` et `en`). Le format, le ton et la liste des situations sont dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md), et `tests/test_messages.py` vérifie les fichiers (au moins 100 formulations, pas de doublon, paramètres connus).
+Pour une nouvelle situation, crée les deux fichiers (`fr` et `en`). Le format, le ton et la liste des situations sont dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md), et `tests/test_messages.py` vérifie les fichiers (au moins 50 formulations de 120 caractères au plus, un emoji au plus, pas de doublon, paramètres connus).
 
 Les formulations qui n'ont de sens que dans un mode de jeu vont dans `<clé>_<mode>.txt` : `_ranked` (LP, climb, ladder…), `_aram`, `_arena`. Dans ce mode, le bot tire dans les deux fichiers (`variant_key(clé, match.mode)`, modes dans `models.game_mode_of`), sinon dans `<clé>.txt` seulement.
 

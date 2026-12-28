@@ -4,9 +4,4 @@
 🏆 {names} a gagné son ARAM. Un reroll de génie, sans doute.
 🏆 ARAM gagnée pour {names}. Vingt minutes de teamfights, zéro regret.
 🏆 {names} gagne sur le pont. Le hasard a bien fait les choses.
-🏆 {names} a gagné en ARAM. Les boules de neige ont touché, pour une fois.
-🏆 Victoire en ARAM pour {names}. Le nexus d'en face n'avait nulle part où se cacher.
 🏆 {names} gagne son ARAM. Champion imposé, victoire méritée.
-🏆 {names} a gagné sur l'Abîme hurlant. Il fait froid, mais la victoire réchauffe.
-🏆 {names} remporte l'ARAM. Le soin du milieu a été bien partagé, apparemment.
-🏆 ARAM gagnée. {names} prouve que le talent s'adapte à tous les champions. Ou presque.

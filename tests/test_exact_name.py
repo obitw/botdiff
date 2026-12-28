@@ -70,7 +70,7 @@ async def test_add_avec_membre_sur_un_joueur_renomme(bot, cmds, db) -> None:
 async def test_joueur_non_suivi(bot, cmds) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.profile, it, "rebeu2konoha", "har")
-    assert embeds_of(it.sent[0])[0].author.name == "Rebeu2Konoha#HAR"
+    assert embeds_of(it.sent[0])[0].author.name == "Rebeu2Konoha#HAR · niveau 321"
 
 
 async def test_remove_affiche_le_nom_enregistre(bot, cmds, db) -> None:

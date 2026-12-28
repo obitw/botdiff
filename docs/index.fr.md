@@ -19,26 +19,25 @@ home:
     start:
       time: Aujourd'hui à 21:12
       text: "🎮 <b>Tobi#EUW</b> lance une game. Le LP, ça ne se gagne pas tout seul."
-      title: "🎮 Partie en cours"
-      line: "🔹 <b>Tobi#EUW</b> — Yasuo • Silver I"
+      line: "<b>Yasuo</b> · Silver I · 3 défaites d'affilée"
       footer: "Classée Solo/Duo"
     end:
       time: Aujourd'hui à 21:40
       text: "💀 <b>Tobi#EUW</b> a tout donné. Surtout des golds."
-      title: "💀 Yasuo — Défaite"
+      title: "Yasuo · Défaite"
       lines:
-        - "📉 <b>−18 LP</b> • Silver I (70 LP)"
-        - "🥶 4 défaites d'affilée"
-        - "<b>1 / 11 / 3</b> (0.36 KDA)"
-        - "CS 142 (5.4/min) • 9,800 dégâts • 👁️ 9"
-      footer: "Classée Solo/Duo • 26m 10s"
+        - "<b>1 / 11 / 3</b> · 1,4/10"
+        - "<b>−18 LP</b> · Silver I, 70 LP"
+        - "4 défaites d'affilée"
+        - "<small>5.4 CS/min · 9,800 dégâts · 9 vision</small>"
+      footer: "Classée Solo/Duo · 26m 10s"
     tilt:
       time: Aujourd'hui à 21:40
-      text: "🚨 4 défaites d'affilée : <b>Tobi#EUW</b>, la file classée te dit d'aller dormir 😴"
+      text: "🚨 4 défaites d'affilée : <b>Tobi#EUW</b>, la file classée te dit d'aller dormir."
   features_title: Tout ce qu'il faut pour juger vos amis
   features:
     - - title: Une alerte à chaque partie
-        text: Champion, KDA, CS, dégâts, objets et LP. Les amis qui jouent ensemble partagent la même alerte.
+        text: Champion, KDA, note, objets et LP. Les amis qui jouent ensemble partagent la même alerte.
         image: alerte
         alt: Alerte de fin de partie pour deux joueurs qui ont gagné ensemble
       - title: Les montées et les descentes
@@ -50,7 +49,7 @@ home:
         image: session
         alt: "Récap de session : 2 victoires, 4 défaites"
       - title: Toute la partie en un clic
-        text: Le bouton 📊 Détails, sous chaque alerte, montre les dix joueurs.
+        text: Le bouton Détails, sous chaque alerte, montre les dix joueurs.
         image: details
         alt: Champions, KDA et dégâts des dix joueurs d'une partie
       - title: Le bilan LP du jour

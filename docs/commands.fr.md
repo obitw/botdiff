@@ -101,7 +101,7 @@ Possible pour le membre lié lui-même, ou pour un gestionnaire.
 /history [riot_id:Faker] [tag:T1]
 ```
 
-Une ligne par partie : résultat, champion, KDA, CS, file, durée et [note sur 10](how-it-works.md#alerte-de-fin-de-partie). Bouton vers DPM.LOL.
+Pour chaque partie : résultat, champion, KDA, [note sur 10](how-it-works.md#alerte-de-fin-de-partie), file et durée. Bouton vers DPM.LOL.
 
 ![/history](images/history.png){ width="420" }
 
@@ -113,7 +113,7 @@ Sans pseudo, la commande prend **ton compte lié** (s'il y en a plusieurs, il fa
 /profile [riot_id:Faker] [tag:T1]
 ```
 
-Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et 3 champions les plus joués. Mêmes règles que `/history` pour le pseudo.
+Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et icônes des 3 champions les plus joués. Mêmes règles que `/history` pour le pseudo.
 
 Pour un joueur **suivi sur le serveur**, la carte montre aussi ses LP : gains ou pertes sur 30 et 7 jours, pic, et la **courbe des LP**. Chaque ligne pointillée est un tier, et la courbe prend la couleur du tier traversé. Les classées sont espacées régulièrement, quel que soit le temps passé entre deux.
 
@@ -190,7 +190,7 @@ Il faut d'abord avoir **lié son compte** avec `/link`. Le fonctionnement (point
 - **Date limite** facultative : `31/12`, `31/12/2026` ou `2026-12-31`.
 - Sans pseudo, l'objectif concerne ton compte lié (s'il y en a plusieurs, précise lequel). Un gestionnaire peut fixer l'objectif de n'importe quel compte, à condition qu'il soit lié à un membre.
 - Refusé si le joueur a déjà atteint ce rang. Un nouvel objectif remplace l'ancien.
-- Le bot commente l'objectif, de plus en plus moqueur avec la distance : formalité (moins d'une division), raisonnable, ambitieux, « l'espoir fait vivre », fou, délirant (Iron → Master). Un joueur non classé qui vise Diamond ou plus se fait traiter de fou, et une date limite intenable (plus de 8 victoires par jour) a son propre commentaire. Une centaine de formulations par niveau.
+- Le bot commente l'objectif, de plus en plus moqueur avec la distance : formalité (moins d'une division), raisonnable, ambitieux, « l'espoir fait vivre », fou, délirant (Iron → Master). Un joueur non classé qui vise Diamond ou plus se fait traiter de fou, et une date limite intenable (plus de 8 victoires par jour) a son propre commentaire. Des dizaines de formulations par niveau.
 
 ### Voir un objectif
 
@@ -198,7 +198,7 @@ Il faut d'abord avoir **lié son compte** avec `/link`. Le fonctionnement (point
 /goal action:Voir un objectif [riot_id:Faker] [tag:T1]
 ```
 
-Progression, LP restants, nombre de victoires estimé, temps restant avant la date limite.
+Rang actuel, progression, date limite, et une phrase du bot sur la suite.
 
 ### Abandonner mon objectif
 

@@ -27,12 +27,11 @@ class ProfileButton(
     discord.ui.DynamicItem[discord.ui.Button],
     template=r"profile:(?P<puuid>[A-Za-z0-9_-]+)",
 ):
-    def __init__(self, puuid: str, lang: str = DEFAULT_LANGUAGE) -> None:
+    def __init__(self, puuid: str, lang: str = DEFAULT_LANGUAGE, name: str = "") -> None:
         super().__init__(
             discord.ui.Button(
-                label=t(lang, "button_profile"),
+                label=name or t(lang, "button_profile"),
                 style=discord.ButtonStyle.secondary,
-                emoji="👤",
                 custom_id=f"profile:{puuid}",
             )
         )
@@ -58,7 +57,6 @@ class ProfileButton(
             await interaction.followup.send(user_error_message(exc, lang))
             return
         await interaction.followup.send(
-            content=t(lang, "stalking", user=interaction.user.mention),
             embeds=embeds,
             files=files,
             view=view,
@@ -74,7 +72,6 @@ class MatchDetailsButton(
             discord.ui.Button(
                 label=t(lang, "button_details"),
                 style=discord.ButtonStyle.secondary,
-                emoji="📊",
                 custom_id=f"details:{match_id}",
             )
         )
@@ -96,7 +93,6 @@ class MatchDetailsButton(
         lang = bot.language_for(interaction)
         if self.match_id == EXAMPLE_MATCH_ID:  # alerte d'exemple de /test_alert : partie inconnue de Riot
             await interaction.response.send_message(
-                content=t(lang, "calculator", user=interaction.user.mention),
                 embed=build_team_details_embed(EXAMPLE_MATCH, {EXAMPLE_PLAYER.puuid}, lang),
             )
             return
@@ -111,25 +107,21 @@ class MatchDetailsButton(
         if interaction.guild_id is not None:
             tracked = {p.puuid for p in bot.db.list_players(interaction.guild_id)}
         await interaction.response.send_message(
-            content=t(lang, "calculator", user=interaction.user.mention),
             embed=build_team_details_embed(match, tracked, lang),
         )
 
 
 class MatchDetailsView(discord.ui.View):
-    """Profil (un par joueur suivi), Détails, puis liens DPM.LOL."""
+    """Profil, Détails et lien DPM.LOL. À plusieurs : un bouton au nom de chacun, et Détails
+    (le lien DPM.LOL est dans le profil)."""
 
     def __init__(self, match_id: str, players: list[PlayerRef], lang: str = DEFAULT_LANGUAGE) -> None:
         super().__init__(timeout=None)
+        alone = len(players) == 1
         for player in players:
-            self.add_item(ProfileButton(player.puuid, lang))
+            self.add_item(ProfileButton(player.puuid, lang, name="" if alone else player.riot_id))
         if match_id:
             self.add_item(MatchDetailsButton(match_id, lang))
-        for player in players:
-            self.add_item(
-                discord.ui.Button(
-                    label="DPM.LOL",
-                    url=dpm_url(player.riot_id, player.tag),
-                    style=discord.ButtonStyle.link,
-                )
-            )
+        if alone:
+            url = dpm_url(players[0].riot_id, players[0].tag)
+            self.add_item(discord.ui.Button(label="DPM.LOL", url=url, style=discord.ButtonStyle.link))

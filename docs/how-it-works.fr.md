@@ -14,9 +14,9 @@ Toutes les **2 minutes**, le bot regarde les 5 dernières parties de chaque joue
 
 ## Alerte en game
 
-Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase au-dessus, puis une ligne par joueur suivi dans la partie : champion, rang de la file (Solo/Duo ou Flex, en classée seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). Le pied de l'alerte donne la file de jeu et l'heure de début.
+Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase, puis une carte avec une ligne par joueur suivi dans la partie : champion, rang de la file (Solo/Duo ou Flex, en classée seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). Le pied de l'alerte donne la file de jeu.
 
-- Si plusieurs joueurs suivis sont dans **la même partie**, il n'y a qu'une alerte. S'ils sont dans des équipes opposées, elle le précise (⚔️).
+- Si plusieurs joueurs suivis sont dans **la même partie**, il n'y a qu'une alerte. S'ils sont dans des équipes opposées, elle le précise (🔹 équipe bleue, 🔸 équipe rouge).
 - Chaque partie n'est annoncée qu'une fois, même si le bot redémarre pendant qu'elle se joue.
 - Pas d'alerte pour les parties personnalisées, l'outil d'entraînement et les tutoriels.
 - Le poste n'est pas affiché : Riot ne le donne qu'une fois la partie terminée.
@@ -34,11 +34,11 @@ Si plusieurs joueurs suivis étaient dans **la même partie**, il n'y a qu'un me
 Chaque carte contient :
 
 - l'icône du poste joué (Top, Jungle, Mid, ADC ou Support), sous l'image du champion ; rien dans les modes sans poste, comme l'ARAM et l'Arène ;
-- le champion et le résultat (🏆 Victoire, 💀 Défaite), avec la couleur assortie ; en **Arène**, la place finale (🥈 2ᵉ place), un top 4 comptant comme une victoire ;
-- en **classée** (Solo/Duo ou Flex) : les LP gagnés ou perdus et le rang actuel dans cette file (📈 **+21 LP** • Gold II (54 LP)) ;
-- une série en cours à partir de 3 parties (🔥 4 victoires d'affilée, 🥶 3 défaites d'affilée) ;
-- le KDA, les CS (et CS/min), les dégâts et le score de vision ;
-- une **note sur 10** avec son appréciation (📝 **7,8/10** · le taf, et celui des autres) ;
+- le champion et le résultat (Ahri · Victoire), avec la couleur assortie ; en **Arène**, la place finale (Ahri · 2ᵉ place), un top 4 comptant comme une victoire ;
+- en **classée** (Solo/Duo ou Flex) : les LP gagnés ou perdus et le rang actuel dans cette file (**+21 LP** · Gold II, 54 LP) ;
+- une série en cours à partir de 3 parties (4 victoires d'affilée) ;
+- les kills, morts et assists, avec une **note sur 10** (**11 / 3 / 9** · 7,4/10) ;
+- en petit, les CS par minute, les dégâts et le score de vision ;
 - une image avec les objets et les sorts d'invocateur ;
 - la file de jeu et la durée.
 
@@ -46,15 +46,15 @@ Chaque carte contient :
 
 **La note** compare le joueur à son équipe : KDA (35 %), dégâts (25 %, ou la vision pour un support si elle lui rapporte plus), participation aux kills (20 %) et part des morts (20 %), avec un demi-point en plus pour une victoire et en moins pour une défaite. Un joueur moyen est autour de 5. C'est un calcul du bot, pas une note de Riot.
 
-Au-dessus des cartes, le bot désigne aussi le **pire joueur de la partie** : la note la plus basse des deux équipes. S'il est suivi sur le serveur, il est nommé ; sinon, seul son champion est cité.
+Au-dessus des cartes, en petit, le bot désigne aussi le **pire joueur de la partie** : la note la plus basse des deux équipes. S'il est suivi sur le serveur, il est nommé ; sinon, seul son champion est cité.
 
 Pas de note ni de pire joueur en Arène et dans les modes coopératifs.
 
 Sous l'alerte, des boutons :
 
-- **👤 Profil** : affiche le profil du joueur (comme `/profile`) ;
-- **📊 Détails** : tableau des 10 joueurs de la partie (KDA, dégâts), joueurs suivis en gras ;
-- **DPM.LOL** : lien vers la page du joueur.
+- **Profil** : affiche le profil du joueur (comme `/profile`) ; à plusieurs, un bouton au nom de chacun ;
+- **Détails** : tableau des 10 joueurs de la partie (KDA, dégâts), joueurs suivis en gras ;
+- **DPM.LOL** : lien vers la page du joueur ; à plusieurs, il est sous le profil de chacun.
 
 Les boutons marchent encore après un redémarrage du bot.
 
@@ -84,14 +84,14 @@ Les séries et le tilt ne comptent que les parties classées et normales, comme 
 
 Quand un joueur arrête de jouer, le bot raconte sa soirée. Une **session**, ce sont des parties enchaînées avec moins de **2 h** de pause entre la fin de l'une et le début de la suivante. Deux heures après la dernière partie, le bot poste un récap, **même pour une seule partie** :
 
-- un verdict, qui dépend de l'**ordre** des victoires et des défaites, pas seulement du bilan :
-  - 🎯 une seule partie gagnée (« une game, une victoire, au lit »), 🚪 une seule partie perdue ;
-  - 🏆 que des victoires, 💀 que des défaites ;
-  - 🛑 **il fallait s'arrêter** : le bilan victoires − défaites, positif à un moment, est retombé d'au moins 3 (2 V puis 4 D : « après 2 parties, il fallait s'arrêter là ») ;
-  - 🔄 **remontada** : le bilan est remonté d'au moins 3 depuis son pire moment, pour finir positif (3 D puis 4 V) ;
-  - 😎 bilan positif, 😐 à égalité (« tout ça pour ça »), 📉 négatif ;
-  - 🥵 une ligne de plus à partir de 8 parties ;
-- le nombre de parties, victoires et défaites, et la suite des résultats (✅✅❌❌❌❌) ;
+- un verdict en une phrase, qui dépend de l'**ordre** des victoires et des défaites, pas seulement du bilan :
+  - une seule partie gagnée (« une game, une victoire, au lit »), une seule partie perdue ;
+  - que des victoires, que des défaites ;
+  - **il fallait s'arrêter** : le bilan victoires − défaites, positif à un moment, est retombé d'au moins 3 (2 V puis 4 D : « après 2 parties, il fallait s'arrêter là ») ;
+  - **remontada** : le bilan est remonté d'au moins 3 depuis son pire moment, pour finir positif (3 D puis 4 V) ;
+  - bilan positif, à égalité (« tout ça pour ça »), négatif ;
+  - à partir de 8 parties, une phrase sur l'endurance à la place ;
+- la suite des résultats (✅✅❌❌❌❌) ;
 - les LP gagnés ou perdus en classée Solo/Duo, le temps passé en partie, le champion le plus joué.
 
 Le verdict ne parle de LP ou de ladder que si toute la session était en classée.
@@ -102,7 +102,7 @@ Comme le classement, le récap ne compte que les classées et les normales : une
 
 ## Bilan LP du jour
 
-Chaque nuit à **0 h 15**, le bot poste les LP gagnés ou perdus dans la journée (de minuit à minuit, fuseau `BOTDIFF_TIMEZONE`) : une ligne par joueur, du plus gros gain à la plus grosse perte, avec ses victoires et défaites, puis le total du serveur.
+Chaque nuit à **0 h 15**, le bot poste les LP gagnés ou perdus dans la journée (de minuit à minuit, fuseau `BOTDIFF_TIMEZONE`) : une ligne par joueur, du plus gros gain à la plus grosse perte, avec ses victoires et défaites. La phrase du haut donne le total du serveur.
 
 - Seule la classée **Solo/Duo** compte. Rien n'est posté si personne n'y a joué.
 - Seules les parties détectées par le bot comptent. Un joueur en placements, dont les LP ne sont pas connus, n'apparaît pas.
@@ -112,14 +112,14 @@ Chaque nuit à **0 h 15**, le bot poste les LP gagnés ou perdus dans la journé
 
 ## Des messages qui changent
 
-Les messages qui reviennent souvent ont une centaine de formulations chacun, en français et en anglais, pour ne pas lire deux fois la même phrase de la semaine. Le ton est moqueur, avec des memes et des répliques cultes glissées dans les messages :
+Les messages qui reviennent souvent ont des dizaines de formulations chacun, en français et en anglais, pour ne pas lire deux fois la même phrase de la semaine. Le ton est moqueur, avec des memes et des répliques cultes glissées dans les messages :
 
 - l'annonce de fin de partie (un joueur ou plusieurs dans la même partie) ;
 - les montées et descentes de division et de tier ;
 - l'alerte tilt ;
 - les messages des objectifs de rang ;
 - les verdicts du récap de session ;
-- le commentaire du bilan LP du jour (une vingtaine).
+- le commentaire du bilan LP du jour (une quinzaine).
 
 La formulation est **tirée au hasard** à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les formulations qui parlent de LP ou de climb ne sortent qu'après une classée (Solo/Duo ou Flex), jamais en ARAM ni en Swiftplay ; l'ARAM et l'Arène ont leurs propres formulations en plus. Les textes sont dans `messages/<langue>/<situation>.txt`, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans [messages/README.md](https://github.com/obitw/botdiff/blob/main/messages/README.md)). Le tirage est fait par `VariantPicker` (`i18n.py`).
 
@@ -142,7 +142,7 @@ Chacun peut se fixer un rang Solo/Duo à atteindre (`/goal`, action « Fixer mon
 
 - **Distance** : calculée en LP cumulés (une division = 100 LP). Le nombre de victoires restantes est estimé à environ **20 LP par victoire**.
 - **Progression** : part du rang au moment où l'objectif est fixé ; pour un joueur non classé, de sa première classée.
-- **Point quotidien à 19 h** dans le salon d'alerte, sans mentionner personne : progression, LP gagnés ou perdus depuis la veille, compte à rebours si la date limite approche. Le ton change selon la situation : tout proche (moins d'une division), en bonne voie, encore loin, non classé, retombé sous son rang de départ, aucune classée depuis 3 jours.
+- **Point quotidien à 19 h** dans le salon d'alerte, sans mentionner personne : progression, LP gagnés ou perdus depuis la veille, compte à rebours si la date limite approche, et une phrase. Le ton change selon la situation : tout proche (moins d'une division), en bonne voie, encore loin, non classé, retombé sous son rang de départ, aucune classée depuis 3 jours.
 - **Après une classée** : le membre lié est mentionné quand il atteint son objectif, et une seule fois quand il passe à moins d'une division.
 - **Date limite dépassée** : l'objectif est annoncé comme raté au point suivant, puis clos.
 
