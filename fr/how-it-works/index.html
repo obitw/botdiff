@@ -496,6 +496,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bilan-lp-du-jour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bilan LP du jour
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#des-messages-qui-changent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -754,6 +765,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bilan-lp-du-jour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bilan LP du jour
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#des-messages-qui-changent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -927,6 +949,14 @@
 <p>Le verdict ne parle de LP ou de ladder que si toute la session était en classée.</p>
 <p><img alt="Récap de session" src="../images/session.png" width="520" /></p>
 <p>Comme le classement, le récap ne compte que les classées et les normales : une ARAM ne prolonge pas une session. Une session terminée depuis plus de 12 h (bot arrêté pendant la nuit, par exemple) n'a pas de récap, et les parties jouées avant la mise en place de la fonctionnalité non plus.</p>
+<h2 id="bilan-lp-du-jour">Bilan LP du jour<a class="headerlink" href="#bilan-lp-du-jour" title="Permanent link">&para;</a></h2>
+<p>Chaque nuit à <strong>0 h 15</strong>, le bot poste les LP gagnés ou perdus dans la journée (de minuit à minuit, fuseau <code>BOTDIFF_TIMEZONE</code>) : une ligne par joueur, du plus gros gain à la plus grosse perte, avec ses victoires et défaites, puis le total du serveur.</p>
+<ul>
+<li>Seule la classée <strong>Solo/Duo</strong> compte. Rien n'est posté si personne n'y a joué.</li>
+<li>Seules les parties détectées par le bot comptent. Un joueur en placements, dont les LP ne sont pas connus, n'apparaît pas.</li>
+<li><code>/settings</code> coupe ce bilan (<a href="../commands/#settings">détails</a>).</li>
+</ul>
+<p><img alt="Bilan LP du jour" src="../images/daily_lp.png" width="520" /></p>
 <h2 id="des-messages-qui-changent">Des messages qui changent<a class="headerlink" href="#des-messages-qui-changent" title="Permanent link">&para;</a></h2>
 <p>Les messages qui reviennent souvent ont une centaine de formulations chacun, en français et en anglais, pour ne pas lire deux fois la même phrase de la semaine. Le ton est moqueur, avec des memes et des répliques cultes glissées dans les messages :</p>
 <ul>
@@ -934,7 +964,8 @@
 <li>les montées et descentes de division et de tier ;</li>
 <li>l'alerte tilt ;</li>
 <li>les messages des objectifs de rang ;</li>
-<li>les verdicts du récap de session.</li>
+<li>les verdicts du récap de session ;</li>
+<li>le commentaire du bilan LP du jour (une vingtaine).</li>
 </ul>
 <p>La formulation est <strong>tirée au hasard</strong> à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les formulations qui parlent de LP ou de climb ne sortent qu'après une classée (Solo/Duo ou Flex), jamais en ARAM ni en Swiftplay ; l'ARAM et l'Arène ont leurs propres formulations en plus. Les textes sont dans <code>messages/&lt;langue&gt;/&lt;situation&gt;.txt</code>, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>). Le tirage est fait par <code>VariantPicker</code> (<code>i18n.py</code>).</p>
 <h2 id="classement-de-la-semaine">Classement de la semaine<a class="headerlink" href="#classement-de-la-semaine" title="Permanent link">&para;</a></h2>
@@ -995,7 +1026,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 <li><code>src</code> : toujours <code>slash</code> (<code>prefix</code> dans les logs antérieurs à la version 2.0.0).</li>
 <li>Durées : <code>ms</code> est la durée totale vue par l'utilisateur (du clic à la réponse), <code>bot_ms</code> le traitement par le bot (réponse comprise), <code>discord_ms</code> le délai entre le clic et la réception par le bot.</li>
 <li><code>status</code> : <code>ok</code>, <code>user_error</code> (erreur expliquée à l'utilisateur, compte introuvable compris ; <code>error</code> contient la clé du message) ou <code>error</code> (bug, le détail est aussi dans les logs <code>ERROR</code>).</li>
-<li>Événements : <code>match_alert</code> (alerte de partie envoyée), <code>live_alert</code> (alerte en game envoyée), <code>weekly_recap</code> (classement hebdo), <code>goal_reminder</code> (point objectifs), <code>session_recap</code> (récap de session), <code>riot_id_changed</code> (pseudo ou tag d'un joueur suivi changé).</li>
+<li>Événements : <code>match_alert</code> (alerte de partie envoyée), <code>live_alert</code> (alerte en game envoyée), <code>weekly_recap</code> (classement hebdo), <code>goal_reminder</code> (point objectifs), <code>daily_lp</code> (bilan LP du jour), <code>session_recap</code> (récap de session), <code>riot_id_changed</code> (pseudo ou tag d'un joueur suivi changé).</li>
 </ul>
 <p>Toutes les minutes, une ligne <code>RIOT {json}</code> résume l'utilisation de l'API Riot depuis la précédente :</p>
 <div class="highlight"><pre><span></span><code>RIOT {"window_s":60,"requests":42,"status":{"200":40,"404":2},"endpoints":{"match-v5 match":{"n":12,"errors":0,"avg_ms":180}},"app_limit":"20:1,100:120","app_count":"3:1,45:120","method":{},"limiter_wait_s":0.0,"retry_after_s":0,"rate_limited":{},"local_limits":"20:1,100:120"}

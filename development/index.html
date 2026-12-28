@@ -651,7 +651,7 @@ cogs/goals.py         /goal command (part of CommandsCog)
 cogs/accounts.py      account a command is about: name and tag, tracked player, linked account
 cogs/mention.py       reply to a bare mention of the bot (@BotDiff): points to /help
 cogs/backup.py        database backup to a Discord channel (4:00 and on startup)
-cogs/tracking.py      tracking loop (every 2 min), alerts, ranks, tilt, Monday recap, 19:00 goal check, session recaps
+cogs/tracking.py      tracking loop (every 2 min), alerts, ranks, tilt, Monday recap, 19:00 goal check, midnight LP recap, session recaps
 services.py           profile / history loading, errors shown to the user
 riot_api.py           Riot API client: rate limiter, game cache
 disk_cache.py         disk cache (cache.db): games, Riot ID → PUUID, lolalytics averages
@@ -660,6 +660,7 @@ lolalytics.py         per champion, rank and role averages read from lolalytics.
 models.py             game data (Match, Participant, PlayerRef, LiveGame)
 ranks.py              rank comparison, LP, rank up / down messages
 lp_history.py         LP over time: changes, peak (/profile)
+daily_lp.py           daily LP recap: day boundaries, LP per player
 leaderboard.py        weekly leaderboard: week boundaries, sorting
 goals.py              rank goals: distance, progress, state, deadlines
 sessions.py           play sessions: splitting, verdict ("should have stopped"…)
@@ -677,6 +678,7 @@ embeds/               Discord rendering
   example.py          made-up alerts of /test_alert
   help.py             /help: getting started, commands by group
   compare.py          /compare: two players face to face
+  daily_lp.py         daily LP recap
   leaderboard.py      /leaderboard and Monday recap
   goals.py            goals (/goal, daily check)
   session.py          session recap

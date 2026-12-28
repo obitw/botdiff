@@ -651,7 +651,7 @@ cogs/goals.py         commande /goal (incluse dans CommandsCog)
 cogs/accounts.py      compte visé par une commande : pseudo et tag, joueur suivi, compte lié
 cogs/mention.py       réponse à une simple mention du bot (@BotDiff) : renvoie vers /help
 cogs/backup.py        sauvegarde de la base dans un salon Discord (4 h et au démarrage)
-cogs/tracking.py      boucle de suivi (toutes les 2 min), alertes, rangs, tilt, récap du lundi, point objectifs de 19 h, récaps de session
+cogs/tracking.py      boucle de suivi (toutes les 2 min), alertes, rangs, tilt, récap du lundi, point objectifs de 19 h, bilan LP de minuit, récaps de session
 services.py           chargement profil / historique, erreurs montrées à l'utilisateur
 riot_api.py           client de l'API Riot : limiteur de débit, cache des parties
 disk_cache.py         cache disque (cache.db) : parties, Riot ID → PUUID, moyennes lolalytics
@@ -660,6 +660,7 @@ lolalytics.py         moyennes par champion, rang et poste lues sur lolalytics.c
 models.py             données d'un match (Match, Participant, PlayerRef, LiveGame)
 ranks.py              comparaison des rangs, LP, messages de montée / descente
 lp_history.py         évolution des LP : variations, pic (/profile)
+daily_lp.py           bilan LP du jour : bornes de la journée, LP par joueur
 leaderboard.py        classement hebdomadaire : bornes de la semaine, tri
 goals.py              objectifs de rang : distance, progression, état, dates limites
 sessions.py           sessions de jeu : découpage, verdict (« il fallait s'arrêter »…)
@@ -677,6 +678,7 @@ embeds/               rendu Discord
   example.py          alertes fictives de /test_alert
   help.py             /help : démarrage, commandes par groupe
   compare.py          /compare : deux joueurs face à face
+  daily_lp.py         bilan LP du jour
   leaderboard.py      /leaderboard et récap du lundi
   goals.py            objectifs (/goal, point quotidien)
   session.py          récap de session
