@@ -187,6 +187,7 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "`/add` et `/remove` réservés à la permission « Gérer le serveur »",
         "en": '`/add` and `/remove` restricted to the "Manage Server" permission',
     },
+    "setting_daily_lp": {"fr": "Bilan LP du jour", "en": "Daily LP recap"},
     "setting_live_alerts": {"fr": "Alertes de début de partie", "en": "Game started alerts"},
     "tracking_restricted": {
         "fr": "Sur ce serveur, il faut la permission « Gérer le serveur » pour ajouter ou retirer un joueur.",
@@ -412,6 +413,21 @@ MESSAGES: dict[str, dict[str, str]] = {
     "goal_deadline_date": {"fr": "📅 avant le {date}", "en": "📅 by {date}"},
     "goal_achieved_on": {"fr": "le {date}", "en": "on {date}"},
     # Alertes immédiates (après une classée)
+    # ── Bilan LP du jour ───────────────────────────────────
+    "daily_lp_title": {"fr": "🌃  Bilan LP du {date}", "en": "🌃  LP recap for {date}"},
+    "daily_lp_line": {
+        "fr": "{icon} **{player}** : **{lp}** · {wins}V / {losses}D",
+        "en": "{icon} **{player}**: **{lp}** · {wins}W / {losses}L",
+    },
+    "daily_lp_total": {"fr": "🧮 Total du serveur : **{lp}**", "en": "🧮 Server total: **{lp}**"},
+    "daily_lp_even": {
+        "fr": "0 LP au total. Toute une journée pour rester exactement au même endroit.",
+        "en": "0 LP overall. A whole day to stay in the exact same place.",
+    },
+    "daily_lp_footer": {
+        "fr": "Solo/Duo, de minuit à minuit  •  /settings pour couper ce bilan",
+        "en": "Solo/Duo, midnight to midnight  •  /settings to turn this recap off",
+    },
     # ── Récap de session ───────────────────────────────────
     "session_title": {"fr": "🌙  Fin de session pour {player}", "en": "🌙  Session over for {player}"},
     "session_record": {
@@ -660,6 +676,7 @@ COMMAND_TEXTS_FR = {
     "Turn the setting on or off": "Activer ou désactiver le réglage",
     "Only managers can add and remove players": "Ajout et retrait réservés aux gestionnaires",
     "Game started alerts": "Alertes de début de partie",
+    "Daily LP recap": "Bilan LP du jour",
     "On": "Activé",
     "Off": "Désactivé",
     "How the bot works: getting started and list of commands.": (

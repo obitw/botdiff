@@ -53,6 +53,10 @@ home:
         text: The 📊 Details button, under every alert, shows all ten players.
         image: details
         alt: Champions, KDA and damage of the ten players in a game
+      - title: The daily LP recap
+        text: Every night, who gained LP and who gave them away.
+        image: daily_lp
+        alt: LP gained and lost during the day by four players
     - - title: The weekly leaderboard
         text: Who played the most, who won the most, and who should have stopped.
         image: leaderboard
@@ -65,6 +69,10 @@ home:
         text: /champion compares your games with the average of players at your level.
         image: champion
         alt: Stats on Ahri compared with the average for the rank
+      - title: Two players face to face
+        text: /compare settles the argument, with numbers.
+        image: compare
+        alt: Two players compared on seven points
       - title: The latest games
         text: /history shows a player's last five games.
         image: history

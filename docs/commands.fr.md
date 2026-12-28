@@ -256,6 +256,7 @@ Passe tous les messages du bot en anglais ou en français, pour tout le serveur.
 | Réglage | Par défaut | Effet |
 | --- | --- | --- |
 | Ajout et retrait réservés aux gestionnaires | désactivé | `/add` et `/remove` demandent la permission « Gérer le serveur », comme `/link` pour un compte pas encore suivi. Utile sur un gros serveur |
+| Bilan LP du jour | activé | Désactivé : plus de [bilan LP](how-it-works.md#bilan-lp-du-jour) posté après minuit |
 | Alertes de début de partie | activé | Désactivé : plus d'alerte quand un joueur lance une partie. Les alertes de fin de partie et le reste ne changent pas |
 
 ### `/test_alert` — tester une alerte

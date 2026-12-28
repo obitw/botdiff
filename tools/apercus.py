@@ -28,10 +28,12 @@ from pathlib import Path
 import discord
 from PIL import Image, ImageChops
 
+from daily_lp import DayLp
 from database import PlayerResults, TrackedPlayer
 from embeds import utils as eutils
 from embeds.champion import PlayerAverages, build_champion_embed
 from embeds.compare import Form, build_compare_embed
+from embeds.daily_lp import build_daily_lp_embed
 from embeds.goals import build_goals_embed
 from embeds.history import build_history_embed
 from embeds.leaderboard import build_leaderboard_embed
@@ -540,6 +542,10 @@ async def generate(lang: str) -> None:
     left = Form(K, Rank("GOLD", "I", 12), 18, 61.1, 3.42, 6.9, 28940, 21, 6.8)
     right = Form(M, Rank("GOLD", "IV", 62), 16, 56.3, 2.87, 7.6, 25310, 17, 6.1)
     page("compare", None, [build_compare_embed(left, right, [], LANG)], [])
+
+    # 14. Bilan LP du jour.
+    days = [DayLp(K, 41, 3, 1), DayLp(Z, 18, 2, 1), DayLp(M, -4, 1, 1), DayLp(T, -61, 0, 3)]
+    page("daily_lp", None, [build_daily_lp_embed(days, now.date(), 1, OnlyFirst(), LANG)], [])
 
 
 async def main() -> None:

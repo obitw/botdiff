@@ -9,7 +9,7 @@ import time
 from collections import defaultdict
 from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta
 from datetime import time as dtime
 from itertools import takewhile
 from typing import TYPE_CHECKING, Any
@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING, Any
 import discord
 from discord.ext import commands, tasks
 
+from daily_lp import compute_day, day_bounds
 from database import Database, GameStats, TrackedPlayer
+from embeds.daily_lp import build_daily_lp_embed
 from embeds.goals import build_goals_embed
 from embeds.leaderboard import build_week_embeds
 from embeds.live import build_live_embed
@@ -63,6 +65,9 @@ TILT_STREAK = 4
 WEEKLY_RECAP_TIME = dtime(hour=10, tzinfo=TIMEZONE)
 # Point quotidien sur les objectifs de rang.
 GOAL_REMINDER_TIME = dtime(hour=19, tzinfo=TIMEZONE)
+
+# Bilan LP de la veille. Un peu après minuit : Riot met quelques minutes à publier une partie finie à 23 h 59.
+DAILY_LP_TIME = dtime(hour=0, minute=15, tzinfo=TIMEZONE)
 
 
 class PlayerActivity:
@@ -233,11 +238,13 @@ class TrackingCog(commands.Cog):
         self.check_matches.start()
         self.weekly_recap.start()
         self.goal_reminder.start()
+        self.daily_lp.start()
 
     async def cog_unload(self) -> None:
         self.check_matches.cancel()
         self.weekly_recap.cancel()
         self.goal_reminder.cancel()
+        self.daily_lp.cancel()
 
     # ── Boucle ──────────────────────────────────────────────
     @tasks.loop(minutes=CHECK_INTERVAL_MINUTES)
@@ -324,6 +331,31 @@ class TrackingCog(commands.Cog):
             log_event("goal_reminder", guild_id=guild_id, players=len(entries))
             for puuid, fields in updates.items():
                 db.update_goal(puuid, guild_id, **fields)
+
+    @tasks.loop(time=DAILY_LP_TIME)
+    async def daily_lp(self) -> None:
+        await self.post_daily_lp()
+
+    @daily_lp.before_loop
+    async def _before_daily_lp(self) -> None:
+        await self.bot.wait_until_ready()
+
+    async def post_daily_lp(self, now: datetime | None = None) -> None:
+        """Poste les LP de la veille sur chaque serveur où quelqu'un a joué en Solo/Duo."""
+        yesterday = (now or datetime.now(TIMEZONE)).astimezone(TIMEZONE).date() - timedelta(days=1)
+        db = self.bot.db
+        for guild_id, channel_id in db.guilds_with_channel():
+            channel = self.bot.get_channel(channel_id)
+            if channel is None or not db.get_option(guild_id, "daily_lp"):
+                continue
+            days = compute_day(db.games_between(guild_id, *day_bounds(yesterday)))
+            if not days:
+                continue
+            embed = build_daily_lp_embed(
+                days, yesterday, guild_id, self.bot.variants, db.get_language(guild_id)
+            )
+            if await _send(channel, f"le bilan LP (serveur {guild_id})", embed=embed):
+                log_event("daily_lp", guild_id=guild_id, players=len(days))
 
     async def run_cycle(self, now: float | None = None) -> None:
         # PUUID d'une ancienne clé Riot, pas encore remplacé : Riot le refuserait à chaque requête.
