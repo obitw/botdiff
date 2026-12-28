@@ -30,6 +30,13 @@ BAD_MAX_KDA = 1.5
 BAD_MIN_DEATHS = 6
 BAD_DAMAGE_SHARE = 0.22  # au-dessus, beaucoup de morts mais un vrai apport : ni bon ni mauvais
 
+# Note sur 10 (Match.score) : poids de chaque critère, puis bonus ou malus du résultat.
+SCORE_KDA, SCORE_PARTICIPATION, SCORE_IMPACT, SCORE_SURVIVAL = 0.35, 0.2, 0.25, 0.2
+SCORE_RESULT = 0.5
+SCORE_AVERAGE_KDA = 3.0  # ce KDA vaut la moitié des points du critère
+SUPPORT_VISION_SHARE = 0.4  # part habituelle d'un support dans la vision de son équipe
+BOT_PUUID = "BOT"  # joueurs des parties Coop vs IA
+
 
 def game_mode_of(queue_id: int, game_mode: str = "") -> str | None:
     """Mode de la partie pour le choix des phrases : classée, ARAM, Arène ou autre (None)."""
@@ -193,6 +200,43 @@ class Match:
         elif p.kda < BAD_MAX_KDA and p.deaths >= BAD_MIN_DEATHS and damage_share < BAD_DAMAGE_SHARE:
             return PERF_BAD
         return None
+
+    def score(self, participant: Participant) -> float | None:
+        """Note sur 10, comparée à l'équipe : KDA, participation aux kills, apport (dégâts, ou vision pour
+        un support) et part des morts. Un joueur moyen est autour de 5.
+
+        None là où les parts de l'équipe ne veulent rien dire : Arène, remake, équipe trop petite ou seule.
+        """
+        p = participant
+        teams = [[x for x in self.participants if x.team_id == tid] for tid in self._team_ids()]
+        if self.is_arena or self.is_remake(p) or len(teams) < 2 or min(map(len, teams)) < PERF_MIN_TEAM:
+            return None
+        team = next(team for team in teams if team[0].team_id == p.team_id)
+
+        def share(attr: str) -> float:
+            return getattr(p, attr) / max(sum(getattr(x, attr) for x in team), 1)
+
+        # 0,5 pour une part égale à celle des autres, 1 à partir du double.
+        impact = share("damage") * len(team) / 2
+        if p.position == "UTILITY":
+            impact = max(impact, share("vision") / SUPPORT_VISION_SHARE / 2)
+        participation = (p.kills + p.assists) / max(sum(x.kills for x in team), 1)
+        points = (
+            SCORE_KDA * p.kda / (p.kda + SCORE_AVERAGE_KDA)
+            + SCORE_PARTICIPATION * min(participation, 1)
+            + SCORE_IMPACT * min(impact, 1)
+            + SCORE_SURVIVAL * max(1 - share("deaths") * len(team) / 2, 0)
+        )
+        return round(min(max(10 * points + (SCORE_RESULT if p.win else -SCORE_RESULT), 0), 10), 1)
+
+    def worst_player(self) -> Participant | None:
+        """Plus mauvaise note de la partie, les deux équipes confondues (à égalité, le plus de morts)."""
+        scores = [(s, -p.deaths, i) for i, p in enumerate(self.participants)
+                  if p.puuid != BOT_PUUID and (s := self.score(p)) is not None]  # fmt: skip
+        return self.participants[min(scores)[2]] if scores else None
+
+    def _team_ids(self) -> list[int]:
+        return sorted({p.team_id for p in self.participants})
 
     @property
     def is_arena(self) -> bool:

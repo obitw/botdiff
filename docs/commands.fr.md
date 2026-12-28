@@ -100,7 +100,7 @@ Possible pour le membre lié lui-même, ou pour un gestionnaire.
 /history [riot_id:Faker] [tag:T1]
 ```
 
-Une ligne par partie : résultat, champion, KDA, CS, file et durée. Bouton vers DPM.LOL.
+Une ligne par partie : résultat, champion, KDA, CS, file, durée et [note sur 10](how-it-works.md#alerte-de-fin-de-partie). Bouton vers DPM.LOL.
 
 ![/history](images/history.png){ width="420" }
 

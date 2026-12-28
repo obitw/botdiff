@@ -38,10 +38,17 @@ Chaque carte contient :
 - en **classée** (Solo/Duo ou Flex) : les LP gagnés ou perdus et le rang actuel dans cette file (📈 **+21 LP** • Gold II (54 LP)) ;
 - une série en cours à partir de 3 parties (🔥 4 victoires d'affilée, 🥶 3 défaites d'affilée) ;
 - le KDA, les CS (et CS/min), les dégâts et le score de vision ;
+- une **note sur 10** avec son appréciation (📝 **7,8/10** · le taf, et celui des autres) ;
 - une image avec les objets et les sorts d'invocateur ;
 - la file de jeu et la durée.
 
 ![Alerte de fin de partie](images/alerte.png){ width="560" }
+
+**La note** compare le joueur à son équipe : KDA (35 %), dégâts (25 %, ou la vision pour un support si elle lui rapporte plus), participation aux kills (20 %) et part des morts (20 %), avec un demi-point en plus pour une victoire et en moins pour une défaite. Un joueur moyen est autour de 5. C'est un calcul du bot, pas une note de Riot.
+
+Au-dessus des cartes, le bot désigne aussi le **pire joueur de la partie** : la note la plus basse des deux équipes. S'il est suivi sur le serveur, il est nommé ; sinon, seul son champion est cité.
+
+Pas de note ni de pire joueur en Arène et dans les modes coopératifs.
 
 Sous l'alerte, des boutons :
 

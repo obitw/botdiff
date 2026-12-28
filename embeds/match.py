@@ -6,10 +6,10 @@ import asyncio
 
 import discord
 
-from i18n import DEFAULT_LANGUAGE, t, variant_key
+from i18n import DEFAULT_LANGUAGE, VariantPicker, t, variant_key
 from models import PERF_BAD, PERF_GOOD, Match, PlayerRef
 
-from .cards import build_game_card
+from .cards import build_game_card, format_score
 from .utils import COLOR_NEUTRAL, TEAM_CONFIG
 
 # (victoire, performance) → phrases dédiées : messages/<langue>/<clé>_<suffixe>.txt
@@ -42,6 +42,29 @@ def intro_key(match: Match, puuids: list[str]) -> str:
         if len(performances) == 1 and (perf := performances.pop()) is not None:
             return f"{key}_{PERFORMANCE_SUFFIXES[parts[0].win, perf]}"
     return variant_key(key, match.mode)
+
+
+def alert_text(
+    match: Match, players: list[PlayerRef], picker: VariantPicker, guild_id: int, lang: str = DEFAULT_LANGUAGE
+) -> str:
+    """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie."""
+    names = ", ".join(f"**{p.display}**" for p in players)
+    text = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
+    worst = match.worst_player()
+    score = match.score(worst) if worst else None
+    if worst is None or score is None:
+        return text
+    # Un inconnu n'est désigné que par son champion : on ne chambre par leur nom que les joueurs suivis.
+    tracked = next((p for p in players if p.puuid == worst.puuid), None)
+    line = picker.pick(
+        guild_id,
+        lang,
+        "worst_player",
+        name=f"**{tracked.display}** ({worst.champion})" if tracked else f"**{worst.champion}**",
+        kda=f"{worst.kills}/{worst.deaths}/{worst.assists}",
+        score=format_score(score, lang),
+    )
+    return f"{text}\n{line}"
 
 
 async def build_match_embed(

@@ -9,6 +9,7 @@ import discord
 from i18n import DEFAULT_LANGUAGE
 from models import Match, Participant, PlayerRef
 
+from .cards import format_score
 from .utils import COLOR_INFO, dpm_url, format_duration, queue_name
 
 BANNER_PATH = Path(__file__).parent.parent / "assets" / "history_banner.png"
@@ -21,11 +22,13 @@ def _game_line(match: Match, p: Participant, lang: str) -> str:
         emoji = "🏆"
     else:
         emoji = "💀"
+    score = match.score(p)
+    note = f" · 📝 {format_score(score, lang)}" if score is not None else ""
     cs_per_min = p.cs / max(match.duration / 60, 1)
     return (
         f"{emoji} **{p.champion}** · {p.kills}/{p.deaths}/{p.assists} ({p.kda:.2f})"
         f" · {p.cs} CS ({cs_per_min:.1f}/min)\n"
-        f"-# {queue_name(match.queue_id, lang)} · {format_duration(match.duration)}"
+        f"-# {queue_name(match.queue_id, lang)} · {format_duration(match.duration)}{note}"
     )
 
 

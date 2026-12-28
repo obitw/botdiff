@@ -21,7 +21,7 @@ from database import Database, GameStats, TrackedPlayer
 from embeds.goals import build_goals_embed
 from embeds.leaderboard import build_week_embeds
 from embeds.live import build_live_embed
-from embeds.match import build_match_embed, intro_key
+from embeds.match import alert_text, build_match_embed
 from embeds.session import build_session_embed
 from goals import Goal, GoalStatus, State, evaluate, player_rank, target_label, total_lp
 from i18n import DEFAULT_LANGUAGE, t, variant, variant_key
@@ -592,9 +592,7 @@ class TrackingCog(commands.Cog):
             lp_lines=lp_lines,
             lang=lang,
         )
-        names = ", ".join(f"**{r.display}**" for r in refs)
-        key = intro_key(match, [p.puuid for p in players])
-        intro = self.bot.variants.pick(players[0].guild_id, lang, key, names=names)
+        intro = alert_text(match, refs, self.bot.variants, players[0].guild_id, lang)
         what = f"l'alerte du match {match.match_id}"
         if not await _send(channel, what, content=intro, embeds=embeds, files=files, view=view):
             return

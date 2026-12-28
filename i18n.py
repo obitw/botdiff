@@ -479,6 +479,15 @@ MESSAGES: dict[str, dict[str, str]] = {
     "lane_MIDDLE": {"fr": "mid", "en": "mid"},
     "lane_BOTTOM": {"fr": "ADC", "en": "ADC"},
     "lane_UTILITY": {"fr": "support", "en": "support"},
+    # ── Note de performance (carte d'une partie) ───────────
+    "score_line": {"fr": "📝 **{score}** · {comment}", "en": "📝 **{score}** · {comment}"},
+    "score_masterclass": {"fr": "masterclass, à encadrer", "en": "masterclass, frame it"},
+    "score_great": {"fr": "le taf, et celui des autres", "en": "did the job, and everyone else's"},
+    "score_good": {"fr": "propre, rien à dire (dommage)", "en": "clean, nothing to roast (sadly)"},
+    "score_average": {"fr": "a participé", "en": "was there"},
+    "score_weak": {"fr": "vu de loin, ça bougeait", "en": "from a distance, it was moving"},
+    "score_bad": {"fr": "sponsor officiel d'en face", "en": "official sponsor of the enemy team"},
+    "score_disaster": {"fr": "l'écran gris, version longue", "en": "gray screen, extended cut"},
     # ── Alerte « en game » ─────────────────────────────────
     "live_title": {"fr": "🎮  Partie en cours", "en": "🎮  Game in progress"},
     "live_unranked": {"fr": "Non classé", "en": "Unranked"},
