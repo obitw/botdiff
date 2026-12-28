@@ -48,6 +48,7 @@ def _participant(
         items=items,
         spells=(4, 14),
         early_surrender=False,
+        gold=4500 + 20 * cs + 300 * kills + 100 * assists,
         position=position,
     )
 
@@ -56,6 +57,7 @@ EXAMPLE_MATCH = Match(
     match_id=EXAMPLE_MATCH_ID,
     queue_id=QUEUE_RANKED_SOLO,
     duration=1912,
+    objectives={100: {"riftHerald": 1, "dragon": 3, "baron": 1}, 200: {"dragon": 1}},
     participants=(
         _participant("Darius", "TOP", 100, (5, 4, 4), 19800, 198, 17),
         _participant("LeeSin", "JUNGLE", 100, (6, 3, 12), 17400, 171, 32),

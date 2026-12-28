@@ -22,7 +22,7 @@ Pas d'alerte pour les parties personnalisées, l'entraînement et les tutoriels.
 
 ![Alerte de fin de partie](images/alerte.png){ width="560" }
 
-**La note sur 10** compare le joueur à son équipe : KDA, dégâts (ou vision pour un support), participation aux kills et morts. Un joueur moyen est autour de 5. C'est un calcul du bot, pas une note de Riot. Si le pire joueur de la partie est suivi sur le serveur, le bot le chambre.
+**La note sur 10** s'inspire du DPM Score : KDA, farm, or, dégâts, vision, duel avec l'adversaire direct et objectifs. En ARAM, elle compare le joueur à son équipe. Un joueur moyen est autour de 5. Si le pire joueur de la partie est suivi sur le serveur, le bot le chambre.
 
 Pas de note en Arène ni dans les modes coopératifs. Les remakes sont ignorés partout.
 

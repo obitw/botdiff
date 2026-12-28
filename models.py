@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
+
+import rating
 
 # Une partie de moins de 4 minutes est considérée comme un remake.
 REMAKE_MAX_DURATION = 240
@@ -22,6 +24,7 @@ ARENA_WIN_PLACEMENT = 4
 PERF_GOOD, PERF_BAD = "good", "bad"
 PERF_MIN_TEAM = 3  # en dessous, les parts de l'équipe ne veulent rien dire
 GOOD_MIN_SCORE = 7.5  # note sur 10 (Match.score) : une telle partie est bonne, quelles que soient les parts
+GOOD_MIN_RIFT_SCORE = 8.5  # pareil sur la Faille, où les notes montent plus haut (rating.py)
 GOOD_MIN_KDA = 2.5
 GOOD_KILL_SHARE = 0.35  # part des kills de l'équipe
 GOOD_DAMAGE_SHARE = 0.27  # part des dégâts de l'équipe (20 % = la moyenne à cinq)
@@ -31,7 +34,7 @@ BAD_MAX_KDA = 1.5
 BAD_MIN_DEATHS = 6
 BAD_DAMAGE_SHARE = 0.22  # au-dessus, beaucoup de morts mais un vrai apport : ni bon ni mauvais
 
-# Note sur 10 (Match.score) : poids de chaque critère, puis bonus ou malus du résultat.
+# Note sur 10 hors de la Faille (Match.score) : poids de chaque critère, puis bonus ou malus du résultat.
 SCORE_KDA, SCORE_PARTICIPATION, SCORE_IMPACT, SCORE_SURVIVAL = 0.35, 0.2, 0.25, 0.2
 SCORE_RESULT = 0.5
 SCORE_AVERAGE_KDA = 3.0  # ce KDA vaut la moitié des points du critère
@@ -107,6 +110,14 @@ class Participant:
     position: str = ""  # TOP, JUNGLE, MIDDLE, BOTTOM, UTILITY ; vide hors Faille
     tag: str = ""  # tag du Riot ID au moment de la partie (vide si Riot ne le donne pas)
     placement: int = 0  # place finale en Arène (1 à 8) ; 0 ailleurs
+    # Pour la note (rating.py).
+    xp: int = 0
+    objective_damage: int = 0
+    turrets: int = 0
+    solo_kills: int = 0
+    plates: int = 0
+    cs_10: int = 0  # sbires à 10 minutes
+    cs_lead: float = 0  # plus grande avance en CS sur l'adversaire direct
 
     @property
     def kda(self) -> float:
@@ -116,6 +127,7 @@ class Participant:
     def from_api(cls, p: dict[str, Any]) -> Participant:
         placement = p.get("placement") or p.get("subteamPlacement") or 0
         win = placement <= ARENA_WIN_PLACEMENT if placement else bool(p.get("win", False))
+        challenges = p.get("challenges") or {}
         return cls(
             puuid=p["puuid"],
             name=p.get("riotIdGameName") or p.get("summonerName") or "Inconnu",
@@ -135,6 +147,13 @@ class Participant:
             position=p.get("teamPosition") or "",
             tag=p.get("riotIdTagline") or "",
             placement=placement,
+            xp=p.get("champExperience", 0),
+            objective_damage=p.get("damageDealtToObjectives", 0),
+            turrets=p.get("turretTakedowns", 0),
+            solo_kills=challenges.get("soloKills", 0),
+            plates=challenges.get("turretPlatesTaken", 0),
+            cs_10=challenges.get("laneMinionsFirst10Minutes", 0),
+            cs_lead=challenges.get("maxCsAdvantageOnLaneOpponent", 0),
         )
 
 
@@ -146,6 +165,8 @@ class Match:
     participants: tuple[Participant, ...]
     ended_at: int | None = None  # horodatage Unix (secondes) de la fin de partie
     game_mode: str = ""  # gameMode de Riot : CLASSIC, ARAM, CHERRY (Arène)…
+    # Équipe → objectifs pris, avec les noms de Riot (dragon, baron…).
+    objectives: dict[int, dict[str, int]] = field(default_factory=dict, hash=False)
 
     @classmethod
     def from_api(cls, data: dict[str, Any]) -> Match:
@@ -157,6 +178,10 @@ class Match:
             duration=info.get("gameDuration", 0),
             participants=tuple(Participant.from_api(p) for p in info.get("participants", [])),
             ended_at=_end_timestamp(info),
+            objectives={
+                team.get("teamId", 0): {k: v.get("kills", 0) for k, v in team.get("objectives", {}).items()}
+                for team in info.get("teams", [])
+            },
         )
 
     def participant(self, puuid: str) -> Participant | None:
@@ -189,7 +214,7 @@ class Match:
         team = [x for x in self.participants if x.team_id == p.team_id]
         if self.is_arena or self.is_remake(p) or len(team) < PERF_MIN_TEAM:
             return None
-        if (self.score(p) or 0) >= GOOD_MIN_SCORE:
+        if (self.score(p) or 0) >= (GOOD_MIN_RIFT_SCORE if rating.is_rated(self) else GOOD_MIN_SCORE):
             return PERF_GOOD
         team_kills = max(sum(x.kills for x in team), 1)
         damage_share = p.damage / max(sum(x.damage for x in team), 1)
@@ -206,8 +231,9 @@ class Match:
         return None
 
     def score(self, participant: Participant) -> float | None:
-        """Note sur 10, comparée à l'équipe : KDA, participation aux kills, apport (dégâts, ou vision pour
-        un support) et part des morts. Un joueur moyen est autour de 5.
+        """Note sur 10 ; un joueur moyen est autour de 5. Sur la Faille : voir rating.py.
+
+        Ailleurs (ARAM…), comparée à l'équipe : KDA, participation aux kills, dégâts et part des morts.
 
         None là où les parts de l'équipe ne veulent rien dire : Arène, remake, équipe trop petite ou seule.
         """
@@ -215,6 +241,8 @@ class Match:
         teams = [[x for x in self.participants if x.team_id == tid] for tid in self._team_ids()]
         if self.is_arena or self.is_remake(p) or len(teams) < 2 or min(map(len, teams)) < PERF_MIN_TEAM:
             return None
+        if rating.is_rated(self):
+            return rating.rift_score(self, p)
         team = next(team for team in teams if team[0].team_id == p.team_id)
 
         def share(attr: str) -> float:

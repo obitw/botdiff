@@ -119,6 +119,7 @@ def participant(puuid, name, team, win, champ, k, d, a, dmg, cs, vision):
         "deaths": d,
         "assists": a,
         "totalDamageDealtToChampions": dmg,
+        "goldEarned": 4500 + 20 * cs + 300 * k + 100 * a,
         "totalMinionsKilled": cs,
         "neutralMinionsKilled": 0,
         "visionScore": vision,
