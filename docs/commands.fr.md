@@ -148,7 +148,7 @@ Si lolalytics est injoignable ou change sa page, la commande le dit au lieu d'af
 /compare opponent:Faker#T1 [riot_id:Caps#EUW]
 ```
 
-Compare deux joueurs sur sept points : rang Solo/Duo, winrate, KDA, CS/min, dégâts, vision et [note moyenne](how-it-works.md#alerte-de-fin-de-partie). Une affiche « VS » oppose leurs **champions les plus joués**, avec leur rang et le score final ; dessous, un tableau montre qui gagne chaque point (◄ ►), et le bot rend son verdict.
+Compare deux joueurs sur sept points : rang Solo/Duo, winrate, KDA, CS/min, dégâts, vision et [note moyenne](how-it-works.md#alerte-de-fin-de-partie). Le bot rend son verdict, avec une affiche « VS » : leurs **champions les plus joués**, le score final, et une barre bleue contre rouge pour chaque stat.
 
 - Sans `riot_id`, c'est **ton compte lié** contre l'adversaire (`adversaire` si ton Discord est en français).
 - Le tag se met dans le nom (`Faker#T1`). Il est facultatif pour un joueur suivi dont le pseudo est unique sur le serveur.
