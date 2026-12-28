@@ -7,6 +7,7 @@ import logging
 import pytest
 
 from cogs.tracking import TrackingCog
+from i18n import recall
 from models import LiveGame
 from riot_api import RiotAPI, RiotAPIError
 
@@ -258,6 +259,29 @@ async def test_alerte_de_fin_en_reponse_au_debut(tracked_bot, tracking, riot, ch
     assert reference.fail_if_not_exists is False  # alerte supprimée : celle de fin part quand même
 
 
+@pytest.mark.parametrize(
+    ("start", "line"),
+    [
+        ("🎮 **Alice#EUW** est en game. Les paris sont ouverts.", True),
+        ("🎮 **Alice#EUW** lance une partie !", False),  # rien à rappeler
+    ],
+)
+async def test_rappel_de_la_phrase_de_debut(
+    tracked_bot, tracking, riot, channel, monkeypatch, start, line
+) -> None:
+    pick = tracked_bot.variants.pick
+    monkeypatch.setattr(
+        tracked_bot.variants,
+        "pick",
+        lambda guild, lang, key, **kw: start if "started" in key else pick(guild, lang, key, **kw),
+    )
+    await _play(tracking, riot)
+    await tracking.run_cycle()
+    recalls = {f"-# {recall('fr', start, win, 0)}" for win in (True, False)}
+    second = [*channel.sent[1]["content"].split("\n"), ""][1]  # juste sous la grande phrase
+    assert (second in recalls) is line
+
+
 async def test_pas_de_reponse_a_une_autre_partie(tracked_bot, tracking, riot, channel) -> None:
     await _play(tracking, riot, game_id=199)
     await tracking.run_cycle()
@@ -277,4 +301,4 @@ def test_anciennes_alertes_de_debut_oubliees(db) -> None:
         db.conn.execute("UPDATE live_alerts SET sent_at = sent_at - 2 * 86400")
     db.save_live_alert(GUILD_ID, 2, CHANNEL_ID, 20)
     assert db.live_alert(GUILD_ID, 1, CHANNEL_ID) is None
-    assert db.live_alert(GUILD_ID, 2, CHANNEL_ID) == 20
+    assert db.live_alert(GUILD_ID, 2, CHANNEL_ID) == (20, "")

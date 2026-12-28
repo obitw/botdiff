@@ -6,7 +6,7 @@ import asyncio
 
 import discord
 
-from i18n import DEFAULT_LANGUAGE, VariantPicker, t, variant_key
+from i18n import DEFAULT_LANGUAGE, VariantPicker, recall, t, variant_key
 from models import PERF_BAD, PERF_GOOD, Match, PlayerRef
 from ranks import LpChange
 
@@ -48,11 +48,21 @@ def intro_key(match: Match, puuids: list[str]) -> str:
 
 
 def alert_text(
-    match: Match, players: list[PlayerRef], picker: VariantPicker, guild_id: int, lang: str = DEFAULT_LANGUAGE
+    match: Match,
+    players: list[PlayerRef],
+    picker: VariantPicker,
+    guild_id: int,
+    lang: str = DEFAULT_LANGUAGE,
+    start_text: str = "",
 ) -> str:
-    """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie s'il est suivi."""
+    """Texte au-dessus de l'alerte : phrase sur le résultat, puis en petit le rappel de l'alerte de début
+    (`start_text`) et le pire joueur de la partie s'il est suivi."""
     names = ", ".join(f"**{p.display}**" for p in players)
     text = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
+    parts = [part for p in players if (part := match.participant(p.puuid)) is not None]
+    if len({part.win for part in parts}) == 1:  # équipes opposées : ni victoire ni défaite
+        line = recall(lang, start_text, parts[0].win, sum(part.deaths for part in parts))
+        text += f"\n-# {line}" if line else ""
     worst = match.worst_player()
     score = match.score(worst) if worst else None
     # On ne chambre que les joueurs suivis : un inconnu n'intéresse personne sur le serveur.

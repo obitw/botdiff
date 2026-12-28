@@ -359,6 +359,10 @@ def _migration_17_live_alerts(conn: sqlite3.Connection) -> None:
     )
 
 
+def _migration_18_live_alert_text(conn: sqlite3.Connection) -> None:
+    conn.execute("ALTER TABLE live_alerts ADD COLUMN text TEXT NOT NULL DEFAULT ''")
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -378,6 +382,7 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_15_key_change,
     _migration_16_unused,
     _migration_17_live_alerts,
+    _migration_18_live_alert_text,
 ]
 
 LIVE_ALERT_KEPT_S = 24 * 3600  # une partie est finie bien avant
@@ -585,24 +590,26 @@ class Database:
                 (game_id, puuid, guild_id),
             )
 
-    def save_live_alert(self, guild_id: int, game_id: int, channel_id: int, message_id: int) -> None:
+    def save_live_alert(
+        self, guild_id: int, game_id: int, channel_id: int, message_id: int, text: str = ""
+    ) -> None:
         """Retient l'alerte de début d'une partie, et oublie celles des parties finies depuis longtemps."""
         now = int(time.time())
         with self.conn:
             self.conn.execute("DELETE FROM live_alerts WHERE sent_at < ?", (now - LIVE_ALERT_KEPT_S,))
             self.conn.execute(
-                "INSERT OR REPLACE INTO live_alerts (guild_id, game_id, channel_id, message_id, sent_at)"
-                " VALUES (?, ?, ?, ?, ?)",
-                (guild_id, game_id, channel_id, message_id, now),
+                "INSERT OR REPLACE INTO live_alerts (guild_id, game_id, channel_id, message_id, sent_at, text)"
+                " VALUES (?, ?, ?, ?, ?, ?)",
+                (guild_id, game_id, channel_id, message_id, now, text),
             )
 
-    def live_alert(self, guild_id: int, game_id: int, channel_id: int) -> int | None:
-        """Message de l'alerte de début de cette partie, s'il est dans ce salon."""
+    def live_alert(self, guild_id: int, game_id: int, channel_id: int) -> tuple[int, str] | None:
+        """Alerte de début de cette partie (message, phrase), si elle est dans ce salon."""
         row = self.conn.execute(
-            "SELECT message_id FROM live_alerts WHERE guild_id=? AND game_id=? AND channel_id=?",
+            "SELECT message_id, text FROM live_alerts WHERE guild_id=? AND game_id=? AND channel_id=?",
             (guild_id, game_id, channel_id),
         ).fetchone()
-        return row["message_id"] if row else None
+        return (row["message_id"], row["text"]) if row else None
 
     def update_streak(self, puuid: str, guild_id: int, streak: int) -> None:
         with self.conn:

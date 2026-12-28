@@ -18,7 +18,7 @@ No alert for custom games, the practice tool and tutorials. [`/settings`](comman
 
 ## End-of-game alert
 
-At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. The message replies to the game started alert of the same game.
+At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. The message replies to the game started alert of the same game, sometimes with a nod to its sentence.
 
 ![End-of-game alert](images/alerte.png){ width="560" }
 

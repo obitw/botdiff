@@ -33,6 +33,10 @@ Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte
 - En anglais, des références qui parlent aux anglophones (memes internet, gaming), pas des traductions de memes français.
 - En français, rester neutre sur le genre du joueur : « {player} enchaîne », « quelle soirée », pas « il est nul » ni « elle est en feu ».
 
+## Rappels de l'alerte de début
+
+`recalls_fr.txt` et `recalls_en.txt` : petite ligne sous la phrase de fin, qui répond à la phrase de début. Une ligne par rappel : `morceau de la phrase de début | si victoire | si défaite`. Le premier morceau trouvé gagne ; `{deaths}` est le nombre de morts. Sans emoji, 80 caractères au plus. En changeant une phrase de `game_started`, vérifier son rappel.
+
 ## Les situations
 
 | Fichier | Quand | Paramètres |

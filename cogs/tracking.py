@@ -625,11 +625,18 @@ class TrackingCog(commands.Cog):
             lp=lp,
             lang=lang,
         )
-        intro = alert_text(match, refs, self.bot.variants, players[0].guild_id, lang)
+        guild_id = players[0].guild_id
+        start = self._live_alert(match, guild_id, channel)
+        intro = alert_text(
+            match, refs, self.bot.variants, guild_id, lang, start_text=start[1] if start else ""
+        )
         what = f"l'alerte du match {match.match_id}"
         message = card_message(embeds, files, view, intro)
-        if (reference := self._live_alert_reference(match, players[0].guild_id, channel)) is not None:
-            message["reference"] = reference
+        if start:
+            # Supprimée entre-temps : Discord l'ignore, et l'alerte de fin part sans réponse.
+            message["reference"] = discord.MessageReference(
+                message_id=start[0], channel_id=channel.id, guild_id=guild_id, fail_if_not_exists=False
+            )
         if not await _send(channel, what, **message):
             return
         logger.info("Alerte envoyée pour le match %s (serveur %s).", match.match_id, players[0].guild_id)
@@ -644,17 +651,10 @@ class TrackingCog(commands.Cog):
             index = self.bot.variants.index(player.guild_id, lang, key)
             await _send(channel, "l'alerte tilt", content=tilt_message(player, lang, index, key))
 
-    def _live_alert_reference(
-        self, match: Match, guild_id: int, channel: Any
-    ) -> discord.MessageReference | None:
-        """L'alerte de début de cette partie, pour y répondre. Supprimée entre-temps : Discord l'ignore."""
+    def _live_alert(self, match: Match, guild_id: int, channel: Any) -> tuple[int, str] | None:
+        """L'alerte de début de cette partie (message, phrase), pour y répondre."""
         game_id = match.match_id.rpartition("_")[2]  # « EUW1_123 » → 123, le numéro donné par Spectator-V5
-        message_id = self.bot.db.live_alert(guild_id, int(game_id), channel.id) if game_id.isdigit() else None
-        if message_id is None:
-            return None
-        return discord.MessageReference(
-            message_id=message_id, channel_id=channel.id, guild_id=guild_id, fail_if_not_exists=False
-        )
+        return self.bot.db.live_alert(guild_id, int(game_id), channel.id) if game_id.isdigit() else None
 
     def _record_result(self, match: Match, player: TrackedPlayer, lp_change: int | None) -> bool:
         """Enregistre la partie et la série du joueur. True s'il vient d'atteindre la série de l'alerte tilt."""
@@ -723,7 +723,7 @@ class TrackingCog(commands.Cog):
             embed, files = await build_live_card(game, game_players, lang)
             message = card_message([embed], files, content=intro)
             if sent := await _send(channel, f"l'alerte en game (partie {game_id})", **message):
-                self.bot.db.save_live_alert(guild_id, game_id, channel.id, sent.id)
+                self.bot.db.save_live_alert(guild_id, game_id, channel.id, sent.id, intro)
                 log_event(
                     "live_alert",
                     game_id=game_id,

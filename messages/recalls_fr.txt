@@ -1,0 +1,39 @@
+# Rappels de l'alerte de début dans l'alerte de fin. Format : morceau de la phrase de début | victoire | défaite
+# Le premier morceau trouvé gagne. {deaths} : morts des joueurs suivis.
+est en game. Les paris sont ouverts | Ceux qui ont parié sur sa victoire sont riches. | J'espère que vous avez parié sur sa défaite.
+lance une partie. Les paris sont ouverts | Ceux qui ont parié sur sa victoire sont riches. | J'espère que vous avez parié sur sa défaite.
+Les paris sont ouverts | Ceux qui ont parié sur leur victoire sont riches. | J'espère que vous avez parié sur leur défaite.
+Faites vos jeux, rien ne va plus | Les jeux sont faits, et c'est gagné. | Rien n'allait plus, en effet.
+On parie sur la victoire ou sur le tilt | Victoire ou tilt ? Victoire. | Victoire ou tilt ? Tilt.
+On parie sur la victoire ou sur l'embrouille | Victoire ou embrouille ? Victoire. | Victoire ou embrouille ? Embrouille.
+cette fois c'est la bonne | Cette fois, c'était vraiment la bonne. | Finalement, ce n'était pas la bonne.
+Qu'est-ce qui pourrait mal tourner | Qu'est-ce qui pouvait mal tourner ? Rien, finalement. | Qu'est-ce qui pouvait mal tourner ? On a la réponse.
+On prépare le pop-corn | Le pop-corn valait le coup, le film était bon. | Le pop-corn est fini. C'était un film d'horreur.
+On compte les morts à la fin | On a compté les morts : {deaths}. Ça passe. | On a compté les morts : {deaths}. Deux fois, pour être sûr.
+juste une dernière | « Juste une dernière », gagnée. Donc une autre ? | « Juste une dernière », perdue. Donc une autre, pour se refaire ?
+Préparez les mouchoirs | Les mouchoirs n'ont pas servi. | Les mouchoirs ont servi.
+Pas de panique | Il n'y avait vraiment pas de quoi paniquer. | Vous pouvez paniquer, maintenant.
+ça va bien se passer. Peut-être | Ça s'est bien passé, comme prévu. | Finalement, ça ne s'est pas bien passé.
+on écrit l'histoire. Ou pas | On devait écrire l'histoire. C'est fait. | On devait écrire l'histoire. Ou pas.
+L'histoire jugera | L'histoire a jugé : c'est oui. | L'histoire a jugé : c'est non.
+Allez, on y croit | On a bien fait d'y croire. | On y a cru. C'est déjà ça.
+Le suspense est insoutenable | Fin du suspense : c'est gagné. | Fin du suspense : c'est perdu.
+Les dés sont jetés | Les dés étaient jetés. Double six. | Les dés étaient jetés. Sous la table.
+La suite au prochain épisode | Voilà la suite de l'épisode. Ça finit bien. | Voilà la suite de l'épisode. Ça finit mal.
+C'est maintenant ou jamais | Maintenant ou jamais ? Maintenant. | Maintenant ou jamais ? Jamais.
+Le mental est prêt ? Pas sûr | Le mental était prêt, finalement. | Le mental n'était pas prêt.
+Le jungler adverse est | Le jungler adverse était prévenu. Ça n'a pas suffi. | Le jungler adverse était un peu trop bien prévenu.
+Bon courage aux adversaires | On avait souhaité bon courage aux adversaires. Pas assez. | Les adversaires n'ont pas eu besoin de courage.
+Les adversaires ne sont pas prêts | Les adversaires n'étaient pas prêts. C'est confirmé. | Les adversaires étaient prêts, finalement.
+On espère un bon draft | Le draft était bon. | On dira que c'était le draft.
+Tous les espoirs sont permis | Tous les espoirs étaient permis. On a bien fait. | Tous les espoirs étaient permis. On s'est emballés.
+pas de « ff 15 » | Pas de « ff 15 », et ça paie. | Finalement, un « ff 15 » aurait fait gagner du temps.
+ouvelle aventure commence | L'aventure se termine bien. | L'aventure se termine mal.
+L'union fait la force | L'union a bien fait la force. | L'union n'a pas fait la force.
+Ensemble, tout devient possible | Tout était possible, même gagner. | Tout était possible, même perdre. On avait prévenu.
+Ou de cauchemar | Rêve ou cauchemar ? L'équipe de rêve. | Rêve ou cauchemar ? L'équipe de cauchemar.
+Coordination : à vérifier | Coordination : vérifiée. | Coordination : introuvable.
+On ne change pas une équipe qui perd | L'équipe qui perd a gagné. On ne comprend plus rien. | On ne change pas une équipe qui perd. La preuve.
+Les poros sont prévenus | Les poros sont fiers. | Les poros sont déçus.
+Un seul chemin, aucune excuse | Un seul chemin, et c'était le bon. | Un seul chemin, et toujours aucune excuse.
+On espère un bon reroll | Le reroll était bon. | On dira que c'était le reroll.

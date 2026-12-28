@@ -1,0 +1,36 @@
+# Recalls of the start alert in the end alert. Format: part of the start sentence | win | loss
+# The first part found wins. {deaths}: deaths of the tracked players.
+Place your bets | Whoever bet on the win is rich now. | Hope you bet on the loss.
+Betting on the win or the tilt | Win or tilt? Win. | Win or tilt? Tilt.
+Betting on the win or the argument | Win or argument? Win. | Win or argument? Argument.
+This is the one, surely | It really was the one. | It was not the one.
+What could possibly go wrong | What could go wrong? Nothing, apparently. | What could go wrong? Now we know.
+Grab the popcorn | The popcorn was worth it. Good movie. | The popcorn is gone. It was a horror movie.
+We'll count the deaths later | We counted the deaths: {deaths}. Acceptable. | We counted the deaths: {deaths}. Twice, to be sure.
+just one more | "Just one more", and it's a win. So, another one? | "Just one more", and it's a loss. So, another one?
+Get the tissues ready | The tissues weren't needed. | The tissues were needed.
+Don't panic | There really was no need to panic. | You may panic now.
+it'll be fine. Probably | It was fine, as promised. | It was not fine.
+Tonight we make history. Or not | We said we'd make history. Done. | We said we'd make history. Or not.
+History will be the judge | History has judged: it's a yes. | History has judged: it's a no.
+Let's believe | We were right to believe. | We believed. That's something.
+The suspense is unbearable | The suspense is over: it's a win. | The suspense is over: it's a loss.
+The die is cast | The die was cast. It's a six. | The die was cast. It fell off the table.
+To be continued | The next episode is out. Happy ending. | The next episode is out. No happy ending.
+It's now or never | Now or never? Now. | Now or never? Never.
+Mental ready? Not sure | The mental was ready after all. | The mental was not ready.
+The enemy jungler has been warned | The enemy jungler was warned. It didn't help. | The enemy jungler was warned a bit too well.
+Good luck to the enemy team | We wished the enemy good luck. Not enough of it. | The enemy team didn't need the luck.
+The enemy team isn't ready | The enemy team wasn't ready. Confirmed. | The enemy team was ready after all.
+Hoping for a good draft | The draft was good. | Let's say it was the draft.
+Anything can happen | Anything could happen. Even a win. | Anything could happen. It did.
+No "ff 15" tonight | No "ff 15", and it paid off. | An "ff 15" would have saved some time.
+new adventure begins | The adventure ends well. | The adventure ends badly.
+Strength in numbers | There was strength in numbers. | There was no strength in numbers.
+Even losing | Anything was possible, even winning. | Anything was possible, even losing. We did warn you.
+Or nightmare team | Dream or nightmare? Dream team. | Dream or nightmare? Nightmare team.
+Coordination: to be confirmed | Coordination: confirmed. | Coordination: not found.
+Never change a losing team | The losing team won. We're lost. | Never change a losing team. Case in point.
+The poros have been warned | The poros are proud. | The poros are disappointed.
+One lane, no excuses | One lane, and it was the right one. | One lane, and still no excuses.
+Hoping for a good reroll | The reroll was good. | Let's say it was the reroll.

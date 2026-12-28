@@ -8,7 +8,7 @@ import string
 import pytest
 
 from embeds.match import PERFORMANCE_SUFFIXES
-from i18n import LANGUAGES, MESSAGE_VARIANTS, MESSAGES_DIR, VARIANT_MODES, load_variants
+from i18n import LANGUAGES, MESSAGE_VARIANTS, MESSAGES_DIR, RECALLS, VARIANT_MODES, load_variants, recall
 
 MIN_VARIANTS = 50
 MAX_LENGTH = 120
@@ -103,3 +103,31 @@ def test_pas_de_classee_hors_fichiers_ranked(key: str) -> None:
             assert not re.search(r"\bLP\b|ranked|class[ée]e|ladder|elo hell|\bclimb\b", text, re.I), (
                 f"messages/{lang}/{key}.txt : « {text} » → {key.split('_')[0]}…_ranked.txt"
             )
+
+
+# ── Rappels de l'alerte de début (recalls_<langue>.txt) ─────
+@pytest.mark.parametrize("lang", LANGUAGES)
+def test_rappels(lang: str) -> None:
+    starts = {
+        text
+        for key, texts in MESSAGE_VARIANTS.items()
+        if key.startswith("game_started")
+        for text in texts[lang]
+    }
+    # Chaque rappel sert : une phrase de début au moins le choisit (le premier morceau trouvé gagne).
+    used = {next((start for start, *_ in RECALLS[lang] if start in text), None) for text in starts}
+    assert {start for start, *_ in RECALLS[lang]} == used - {None}
+    for _, *lines in RECALLS[lang]:
+        for text in lines:
+            assert _fields(text) <= {"deaths"} and len(text) <= 80 and not EMOJI.search(text), text
+            assert not re.search(r"\bLP\b|ranked|class[ée]e|ladder", text, re.I), text
+
+
+def test_rappel_selon_le_resultat() -> None:
+    start = "🎮 **Alice#EUW** est en game. Les paris sont ouverts."
+    assert recall("fr", start, False, 3) == "J'espère que vous avez parié sur sa défaite."
+    assert recall("fr", "🎮 **A**, **B** sont en jeu. Les paris sont ouverts.", False, 3) == (
+        "J'espère que vous avez parié sur leur défaite."
+    )
+    assert "11" in recall("fr", "🎮 **Alice#EUW** est en partie. On compte les morts à la fin.", False, 11)
+    assert recall("fr", "🎮 **Alice#EUW** lance une partie !", True, 0) == ""

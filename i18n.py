@@ -502,6 +502,31 @@ def variant_key(key: str, mode: str | None) -> str:
 
 MESSAGE_VARIANTS = load_variants()
 
+
+def load_recalls(directory: Path = MESSAGES_DIR) -> dict[str, tuple[tuple[str, str, str], ...]]:
+    """Rappels de l'alerte de début, par langue : (morceau de la phrase de début, si victoire, si défaite)."""
+    recalls = {}
+    for path in sorted(directory.glob("recalls_*.txt")):
+        rows = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                start, won, lost = (part.strip() for part in line.split("|"))
+                rows.append((start, won, lost))
+        recalls[path.stem.removeprefix("recalls_")] = tuple(rows)
+    return recalls
+
+
+RECALLS = load_recalls()
+
+
+def recall(lang: str, start_text: str, win: bool, deaths: int) -> str:
+    """Clin d'œil à la phrase de l'alerte de début, « » si elle ne s'y prête pas."""
+    for start, won, lost in RECALLS.get(lang, ()):
+        if start in start_text:
+            return _fill(lang, won if win else lost, {"deaths": deaths})
+    return ""
+
+
 VOWELS = ("A", "E", "É", "I", "O", "U")
 MONTHS = {
     "fr": (
