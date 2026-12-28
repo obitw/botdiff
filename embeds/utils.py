@@ -22,7 +22,6 @@ DDRAGON_PROFILE_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/pr
 DDRAGON_ITEMS_URL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_US/item.json"
 DDRAGON_ITEM_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/item/{item_id}.png"
 DDRAGON_SPELL_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/spell/{spell}.png"
-CD_RANK_ICON = "https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/images/ranked-emblem/emblem-{tier}.png"
 # Icône d'un poste (teamPosition de Riot en minuscules : top, jungle, middle, bottom, utility).
 CD_POSITION_ICON = "https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/icon-position-{position}.png"
 DPM_PROFILE_URL = "https://dpm.lol/{riot_id}-{tag}"
@@ -185,6 +184,12 @@ def find_champion(query: str, champions: dict[int, Champion]) -> Champion | None
             return champion
     starts = [c for c in champions.values() if _normalize(c.name).startswith(wanted)]
     return starts[0] if len(starts) == 1 else None
+
+
+async def champion_name(key: str) -> str:
+    """« Lee Sin » pour LeeSin."""
+    champion = find_champion(key, await get_champions())
+    return champion.name if champion else key
 
 
 def champion_choices(query: str, champions: dict[int, Champion], limit: int) -> list[Champion]:

@@ -64,13 +64,25 @@ embeds/               Discord rendering
   goals.py            goals (/goal, daily check)
   session.py          session recap
   views.py            Profile / Details / DPM.LOL buttons
-  images.py           images (items, champions, rank banner)
+  images.py           image download and cache (items, champions, emblems)
+  draw.py             drawing tools: font, colors, bars; illustrate() (image + text version)
+  pictures.py         card drawing (PIL), no network or database
+  rank_banner.py      tier change banner
+assets/fonts/         card font: Barlow Condensed (OFL license, included)
   utils.py            colors, queue names, HTTP session, Data Dragon version and champions
 .github/workflows/    CI and deployment
 .github/scripts/      version computation and update announcements in #github
 tools/apercus.py      screenshots of the messages for the docs (docs/images/)
 tests/                pytest tests
 ```
+
+## Illustrated cards
+
+A card is a drawing function in `embeds/pictures.py` (plain data in, a PIL image out) and a text version, the original embed. `draw.illustrate(embed, name, draw, sentence)` draws in a thread and returns `(embed, files)`: the image instead of the text, and the text as alt text. If drawing fails, the text embed is sent as is.
+
+- Width: 1000 px. Discord shows at most 400 × 300 px: above 750 px high, the image shrinks. 30 px text reads at about 12 px.
+- Characters missing from Barlow Condensed (Korean, Chinese, Cyrillic…) are drawn with a system font (`FALLBACK_FONTS`), installed by the `Dockerfile`.
+- In tests, `embeds_of(message)` gives the text version, `cards_of(message)` what is really sent.
 
 ## Docs screenshots
 

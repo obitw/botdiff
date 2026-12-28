@@ -256,32 +256,16 @@ MESSAGES: dict[str, dict[str, str]] = {
     "leaderboard_footer": {"fr": "Classées et normales", "en": "Ranked and normal games"},
     # ── Awards de la semaine ───────────────────────────────
     "awards_title": {"fr": "Awards de la semaine", "en": "Awards of the week"},
-    "award_climber": {
-        "fr": "**Plus gros grimpeur** : {name} ({lp})",
-        "en": "**Biggest climber**: {name} ({lp})",
-    },
-    "award_faller": {"fr": "**Plus grosse chute** : {name} ({lp})", "en": "**Biggest fall**: {name} ({lp})"},
-    "award_best_duo": {
-        "fr": "**Meilleur duo** : {names} ({wins}V {losses}D)",
-        "en": "**Best duo**: {names} ({wins}W {losses}L)",
-    },
-    "award_cursed_duo": {
-        "fr": "**Duo maudit** : {names} ({wins}V {losses}D)",
-        "en": "**Cursed duo**: {names} ({wins}W {losses}L)",
-    },
-    "award_kda": {"fr": "**Meilleur KDA** : {name} ({kda:.2f})", "en": "**Best KDA**: {name} ({kda:.2f})"},
-    "award_deaths": {
-        "fr": "**Le plus de morts** : {name} ({deaths})",
-        "en": "**Most deaths**: {name} ({deaths})",
-    },
-    "award_vision": {
-        "fr": "**Pire vision** : {name} ({vision:.1f})",
-        "en": "**Worst vision**: {name} ({vision:.1f})",
-    },
-    "award_spam": {
-        "fr": "**Champion le plus joué** : {name} ({champion}, {games} fois)",
-        "en": "**Most played champion**: {name} ({champion}, {games} times)",
-    },
+    "award_climber": {"fr": "Plus gros grimpeur", "en": "Biggest climber"},
+    "award_faller": {"fr": "Plus grosse chute", "en": "Biggest fall"},
+    "award_best_duo": {"fr": "Meilleur duo", "en": "Best duo"},
+    "award_cursed_duo": {"fr": "Duo maudit", "en": "Cursed duo"},
+    "award_kda": {"fr": "Meilleur KDA", "en": "Best KDA"},
+    "award_deaths": {"fr": "Le plus de morts", "en": "Most deaths"},
+    "award_vision": {"fr": "Pire vision", "en": "Worst vision"},
+    "award_spam": {"fr": "Champion le plus joué", "en": "Most played champion"},
+    "award_line": {"fr": "**{label}** : {winner} ({value})", "en": "**{label}**: {winner} ({value})"},
+    "award_times": {"fr": "{champion} ×{games}", "en": "{champion} ×{games}"},
     # ── Rangs et tilt ──────────────────────────────────────
     # ── Objectifs de rang ──────────────────────────────────
     "unranked": {"fr": "Non classé", "en": "Unranked"},
@@ -362,6 +346,10 @@ MESSAGES: dict[str, dict[str, str]] = {
     "daily_lp_even": {"fr": "0 LP au total. Tout ça pour ça.", "en": "0 LP overall. All that for nothing."},
     # ── Récap de session ───────────────────────────────────
     "session_title": {"fr": "Session de {player}", "en": "{player}'s session"},
+    "session_label": {"fr": "Session", "en": "Session"},
+    "session_record": {"fr": "Bilan", "en": "Record"},
+    "session_time": {"fr": "Temps de jeu", "en": "Playtime"},
+    "session_champion": {"fr": "Champion", "en": "Champion"},
     # ── /champion : stats sur un champion comparées à lolalytics ─
     "champion_unknown": {
         "fr": "Champion inconnu : **{champion}**.",
@@ -380,6 +368,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     "lp_period": {"fr": "{days} jours : {delta}", "en": "{days} days: {delta}"},
     "lp_since": {"fr": "Depuis le {date} : {delta}", "en": "Since {date}: {delta}"},
     "lp_peak": {"fr": "pic {rank} ({date})", "en": "peak {rank} ({date})"},
+    "lp_peak_label": {"fr": "Pic", "en": "Peak"},
     "champ_title": {"fr": "{champion} · {player}", "en": "{champion} · {player}"},
     "champ_reference": {
         "fr": "{games} · moyenne **{tier}** en {lane}",
@@ -391,6 +380,7 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "{icon} **{stat}** {mine} (moyenne {average})",
         "en": "{icon} **{stat}** {mine} (average {average})",
     },
+    "champ_average": {"fr": "Moyenne", "en": "Average"},
     "champ_stat_kda": {"fr": "KDA", "en": "KDA"},
     "champ_stat_kills": {"fr": "Kills", "en": "Kills"},
     "champ_stat_deaths": {"fr": "Morts", "en": "Deaths"},

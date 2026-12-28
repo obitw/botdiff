@@ -87,14 +87,15 @@ class MatchDetailsButton(
         from services import user_error_message
 
         from .example import EXAMPLE_MATCH, EXAMPLE_MATCH_ID, EXAMPLE_PLAYER
-        from .match import build_team_details_embed
+        from .match import build_team_details_card
 
         bot: BotDiff = interaction.client  # type: ignore[assignment]
         lang = bot.language_for(interaction)
         if self.match_id == EXAMPLE_MATCH_ID:  # alerte d'exemple de /test_alert : partie inconnue de Riot
-            await interaction.response.send_message(
-                embed=build_team_details_embed(EXAMPLE_MATCH, {EXAMPLE_PLAYER.puuid}, lang),
-            )
+            await interaction.response.defer(thinking=True)
+            tracked = {EXAMPLE_PLAYER.puuid: EXAMPLE_PLAYER.riot_id}
+            embed, files = await build_team_details_card(EXAMPLE_MATCH, tracked, lang)
+            await interaction.followup.send(embed=embed, files=files)
             return
         try:
             match = await bot.riot.get_match(self.match_id)
@@ -103,12 +104,12 @@ class MatchDetailsButton(
             await interaction.response.send_message(user_error_message(exc, lang), ephemeral=True)
             return
 
-        tracked: set[str] = set()
+        await interaction.response.defer(thinking=True)
+        tracked = {}
         if interaction.guild_id is not None:
-            tracked = {p.puuid for p in bot.db.list_players(interaction.guild_id)}
-        await interaction.response.send_message(
-            embed=build_team_details_embed(match, tracked, lang),
-        )
+            tracked = {p.puuid: p.riot_id for p in bot.db.list_players(interaction.guild_id)}
+        embed, files = await build_team_details_card(match, tracked, lang)
+        await interaction.followup.send(embed=embed, files=files)
 
 
 class MatchDetailsView(discord.ui.View):

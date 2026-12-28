@@ -1,0 +1,523 @@
+"""Dessin des cartes. Ici, ni base ni Riot : des textes déjà traduits et des images déjà téléchargées."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+from PIL import Image, ImageDraw
+
+from . import draw
+from .draw import AMBER, BOLD, LOSS, MARGIN, MUTED, TEXT, TITLE, WHITE, WIDTH, WIN, Color, write
+
+RIGHT = WIDTH - MARGIN
+MAX_HEIGHT = 750  # au-delà, Discord réduit l'image en largeur aussi
+
+
+@dataclass(frozen=True)
+class Stat:
+    label: str
+    value: str
+    color: Color = WHITE
+
+
+def signed_color(value: float) -> Color:
+    return WIN if value > 0 else LOSS if value < 0 else MUTED
+
+
+def score_color(score: float) -> Color:
+    return WIN if score >= 6.5 else AMBER if score >= 4 else LOSS
+
+
+def _header(img: Image.Image, title: str, subtitle: str = "") -> None:
+    """Titre en capitales, et précision à droite sur la même ligne."""
+    side = draw.text_width(subtitle, 34) if subtitle else 0
+    write(img, (MARGIN, 82), title.upper(), 62, WHITE, TITLE, max_width=RIGHT - MARGIN - side - 30)
+    if subtitle:
+        write(img, (RIGHT, 80), subtitle, 34, MUTED, align="r")
+
+
+def _stats(img: Image.Image, stats: list[Stat], top: int, height: int = 112, size: int = 54) -> None:
+    """Bandeau de stats : la valeur en grand, le libellé dessous. Colonnes à la largeur de leur contenu."""
+    draw.box(img, (MARGIN, top, RIGHT, top + height), draw.INK, 0.55, 18)
+    draw.box(img, (MARGIN, top, RIGHT, top + height), draw.PANEL, 0.06, 18)
+    pad = 26
+
+    def width(stat: Stat, at: int) -> float:
+        return max(draw.text_width(stat.value, at, BOLD), draw.text_width(stat.label.upper(), 26))
+
+    room = RIGHT - MARGIN - 2 * pad
+    while size > 34 and sum(width(s, size) for s in stats) > room - 24 * (len(stats) - 1):
+        size -= 2
+    widths = [width(s, size) for s in stats]
+    gap = (room - sum(widths)) / max(len(stats) - 1, 1)
+    x = MARGIN + pad
+    for stat, w in zip(stats, widths, strict=True):
+        write(img, (x, top + height * 0.56), stat.value, size, stat.color, BOLD)
+        write(img, (x, top + height * 0.86), stat.label.upper(), 26, MUTED)
+        x += w + gap
+
+
+def _grid(count: int, top: int, row: int, max_one: int, smallest: int = 56) -> tuple[int, int, int, float]:
+    """Mise en page d'une liste : (colonnes, lignes, hauteur de ligne, largeur de colonne)."""
+    columns = 1 if count <= max_one else 2
+    rows = math.ceil(count / columns)
+    height = min(row, max((MAX_HEIGHT - top - 24) // rows, smallest))
+    return columns, rows, height, (RIGHT - MARGIN - 28 * (columns - 1)) / columns
+
+
+# ── Alerte de fin de partie ─────────────────────────────────
+@dataclass(frozen=True)
+class GamePicture:
+    player: str  # vide si la phrase du message le dit déjà
+    champion: str
+    result: str
+    color: Color
+    context: str  # file et durée
+    stats: list[Stat]
+    streak: str | None
+    streak_color: Color
+    art: Image.Image | None
+    spells: list[Image.Image]
+    items: list[Image.Image]
+    position: Image.Image | None
+    emblem: Image.Image | None
+    rank: str
+    lp: str
+
+
+def draw_game(game: GamePicture) -> Image.Image:
+    img = draw.canvas(420, game.color)
+    draw.paste_art(img, game.art)
+    room = RIGHT - MARGIN
+    if game.streak:
+        room -= draw.pill(img, (RIGHT, 68), game.streak, game.streak_color, 32, "r") + 24
+    x = MARGIN
+    if game.player:
+        x += write(img, (x, 68), game.player, 42, WHITE, BOLD, max_width=260) + 18
+    x += write(img, (x, 68), game.result.upper(), 42, game.color, BOLD) + 18
+    write(img, (x, 67), game.context, 32, MUTED, max_width=max(room - (x - MARGIN), 80))
+    write(img, (MARGIN - 4, 158), game.champion.upper(), 104, WHITE, TITLE, max_width=780)
+
+    _stats(img, game.stats, 184)
+
+    top, size = 318, 66
+    x = MARGIN
+    for icons, slots, small in ((game.spells, 2, 52), (game.items, 7, size)):
+        for i in range(slots):
+            draw.paste_icon(img, icons[i] if i < len(icons) else None, (x, top + (size - small) / 2), small)
+            x += small + 7
+        x += 14
+    if game.emblem is not None:
+        draw.paste_emblem(img, game.emblem, (RIGHT - 40, top + size / 2), 96)
+        write(img, (RIGHT - 96, top + 32), game.rank, 38, WHITE, BOLD, "r")
+        write(img, (RIGHT - 96, top + 64), game.lp, 30, MUTED, align="r")
+    elif game.position is not None:
+        draw.paste_emblem(img, game.position, (RIGHT - 34, top + size / 2), 60)
+    return img
+
+
+# ── Alerte en game ──────────────────────────────────────────
+@dataclass(frozen=True)
+class LivePlayer:
+    name: str  # vide si la phrase du message le dit déjà
+    champion: str
+    art: Image.Image | None
+    emblem: Image.Image | None
+    rank: str  # vide hors classée
+    streak: str | None
+    streak_color: Color
+    side: Color | None  # couleur de l'équipe, si les joueurs suivis s'affrontent
+
+
+def draw_live(players: list[LivePlayer], queue: str) -> Image.Image:
+    alone = len(players) == 1
+    row = 230 if alone else max(min(190, MAX_HEIGHT // len(players)), 130)
+    img = draw.canvas(row * len(players), draw.BLUE)
+    for i, player in enumerate(players):
+        top = i * row
+        draw.paste_art(img, player.art, (WIDTH * 35 // 100, top, WIDTH, top + row))
+        if i:
+            draw.box(img, (0, top - 2, WIDTH, top + 2), draw.INK, 1, 0)
+        if player.side is not None:
+            draw.box(img, (0, top + 2, 12, top + row - 2), player.side, 1, 0)
+        middle = top + row / 2
+        named = bool(player.name)
+        used = write(
+            img, (MARGIN, middle - 34), player.name or queue, 44 if named else 36,
+            WHITE if named else MUTED, BOLD if named else TEXT, max_width=330,
+        )  # fmt: skip
+        if player.streak:
+            draw.pill(img, (MARGIN + used + 20, middle - 36), player.streak, player.streak_color, 30)
+        size = 104 if alone else 84
+        write(
+            img,
+            (MARGIN - 3, middle + size * 0.52),
+            player.champion.upper(),
+            size,
+            WHITE,
+            TITLE,
+            max_width=560,
+        )
+        if player.emblem is not None:
+            draw.paste_emblem(img, player.emblem, (RIGHT - 60, middle - 16), row * 11 // 20)
+        if player.rank:
+            write(img, (RIGHT - 60, top + row - 24), player.rank, 36, WHITE, BOLD, "m", stroke=3)
+    return img
+
+
+# ── Récap de session ────────────────────────────────────────
+def draw_session(
+    label: str,
+    player: str,
+    color: Color,
+    stats: list[Stat],
+    games: list[tuple[bool, Image.Image | None]],
+    art: Image.Image | None,
+) -> Image.Image:
+    img = draw.canvas(420, color)
+    draw.paste_art(img, art)
+    write(img, (MARGIN, 66), label.upper(), 36, color, BOLD)
+    write(img, (MARGIN - 2, 150), player, 92, WHITE, TITLE, max_width=700)
+    _stats(img, stats, 178)
+    # Une icône par partie, dans l'ordre, soulignée en vert ou en rouge.
+    gap = 10
+    size = min(84, (RIGHT - MARGIN - gap * (len(games) - 1)) // len(games))
+    for i, (win, icon) in enumerate(games):
+        x = MARGIN + i * (size + gap)
+        tint = WIN if win else LOSS
+        draw.paste_icon(img, icon, (x, 310), size)
+        if not win:
+            draw.box(img, (x, 310, x + size, 310 + size), draw.INK, 0.45, 10)
+        draw.box(img, (x, 310 + size - 9, x + size, 310 + size), tint, 1, 4)
+    return img
+
+
+# ── Bilan LP du jour ────────────────────────────────────────
+@dataclass(frozen=True)
+class LpRow:
+    name: str
+    record: str
+    lp: int
+    text: str
+
+
+def draw_daily_lp(title: str, total: int, total_text: str, rows: list[LpRow]) -> Image.Image:
+    top = 142
+    columns, lines, height, width = _grid(len(rows), top, 92, 7)
+    img = draw.canvas(top + lines * height + 24, signed_color(total))
+    write(img, (MARGIN, 88), title.upper(), 62, WHITE, TITLE, max_width=620)
+    write(img, (RIGHT, 92), total_text, 78, signed_color(total), BOLD, "r")
+    most = max((abs(r.lp) for r in rows), default=0) or 1
+    for i, row in enumerate(rows):
+        x = MARGIN + (i // lines) * (width + 28)
+        y = top + (i % lines) * height
+        base = y + height * 0.56
+        color = signed_color(row.lp)
+        used = write(img, (x + width, base), row.text, 46, color, BOLD, "r")
+        record = draw.text_width(row.record, 30) + 16
+        name = write(img, (x, base), row.name, 44, WHITE, BOLD, max_width=width - used - record - 30)
+        write(img, (x + name + 16, base), row.record, 30, MUTED)
+        line = y + height * 0.76
+        draw.bar(img, (x, line, x + width, line + 9), abs(row.lp) / most, color)
+    return img
+
+
+# ── Objectifs ───────────────────────────────────────────────
+@dataclass(frozen=True)
+class GoalRow:
+    name: str
+    current: str
+    target: str
+    current_emblem: Image.Image | None
+    target_emblem: Image.Image | None
+    color: Color
+    percent: float | None
+    note: str  # LP du jour, date limite
+
+
+def draw_goals(title: str, rows: list[GoalRow]) -> Image.Image:
+    top = 122 if title else 26
+    columns, lines, height, width = _grid(len(rows), top, 172, 4, 104)
+    img = draw.canvas(top + lines * height + 20, draw.BLUE)
+    if title:
+        _header(img, title, "Solo/Duo")
+    icon = min(round(height * 0.6), 100)
+    for i, row in enumerate(rows):
+        x = MARGIN + (i // lines) * (width + 28)
+        y = top + (i % lines) * height
+        draw.box(img, (x, y, x + width, y + height - 14), draw.PANEL, 0.05, 18)
+        middle = y + (height - 14) / 2
+        draw.paste_emblem(img, row.current_emblem, (x + 16 + icon / 2, middle), icon)
+        draw.paste_emblem(img, row.target_emblem, (x + width - 16 - icon / 2, middle), icon)
+        left, right = x + icon + 36, x + width - icon - 36
+        big = 42 if height > 130 else 32
+        percent = "" if row.percent is None else f"{row.percent:.0%}"
+        side = write(img, (right, middle - big * 0.45), percent, big, row.color, BOLD, "r")
+        write(
+            img, (left, middle - big * 0.45), row.name, big, WHITE, BOLD, max_width=right - left - side - 16
+        )
+        draw.bar(img, (left, middle - 4, right, middle + 8), row.percent or 0, row.color)
+        small = 30 if height > 130 else 25
+        target = write(img, (right, middle + big * 1.12), row.target, small, WHITE, BOLD, "r")
+        text = " · ".join(part for part in (row.current, row.note) if part)
+        write(img, (left, middle + big * 1.12), text, small, MUTED, max_width=right - left - target - 16)
+    return img
+
+
+# ── Classement et awards ────────────────────────────────────
+@dataclass(frozen=True)
+class PodiumRow:
+    name: str
+    value: str
+    detail: str
+
+
+def draw_leaderboard(
+    title: str,
+    week: str,
+    podiums: list[tuple[str, list[PodiumRow]]],
+    empty: str,
+    art: Image.Image | None,
+) -> Image.Image:
+    img = draw.canvas(520, draw.GOLD)
+    draw.paste_art(img, art, (WIDTH * 45 // 100, 0, WIDTH, 300), 0.75)
+    write(img, (MARGIN, 82), title.upper(), 66, WHITE, TITLE, max_width=RIGHT - MARGIN)
+    write(img, (MARGIN, 128), week, 34, MUTED)
+    width = (RIGHT - MARGIN - 28) / 2
+    for column, (label, rows) in enumerate(podiums):
+        x = MARGIN + column * (width + 28)
+        draw.box(img, (x, 160, x + width, 490), draw.INK, 0.6, 20)
+        draw.box(img, (x, 160, x + width, 490), draw.PANEL, 0.06, 20)
+        write(img, (x + 24, 208), label.upper(), 32, MUTED, BOLD)
+        if not rows:
+            write(img, (x + 24, 290), empty, 36, MUTED)
+        for i, row in enumerate(rows):
+            y = 234 + i * 82
+            color = draw.PODIUM[i]
+            write(img, (x + 24, y + 52), str(i + 1), 62, color, TITLE)
+            value = write(img, (x + width - 24, y + 48), row.value, 56, color if i == 0 else WHITE, BOLD, "r")
+            write(img, (x + 74, y + 34), row.name, 38, WHITE, BOLD, max_width=width - value - 114)
+            write(img, (x + 74, y + 64), row.detail, 28, MUTED)
+    return img
+
+
+def draw_awards(title: str, awards: list[tuple[str, str, str]]) -> Image.Image:
+    """`awards` : (récompense, gagnant, valeur)."""
+    top, height = 118, 122
+    lines = math.ceil(len(awards) / 2)
+    img = draw.canvas(top + lines * height + 20, draw.GOLD)
+    _header(img, title)
+    width = (RIGHT - MARGIN - 20) / 2
+    for i, (label, winner, value) in enumerate(awards):
+        x = MARGIN + (i % 2) * (width + 20)
+        y = top + (i // 2) * height
+        draw.box(img, (x, y, x + width, y + height - 16), draw.PANEL, 0.06, 18)
+        write(img, (x + 22, y + 40), label.upper(), 27, draw.GOLD, BOLD, max_width=width - 44)
+        used = write(img, (x + width - 22, y + 84), value, 36, MUTED, BOLD, "r", max_width=width * 0.5)
+        write(img, (x + 22, y + 84), winner, 40, WHITE, BOLD, max_width=width - used - 62)
+    return img
+
+
+# ── Historique ──────────────────────────────────────────────
+@dataclass(frozen=True)
+class HistoryRow:
+    champion: str
+    icon: Image.Image | None
+    context: str
+    kda: str
+    score: str
+    score_color: Color
+    color: Color
+
+
+def draw_history(player: str, record: str, rows: list[HistoryRow]) -> Image.Image:
+    top, height = 122, 122
+    img = draw.canvas(top + len(rows) * height + 12, draw.BLUE)
+    side = write(img, (RIGHT, 84), record, 44, MUTED, BOLD, "r")
+    write(img, (MARGIN, 86), player, 66, WHITE, TITLE, max_width=RIGHT - MARGIN - side - 30)
+    for i, row in enumerate(rows):
+        y = top + i * height
+        draw.box(img, (MARGIN, y, RIGHT, y + height - 14), draw.PANEL, 0.05, 16)
+        draw.box(img, (MARGIN, y, RIGHT, y + height - 14), row.color, 0.09, 16)
+        draw.box(img, (MARGIN, y, MARGIN + 9, y + height - 14), row.color, 1, 4)
+        draw.paste_icon(img, row.icon, (MARGIN + 26, y + 13), 82)
+        write(img, (MARGIN + 130, y + 50), row.champion, 44, WHITE, BOLD, max_width=330)
+        write(img, (MARGIN + 130, y + 87), row.context, 29, MUTED, max_width=360)
+        write(img, (690, y + 69), row.kda, 48, WHITE, BOLD, "m")
+        if row.score:
+            write(img, (RIGHT - 28, y + 69), row.score, 48, row.score_color, BOLD, "r")
+    return img
+
+
+# ── Détails des équipes ─────────────────────────────────────
+@dataclass(frozen=True)
+class TeamRow:
+    champion: str
+    icon: Image.Image | None
+    player: str  # pseudo d'un joueur suivi, vide sinon
+    kda: str
+    damage: int
+    damage_text: str
+
+
+@dataclass(frozen=True)
+class Team:
+    title: str
+    color: Color
+    kills: int
+    rows: list[TeamRow]
+
+
+def draw_teams(teams: list[Team], context: str) -> Image.Image:
+    head = 62
+    count = sum(len(t.rows) for t in teams)
+    height = max(min((MAX_HEIGHT - 20 - head * len(teams)) // max(count, 1), 64), 44)
+    img = draw.canvas(head * len(teams) + height * count + 20)
+    most = max((r.damage for t in teams for r in t.rows), default=0) or 1
+    y = 0
+    for i, team in enumerate(teams):
+        used = write(img, (MARGIN, y + 48), team.title.upper(), 40, team.color, BOLD)
+        write(img, (MARGIN + used + 18, y + 48), f"{team.kills} kills", 32, MUTED)
+        if i == 0:
+            write(img, (RIGHT, y + 48), context, 30, MUTED, align="r")
+        y += head
+        for row in team.rows:
+            if row.player:
+                draw.box(img, (MARGIN - 14, y, RIGHT + 14, y + height - 4), team.color, 0.2, 12)
+            middle = y + (height - 4) / 2
+            size = height - 12
+            draw.paste_icon(img, row.icon, (MARGIN, middle - size / 2), size, 8)
+            x = MARGIN + size + 18
+            x += write(
+                img, (x, middle + 13), row.champion, 37, WHITE if row.player else (212, 217, 229), BOLD
+            )
+            if row.player:
+                write(img, (x + 14, middle + 12), row.player, 30, team.color, BOLD, max_width=510 - x)
+            write(img, (590, middle + 13), row.kda, 37, WHITE, BOLD, "m")
+            draw.bar(img, (686, middle - 6, 866, middle + 6), row.damage / most, team.color)
+            write(img, (RIGHT, middle + 12), row.damage_text, 34, WHITE, BOLD, "r")
+            y += height
+    return img
+
+
+# ── Champion face à la moyenne ──────────────────────────────
+@dataclass(frozen=True)
+class AverageRow:
+    label: str
+    mine: str
+    average: str
+    ratio: float  # valeur du joueur / moyenne
+    color: Color
+
+
+def draw_champion(
+    champion: str, player: str, reference: str, average: str, rows: list[AverageRow], art: Image.Image | None
+) -> Image.Image:
+    top, height = 218, 73
+    img = draw.canvas(top + len(rows) * height + 18, draw.BLUE)
+    draw.paste_art(img, art, (WIDTH * 3 // 10, 0, WIDTH, 330))
+    write(img, (MARGIN, 58), player, 40, MUTED, BOLD, max_width=500)
+    write(img, (MARGIN - 4, 142), champion.upper(), 96, WHITE, TITLE, max_width=760)
+    write(img, (MARGIN, 186), reference, 34, WHITE, stroke=2)
+    write(img, (RIGHT, 186), average.upper(), 28, WHITE, align="r", stroke=2)
+    draw.box(img, (MARGIN - 18, top - 10, RIGHT + 18, img.height - 14), draw.INK, 0.6, 20)
+    pen = ImageDraw.Draw(img)
+    left, right = 390, 800
+    middle = (left + right) / 2
+    for i, row in enumerate(rows):
+        base = top + i * height + 47
+        write(img, (MARGIN, base), row.label, 38, MUTED)
+        write(img, (left - 30, base), row.mine, 46, row.color, BOLD, "r")
+        # Barre depuis le centre (la moyenne) : à droite au-dessus, à gauche en dessous.
+        y = base - 14
+        draw.box(img, (left, y - 7, right, y + 7), draw.PANEL, 0.08, 7)
+        reach = max(min((row.ratio - 1) * 2, 1), -1) * (right - left) / 2
+        if abs(reach) >= 2:
+            draw.box(
+                img, (min(middle, middle + reach), y - 7, max(middle, middle + reach), y + 7), row.color, 1, 5
+            )
+        pen.rectangle((middle - 1, y - 15, middle + 1, y + 15), fill=WHITE)
+        write(img, (RIGHT, base), row.average, 40, MUTED, BOLD, "r")
+    return img
+
+
+# ── Profil ──────────────────────────────────────────────────
+@dataclass(frozen=True)
+class QueueBlock:
+    label: str
+    rank: str
+    detail: str
+    emblem: Image.Image | None
+
+
+def draw_profile(
+    name: str,
+    level: str,
+    icon: Image.Image | None,
+    color: Color,
+    queues: list[QueueBlock],
+    stats: list[Stat],
+    champions: list[tuple[Image.Image | None, int]],
+    art: Image.Image | None,
+    lp: tuple[str, list[Stat], Image.Image] | None,
+) -> Image.Image:
+    """`lp` : (titre, variations et pic, courbe), pour un joueur suivi."""
+    base = 410 if stats else 290
+    chart_top = base + 66
+    img = draw.canvas(chart_top + lp[2].height + 10 if lp else base + 10, color)
+    draw.paste_art(img, art, (WIDTH * 35 // 100, 0, WIDTH, 300), 0.8)
+    draw.paste_icon(img, icon, (MARGIN, 32), 108, 18)
+    write(img, (MARGIN + 132, 92), name, 68, WHITE, TITLE, max_width=480)
+    write(img, (MARGIN + 132, 130), level, 34, MUTED)
+    # Champions les plus joués, avec leur nombre de parties.
+    for i, (champion, games) in enumerate(reversed(champions)):
+        x = RIGHT - 84 - i * 96
+        draw.paste_icon(img, champion, (x, 32), 84, 14)
+        draw.pill(img, (x + 42, 132), f"×{games}", WHITE, 28, "m")
+    width = (RIGHT - MARGIN - 20) / 2
+    for i, queue in enumerate(queues):
+        x = MARGIN + i * (width + 20)
+        draw.box(img, (x, 162, x + width, 274), draw.INK, 0.6, 18)
+        draw.box(img, (x, 162, x + width, 274), draw.PANEL, 0.06, 18)
+        draw.paste_emblem(img, queue.emblem, (x + 62, 218), 96)
+        left = x + (122 if queue.emblem is not None else 26)
+        room = x + width - 20 - left
+        label = write(img, (x + width - 20, 212), queue.label, 28, MUTED, BOLD, "r")
+        write(img, (left, 214), queue.rank, 44, WHITE, BOLD, max_width=room - label - 12)
+        write(img, (left, 252), queue.detail, 30, MUTED, max_width=room)
+    if stats:
+        _stats(img, stats, 290, 104, 48)
+    if lp:
+        title, changes, chart = lp
+        x = MARGIN + write(img, (MARGIN, base + 38), title.upper(), 32, MUTED, BOLD) + 30
+        for change in changes:
+            x += write(img, (x, base + 38), change.label, 30, MUTED) + 10
+            x += write(img, (x, base + 38), change.value, 34, change.color, BOLD) + 28
+        img.paste(chart.convert("RGB"), (0, chart_top - 14), chart.getchannel("A"))
+    return img
+
+
+# ── Changement de tier ──────────────────────────────────────
+def draw_rank_change(
+    old: tuple[str, Image.Image, Color], new: tuple[str, Image.Image, Color], promoted: bool
+) -> Image.Image:
+    """Ancien rang en petit et éteint, nouveau rang en grand sur son halo."""
+    img = draw.canvas(400)
+    label, emblem, color = new
+    draw.glow(img, (690, 170), 420, color, 0.55)
+    faded = old[1].copy()
+    faded.putalpha(faded.getchannel("A").point(lambda v: v * 6 // 10))
+    draw.paste_emblem(img, faded, (230, 170), 170)
+    draw.paste_emblem(img, emblem, (690, 165), 270)
+    write(img, (230, 350), old[0].upper(), 44, MUTED, TITLE, "m")
+    write(img, (690, 362), label.upper(), 82, color, TITLE, "m", stroke=3)
+    # Chevrons à la couleur du sens : vers le haut ou vers le bas du classement.
+    tint = WIN if promoted else LOSS
+    big = Image.new("L", (img.width, img.height))
+    pen = ImageDraw.Draw(big)
+    for i in range(3):
+        x = 385 + i * 34
+        pen.line([(x, 135), (x + 28, 170), (x, 205)], fill=110 + i * 72, width=13, joint="curve")
+    img.paste(tint, (0, 0, *img.size), big)
+    return img

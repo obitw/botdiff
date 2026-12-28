@@ -19,18 +19,11 @@ home:
     start:
       time: Aujourd'hui à 21:12
       text: "🎮 <b>Tobi#EUW</b> lance une game. Le LP, ça ne se gagne pas tout seul."
-      line: "<b>Yasuo</b> · Silver I · 3 défaites d'affilée"
-      footer: "Classée Solo/Duo"
+      alt: "Yasuo, Silver I, 3 défaites d'affilée"
     end:
       time: Aujourd'hui à 21:40
       text: "💀 <b>Tobi#EUW</b> a tout donné. Surtout des golds."
-      title: "Yasuo · Défaite"
-      lines:
-        - "<b>1 / 11 / 3</b> · 1,4/10"
-        - "<b>−18 LP</b> · Silver I, 70 LP"
-        - "4 défaites d'affilée"
-        - "<small>5.4 CS/min · 9,800 dégâts · 9 vision</small>"
-      footer: "Classée Solo/Duo · 26m 10s"
+      alt: "Yasuo, défaite, 1 / 11 / 3, −18 LP, 4 défaites d'affilée"
     tilt:
       time: Aujourd'hui à 21:40
       text: "🚨 4 défaites d'affilée : <b>Tobi#EUW</b>, la file classée te dit d'aller dormir."

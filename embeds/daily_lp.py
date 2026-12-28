@@ -9,6 +9,8 @@ import discord
 from daily_lp import DayLp
 from i18n import DEFAULT_LANGUAGE, VariantPicker, format_day, t
 
+from . import draw
+from .pictures import LpRow, draw_daily_lp
 from .utils import COLOR_LOSS, COLOR_NEUTRAL, COLOR_WIN, signed_lp
 
 MAX_LINES = 30
@@ -43,3 +45,21 @@ def build_daily_lp_embed(
     )
     embed.set_footer(text="Solo/Duo")
     return embed
+
+
+async def build_daily_lp_card(
+    days: list[DayLp], day: date, guild_id: int, picker: VariantPicker, lang: str = DEFAULT_LANGUAGE
+) -> tuple[discord.Embed, list[discord.File]]:
+    embed = build_daily_lp_embed(days, day, guild_id, picker, lang)
+    assert embed.description is not None
+    total = sum(d.lp for d in days)
+    rows = [
+        LpRow(d.ref.riot_id, t(lang, "record", wins=d.wins, losses=d.losses), d.lp, signed_lp(d.lp))
+        for d in days[:MAX_LINES]
+    ]
+    return await draw.illustrate(
+        embed,
+        "daily_lp",
+        lambda: draw_daily_lp(embed.title or "", total, signed_lp(total), rows),
+        embed.description.split("\n")[0],
+    )

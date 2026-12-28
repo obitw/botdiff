@@ -2,52 +2,54 @@
 
 from __future__ import annotations
 
-import io
+import asyncio
 from collections import Counter
 from typing import Any
 
 import discord
+from PIL import Image
 
 from i18n import DEFAULT_LANGUAGE, t
 from lp_history import LpHistory
 from models import Match, PlayerRef
+from ranks import Rank, short_label
 
-from . import images, utils
-from .lp import add_lp_field, lp_chart
-from .utils import CD_RANK_ICON, DDRAGON_PROFILE_ICON, RANK_COLORS, dpm_url
+from . import draw, images, utils
+from .lp import add_lp_field, lp_chart, lp_stats
+from .pictures import QueueBlock, Stat, draw_profile
+from .utils import DDRAGON_PROFILE_ICON, RANK_COLORS, dpm_url
 
 TOP_CHAMPIONS = 3
 
 
-def _format_queue_entry(entry: dict[str, Any], lang: str) -> str:
+def _format_queue_entry(entry: dict[str, Any], lang: str) -> tuple[str, str]:
+    """(« Gold I · 12 LP », « 48V 39D · 55% »)."""
     wins, losses = entry["wins"], entry["losses"]
     winrate = wins / (wins + losses) * 100 if wins + losses else 0
     return (
-        f"**{entry['tier'].title()} {entry['rank']}** · {entry['leaguePoints']} LP\n"
-        f"{t(lang, 'record', wins=wins, losses=losses)} · {winrate:.0f}%"
+        f"{short_label(Rank(entry['tier'], entry['rank']))} · {entry['leaguePoints']} LP",
+        f"{t(lang, 'record', wins=wins, losses=losses)} · {winrate:.0f}%",
     )
 
 
-def _averages(puuid: str, matches: list[Match], lang: str) -> tuple[int, str, Counter[str]]:
-    games = [(m, m.participant(puuid)) for m in matches]
-    games = [(m, p) for m, p in games if p is not None]
+def _averages(puuid: str, matches: list[Match], lang: str) -> tuple[list[Stat], Counter[str], int]:
+    """Moyennes par partie, champions joués et nombre de parties."""
+    games = [(m, p) for m in matches if (p := m.participant(puuid)) is not None]
     champions = Counter(p.champion for _, p in games)
     if not games:
-        return 0, t(lang, "profile_no_games"), champions
-
+        return [], champions, 0
     n = len(games)
-    kills = sum(p.kills for _, p in games)
-    deaths = sum(p.deaths for _, p in games)
-    assists = sum(p.assists for _, p in games)
+    kills, deaths, assists = (sum(getattr(p, k) for _, p in games) for k in ("kills", "deaths", "assists"))
     minutes = sum(m.duration for m, _ in games) / 60
     cs_per_min = sum(p.cs for _, p in games) / minutes if minutes else 0
     damage = sum(p.damage for _, p in games) / n
-    text = (
-        f"**{kills / n:.1f} / {deaths / n:.1f} / {assists / n:.1f}**"
-        f" ({(kills + assists) / max(deaths, 1):.2f}) · {cs_per_min:.1f} CS/min"
-        f" · {t(lang, 'damage', damage=f'{int(damage):,}')}"
-    )
-    return n, text, champions
+    stats = [
+        Stat(t(lang, "profile_averages", count=n), f"{kills / n:.1f} / {deaths / n:.1f} / {assists / n:.1f}"),
+        Stat(t(lang, "champ_stat_kda"), f"{(kills + assists) / max(deaths, 1):.2f}"),
+        Stat("CS/min", f"{cs_per_min:.1f}"),
+        Stat(t(lang, "champ_stat_damage"), f"{int(damage):,}"),
+    ]
+    return stats, champions, n
 
 
 async def build_profile_embed(
@@ -58,61 +60,55 @@ async def build_profile_embed(
     lang: str = DEFAULT_LANGUAGE,
     lp: LpHistory | None = None,
 ) -> tuple[discord.Embed, list[discord.File], discord.ui.View]:
-    solo = flex = t(lang, "unranked")
-    best_tier = "UNRANKED"
-    for entry in league_entries:
-        if entry["queueType"] == "RANKED_SOLO_5x5":
-            solo = _format_queue_entry(entry, lang)
-            best_tier = entry["tier"]
-        elif entry["queueType"] == "RANKED_FLEX_SR":
-            flex = _format_queue_entry(entry, lang)
-            if best_tier == "UNRANKED":
-                best_tier = entry["tier"]
-
-    count, averages, champions = _averages(player.puuid, matches, lang)
+    entries = {entry["queueType"]: entry for entry in league_entries}
+    stats, champions, count = _averages(player.puuid, matches, lang)
     top = champions.most_common(TOP_CHAMPIONS)
+    level = t(lang, "profile_level", level=summoner["summonerLevel"])
 
-    embed = discord.Embed(color=RANK_COLORS.get(best_tier, RANK_COLORS["UNRANKED"]))
-    version = await utils.get_ddragon_version()
-    embed.set_author(
-        name=f"{player.display} · {t(lang, 'profile_level', level=summoner['summonerLevel'])}",
-        icon_url=DDRAGON_PROFILE_ICON.format(version=version, icon_id=summoner["profileIconId"]),
-    )
-    embed.add_field(name="Solo/Duo", value=solo, inline=True)
-    embed.add_field(name="Flex", value=flex, inline=True)
+    # Version texte : texte de remplacement de l'image.
+    best_tier = "UNRANKED"
+    queues = []
+    embed = discord.Embed()
+    embed.set_author(name=f"{player.display} · {level}")
+    for name, queue_type in (("Solo/Duo", "RANKED_SOLO_5x5"), ("Flex", "RANKED_FLEX_SR")):
+        entry = entries.get(queue_type)
+        rank, detail = _format_queue_entry(entry, lang) if entry else (t(lang, "unranked"), "")
+        if entry and best_tier == "UNRANKED":
+            best_tier = entry["tier"].upper()
+        embed.add_field(name=name, value=f"**{rank}**\n{detail}".rstrip(), inline=True)
+        queues.append(QueueBlock(name, rank, detail, images.rank_emblem(entry["tier"]) if entry else None))
+    embed.color = discord.Color(RANK_COLORS.get(best_tier, RANK_COLORS["UNRANKED"]))
     if lp is not None:
         add_lp_field(embed, lp, lang)
-    embed.add_field(name=t(lang, "profile_averages", count=count), value=averages, inline=False)
+    if count:
+        kda, *others = stats
+        text = " · ".join([f"**{kda.value}**", *(f"{s.label} {s.value}" for s in others)])
+        embed.add_field(name=kda.label, value=text, inline=False)
+        names = ", ".join([f"{await utils.champion_name(c)} ({n})" for c, n in top])
+        embed.set_footer(text=t(lang, "profile_champions", champions=names))
+    else:
+        embed.add_field(name="\u200b", value=t(lang, "profile_no_games"), inline=False)
 
-    files = []
-    if best_tier != "UNRANKED":
-        emblem = await images.download_image(CD_RANK_ICON.format(tier=best_tier.lower()))
-        if emblem is not None:
-            bbox = emblem.getbbox()
-            if bbox:
-                emblem = emblem.crop(bbox)
-            buf = io.BytesIO()
-            emblem.save(buf, format="PNG")
-            buf.seek(0)
-            files.append(discord.File(buf, filename="rank.png"))
-            embed.set_thumbnail(url="attachment://rank.png")
+    version = await utils.get_ddragon_version()
+    icon, art, icons = await asyncio.gather(
+        images.download_image(
+            DDRAGON_PROFILE_ICON.format(version=version, icon_id=summoner["profileIconId"])
+        ),
+        images.champion_art(top[0][0] if top else None),
+        images.champion_icons(c for c, _ in top),
+    )
 
-    strip = await images.build_champions_strip([c for c, _ in top])
-    # Les icônes suffisent ; les noms restent dans le texte de remplacement de l'image.
-    alt = t(lang, "profile_champions", champions=", ".join(f"{c} ({n})" for c, n in top)) if top else None
-    if lp is not None:
-        # Une seule image par carte : les champions au-dessus de la courbe.
-        chart = images.stack_over_chart(strip, lp_chart(lp, lang))
-        files.append(discord.File(images.to_png(chart), filename="lp.png", description=alt))
-        embed.set_image(url="attachment://lp.png")
-    elif strip is not None:
-        files.append(discord.File(images.to_png(strip), filename="champs.png", description=alt))
-        embed.set_image(url="attachment://champs.png")
+    def render() -> Image.Image:
+        chart = (t(lang, "lp_title"), lp_stats(lp, lang), lp_chart(lp, lang)) if lp else None
+        color = draw.TIER_COLORS.get(best_tier, draw.BLUE)
+        played = [(icons[c], n) for c, n in top]
+        return draw_profile(player.riot_id, level, icon, color, queues, stats, played, art, chart)
 
+    card, files = await draw.illustrate(embed, "profile", render)
     view = discord.ui.View()
     view.add_item(
         discord.ui.Button(
             label="DPM.LOL", url=dpm_url(player.riot_id, player.tag), style=discord.ButtonStyle.link
         )
     )
-    return embed, files, view
+    return card, files, view

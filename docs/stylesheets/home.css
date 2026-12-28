@@ -83,12 +83,9 @@
 .bd-message__body { flex: 1; min-width: 0; }
 .bd-message__author { color: #f2f3f5; font-weight: 700; }
 .bd-message__app { padding: 0.05rem 0.25rem; border-radius: 0.15rem; background: #5865f2; color: #fff; font-size: 0.5rem; vertical-align: 0.08rem; }
-.bd-embed { display: flow-root; max-width: 24rem; margin-top: 0.3rem; padding: 0.6rem 0.75rem; border-left: 0.2rem solid; border-radius: 0.2rem; background: #2b2d31; }
+.bd-embed { display: block; width: 100%; max-width: 26rem; height: auto; margin-top: 0.3rem; border-left: 0.2rem solid; border-radius: 0.2rem; }
 .bd-embed--live { border-color: #3498db; }
 .bd-embed--loss { border-color: #e74c3c; }
-.bd-embed__title { display: block; margin-bottom: 0.15rem; color: #f2f3f5; font-size: 0.82rem; }
-.bd-embed__champion { float: right; width: 3.2rem; height: 3.2rem; margin-left: 0.6rem; border-radius: 0.2rem; }
-.bd-embed__build { display: block; clear: both; width: 100%; height: auto; margin: 0.4rem 0 0.2rem; }
 @keyframes bd-message { from { opacity: 0; transform: translateY(0.7rem); } }
 
 /* ── Fonctions ── */

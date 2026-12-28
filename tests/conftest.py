@@ -270,7 +270,17 @@ def variants_of(key: str, lang: str = "fr", **params: Any) -> set[str]:
     return {text.format(**params) for text in MESSAGE_VARIANTS[key][lang]}
 
 
+# Carte dessinée → (carte, sa version texte) : voir no_network.
+_TEXTS: dict[int, tuple[Any, Any]] = {}
+
+
 def embeds_of(message: dict[str, Any]) -> list[Any]:
+    """Cartes du message, en version texte : c'est le contenu de l'image, et son texte de remplacement."""
+    return [_TEXTS.get(id(card), (card, card))[1] for card in cards_of(message)]
+
+
+def cards_of(message: dict[str, Any]) -> list[Any]:
+    """Cartes telles qu'elles sont envoyées à Discord."""
     if message.get("embeds"):
         return list(message["embeds"])
     if message.get("embed") is not None:
@@ -311,6 +321,17 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
         return {103: embeds.utils.Champion("Ahri", "Ahri"), 62: embeds.utils.Champion("MonkeyKing", "Wukong")}
 
     monkeypatch.setattr(embeds.images, "download_image", fake_download)
+
+    illustrate = embeds.draw.illustrate
+
+    async def recorded(embed: Any, *args: Any) -> Any:
+        card, files = await illustrate(embed, *args)
+        assert files, "carte non dessinée"  # sinon la version texte de secours cacherait une erreur
+        _TEXTS[id(card)] = (card, embed)
+        return card, files
+
+    _TEXTS.clear()
+    monkeypatch.setattr(embeds.draw, "illustrate", recorded)
     monkeypatch.setattr(embeds.utils, "get_ddragon_version", fake_version)
     monkeypatch.setattr(embeds.utils, "get_champions", fake_champions)
 

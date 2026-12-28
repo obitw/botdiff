@@ -8,7 +8,7 @@ import pytest
 from PIL import Image
 
 import embeds.images as images
-from embeds.cards import build_game_card, format_score
+from embeds.cards import format_score
 from embeds.match import alert_text, intro_key
 from i18n import VariantPicker
 from models import Match, PlayerRef, match_sort_key
@@ -108,11 +108,11 @@ def test_messages_de_changement(old, new, key) -> None:
     assert all(f"**{new.label}**" in text for text in expected)
 
 
-def test_banniere_seulement_si_le_tier_change() -> None:
-    assert detect_rank_change(ALICE, Rank("GOLD", "II"), Rank("GOLD", "I")).banner() is None
-    banner = detect_rank_change(ALICE, Rank("GOLD", "I"), Rank("PLATINUM", "IV")).banner()
+async def test_banniere_seulement_si_le_tier_change() -> None:
+    assert await detect_rank_change(ALICE, Rank("GOLD", "II"), Rank("GOLD", "I")).banner() is None
+    banner = await detect_rank_change(ALICE, Rank("GOLD", "I"), Rank("PLATINUM", "IV")).banner()
     img = Image.open(banner)
-    assert img.format == "PNG" and img.width > 400
+    assert img.format == "JPEG" and img.size == (1000, 400)
 
 
 # ── Cache d'images ──────────────────────────────────────────
@@ -192,30 +192,18 @@ def test_lp_line() -> None:
     assert lp_line(None, Rank("GOLD", "I", 12)) == "Gold I, 12 LP"
 
 
-# ── Poste sur la carte ──────────────────────────────────────
-async def _card(position: str) -> tuple[str, Image.Image]:
-    """URL de la vignette et bandeau d'une carte."""
+# ── Images de la carte ──────────────────────────────────────
+@pytest.mark.parametrize(("position", "known"), [("MIDDLE", True), ("", False), ("Invalid", False)])
+async def test_icones_de_la_carte(position, known) -> None:
     raw = make_match("EUW1_1", [{**make_participant(PA, 100, True), "teamPosition": position}])
-    match = Match.from_api(raw)
-    embed, file = await build_game_card(match, match.participants[0], "x.png")
-    return embed.thumbnail.url, Image.open(file.fp)
+    _spells, _items, icon = await images.game_icons(Match.from_api(raw).participants[0])
+    assert (icon is not None) == known  # ARAM, Arène : pas de poste
 
 
-@pytest.mark.parametrize("position", ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"])
-async def test_poste_centre_sous_le_champion(position) -> None:
-    _, without = await _card("")
-    thumbnail, strip = await _card(position)
-    assert thumbnail.endswith("/img/champion/Ahri.png")  # image du champion inchangée
-    # Bandeau affiché sur 400 px, vignette de 80 px alignée à droite : même axe vertical.
-    left, _, right, _ = strip.crop((without.width, 0, *strip.size)).getbbox()
-    center = without.width + (left + right) / 2
-    assert center * 400 / strip.width == pytest.approx(360, abs=1)
-
-
-async def test_pas_de_poste_sur_la_carte() -> None:
-    _, without = await _card("")  # ARAM, Arène
-    _, invalid = await _card("Invalid")
-    assert without.size == invalid.size == (440, 48)
+async def test_grandes_images_pas_gardees_en_memoire(real_download, monkeypatch) -> None:
+    monkeypatch.setattr(images, "MAX_REMEMBERED_WIDTH", 0)
+    assert await images.download_image("http://x/a.png") is not None
+    assert not images._image_cache
 
 
 # ── Phrase selon la performance ─────────────────────────────

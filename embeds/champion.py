@@ -12,7 +12,9 @@ from i18n import DEFAULT_LANGUAGE, plural, t
 from lolalytics import ChampionAverages
 from models import Participant, PlayerRef
 
-from .utils import COLOR_INFO
+from . import draw, images
+from .pictures import AverageRow, draw_champion
+from .utils import COLOR_INFO, Champion
 
 # Écart en dessous duquel on considère être dans la moyenne.
 EVEN_MARGIN = 0.05
@@ -77,36 +79,55 @@ def compare(mine: float, average: float, higher_is_better: bool) -> str:
     return "🟢" if (mine > average) == higher_is_better else "🔴"
 
 
-def build_champion_embed(
+async def build_champion_card(
     player: PlayerRef,
-    champion: str,
+    champion: Champion,
     mine: PlayerAverages,
     reference: ChampionAverages,
     *,
     tier: str | None,
     position: str | None,
     lang: str = DEFAULT_LANGUAGE,
-) -> discord.Embed:
+) -> tuple[discord.Embed, list[discord.File]]:
     tier_label = tier.title() if tier else t(lang, "champ_all_tiers")
     lane_label = t(lang, f"lane_{position}") if position else t(lang, "champ_main_lane")
     games = plural(lang, mine.games, "game")
     lines = [t(lang, "champ_reference", games=games, tier=tier_label, lane=lane_label)]
+    rows = []
     for label_key, attr, fmt, higher_is_better in STATS:
         mine_value, average = getattr(mine, attr), getattr(reference, attr)
+        icon = compare(mine_value, average, higher_is_better)
+        rows.append(
+            AverageRow(
+                label=t(lang, label_key),
+                mine=fmt.format(mine_value),
+                average=fmt.format(average),
+                ratio=mine_value / average if average > 0 else 1,
+                color={"🟢": draw.WIN, "🔴": draw.LOSS}.get(icon, draw.WHITE),
+            )
+        )
         lines.append(
             t(
                 lang,
                 "champ_line",
-                icon=compare(mine_value, average, higher_is_better),
+                icon=icon,
                 stat=t(lang, label_key),
                 mine=fmt.format(mine_value),
                 average=fmt.format(average),
             )
         )
     embed = discord.Embed(
-        title=t(lang, "champ_title", champion=champion, player=player.display),
+        title=t(lang, "champ_title", champion=champion.name, player=player.display),
         description="\n".join(lines),
         color=COLOR_INFO,
     )
     embed.set_footer(text="lolalytics.com")
-    return embed
+    art = await images.champion_art(champion.key)
+    average = f"{t(lang, 'champ_average')} {tier_label}" if tier else t(lang, "champ_average")
+    # Source des moyennes, sous le nom du champion.
+    reference_text = f"{games} · {lane_label} · lolalytics.com"
+    return await draw.illustrate(
+        embed,
+        "champion",
+        lambda: draw_champion(champion.name, player.riot_id, reference_text, average, rows, art),
+    )

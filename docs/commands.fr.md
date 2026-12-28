@@ -132,7 +132,7 @@ Pour un joueur **suivi sur le serveur**, la carte montre aussi ses LP : gains ou
 Compare tes moyennes par partie sur le champion à celles des joueurs de ton rang Solo/Duo, au poste où tu le joues le plus. Les moyennes viennent de [lolalytics](https://lolalytics.com) (patch actuel, Solo/Duo).
 
 - **Tes parties** : celles sur ce champion parmi tes **20 dernières classées Solo/Duo** (les remakes ne comptent pas).
-- **Stats comparées** : KDA, kills, morts, assists, CS, dégâts aux champions, or. 🟢 mieux que la moyenne, 🔴 moins bien, ⚪ à moins de 5 % (pour les morts, moins c'est mieux).
+- **Stats comparées** : KDA, kills, morts, assists, CS, dégâts aux champions, or. La barre part de la moyenne : verte si tu fais mieux, rouge si tu fais moins bien, blanche à moins de 5 % (pour les morts, moins c'est mieux).
 - **Choisir le rang** : `rank` (`rang` si ton Discord est en français) compare à un autre rang, d'Iron à Challenger.
 - **Non classé** : sans rang choisi, comparaison avec tous les rangs.
 - Pas de vision : lolalytics ne la donne pas.

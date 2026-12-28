@@ -1,0 +1,303 @@
+"""Boîte à outils des cartes dessinées : police, couleurs, fond, textes, barres et icônes.
+
+Discord affiche l'image d'une carte sur 400 px de large et 300 de haut au plus : toutes les cartes font
+1000 px de large (écrans HiDPI) et, sauf longue liste, 750 de haut au plus. Un texte de 30 px y est donc
+affiché à 12 px, le minimum lisible.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import io
+import logging
+import re
+from collections.abc import Callable
+from functools import lru_cache
+from itertools import groupby
+from pathlib import Path
+
+import discord
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+
+logger = logging.getLogger("botdiff.embeds.draw")
+
+WIDTH = 1000
+MARGIN = 44
+SMOOTH = 4  # formes dessinées plus grandes puis réduites, pour lisser les bords
+
+Color = tuple[int, int, int]
+
+INK: Color = (13, 15, 23)
+INK_TOP: Color = (25, 29, 43)
+PANEL: Color = (255, 255, 255)  # posé avec peu d'opacité
+WHITE: Color = (247, 248, 252)
+MUTED: Color = (160, 168, 188)
+WIN: Color = (70, 217, 130)
+LOSS: Color = (255, 92, 92)
+AMBER: Color = (255, 196, 84)
+BLUE: Color = (84, 156, 255)
+RED: Color = (255, 84, 92)
+GOLD: Color = (255, 205, 96)
+SILVER: Color = (202, 212, 226)
+BRONZE: Color = (222, 142, 92)
+PODIUM = (GOLD, SILVER, BRONZE)
+# Plus clair que RANK_COLORS (bord des messages), pour rester lisible sur fond sombre.
+TIER_COLORS: dict[str, Color] = {
+    "IRON": (150, 138, 130),
+    "BRONZE": (205, 112, 58),
+    "SILVER": (200, 210, 218),
+    "GOLD": (240, 185, 58),
+    "PLATINUM": (63, 184, 169),
+    "EMERALD": (53, 196, 111),
+    "DIAMOND": (86, 156, 255),
+    "MASTER": (205, 110, 235),
+    "GRANDMASTER": (240, 88, 88),
+    "CHALLENGER": (120, 205, 255),
+}
+
+# ── Police ──────────────────────────────────────────────────
+FONTS_DIR = Path(__file__).parent.parent / "assets" / "fonts"
+TITLE, BOLD, TEXT = "ExtraBoldItalic", "Bold", "SemiBold"
+# Pseudos hors alphabet latin (cyrillique, grec, coréen, chinois, japonais) : polices du système.
+FALLBACK_FONTS = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+)
+FALLBACK_SCALE = 0.8  # ces polices ne sont pas étroites : un peu plus petites à côté de l'autre
+
+Font = ImageFont.FreeTypeFont
+
+
+@lru_cache(maxsize=256)
+def _font(path: str, size: int) -> Font | None:
+    try:
+        return ImageFont.truetype(path, size)
+    except OSError:
+        return None
+
+
+@lru_cache(maxsize=4096)
+def _covers(path: str, char: str) -> bool:
+    """La police a-t-elle ce caractère ? Sinon elle dessine le même carré que pour un code invalide."""
+    font = _font(path, 40)
+    return font is not None and (char.isspace() or bytes(font.getmask(char)) != bytes(font.getmask("\uffff")))
+
+
+def _runs(text: str, size: int, weight: str) -> list[tuple[str, Font]]:
+    """Le texte découpé en morceaux, chacun avec la première police qui le couvre."""
+    main = str(FONTS_DIR / f"BarlowCondensed-{weight}.ttf")
+
+    def pick(char: str) -> str:
+        return next((path for path in (main, *FALLBACK_FONTS) if _covers(path, char)), main)
+
+    runs = []
+    for path, chars in groupby(text, pick):
+        font = _font(path, size if path == main else round(size * FALLBACK_SCALE))
+        assert font is not None
+        runs.append(("".join(chars), font))
+    return runs
+
+
+def text_width(text: str, size: int, weight: str = TEXT) -> float:
+    return sum(font.getlength(run) for run, font in _runs(text, size, weight))
+
+
+def fit(text: str, size: int, weight: str, max_width: float) -> tuple[str, int]:
+    """Texte et taille qui tiennent dans la largeur : réduit jusqu'aux deux tiers, puis coupé (« … »)."""
+    smallest = size * 2 // 3
+    while size > smallest and text_width(text, size, weight) > max_width:
+        size -= 1
+    if text_width(text, size, weight) > max_width:
+        while text and text_width(text + "…", size, weight) > max_width:
+            text = text[:-1]
+        text = text.rstrip() + "…"
+    return text, size
+
+
+def write(
+    img: Image.Image,
+    xy: tuple[float, float],
+    text: str,
+    size: int,
+    color: Color = WHITE,
+    weight: str = TEXT,
+    align: str = "l",
+    max_width: float | None = None,
+    stroke: int = 0,
+) -> float:
+    """Écrit sur une ligne ; `xy` : point sur la ligne de base, `align` : l, m ou r. Renvoie la largeur."""
+    if max_width is not None:
+        text, size = fit(text, size, weight, max_width)
+    width = text_width(text, size, weight)
+    x, y = xy
+    x -= {"l": 0, "m": width / 2, "r": width}[align]
+    draw = ImageDraw.Draw(img)
+    for run, font in _runs(text, size, weight):
+        draw.text((x, y), run, color, font, anchor="ls", stroke_width=stroke, stroke_fill=INK)
+        x += font.getlength(run)
+    return width
+
+
+# ── Formes ──────────────────────────────────────────────────
+def _rounded_mask(size: tuple[int, int], radius: float) -> Image.Image:
+    big = Image.new("L", (size[0] * SMOOTH, size[1] * SMOOTH))
+    ImageDraw.Draw(big).rounded_rectangle((0, 0, big.width - 1, big.height - 1), radius * SMOOTH, fill=255)
+    return big.resize(size, Image.LANCZOS)
+
+
+def box(
+    img: Image.Image,
+    area: tuple[float, float, float, float],
+    color: Color = PANEL,
+    opacity: float = 1.0,
+    radius: float = 14,
+) -> None:
+    """Rectangle arrondi (gauche, haut, droite, bas)."""
+    left, top, right, bottom = (round(v) for v in area)
+    size = (right - left, bottom - top)
+    if size[0] <= 0 or size[1] <= 0:
+        return
+    mask = _rounded_mask(size, min(radius, size[0] / 2, size[1] / 2))
+    img.paste(color, (left, top), mask.point(lambda v: round(v * opacity)))
+
+
+def bar(
+    img: Image.Image, area: tuple[float, float, float, float], share: float, color: Color, track: float = 0.1
+) -> None:
+    """Barre remplie de gauche à droite, sur une piste plus sombre."""
+    left, top, right, bottom = area
+    radius = (bottom - top) / 2
+    box(img, area, PANEL, track, radius)
+    if share > 0:
+        filled = max((right - left) * min(share, 1), bottom - top)
+        box(img, (left, top, left + filled, bottom), color, 1, radius)
+
+
+def paste_icon(
+    img: Image.Image, icon: Image.Image | None, xy: tuple[float, float], size: int, radius: float = 10
+) -> None:
+    """Icône carrée aux coins arrondis ; case vide si elle manque."""
+    x, y = round(xy[0]), round(xy[1])
+    if icon is None:
+        box(img, (x, y, x + size, y + size), PANEL, 0.07, radius)
+        return
+    icon = icon.convert("RGBA").resize((size, size), Image.LANCZOS)
+    tile = img.crop((x, y, x + size, y + size)).convert("RGBA")
+    tile.alpha_composite(icon)
+    img.paste(tile.convert("RGB"), (x, y), _rounded_mask((size, size), radius))
+
+
+def paste_emblem(
+    img: Image.Image, emblem: Image.Image | None, center: tuple[float, float], size: int
+) -> None:
+    """Emblème de rang, centré sur un point."""
+    if emblem is None:
+        return
+    emblem = ImageOps.contain(emblem, (size, size), Image.LANCZOS)
+    img.paste(
+        emblem.convert("RGB"),
+        (round(center[0] - emblem.width / 2), round(center[1] - emblem.height / 2)),
+        emblem.getchannel("A"),
+    )
+
+
+def pill(
+    img: Image.Image, xy: tuple[float, float], text: str, color: Color, size: int = 32, align: str = "l"
+) -> float:
+    """Étiquette arrondie ; `xy` : ligne de base du texte. Renvoie sa largeur."""
+    pad = size * 0.55
+    width = text_width(text, size, BOLD) + 2 * pad
+    left = xy[0] - {"l": 0, "m": width / 2, "r": width}[align]
+    area = (left, xy[1] - size * 1.05, left + width, xy[1] + size * 0.42)
+    box(img, area, INK, 0.72, size)
+    box(img, area, color, 0.22, size)
+    write(img, (left + pad, xy[1]), text, size, color, BOLD)
+    return width
+
+
+# ── Fonds ───────────────────────────────────────────────────
+def _tinted(img: Image.Image, color: Color, mask: Image.Image) -> None:
+    img.paste(color, (0, 0, img.width, img.height), mask.resize(img.size, Image.BICUBIC))
+
+
+def glow(img: Image.Image, center: tuple[float, float], radius: int, color: Color, opacity: float) -> None:
+    """Halo de couleur, fondu dans le fond."""
+    mask = ImageOps.invert(Image.radial_gradient("L")).resize((2 * radius, 2 * radius), Image.BICUBIC)
+    # Le dégradé de Pillow n'est pas nul dans les coins : on coupe la partie la plus faible.
+    mask = mask.point(lambda v: round(max(v - 75, 0) / 180 * 255 * opacity))
+    img.paste(color, (round(center[0] - radius), round(center[1] - radius)), mask)
+
+
+def canvas(height: int, accent: Color | None = None) -> Image.Image:
+    """Fond commun à toutes les cartes : dégradé sombre, avec un halo de la couleur du message."""
+    img = Image.new("RGB", (WIDTH, height), INK_TOP)
+    _tinted(img, INK, Image.linear_gradient("L"))
+    if accent is not None:
+        glow(img, (0, 0), 620, accent, 0.2)
+    return img
+
+
+def paste_art(
+    img: Image.Image,
+    art: Image.Image | None,
+    area: tuple[int, int, int, int] | None = None,
+    opacity: float = 1.0,
+) -> None:
+    """Illustration du champion à droite, fondue vers la gauche et vers le bas."""
+    if art is None:
+        return
+    left, top, right, bottom = area or (WIDTH * 3 // 10, 0, WIDTH, img.height)
+    size = (right - left, bottom - top)
+    art = ImageOps.fit(art.convert("RGB"), size, Image.LANCZOS, centering=(0.5, 0.22))
+    across = Image.linear_gradient("L").rotate(90).resize(size, Image.BICUBIC)
+    across = across.point(lambda v: round(min(v * 1.5, 255) * opacity))
+    # Vers le bas, il n'en reste rien : ni bord visible, ni détail sous les textes.
+    down = Image.linear_gradient("L").resize(size, Image.BICUBIC)
+    down = down.point(lambda v: round(min((255 - v) * 1.7, 255)))
+    img.paste(art, (left, top), ImageChops.multiply(across, down))
+
+
+# ── De l'image au message ───────────────────────────────────
+ALT_LIMIT = 1024  # limite de Discord pour un texte de remplacement
+
+
+def alt_text(embed: discord.Embed) -> str:
+    """Contenu d'une carte en texte simple, pour les lecteurs d'écran."""
+    parts = [embed.author.name, embed.title, embed.description]
+    for field in embed.fields:
+        parts += [field.name, field.value]
+    parts.append(embed.footer.text)
+    text = "\n".join(part for part in parts if part)
+    text = re.sub(r"^(### |-# )", "", text, flags=re.M)
+    text = re.sub(r"\*\*|`[▓░]*`? ?", "", text)
+    return text if len(text) <= ALT_LIMIT else text[: ALT_LIMIT - 1] + "…"
+
+
+def to_jpeg(img: Image.Image) -> io.BytesIO:
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, format="JPEG", quality=92, subsampling=0)  # couleurs nettes sur les textes
+    buf.seek(0)
+    return buf
+
+
+async def illustrate(
+    embed: discord.Embed, name: str, render: Callable[[], Image.Image], text: str | None = None
+) -> tuple[discord.Embed, list[discord.File]]:
+    """Remplace le contenu d'une carte par une image, en gardant sa couleur et la phrase `text`.
+
+    La version texte devient le texte de remplacement. Si le dessin échoue, c'est elle qui est envoyée :
+    une alerte sans image vaut mieux que pas d'alerte.
+    """
+
+    try:
+        # Dans un fil à part : le dessin prend un moment, et le bot doit continuer à répondre.
+        data = await asyncio.to_thread(lambda: to_jpeg(render()))
+    except Exception:
+        logger.exception("Carte %s impossible à dessiner : version texte envoyée", name)
+        if text and text not in (embed.title, (embed.description or "").split("\n")[0]):
+            embed.description = f"{text}\n\n{embed.description or ''}".strip()
+        return embed, []
+    picture = discord.Embed(description=text, color=embed.color)
+    picture.set_image(url=f"attachment://{name}.jpg")
+    return picture, [discord.File(data, filename=f"{name}.jpg", description=alt_text(embed))]

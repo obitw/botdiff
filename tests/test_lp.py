@@ -6,6 +6,7 @@ import sqlite3
 import time
 
 import pytest
+from PIL import Image
 
 from cogs.tracking import _save_rank
 from database import MIGRATIONS, Database
@@ -68,7 +69,7 @@ def test_segment_coupe_a_chaque_tier() -> None:
 @pytest.mark.parametrize("totals", [(0, 20), (1250, 1250), (1190, 1210), (2700, 3900), (0, 3000)])
 def test_image_de_la_courbe(totals) -> None:
     chart = draw_lp_chart([LpPoint(i, total) for i, total in enumerate(totals)], "1", "2")
-    assert chart.size == (1000, 440)
+    assert chart.size == (1000, 264)
 
 
 def test_classees_espacees_regulierement() -> None:
@@ -155,16 +156,15 @@ async def test_courbe_dans_le_profil(tracked_bot, cmds, db) -> None:
     assert fields["Évolution des LP"].startswith(
         "30 jours : **+350 LP** · 7 jours : **−30 LP** · pic Gold I 80 LP ("
     )
-    assert embed.footer.text is None
-    assert embed.image.url == "attachment://lp.png"
-    assert "lp.png" in files_of(it.sent[0]) and "champs.png" not in files_of(it.sent[0])
+    (file,) = it.sent[0]["files"]
+    assert Image.open(file.fp).size == (1000, 750)  # ce que Discord affiche sans réduire la largeur
 
 
 async def test_pas_de_courbe_flex(tracked_bot, cmds, db) -> None:
     _history(db, QUEUE_RANKED_FLEX)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.profile, it, "Alice")
-    assert "lp.png" not in files_of(it.sent[0])
+    assert "Évolution des LP" not in {f.name for f in embeds_of(it.sent[0])[0].fields}
 
 
 def test_lp_flex_pas_enregistres(db) -> None:
@@ -180,7 +180,7 @@ async def test_courbe_avec_le_bouton_profil(tracked_bot, db) -> None:
     _history(db)
     it = FakeInteraction(tracked_bot)
     await ProfileButton(PA).callback(it)
-    assert "lp.png" in files_of(it.sent[0])
+    assert "Évolution des LP" in {f.name for f in embeds_of(it.sent[0])[0].fields}
 
 
 async def test_profil_sans_courbe(bot, cmds, db) -> None:
@@ -194,5 +194,6 @@ async def test_profil_sans_courbe(bot, cmds, db) -> None:
     await invoke(cmds, cmds.profile, other, "Bob")
     for sent in (it.sent[0], other.sent[0]):
         (embed,) = embeds_of(sent)
-        assert embed.footer.text is None and "lp.png" not in files_of(sent)
-        assert embed.image.url == "attachment://champs.png"
+        assert "Évolution des LP" not in {f.name for f in embed.fields}
+        assert embed.footer.text.startswith("Champions favoris : ")
+        assert files_of(sent) == ["profile.jpg"]

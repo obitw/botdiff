@@ -8,8 +8,11 @@ import discord
 
 from i18n import DEFAULT_LANGUAGE, VariantPicker, t, variant_key
 from models import PERF_BAD, PERF_GOOD, Match, PlayerRef
+from ranks import LpChange
 
+from . import draw, images, utils
 from .cards import build_game_card, format_score
+from .pictures import Team, TeamRow, draw_teams
 from .utils import COLOR_NEUTRAL, TEAM_CONFIG
 
 # (victoire, performance) → phrases dédiées : messages/<langue>/<clé>_<suffixe>.txt
@@ -71,14 +74,14 @@ async def build_match_embed(
     match: Match,
     players: list[PlayerRef],
     streaks: dict[str, int] | None = None,
-    lp_lines: dict[str, str] | None = None,
+    lp: dict[str, LpChange] | None = None,
     lang: str = DEFAULT_LANGUAGE,
 ) -> tuple[list[discord.Embed], list[discord.File], discord.ui.View]:
     """Une carte par joueur suivi présent dans la partie, plus les boutons."""
     from .views import MatchDetailsView
 
     streaks = streaks or {}
-    lp_lines = lp_lines or {}
+    lp = lp or {}
     present = [(pl, match.participant(pl.puuid)) for pl in players]
     present = [(pl, part) for pl, part in present if part is not None]
 
@@ -87,16 +90,17 @@ async def build_match_embed(
             build_game_card(
                 match,
                 part,
-                f"match_{i}.png",
+                f"match_{i}",
+                player=pl.riot_id if len(present) > 1 else "",
                 streak=streaks.get(pl.puuid, 0),
-                lp_line=lp_lines.get(pl.puuid, ""),
+                lp=lp.get(pl.puuid),
                 lang=lang,
             )
             for i, (pl, part) in enumerate(present)
         )
     )
     embeds = [embed for embed, _ in cards]
-    files = [file for _, file in cards if file is not None]
+    files = [file for _, card_files in cards for file in card_files]
     return embeds, files, MatchDetailsView(match.match_id, players, lang)
 
 
@@ -109,7 +113,7 @@ def _format_damage(damage: int) -> str:
 def build_team_details_embed(
     match: Match, tracked_puuids: set[str], lang: str = DEFAULT_LANGUAGE
 ) -> discord.Embed:
-    """Tableau KDA / dégâts des 10 joueurs ; les joueurs suivis sont en gras."""
+    """Tableau KDA / dégâts des 10 joueurs, en texte ; les joueurs suivis sont en gras."""
     max_damage = max((p.damage for p in match.participants), default=0)
     lines = ["◽ `CHAMP   ` `   KDA   ` `  DMG  `"]
 
@@ -128,3 +132,31 @@ def build_team_details_embed(
             lines.append(f"{conf['icon']} {champ} {kda} {bar} {dmg}")
 
     return discord.Embed(title=t(lang, "team_details"), color=COLOR_NEUTRAL, description="\n".join(lines))
+
+
+async def build_team_details_card(
+    match: Match, tracked: dict[str, str], lang: str = DEFAULT_LANGUAGE
+) -> tuple[discord.Embed, list[discord.File]]:
+    """Les deux équipes, joueur par joueur. `tracked` : PUUID → pseudo des joueurs suivis."""
+    icons = await images.champion_icons(p.champion for p in match.participants)
+    names = {p.champion: await utils.champion_name(p.champion) for p in match.participants}
+    teams = []
+    for team_id in sorted({p.team_id for p in match.participants}):
+        members = [p for p in match.participants if p.team_id == team_id]
+        rows = [
+            TeamRow(
+                champion=names[p.champion],
+                icon=icons[p.champion],
+                player=tracked.get(p.puuid, ""),
+                kda=f"{p.kills} / {p.deaths} / {p.assists}",
+                damage=p.damage,
+                damage_text=_format_damage(p.damage),
+            )
+            for p in members
+        ]
+        title = t(lang, "victory" if members[0].win else "defeat")
+        color = {100: draw.BLUE, 200: draw.RED}.get(team_id, draw.MUTED)
+        teams.append(Team(title, color, sum(p.kills for p in members), rows))
+    context = f"{t(lang, 'champ_stat_damage')} · {utils.format_duration(match.duration)}"
+    embed = build_team_details_embed(match, set(tracked), lang)
+    return await draw.illustrate(embed, "details", lambda: draw_teams(teams, context))

@@ -64,13 +64,25 @@ embeds/               rendu Discord
   goals.py            objectifs (/goal, point quotidien)
   session.py          récap de session
   views.py            boutons Profil / Détails / DPM.LOL
-  images.py           images (objets, champions, bannière de rang)
+  images.py           téléchargement et cache des images (objets, champions, emblèmes)
+  draw.py             outils de dessin : police, couleurs, barres ; illustrate() (image + version texte)
+  pictures.py         dessin des cartes (PIL), sans réseau ni base
+  rank_banner.py      bannière de changement de tier
+assets/fonts/         police des cartes : Barlow Condensed (licence OFL, fournie)
   utils.py            couleurs, noms des files, session HTTP, version et champions Data Dragon
 .github/workflows/    CI et déploiement
 .github/scripts/      calcul de la version et annonce des mises à jour dans #github
 tools/apercus.py      captures des messages pour la doc (docs/images/)
 tests/                tests pytest
 ```
+
+## Cartes illustrées
+
+Une carte, c'est une fonction de dessin dans `embeds/pictures.py` (des données simples en entrée, une image PIL en sortie) et une version texte, l'embed d'origine. `draw.illustrate(embed, nom, dessin, phrase)` dessine dans un thread et renvoie `(embed, fichiers)` : l'image à la place du texte, et le texte en texte de remplacement. Si le dessin échoue, l'embed texte part tel quel.
+
+- Largeur : 1000 px. Discord affiche au plus 400 × 300 px : au-delà de 750 px de haut, l'image est rétrécie. Un texte de 30 px s'y lit à environ 12 px.
+- Les caractères absents de Barlow Condensed (coréen, chinois, cyrillique…) sont dessinés avec une police du système (`FALLBACK_FONTS`), installée par le `Dockerfile`.
+- Dans les tests, `embeds_of(message)` donne la version texte, `cards_of(message)` ce qui est vraiment envoyé.
 
 ## Captures de la doc
 

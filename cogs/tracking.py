@@ -19,17 +19,17 @@ from discord.ext import commands, tasks
 
 from daily_lp import compute_day, day_bounds
 from database import Database, GameStats, TrackedPlayer
-from embeds.daily_lp import build_daily_lp_embed
-from embeds.goals import build_goals_embed
-from embeds.leaderboard import build_week_embeds
-from embeds.live import build_live_embed
+from embeds.daily_lp import build_daily_lp_card
+from embeds.goals import build_goals_card
+from embeds.leaderboard import build_week_cards
+from embeds.live import build_live_card
 from embeds.match import alert_text, build_match_embed
-from embeds.session import build_session_embed
+from embeds.session import build_session_card
 from goals import Goal, GoalStatus, State, evaluate, player_rank, target_label, total_lp
 from i18n import DEFAULT_LANGUAGE, t, variant, variant_key
 from leaderboard import TIMEZONE, Week, counts_for_leaderboard
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, LiveGame, Match, match_sort_key
-from ranks import Rank, RankChange, detect_rank_change, lp_delta, lp_line, ranks_from_entries
+from ranks import LpChange, Rank, RankChange, detect_rank_change, ranks_from_entries
 from riot_api import RiotAPIError
 from sessions import finished_sessions, worth_a_recap
 
@@ -280,8 +280,8 @@ class TrackingCog(commands.Cog):
                 continue
             lang = self.bot.db.get_language(guild_id)
             games = self.bot.db.games_between(guild_id, week.start, week.end)
-            embeds = build_week_embeds(results, games, week, t(lang, "leaderboard_last"), lang)
-            if await _send(channel, f"le classement (serveur {guild_id})", embeds=embeds):
+            embeds, files = await build_week_cards(results, games, week, t(lang, "leaderboard_last"), lang)
+            if await _send(channel, f"le classement (serveur {guild_id})", embeds=embeds, files=files):
                 log_event("weekly_recap", guild_id=guild_id, players=len(results))
 
     @tasks.loop(time=GOAL_REMINDER_TIME)
@@ -323,10 +323,10 @@ class TrackingCog(commands.Cog):
                 entries.append((player, progress))
 
             lang = db.get_language(guild_id)
-            embed = build_goals_embed(
+            embed, files = await build_goals_card(
                 entries, t(lang, "goal_reminder_title"), lang, daily=True, picker=self.bot.variants
             )
-            if not await _send(channel, f"le point objectifs (serveur {guild_id})", embed=embed):
+            if not await _send(channel, f"le point objectifs (serveur {guild_id})", embed=embed, files=files):
                 continue
             log_event("goal_reminder", guild_id=guild_id, players=len(entries))
             for puuid, fields in updates.items():
@@ -351,10 +351,10 @@ class TrackingCog(commands.Cog):
             days = compute_day(db.games_between(guild_id, *day_bounds(yesterday)))
             if not days:
                 continue
-            embed = build_daily_lp_embed(
+            embed, files = await build_daily_lp_card(
                 days, yesterday, guild_id, self.bot.variants, db.get_language(guild_id)
             )
-            if await _send(channel, f"le bilan LP (serveur {guild_id})", embed=embed):
+            if await _send(channel, f"le bilan LP (serveur {guild_id})", embed=embed, files=files):
                 log_event("daily_lp", guild_id=guild_id, players=len(days))
 
     async def run_cycle(self, now: float | None = None) -> None:
@@ -475,17 +475,18 @@ class TrackingCog(commands.Cog):
         played_ranked: dict[tuple[str, int], TrackedPlayer] = {}
         for match in matches:
             players = new_matches[match.match_id]
-            lp_lines: dict[str, str] = {}
+            lp: dict[str, LpChange] = {}
             lp_deltas: dict[str, int | None] = {}
             for player in players:
                 if last_ranked.get((player.puuid, match.queue_id)) == match.match_id:
-                    line, delta = await self._lp_change(player, cache, match.queue_id)
-                    lp_lines[player.puuid] = line
+                    change = await self._lp_change(player, cache, match.queue_id)
+                    if change is not None:
+                        lp[player.puuid] = change
                     # Les LP gardés (récap de session, classement de la semaine) sont ceux du Solo/Duo.
                     if match.is_ranked_solo:
-                        lp_deltas[player.puuid] = delta
+                        lp_deltas[player.puuid] = change.delta if change else None
             try:
-                await self._send_match_alert(match, players, channel, lp_lines, lp_deltas, lang)
+                await self._send_match_alert(match, players, channel, lp, lp_deltas, lang)
             except Exception:
                 logger.exception("Erreur inattendue pour le match %s", match.match_id)
                 continue
@@ -580,24 +581,23 @@ class TrackingCog(commands.Cog):
 
     async def _lp_change(
         self, player: TrackedPlayer, cache: CycleCache, queue_id: int = QUEUE_RANKED_SOLO
-    ) -> tuple[str, int | None]:
-        """Ligne LP de la carte et variation de LP depuis le rang enregistré (vides si inconnus)."""
+    ) -> LpChange | None:
+        """Rang actuel et variation de LP depuis le rang enregistré (None si inconnu)."""
         try:
             new = await cache.rank(player.puuid, queue_id)
         except RiotAPIError as exc:
             logger.error("Erreur récupération LP pour %s : %s", player.ref.display, exc)
-            return "", None
+            return None
         if new is None:
-            return "", None
-        old = _stored_rank(player, queue_id)
-        return lp_line(old, new), lp_delta(old, new)
+            return None
+        return LpChange(_stored_rank(player, queue_id), new)
 
     async def _send_match_alert(
         self,
         match: Match,
         players: list[TrackedPlayer],
         channel: Any,
-        lp_lines: dict[str, str] | None = None,
+        lp: dict[str, LpChange] | None = None,
         lp_deltas: dict[str, int | None] | None = None,
         lang: str = DEFAULT_LANGUAGE,
     ) -> None:
@@ -621,7 +621,7 @@ class TrackingCog(commands.Cog):
             match,
             refs,
             streaks={p.puuid: p.streak for p in players} if counted else {},
-            lp_lines=lp_lines,
+            lp=lp,
             lang=lang,
         )
         intro = alert_text(match, refs, self.bot.variants, players[0].guild_id, lang)
@@ -704,8 +704,10 @@ class TrackingCog(commands.Cog):
             names = ", ".join(f"**{p.ref.display}**" for p in game_players)
             key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
-            embed = await build_live_embed(game, game_players, lang)
-            if await _send(channel, f"l'alerte en game (partie {game_id})", content=intro, embed=embed):
+            embed, files = await build_live_card(game, game_players, lang)
+            if await _send(
+                channel, f"l'alerte en game (partie {game_id})", content=intro, embed=embed, files=files
+            ):
                 log_event(
                     "live_alert",
                     game_id=game_id,
@@ -729,9 +731,11 @@ class TrackingCog(commands.Cog):
             for session in sessions:
                 if not worth_a_recap(session, now):
                     continue
-                embed = build_session_embed(player, session, lang, self.bot.variants)
+                embed, files = await build_session_card(player, session, lang, self.bot.variants)
                 what = f"le récap de session de {player.ref.display}"
-                if await _send(channel, what, embed=embed, allowed_mentions=discord.AllowedMentions.none()):
+                if await _send(
+                    channel, what, embed=embed, files=files, allowed_mentions=discord.AllowedMentions.none()
+                ):
                     log_event(
                         "session_recap", guild_id=guild_id, player=player.ref.display, games=session.count
                     )
@@ -806,13 +810,13 @@ class TrackingCog(commands.Cog):
     async def _send_rank_change(
         self, change: RankChange, channel: Any, lang: str = DEFAULT_LANGUAGE, index: int = 0
     ) -> None:
-        what, text, banner = "le changement de rang", change.message(lang, index), change.banner()
+        what, text, banner = "le changement de rang", change.message(lang, index), await change.banner()
         if banner is None:
             await _send(channel, what, content=text)
             return
         embed = discord.Embed(description=text, color=RANK_BANNER_COLOR)
-        embed.set_image(url="attachment://rank_change.png")
-        await _send(channel, what, embed=embed, file=discord.File(banner, filename="rank_change.png"))
+        embed.set_image(url="attachment://rank_change.jpg")
+        await _send(channel, what, embed=embed, file=discord.File(banner, filename="rank_change.jpg"))
 
 
 def _stored_rank(player: TrackedPlayer, queue_id: int = QUEUE_RANKED_SOLO) -> Rank | None:

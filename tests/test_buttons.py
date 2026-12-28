@@ -12,7 +12,14 @@ from embeds.match import build_team_details_embed
 from embeds.views import MatchDetailsButton, MatchDetailsView, ProfileButton
 from models import Match, PlayerRef
 
-from .conftest import MATCHES, PA, PB, FakeInteraction, embeds_of
+from .conftest import (
+    MATCHES,
+    PA,
+    PB,
+    FakeInteraction,
+    embeds_of,
+    files_of,
+)
 
 LONG_PUUID = "a" * 40 + "-B_" + "c" * 35  # format réel : 78 caractères
 
@@ -43,7 +50,8 @@ async def test_bouton_details_apres_redemarrage(tracked_bot) -> None:
     rebuilt = await rebuild_from_custom_id(MatchDetailsButton, details, it)
     await rebuilt.callback(it)
 
-    embed = it.sent[0]["embed"]
+    (embed,) = embeds_of(it.sent[0])
+    assert files_of(it.sent[0]) == ["details.jpg"]
     assert embed.title == "Détails des équipes"
     lines = embed.description.split("\n")
     # Alice et Bob sont suivis sur ce serveur → en gras ; Garen non.

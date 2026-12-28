@@ -12,11 +12,17 @@ Toutes les **2 minutes**, le bot regarde les 5 dernières parties de chaque joue
 - Une erreur sur un joueur (compte introuvable, API indisponible) n'empêche pas le traitement des autres.
 - Un joueur est suivi par son PUUID, pas par son pseudo : s'il change de pseudo ou de tag, le suivi continue. Le nouveau Riot ID est repris dès sa prochaine partie, et au plus tard le lendemain (relu une fois par jour). Ensuite, `/remove`, `/link`, `/list` et les alertes utilisent le nouveau nom.
 
+## Cartes illustrées
+
+Les alertes et la plupart des réponses du bot sont des images : illustrations des champions, emblèmes de rang, barres et couleurs. Leur contenu existe aussi en **texte de remplacement**, lu par les lecteurs d'écran. Si une image ne peut pas être dessinée, le bot envoie la même carte en texte.
+
+`/list` et `/help` restent en texte, pour garder les mentions et les commandes cliquables.
+
 ## Alerte en game
 
-Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase, puis une carte avec une ligne par joueur suivi dans la partie : champion, rang de la file (Solo/Duo ou Flex, en classée seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). Le pied de l'alerte donne la file de jeu.
+Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase, puis une carte illustrée avec une ligne par joueur suivi dans la partie : champion, rang de la file (Solo/Duo ou Flex, en classée seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). La file de jeu est indiquée aussi.
 
-- Si plusieurs joueurs suivis sont dans **la même partie**, il n'y a qu'une alerte. S'ils sont dans des équipes opposées, elle le précise (🔹 équipe bleue, 🔸 équipe rouge).
+- Si plusieurs joueurs suivis sont dans **la même partie**, il n'y a qu'une alerte. S'ils sont dans des équipes opposées, elle le précise (bord bleu ou rouge selon l'équipe).
 - Chaque partie n'est annoncée qu'une fois, même si le bot redémarre pendant qu'elle se joue.
 - Pas d'alerte pour les parties personnalisées, l'outil d'entraînement et les tutoriels.
 - Le poste n'est pas affiché : Riot ne le donne qu'une fois la partie terminée.
@@ -31,15 +37,15 @@ Pour chaque partie terminée, une alerte est postée dans le salon d'alerte. La 
 
 Si plusieurs joueurs suivis étaient dans **la même partie**, il n'y a qu'un message, avec une carte par joueur. Dès que la partie est trouvée pour l'un, le bot relit l'historique des autres, même si Riot ne les a pas signalés en partie.
 
-Chaque carte contient :
+Chaque carte est une image, avec l'illustration du champion joué :
 
-- l'icône du poste joué (Top, Jungle, Mid, ADC ou Support), sous l'image du champion ; rien dans les modes sans poste, comme l'ARAM et l'Arène ;
+- l'icône du poste joué (Top, Jungle, Mid, ADC ou Support) ; rien dans les modes sans poste, comme l'ARAM et l'Arène ;
 - le champion et le résultat (Ahri · Victoire), avec la couleur assortie ; en **Arène**, la place finale (Ahri · 2ᵉ place), un top 4 comptant comme une victoire ;
 - en **classée** (Solo/Duo ou Flex) : les LP gagnés ou perdus et le rang actuel dans cette file (**+21 LP** · Gold II, 54 LP) ;
 - une série en cours à partir de 3 parties (4 victoires d'affilée) ;
-- les kills, morts et assists, avec une **note sur 10** (**11 / 3 / 9** · 7,4/10) ;
-- en petit, les CS par minute, les dégâts et le score de vision ;
-- une image avec les objets et les sorts d'invocateur ;
+- les kills, morts et assists, avec une **note sur 10** ;
+- les CS par minute, les dégâts et le score de vision ;
+- les objets et les sorts d'invocateur ;
 - la file de jeu et la durée.
 
 ![Alerte de fin de partie](images/alerte.png){ width="560" }
@@ -91,7 +97,7 @@ Quand un joueur arrête de jouer, le bot raconte sa soirée. Une **session**, ce
   - **remontada** : le bilan est remonté d'au moins 3 depuis son pire moment, pour finir positif (3 D puis 4 V) ;
   - bilan positif, à égalité (« tout ça pour ça »), négatif ;
   - à partir de 8 parties, une phrase sur l'endurance à la place ;
-- la suite des résultats (✅✅❌❌❌❌) ;
+- la suite des parties : champion joué, souligné en vert pour une victoire, en rouge pour une défaite ;
 - les LP gagnés ou perdus en classée Solo/Duo, le temps passé en partie, le champion le plus joué.
 
 Le verdict ne parle de LP ou de ladder que si toute la session était en classée.

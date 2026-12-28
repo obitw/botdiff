@@ -9,7 +9,9 @@ from i18n import VariantPicker, plural, t, variant_key
 from models import MODE_RANKED
 from sessions import MARATHON_GAMES, Session
 
-from .utils import COLOR_LOSS, COLOR_NEUTRAL, COLOR_WIN, signed_lp
+from . import draw, images
+from .pictures import Stat, draw_session, signed_color
+from .utils import COLOR_LOSS, COLOR_NEUTRAL, COLOR_WIN, champion_name, signed_lp
 
 
 def format_playtime(lang: str, seconds: int) -> str:
@@ -57,4 +59,33 @@ def build_session_embed(
             [verdict_text(player, session, lang, picker), session.results, " · ".join(details)]
         ),
         color=color,
+    )
+
+
+async def build_session_card(
+    player: TrackedPlayer, session: Session, lang: str, picker: VariantPicker
+) -> tuple[discord.Embed, list[discord.File]]:
+    """La phrase du verdict, et l'image : chaque partie dans l'ordre, LP, bilan et durée."""
+    embed = build_session_embed(player, session, lang, picker)
+    assert embed.description is not None
+    verdict = embed.description.split("\n")[0]
+    top = session.top_champion()
+    icons = await images.champion_icons(g.champion for g in session.games)
+    art = await images.champion_art(top[0] if top else None)
+    stats = []
+    if (lp := session.lp) is not None:
+        stats.append(Stat("LP", signed_lp(lp).removesuffix(" LP"), signed_color(lp)))
+    stats += [
+        Stat(t(lang, "session_record"), t(lang, "record", wins=session.wins, losses=session.losses)),
+        Stat(t(lang, "session_time"), format_playtime(lang, session.playtime)),
+    ]
+    if top is not None:
+        stats.append(Stat(t(lang, "session_champion"), await champion_name(top[0])))
+    games = [(g.win, icons[g.champion]) for g in session.games]
+    color = signed_color(session.balance)
+    return await draw.illustrate(
+        embed,
+        "session",
+        lambda: draw_session(t(lang, "session_label"), player.riot_id, color, stats, games, art),
+        verdict,
     )

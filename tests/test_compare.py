@@ -16,6 +16,7 @@ from .conftest import (
     PA,
     PB,
     FakeInteraction,
+    cards_of,
     embeds_of,
     files_of,
     invoke,
@@ -29,7 +30,7 @@ ALICE, BOB = PlayerRef("Alice", "EUW", PA), PlayerRef("Bob", "EUW", PB)
 async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob", "Alice")
-    (embed,) = embeds_of(it.sent[0])  # une seule carte
+    (embed,) = cards_of(it.sent[0])  # une seule carte
     assert embed.title is None  # les noms sont dans le verdict et sur l'affiche
     assert embed.image.url == "attachment://versus.jpg"
     assert files_of(it.sent[0]) == ["versus.jpg"]
@@ -37,7 +38,7 @@ async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
     assert lines[0] == "😏 **Alice#EUW** bat **Bob#EUW** de justesse."
     assert lines[1] == "Face-à-face récents : **1** – **0**"  # la même partie, comptée une fois
     assert embed.footer.text == "Sur 1 et 1 parties, classées et normales"
-    alt = it.sent[0]["file"].description.split("\n")
+    alt = it.sent[0]["files"][0].description.split("\n")[2:]  # après le verdict
     assert alt[0] == "Alice (Ahri · 1 partie) 2 VS Bob (Zed · 1 partie) 0"
     assert alt[1:4] == [
         "Rang : Gold I · 50 LP / Silver II · 50 LP",
@@ -54,7 +55,7 @@ async def test_compte_lie_par_defaut(tracked_bot, cmds, db) -> None:
     db.link_discord(PA, it.guild_id, it.user.id)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob")
-    assert it.sent[0]["file"].description.startswith("Alice (Ahri")
+    assert "\nAlice (Ahri" in it.sent[0]["files"][0].description
 
 
 async def test_joueurs_non_suivis_avec_tag(bot, cmds) -> None:
@@ -111,7 +112,7 @@ def test_moyennes() -> None:
 
 async def test_meme_equipe_n_est_pas_un_face_a_face() -> None:
     premade = Match.from_api(MATCHES["EUW1_200"])
-    embed, _file = await build_compare_embed(_form(ALICE), _form(BOB), [premade])
+    embed, _files = await build_compare_embed(_form(ALICE), _form(BOB), [premade])
     assert "Face-à-face" not in embed.description
 
 
@@ -127,7 +128,7 @@ def test_champion_le_plus_joue() -> None:
 
 async def test_nom_affiche_du_champion() -> None:
     left = replace(_form(ALICE), champion="MonkeyKing")
-    _, file = await build_compare_embed(left, _form(BOB), [])
+    _, (file,) = await build_compare_embed(left, _form(BOB), [])
     assert "Wukong · 3 parties" in file.description
 
 
@@ -145,7 +146,7 @@ async def test_affiche_sans_illustration_ni_police(monkeypatch) -> None:
 
     monkeypatch.setattr("embeds.images.download_image", nothing)
     faker = PlayerRef("페이커", "KR1", PA)
-    _, file = await build_compare_embed(_form(faker), _form(BOB, Rank("MASTER", "I", 80)), [])
+    _, (file,) = await build_compare_embed(_form(faker), _form(BOB, Rank("MASTER", "I", 80)), [])
     assert Image.open(file.fp).size == (1000, 750)
     assert "Master · 80 LP" in file.description  # pas de division à partir de Master
 

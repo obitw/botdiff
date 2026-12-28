@@ -19,18 +19,11 @@ home:
     start:
       time: Today at 21:12
       text: "🎮 <b>Tobi#EUW</b> started a game. LP doesn't farm itself."
-      line: "<b>Yasuo</b> · Silver I · 3-game losing streak"
-      footer: "Ranked Solo/Duo"
+      alt: "Yasuo, Silver I, 3-game losing streak"
     end:
       time: Today at 21:40
       text: "💀 <b>Tobi#EUW</b> gave everything. Mostly gold."
-      title: "Yasuo · Defeat"
-      lines:
-        - "<b>1 / 11 / 3</b> · 1.4/10"
-        - "<b>−18 LP</b> · Silver I, 70 LP"
-        - "4-game losing streak"
-        - "<small>5.4 CS/min · 9,800 damage · 9 vision</small>"
-      footer: "Ranked Solo/Duo · 26m 10s"
+      alt: "Yasuo, defeat, 1 / 11 / 3, −18 LP, 4-game losing streak"
     tilt:
       time: Today at 21:40
       text: "🚨 4 losses in a row: <b>Tobi#EUW</b>, the ranked queue says go to bed."

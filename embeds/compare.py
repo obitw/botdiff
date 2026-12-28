@@ -10,11 +10,11 @@ import discord
 
 from i18n import DEFAULT_LANGUAGE, plural, t
 from models import Match, PlayerRef
-from ranks import Rank
+from ranks import Rank, short_label
 
-from . import utils
+from . import draw, utils
 from .utils import COLOR_INFO
-from .versus import Duel, Side, build_versus_image, rank_label
+from .versus import Duel, Side, draw_poster, load_arts
 
 
 @dataclass(frozen=True)
@@ -100,14 +100,9 @@ def _verdict(left: Form, right: Form, points: tuple[int, int], lang: str) -> str
     )
 
 
-async def _champion_name(key: str) -> str:
-    champions = await utils.get_champions()
-    return next((c.name for c in champions.values() if c.key.lower() == key.lower()), key)
-
-
 async def build_compare_embed(
     left: Form, right: Form, matches: list[Match], lang: str = DEFAULT_LANGUAGE
-) -> tuple[discord.Embed, discord.File]:
+) -> tuple[discord.Embed, list[discord.File]]:
     """Verdict, puis affiche « VS » avec les stats. `matches` : parties des deux joueurs."""
     duels: list[Duel] = []
 
@@ -120,7 +115,7 @@ async def build_compare_embed(
     def rank_text(form: Form) -> str:
         if form.rank is None:
             return t(lang, "live_unranked")
-        return rank_label(form.rank) + (f" · {form.rank.lp} LP" if form.rank.lp is not None else "")
+        return short_label(form.rank) + (f" · {form.rank.lp} LP" if form.rank.lp is not None else "")
 
     add(t(lang, "compare_rank"), (rank_text(left), rank_text(right)), (_rank_value(left), _rank_value(right)))
     for key, get, fmt in STATS:
@@ -134,7 +129,7 @@ async def build_compare_embed(
         return Side(
             name=form.player.riot_id,
             champion=form.champion,
-            caption=f"{await _champion_name(form.champion)} · {games}",
+            caption=f"{await utils.champion_name(form.champion)} · {games}",
             rank=form.rank,
             points=score,
         )
@@ -143,17 +138,15 @@ async def build_compare_embed(
     # Texte de remplacement : ce que montre l'affiche, pour les lecteurs d'écran.
     alt = " VS ".join(f"{s.name} ({s.caption}) {s.points}" for s in sides)
     alt += "".join(f"\n{d.label} : {d.left} / {d.right}" for d in duels)
-    file = discord.File(await build_versus_image(*sides, duels), filename="versus.jpg", description=alt)
-
     lines = [_verdict(left, right, points, lang)]
     wins = head_to_head(left, right, matches)
     if any(wins):
         lines.append(t(lang, "compare_direct", left=wins[0], right=wins[1]))
-    # Une seule carte : deux cartes n'ont pas la même largeur dans Discord.
-    embed = discord.Embed(
-        description="\n".join(lines),
-        color=COLOR_INFO,
-    )
-    embed.set_image(url="attachment://versus.jpg")
-    embed.set_footer(text=t(lang, "compare_footer", left=left.games, right=right.games))
-    return embed, file
+    verdict = "\n".join(lines)
+    embed = discord.Embed(title=verdict, description=alt, color=COLOR_INFO)
+    footer = t(lang, "compare_footer", left=left.games, right=right.games)
+    embed.set_footer(text=footer)
+    arts = await load_arts(*sides)
+    card, files = await draw.illustrate(embed, "versus", lambda: draw_poster(*sides, duels, arts), verdict)
+    card.set_footer(text=footer)
+    return card, files
