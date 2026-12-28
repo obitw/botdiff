@@ -7,7 +7,9 @@ from dataclasses import replace
 import pytest
 from PIL import Image
 
+from embeds import draw
 from embeds.compare import Form, _share, build_compare_embed
+from embeds.versus import CENTER, ROW_HEIGHT, TOP, Duel, Side, draw_versus
 from models import Match, PlayerRef
 from ranks import Rank
 
@@ -134,8 +136,8 @@ def test_barres_de_duel() -> None:
     assert 0.5 < _share(7.3, 6.7) < 0.6
 
 
-async def test_affiche_sans_illustration_ni_police(monkeypatch) -> None:
-    """Data Dragon injoignable, pseudo hors de la police : l'affiche est quand même dessinée."""
+async def test_carte_sans_illustration_ni_police(monkeypatch) -> None:
+    """Data Dragon injoignable, pseudo hors de la police : la carte est quand même dessinée."""
 
     async def nothing(url: str) -> None:
         return None
@@ -143,8 +145,32 @@ async def test_affiche_sans_illustration_ni_police(monkeypatch) -> None:
     monkeypatch.setattr("embeds.images.download_image", nothing)
     faker = PlayerRef("페이커", "KR1", PA)
     _, (file,) = await build_compare_embed(_form(faker), _form(BOB, Rank("MASTER", "I", 80)), [])
-    assert Image.open(file.fp).size == (1000, 750)
+    assert Image.open(file.fp).size == (1000, 742)
     assert "Master · 80 LP" in file.description  # pas de division à partir de Master
+
+
+def test_carte_barre_vers_le_gagnant_et_textes_entiers(monkeypatch) -> None:
+    cut, fit = [], draw.fit
+
+    def spy(text, size, weight, max_width):
+        fitted = fit(text, size, weight, max_width)
+        if fitted[0] != text:
+            cut.append(text)
+        return fitted
+
+    monkeypatch.setattr(draw, "fit", spy)
+    left = Side("Rebellious Night", "Ahri", "Ahri · 7 parties", 1)
+    right = Side("Squeezie du 9393", "Jinx", "Jinx · 9 parties", 1)
+    duels = [
+        Duel("Rang", "Grandmaster · 1204 LP", "Platinum III · 100 LP", 1, 0.7),
+        Duel("KDA", "2.00", "4.00", -1, 0.2),
+        Duel("Vision", "20", "20", 0, 0.5),
+    ]
+    img = draw_versus(left, right, duels, (None, None))
+    assert cut == []
+    for i, green in enumerate(((True, False), (False, True), (False, False))):
+        y = TOP + i * ROW_HEIGHT + 50
+        assert tuple(img.getpixel((x, y)) == draw.WIN for x in (CENTER - 20, CENTER + 20)) == green
 
 
 async def test_autocompletion_avec_le_tag(tracked_bot, cmds) -> None:

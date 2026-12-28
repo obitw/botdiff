@@ -60,7 +60,7 @@ embeds/               rendu Discord
   help.py             /help : démarrage, commandes par groupe
   compare.py          /compare : deux joueurs face à face
   daily_lp.py         bilan LP du jour
-  versus.py           affiche « VS » de /compare
+  versus.py           carte de /compare : les deux champions, le score et les stats
   leaderboard.py      /leaderboard et récap du lundi
   goals.py            objectifs (/goal, point quotidien)
   session.py          récap de session

@@ -14,7 +14,7 @@ from ranks import Rank, short_label
 
 from . import draw, utils
 from .utils import COLOR_INFO
-from .versus import Duel, Side, draw_poster, load_arts
+from .versus import Duel, Side, draw_versus, load_arts
 
 
 @dataclass(frozen=True)
@@ -72,7 +72,7 @@ STATS: tuple[tuple[str, Callable[[Form], float | None], str], ...] = (
 
 
 def _share(a: float, b: float) -> float:
-    """Part de la barre à gauche. L'écart est doublé : 7,3 contre 6,7 CS/min doit se voir."""
+    """Part du joueur de gauche, 0.5 à égalité. L'écart est doublé : 7,3 contre 6,7 CS/min doit se voir."""
     total = a + b
     return 0.5 + (a - b) / total if total > 0 else 0.5
 
@@ -103,7 +103,7 @@ def _verdict(left: Form, right: Form, points: tuple[int, int], lang: str) -> str
 async def build_compare_embed(
     left: Form, right: Form, matches: list[Match], lang: str = DEFAULT_LANGUAGE
 ) -> tuple[discord.Embed, list[discord.File]]:
-    """Verdict, puis affiche « VS » avec les stats. `matches` : parties des deux joueurs."""
+    """Verdict, puis carte des deux joueurs avec les stats. `matches` : parties des deux joueurs."""
     duels: list[Duel] = []
 
     def add(label: str, texts: tuple[str, str], values: tuple[float | None, float | None]) -> None:
@@ -130,12 +130,11 @@ async def build_compare_embed(
             name=form.player.riot_id,
             champion=form.champion,
             caption=f"{await utils.champion_name(form.champion)} · {games}",
-            rank=form.rank,
             points=score,
         )
 
     sides = (await side(left, points[0]), await side(right, points[1]))
-    # Texte de remplacement : ce que montre l'affiche, pour les lecteurs d'écran.
+    # Texte de remplacement : ce que montre la carte, pour les lecteurs d'écran.
     alt = " VS ".join(f"{s.name} ({s.caption}) {s.points}" for s in sides)
     alt += "".join(f"\n{d.label} : {d.left} / {d.right}" for d in duels)
     lines = [_verdict(left, right, points, lang)]
@@ -147,6 +146,6 @@ async def build_compare_embed(
     footer = t(lang, "compare_footer", left=left.games, right=right.games)
     embed.set_footer(text=footer)
     arts = await load_arts(*sides)
-    card, files = await draw.illustrate(embed, "versus", lambda: draw_poster(*sides, duels, arts), verdict)
+    card, files = await draw.illustrate(embed, "versus", lambda: draw_versus(*sides, duels, arts), verdict)
     card.set_footer(text=footer)
     return card, files

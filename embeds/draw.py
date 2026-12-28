@@ -243,14 +243,15 @@ def paste_art(
     art: Image.Image | None,
     area: tuple[int, int, int, int] | None = None,
     opacity: float = 1.0,
+    fade_right: bool = False,
 ) -> None:
-    """Illustration du champion à droite, fondue vers la gauche et vers le bas."""
+    """Illustration du champion à droite, fondue vers la gauche (ou la droite) et vers le bas."""
     if art is None:
         return
     left, top, right, bottom = area or (WIDTH * 3 // 10, 0, WIDTH, img.height)
     size = (right - left, bottom - top)
     art = ImageOps.fit(art.convert("RGB"), size, Image.LANCZOS, centering=(0.5, 0.22))
-    across = Image.linear_gradient("L").rotate(90).resize(size, Image.BICUBIC)
+    across = Image.linear_gradient("L").rotate(-90 if fade_right else 90).resize(size, Image.BICUBIC)
     across = across.point(lambda v: round(min(v * 1.5, 255) * opacity))
     # Vers le bas, il n'en reste rien : ni bord visible, ni détail sous les textes.
     down = Image.linear_gradient("L").resize(size, Image.BICUBIC)

@@ -1,27 +1,20 @@
-"""Affiche « VS » de /compare : le champion le plus joué de chacun, puis leurs stats en barres de duel."""
+"""Carte de /compare : le champion le plus joué de chacun, le score, puis leurs stats face à face."""
 
 from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass
 
-from PIL import Image, ImageDraw, ImageOps
-
-from ranks import Rank
+from PIL import Image, ImageOps
 
 from . import draw, images
+from .draw import BOLD, MARGIN, MUTED, TITLE, WHITE, WIDTH, WIN, write
 
-# Discord affiche l'image sur 400 px de large et 300 de haut au plus : 1000 × 750 remplit ce cadre.
-WIDTH, HEIGHT = draw.WIDTH, 379  # partie haute, avec les champions
-ROW_HEIGHT, PANEL_PADDING = 51, 7
-BAR_HEIGHT = 6
-SLANT = 60  # décalage de la diagonale de part et d'autre du milieu
-MARGIN = 36
-EMBLEM_SIZE = 116
-NAME_WIDTH = 400  # largeur maximale d'un pseudo, réduit au-delà
-SMOOTH = 4  # diagonale dessinée plus grande, pour la lisser
-
-LEFT_COLOR, RIGHT_COLOR = draw.BLUE, draw.RED
+RIGHT, CENTER = WIDTH - MARGIN, WIDTH // 2
+ART_WIDTH, ART_HEIGHT = 520, 330  # les deux illustrations se fondent l'une dans l'autre au milieu
+TOP, ROW_HEIGHT = 268, 64  # stats
+BAR_REACH = 170  # longueur d'une demi-barre
+VALUE_WIDTH = 270
 
 
 @dataclass(frozen=True)
@@ -31,7 +24,6 @@ class Side:
     name: str
     champion: str  # clé Data Dragon (ex : MonkeyKing)
     caption: str  # « Wukong · 7 parties »
-    rank: Rank | None
     points: int
 
 
@@ -43,105 +35,63 @@ class Duel:
     left: str
     right: str
     winner: int  # 1 : à gauche, -1 : à droite, 0 : égalité
-    share: float  # part de la barre à gauche, de 0 à 1
+    share: float  # part du joueur de gauche, 0.5 à égalité
 
 
-def _background(art: Image.Image | None, color: tuple[int, int, int]) -> Image.Image:
-    """Moitié d'affiche : l'illustration cadrée sur le champion, ou un fond uni si elle manque."""
-    size = (WIDTH // 2 + SLANT, HEIGHT)
-    if art is None:
-        return Image.new("RGB", size, tuple(c // 3 for c in color))
-    return ImageOps.fit(art.convert("RGB"), size, Image.LANCZOS, centering=(0.5, 0.2))
+def _draw_names(img: Image.Image, left: str, right: str) -> None:
+    """Un pseudo long prend la place que l'autre laisse libre."""
+    room = RIGHT - MARGIN - 30
+    widths = [draw.text_width(name, 62, TITLE) for name in (left, right)]
+    write(img, (MARGIN, 200), left, 62, WHITE, TITLE, max_width=max(room / 2, room - widths[1]), stroke=2)
+    write(img, (RIGHT, 200), right, 62, WHITE, TITLE, "r", max(room / 2, room - widths[0]), stroke=2)
 
 
-def _shade(canvas: Image.Image) -> Image.Image:
-    """Assombrit le bas et le haut, pour lire les textes."""
-    shade = Image.new("L", (1, HEIGHT))
-    for y in range(HEIGHT):
-        bottom = max((y / HEIGHT - 0.4) / 0.6, 0) * 235
-        top = max(1 - y / (HEIGHT * 0.35), 0) * 130
-        shade.putpixel((0, y), int(max(bottom, top)))
-    return Image.composite(Image.new("RGB", canvas.size, draw.INK), canvas, shade.resize(canvas.size))
+def _draw_score(img: Image.Image, left: int, right: int) -> None:
+    """Score au centre, celui du gagnant en vert."""
+    parts = (
+        (str(left), WIN if left > right else WHITE),
+        (" – ", MUTED),
+        (str(right), WIN if right > left else WHITE),
+    )
+    x = CENTER - sum(draw.text_width(text, 92, BOLD) for text, _ in parts) / 2
+    for text, color in parts:
+        x += write(img, (x, 130), text, 92, color, BOLD, stroke=2)
 
 
-def draw_versus(left: Side, right: Side, arts: tuple[Image.Image | None, Image.Image | None]) -> Image.Image:
-    right_half = _background(arts[1], RIGHT_COLOR)
-    if left.champion == right.champion:
-        right_half = ImageOps.mirror(right_half)  # même champion : face à lui-même
-    canvas = Image.new("RGB", (WIDTH, HEIGHT))
-    canvas.paste(right_half, (WIDTH - right_half.width, 0))
-    mask = Image.new("L", (WIDTH * SMOOTH, HEIGHT * SMOOTH))
-    top, bottom = WIDTH // 2 + SLANT, WIDTH // 2 - SLANT
-    corners = [(0, 0), (top, 0), (bottom, HEIGHT), (0, HEIGHT)]
-    ImageDraw.Draw(mask).polygon([(x * SMOOTH, y * SMOOTH) for x, y in corners], fill=255)
-    left_half = Image.new("RGB", (WIDTH, HEIGHT))
-    left_half.paste(_background(arts[0], LEFT_COLOR), (0, 0))
-    canvas.paste(left_half, (0, 0), mask.resize((WIDTH, HEIGHT), Image.LANCZOS))
-    canvas = _shade(canvas)
-
-    # Diagonale : un trait à la couleur de chaque joueur.
-    lines = Image.new("RGBA", (WIDTH * SMOOTH, HEIGHT * SMOOTH), (0, 0, 0, 0))
-    pen = ImageDraw.Draw(lines)
-    for shift, color in ((-4, LEFT_COLOR), (4, RIGHT_COLOR)):
-        ends = [((top + shift) * SMOOTH, -20), ((bottom + shift) * SMOOTH, HEIGHT * SMOOTH + 20)]
-        pen.line(ends, fill=color, width=8 * SMOOTH)
-    lines = lines.resize((WIDTH, HEIGHT), Image.LANCZOS)
-    canvas.paste(lines, (0, 0), lines)
-
-    center, middle = WIDTH // 2, HEIGHT // 2
-    draw.write(canvas, (center - 6, middle + 40), "VS", 190, draw.WHITE, draw.TITLE, "m", stroke=9)
-    for x, text, align, color in (
-        (center - 26, str(left.points), "r", LEFT_COLOR),
-        (center, "–", "m", draw.WHITE),
-        (center + 26, str(right.points), "l", RIGHT_COLOR),
-    ):
-        draw.write(canvas, (x, middle + 124), text, 84, color, draw.BOLD, align, stroke=6)
-    _draw_side(canvas, left, MARGIN, "l")
-    _draw_side(canvas, right, WIDTH - MARGIN, "r")
-    return canvas
+def _draw_duel(img: Image.Image, duel: Duel, base: float) -> None:
+    """Les deux valeurs, et une barre qui part du centre vers le gagnant."""
+    left, right = (WHITE if not duel.winner else WIN if duel.winner == side else MUTED for side in (1, -1))
+    write(img, (MARGIN + 6, base), duel.left, 40, left, BOLD, max_width=VALUE_WIDTH)
+    write(img, (RIGHT - 6, base), duel.right, 40, right, BOLD, "r", VALUE_WIDTH)
+    write(img, (CENTER, base - 8), duel.label.upper(), 27, MUTED, align="m")
+    top, bottom = base + 4, base + 12
+    draw.box(img, (CENTER - BAR_REACH, top, CENTER + BAR_REACH, bottom), draw.PANEL, 0.08, 4)
+    if duel.winner:
+        # Même un petit écart se voit.
+        reach = max(min(abs(duel.share - 0.5) * 4, 1) * BAR_REACH, 8)
+        end = CENTER - duel.winner * reach
+        draw.box(img, (min(CENTER, end), top, max(CENTER, end), bottom), WIN, 1, 4)
 
 
-def _draw_side(canvas: Image.Image, side: Side, x: int, align: str) -> None:
-    """Emblème en haut, pseudo et champion en bas, alignés sur le bord du joueur."""
-    if side.rank is not None:
-        half = EMBLEM_SIZE // 2
-        center = (x + half if align == "l" else x - half, 24 + half)
-        draw.paste_emblem(canvas, images.rank_emblem(side.rank.tier), center, EMBLEM_SIZE)
-    draw.write(canvas, (x, HEIGHT - 22), side.caption, 36, (208, 214, 228), align=align, stroke=2)
-    draw.write(
-        canvas, (x, HEIGHT - 66), side.name, 70, draw.WHITE, draw.TITLE, align,
-        max_width=NAME_WIDTH, stroke=3,
-    )  # fmt: skip
-
-
-def _draw_duels(duels: list[Duel]) -> Image.Image:
-    """Une ligne par stat : les deux valeurs, et une barre partagée entre les deux couleurs."""
-    panel = draw.canvas(2 * PANEL_PADDING + ROW_HEIGHT * len(duels))
-    for i, duel in enumerate(duels):
-        base = PANEL_PADDING + i * ROW_HEIGHT + 32
-        left_color, right_color = (draw.MUTED if duel.winner == side else draw.WHITE for side in (-1, 1))
-        draw.write(panel, (MARGIN, base), duel.left, 37, left_color, draw.BOLD)
-        draw.write(panel, (WIDTH - MARGIN, base), duel.right, 37, right_color, draw.BOLD, "r")
-        draw.write(panel, (WIDTH // 2, base - 2), duel.label.upper(), 29, draw.MUTED, align="m")
-        # Même écrasé, chacun garde un bout de barre.
-        split = MARGIN + round((WIDTH - 2 * MARGIN) * min(max(duel.share, 0.04), 0.96))
-        top, bottom = base + 8, base + 8 + BAR_HEIGHT
-        for start, end, color, lost in (
-            (MARGIN, split - 3, LEFT_COLOR, duel.winner < 0),
-            (split + 3, WIDTH - MARGIN, RIGHT_COLOR, duel.winner > 0),
-        ):
-            draw.box(panel, (start, top, end, bottom), color, 0.35 if lost else 1, BAR_HEIGHT / 2)
-    return panel
-
-
-def draw_poster(
+def draw_versus(
     left: Side, right: Side, duels: list[Duel], arts: tuple[Image.Image | None, Image.Image | None]
 ) -> Image.Image:
-    panel = _draw_duels(duels)
-    poster = Image.new("RGB", (WIDTH, HEIGHT + panel.height))
-    poster.paste(draw_versus(left, right, arts), (0, 0))
-    poster.paste(panel, (0, HEIGHT))
-    return poster
+    img = draw.canvas(TOP + ROW_HEIGHT * len(duels) + 26, draw.BLUE)
+    left_art, right_art = arts
+    if right_art is not None and left.champion == right.champion:
+        right_art = ImageOps.mirror(right_art)  # même champion : face à lui-même
+    draw.paste_art(img, left_art, (0, 0, ART_WIDTH, ART_HEIGHT), 0.95, fade_right=True)
+    draw.paste_art(img, right_art, (WIDTH - ART_WIDTH, 0, WIDTH, ART_HEIGHT), 0.95)
+    _draw_names(img, left.name, right.name)
+    write(img, (MARGIN, 240), left.caption, 32, WHITE, stroke=2)
+    write(img, (RIGHT, 240), right.caption, 32, WHITE, align="r", stroke=2)
+    _draw_score(img, left.points, right.points)
+    panel = (MARGIN - 18, TOP - 8, RIGHT + 18, img.height - 14)
+    draw.box(img, panel, draw.INK, 0.6, 20)
+    draw.box(img, panel, draw.PANEL, 0.05, 20)
+    for i, duel in enumerate(duels):
+        _draw_duel(img, duel, TOP + i * ROW_HEIGHT + 42)
+    return img
 
 
 async def load_arts(left: Side, right: Side) -> tuple[Image.Image | None, Image.Image | None]:
