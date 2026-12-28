@@ -493,6 +493,14 @@ class RiotAPI:
             ("summoner", platform, puuid), max_age, lambda: self.get_summoner_by_puuid(platform, puuid)
         )
 
+    async def ranked_match_ids(self, puuid: str, count: int, queue: int, max_age: float = 0.0) -> list[str]:
+        """Les `count` dernières parties d'une file classée."""
+        return await self._cached(
+            ("ranked_ids", str(queue), str(count), puuid),
+            max_age,
+            lambda: self.get_match_ids(puuid, count=count, queue=queue),
+        )
+
     async def active_game(self, puuid: str) -> LiveGame | None:
         """Partie en cours du compte, sur son serveur de jeu (None s'il ne joue pas)."""
         return await self.get_active_game(await self.platform_of(puuid), puuid)

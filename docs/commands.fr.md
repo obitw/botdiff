@@ -78,7 +78,7 @@ Sans pseudo, ces commandes prennent **ton compte lié**. Elles marchent aussi po
 /profile [riot_id:Faker] [tag:T1]
 ```
 
-Rangs, moyennes sur les 10 dernières parties et champions les plus joués. Pour un joueur suivi, la carte montre aussi sa courbe de LP en Solo/Duo, depuis le début du suivi.
+Rangs, moyennes sur les 10 dernières parties et champions les plus joués. Pour un joueur classé, la carte montre aussi sa courbe de LP en Solo/Duo. Avant le début du suivi, elle est estimée sur les 30 dernières classées, en pointillés.
 
 ![/profile](images/profile.png){ width="520" }
 
