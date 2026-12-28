@@ -11,6 +11,7 @@ from . import draw
 from .draw import AMBER, BOLD, LOSS, MARGIN, MUTED, TEXT, TITLE, WHITE, WIDTH, WIN, Color, write
 
 RIGHT = WIDTH - MARGIN
+LABEL = 31  # libellés des stats
 MAX_HEIGHT = 750  # au-delà, Discord réduit l'image en largeur aussi
 
 
@@ -44,7 +45,7 @@ def _stats(img: Image.Image, stats: list[Stat], top: int, height: int = 112, siz
     pad = 26
 
     def width(stat: Stat, at: int) -> float:
-        return max(draw.text_width(stat.value, at, BOLD), draw.text_width(stat.label.upper(), 26))
+        return max(draw.text_width(stat.value, at, BOLD), draw.text_width(stat.label.upper(), LABEL))
 
     room = RIGHT - MARGIN - 2 * pad
     while size > 34 and sum(width(s, size) for s in stats) > room - 24 * (len(stats) - 1):
@@ -53,8 +54,8 @@ def _stats(img: Image.Image, stats: list[Stat], top: int, height: int = 112, siz
     gap = (room - sum(widths)) / max(len(stats) - 1, 1)
     x = MARGIN + pad
     for stat, w in zip(stats, widths, strict=True):
-        write(img, (x, top + height * 0.56), stat.value, size, stat.color, BOLD)
-        write(img, (x, top + height * 0.86), stat.label.upper(), 26, MUTED)
+        write(img, (x, top + height * 0.54), stat.value, size, stat.color, BOLD)
+        write(img, (x, top + height * 0.86), stat.label.upper(), LABEL, MUTED)
         x += w + gap
 
 
@@ -96,7 +97,9 @@ def draw_game(game: GamePicture) -> Image.Image:
     if game.player:
         x += write(img, (x, 68), game.player, 42, WHITE, BOLD, max_width=260) + 18
     x += write(img, (x, 68), game.result.upper(), 42, game.color, BOLD) + 18
-    write(img, (x, 67), game.context, 32, MUTED, max_width=max(room - (x - MARGIN), 80))
+    room = max(room - (x - MARGIN), 80)
+    size = 36 if draw.text_width(game.context, 36) <= room else 32
+    write(img, (x, 67), game.context, size, MUTED, max_width=room)
     write(img, (MARGIN - 4, 158), game.champion.upper(), 104, WHITE, TITLE, max_width=780)
 
     _stats(img, game.stats, 184)
@@ -110,8 +113,8 @@ def draw_game(game: GamePicture) -> Image.Image:
         x += 14
     if game.emblem is not None:
         draw.paste_emblem(img, game.emblem, (RIGHT - 40, top + size / 2), 96)
-        write(img, (RIGHT - 96, top + 32), game.rank, 38, WHITE, BOLD, "r")
-        write(img, (RIGHT - 96, top + 64), game.lp, 30, MUTED, align="r")
+        write(img, (RIGHT - 96, top + 31), game.rank, 42, WHITE, BOLD, "r", max_width=RIGHT - 96 - x)
+        write(img, (RIGHT - 96, top + 66), game.lp, 35, MUTED, align="r")
     elif game.position is not None:
         draw.paste_emblem(img, game.position, (RIGHT - 34, top + size / 2), 60)
     return img
@@ -144,11 +147,11 @@ def draw_live(players: list[LivePlayer], queue: str) -> Image.Image:
         middle = top + row / 2
         named = bool(player.name)
         used = write(
-            img, (MARGIN, middle - 34), player.name or queue, 44 if named else 36,
+            img, (MARGIN, middle - 34), player.name or queue, 46 if named else 40,
             WHITE if named else MUTED, BOLD if named else TEXT, max_width=330,
         )  # fmt: skip
         if player.streak:
-            draw.pill(img, (MARGIN + used + 20, middle - 36), player.streak, player.streak_color, 30)
+            draw.pill(img, (MARGIN + used + 20, middle - 36), player.streak, player.streak_color, 34)
         size = 104 if alone else 84
         write(
             img,
@@ -162,7 +165,9 @@ def draw_live(players: list[LivePlayer], queue: str) -> Image.Image:
         if player.emblem is not None:
             draw.paste_emblem(img, player.emblem, (RIGHT - 60, middle - 16), row * 11 // 20)
         if player.rank:
-            write(img, (RIGHT - 60, top + row - 24), player.rank, 36, WHITE, BOLD, "m", stroke=3)
+            write(
+                img, (RIGHT - 60, top + row - 24), player.rank, 42, WHITE, BOLD, "m", max_width=180, stroke=3
+            )
     return img
 
 
