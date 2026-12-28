@@ -1,7 +1,6 @@
 # Alerte « en game » : un joueur suivi lance une partie. {names} : pseudo déjà en gras.
 🎮 {names} lance une partie !
 🎮 {names} est en game, croisons les doigts.
-🎮 {names} vient de lancer une partie. Que le jeu soit avec toi.
 🎮 Attention, {names} est en jeu. Ses mates ne le savent pas encore.
 🎮 {names} relance. Évidemment.
 🎮 {names} est en partie. On prépare le pop-corn.
@@ -40,7 +39,6 @@
 🎮 {names} est en jeu. Préparez les mouchoirs.
 🎮 {names} repart en Faille, sans peur et sans reproche.
 🎮 {names} est en partie. On croise tout ce qui peut se croiser.
-🎮 {names} vient de lancer. Que la RNG soit clémente.
 🎮 {names} est en game. Les murs de la Faille ont des oreilles.
 🎮 {names} est de retour sur la Faille. Elle ne lui avait pas manqué.
 🎮 {names} lance une partie. Pas de pression. Enfin, un peu.
@@ -78,7 +76,6 @@
 🎮 {names} retente sa chance. Le courage, ça ne s'invente pas.
 🎮 {names} est en partie. Rendez-vous de l'autre côté.
 🎮 {names} lance une game. Les cartes sont redistribuées.
-🎮 {names} est en jeu. Que la Faille lui soit douce.
 🎮 {names} est en game. Ce soir, pas de « ff 15 » s'il vous plaît.
 🎮 {names} lance une partie. On verra bien qui portera qui.
 🎮 {names} est en partie. La suite au prochain épisode.
@@ -86,7 +83,6 @@
 🎮 {names} est en jeu. Rien ne sera plus jamais comme avant.
 🎮 {names} est en game. Retenez bien cette heure.
 🎮 {names} lance une partie. Allez, on y croit.
-🎮 {names} est en jeu. Que le meilleur gagne.
 🎮 {names} lance une nouvelle game. Encore une.
 🎮 {names} est en game. Le salon envoie toutes ses ondes positives.
 🎮 {names} vient de lancer une partie. Ça commence fort.
@@ -94,4 +90,3 @@
 🎮 {names} est en game. On garde un œil sur la mini-map.
 🎮 {names} vient de cliquer sur « Accepter ». Pas de retour en arrière.
 🎮 {names} est en partie. Silence, ça joue.
-🎮 {names} entre en jeu. Que la force soit avec ses mates.

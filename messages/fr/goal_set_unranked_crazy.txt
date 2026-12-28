@@ -42,9 +42,9 @@ Unranked → {target}. On ne juge pas. On rit, mais on ne juge pas.
 {target} depuis zéro. La tortue est déjà partie, et elle a de l'avance.
 Unranked → {target}. Grande roue en panne, objectif tout en haut.
 {target} sans placements. Tout le salon va suivre ça de très près.
-{target}. Que le matchmaking te soit favorable. Il ne l'est jamais.
 Unranked → {target}. Le support Riot a répondu : « Ça, je peux pas. »
 {target} depuis zéro. C'est pas faux. C'est juste pas possible.
 Unranked → {target}. On demande à voir. Vraiment, on demande à voir.
 Unranked → {target}. Faudrait huit bras et un mental en titane.
 Unranked → {target}. On fond rien qu'à imaginer les placements.
+{target} sans aucun rang. Le matchmaking a ri, puis il a vérifié.

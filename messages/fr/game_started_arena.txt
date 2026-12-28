@@ -1,7 +1,6 @@
 ⚔️ {names} entre dans l'Arène. Huit duos, une seule couronne.
 ⚔️ {names} lance une Arène. Les augments vont décider de la soirée.
 ⚔️ {names} est dans l'Arène. Le duo a intérêt à être à la hauteur.
-⚔️ {names} lance une Arène. Que le meilleur augment gagne.
 ⚔️ {names} est dans l'Arène. Round 1, fight.
 ⚔️ {names} est dans l'Arène. Le prismatique, c'est pour quand ?
 ⚔️ {names} lance une Arène. Le cercle va se refermer, et vite.

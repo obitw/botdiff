@@ -39,7 +39,6 @@
 🎮 {names} is in game. Get the tissues ready.
 🎮 {names} is back on the Rift, fearless as ever.
 🎮 {names} is in game. Cross everything you can cross.
-🎮 {names} just queued. May RNG be merciful.
 🎮 {names} is in game. The walls of the Rift have ears.
 🎮 {names} is back on the Rift. The Rift didn't miss them.
 🎮 {names} started a game. No pressure. Well, some.
@@ -78,7 +77,6 @@
 🎮 {names} is trying again. That's courage.
 🎮 {names} is in game. See you on the other side.
 🎮 {names} started a game. Fresh cards, fresh hopes.
-🎮 {names} is in game. May the Rift be kind.
 🎮 {names} is in game. No "ff 15" tonight, please.
 🎮 {names} started a game. We'll see who carries whom.
 🎮 {names} is in game. To be continued.
@@ -88,7 +86,6 @@
 🎮 {names} is in game. Remember this moment.
 🎮 {names} started a game. Let's believe.
 🎮 {names} is in game. The enemy has no idea what's coming.
-🎮 {names} is in game. May the best player win.
 🎮 {names} started yet another game. Another one.
 🎮 {names} is in game. Sending good vibes.
 🎮 {names} just started a game. Strong start.
@@ -99,5 +96,4 @@
 🎮 {names} is in game. Eyes on the minimap.
 🎮 {names} just hit Accept. No turning back now.
 🎮 {names} is in a game. Quiet, please.
-🎮 {names} loaded in. May the teammates be with them.
 🎮 {names} started a game. Verdict in about thirty minutes.

@@ -1,6 +1,5 @@
 # Live alert: several tracked players in the same game. {names}: names in bold, comma-separated.
 🎮 {names} just started a game together!
-🎮 {names} are in game. May the synergy be with them.
 🎮 {names} are on the Rift together. What could possibly go wrong?
 🎮 Group game for {names}. The chat holds its breath.
 🎮 {names} are in game. Place your bets.
@@ -26,7 +25,6 @@
 🎮 {names} are in game. The matchmaking has spoken.
 🎮 {names} are in game. No spoilers, please.
 🎮 {names} queued together again. Persistence, personified.
-🎮 {names} are in game. May RNG be merciful.
 🎮 {names} are in game. Get the tissues ready.
 🎮 {names} started a game. The minions are shaking.
 🎮 {names} are in game. Cross everything you can cross.
@@ -49,11 +47,9 @@
 🎮 {names} are in game. Tonight we make history. Or not.
 🎮 {names} are in game. Come what may.
 🎮 {names} started a game. The chat is listening.
-🎮 {names} are in game. May the Rift be kind.
 🎮 {names} are in game. It's just a game, remember.
 🎮 {names} are in game. No "ff 15" tonight, please.
 🎮 {names} started a game. The grind never stops.
-🎮 {names} are in game. May the best team win.
 🎮 {names} are in game. Nobody move.
 🎮 {names} are in game. Someone tell their families.
 🎮 {names} started a game. No turning back now.
@@ -72,7 +68,6 @@
 🎮 {names} are in game. Nothing will ever be the same.
 🎮 {names} are in game. Never change a losing team.
 🎮 {names} are in game. Who's flaming whom? Stay tuned.
-🎮 {names} started a game together. May the friendship survive.
 🎮 {names} are in game. The voice chat is about to explode.
 🎮 {names} are in game. Try not to argue, okay?
 🎮 {names} are in game. Dream team. Or nightmare team.
