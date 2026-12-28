@@ -240,6 +240,21 @@ def test_phrase_selon_la_performance(win, player, key) -> None:
     assert intro_key(_perf_match(win, player), ["p0"]) == key
 
 
+def test_tres_bonne_note_felicitee_meme_sans_grosse_part() -> None:
+    """13/0/8 et 8,0/10, mais 32 % des kills et 22 % des dégâts : l'équipe entière a bien joué."""
+    team = [
+        (13, 0, 8, 28200, "JUNGLE"),
+        (3, 4, 13, 25500, "TOP"),
+        (3, 9, 13, 18700, "MIDDLE"),
+        (19, 10, 8, 39100, "BOTTOM"),
+        (3, 2, 29, 15600, "UTILITY"),
+    ]
+    match = _full_match(*team)
+    assert _score(match, "p0") == 8.0
+    assert intro_key(match, ["p0"]) == "game_won_carry"
+    assert intro_key(match, ["p1"]) == "game_won_ranked"
+
+
 def test_phrase_selon_la_performance_a_plusieurs() -> None:
     both = _perf_match(True, (14, 2, 6, 40000, "MIDDLE"), (14, 3, 7, 40000, "BOTTOM"))
     assert intro_key(both, ["p0", "p1"]) == "game_won_many_carry"
