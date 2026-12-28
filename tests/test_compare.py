@@ -7,10 +7,9 @@ from dataclasses import replace
 import pytest
 from PIL import Image
 
-from embeds.compare import Form, build_compare_embed
-from embeds.versus import HEIGHT, WIDTH
+from embeds.compare import Form, _share, build_compare_embed
 from models import Match, PlayerRef
-from ranks import TIER_ORDER, Rank
+from ranks import Rank
 
 from .conftest import (
     MATCHES,
@@ -27,27 +26,25 @@ from .conftest import (
 ALICE, BOB = PlayerRef("Alice", "EUW", PA), PlayerRef("Bob", "EUW", PB)
 
 
-def lines_of(it: FakeInteraction) -> list[str]:
-    return embeds_of(it.sent[0])[1].description.split("\n")
-
-
 async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob", "Alice")
-    poster, table = embeds_of(it.sent[0])
-    assert poster.title == "⚔️  Alice#EUW vs Bob#EUW"
-    assert poster.image.url == "attachment://versus.jpg"
+    (embed,) = embeds_of(it.sent[0])  # une seule carte
+    assert embed.title == "⚔️  Alice#EUW vs Bob#EUW"
+    assert embed.image.url == "attachment://versus.jpg"
     assert files_of(it.sent[0]) == ["versus.jpg"]
-    alt = it.sent[0]["file"].description
-    assert alt == "Alice (Gold I · 50 LP, Ahri · 1 partie) 2 VS Bob (Silver II · 50 LP, Zed · 1 partie) 0"
-    lines = lines_of(it)
-    assert lines[1] == "    Gold I ◄  Rang     Silver II"
-    assert lines[2] == "      100% ◄ Winrate   0%"
-    assert lines[3] == "      6.00     KDA     6.00"
-    assert lines[7] == "         –    Note     –"  # équipes incomplètes : parties sans note
-    assert "🥊 L'un contre l'autre récemment : **1** – **0**" in lines  # la même partie, comptée une fois
-    assert lines[-1].startswith("😏 **Alice#EUW** gagne 2 à 0.")
-    assert table.footer.text == "Dernières classées et normales : 1 partie contre 1 partie"
+    lines = embed.description.split("\n")
+    assert lines[0].startswith("😏 **Alice#EUW** gagne 2 à 0.")
+    assert lines[1] == "🥊 L'un contre l'autre récemment : **1** – **0**"  # la même partie, comptée une fois
+    assert embed.footer.text == "Dernières classées et normales : 1 partie contre 1 partie"
+    alt = it.sent[0]["file"].description.split("\n")
+    assert alt[0] == "Alice (Ahri · 1 partie) 2 VS Bob (Zed · 1 partie) 0"
+    assert alt[1:4] == [
+        "Rang : Gold I · 50 LP / Silver II · 50 LP",
+        "Winrate : 100% / 0%",
+        "KDA : 6.00 / 6.00",
+    ]
+    assert alt[7] == "Note : – / –"  # équipes incomplètes : parties sans note
 
 
 async def test_compte_lie_par_defaut(tracked_bot, cmds, db) -> None:
@@ -96,10 +93,10 @@ def _form(player: PlayerRef, rank: Rank | None = None, value: float = 1.0, score
     ],
 )
 async def test_verdict(left, right, start) -> None:
-    (_, english), _file = await build_compare_embed(left, right, [], "en")
-    (_, table), _file = await build_compare_embed(left, right, [])
-    assert "🥊" not in table.description + english.description
-    assert table.description.split("\n")[-1].startswith(start)
+    english, _file = await build_compare_embed(left, right, [], "en")
+    embed, _file = await build_compare_embed(left, right, [])
+    assert "🥊" not in embed.description + english.description
+    assert embed.description.startswith(start)
 
 
 def test_moyennes() -> None:
@@ -114,8 +111,8 @@ def test_moyennes() -> None:
 
 async def test_meme_equipe_n_est_pas_un_face_a_face() -> None:
     premade = Match.from_api(MATCHES["EUW1_200"])
-    (_, table), _file = await build_compare_embed(_form(ALICE), _form(BOB), [premade])
-    assert "🥊" not in table.description
+    embed, _file = await build_compare_embed(_form(ALICE), _form(BOB), [premade])
+    assert "🥊" not in embed.description
 
 
 def test_champion_le_plus_joue() -> None:
@@ -134,11 +131,10 @@ async def test_nom_affiche_du_champion() -> None:
     assert "Wukong · 3 parties" in file.description
 
 
-async def test_tableau_assez_etroit_pour_un_telephone() -> None:
-    for tier in TIER_ORDER:
-        rank = Rank(tier, "III", 1234)
-        (_, table), _file = await build_compare_embed(_form(ALICE, rank), _form(BOB, rank, 123456), [])
-        assert max(map(len, table.description.split("```")[1].split("\n"))) <= 33
+def test_barres_de_duel() -> None:
+    assert _share(5, 5) == _share(0, 0) == 0.5
+    assert _share(10, 0) >= 1 and _share(0, 10) <= 0  # bornées au dessin
+    assert 0.5 < _share(7.3, 6.7) < 0.6
 
 
 async def test_affiche_sans_illustration_ni_police(monkeypatch) -> None:
@@ -150,7 +146,7 @@ async def test_affiche_sans_illustration_ni_police(monkeypatch) -> None:
     monkeypatch.setattr("embeds.images.download_image", nothing)
     faker = PlayerRef("페이커", "KR1", PA)
     _, file = await build_compare_embed(_form(faker), _form(BOB, Rank("MASTER", "I", 80)), [])
-    assert Image.open(file.fp).size == (WIDTH, HEIGHT)
+    assert Image.open(file.fp).size == (1000, 750)
     assert "Master · 80 LP" in file.description  # pas de division à partir de Master
 
 

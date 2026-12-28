@@ -14,7 +14,7 @@ from ranks import Rank
 
 from . import utils
 from .utils import COLOR_INFO
-from .versus import Side, build_versus_image, rank_label
+from .versus import Duel, Side, build_versus_image, rank_label
 
 
 @dataclass(frozen=True)
@@ -71,22 +71,10 @@ STATS: tuple[tuple[str, Callable[[Form], float | None], str], ...] = (
 )
 
 
-# Tableau en chasse fixe : assez étroit pour ne pas passer à la ligne sur téléphone.
-VALUE_WIDTH, LABEL_WIDTH = 10, 9
-SHORT_TIERS = {"PLATINUM": "Plat", "EMERALD": "Eme", "DIAMOND": "Dia", "GRANDMASTER": "GM"}
-
-
-def _row(label: str, left: str, right: str, winner: int) -> str:
-    """Une stat, chacun de son côté ; la flèche désigne le meilleur (1 : à gauche, -1 : à droite)."""
-    arrows = ("◄" if winner == 1 else " ", "►" if winner == -1 else " ")
-    return (
-        f"{left:>{VALUE_WIDTH}} {arrows[0]}{label:^{LABEL_WIDTH}}{arrows[1]} {right:<{VALUE_WIDTH}}".rstrip()
-    )
-
-
-def _short_rank(rank: Rank) -> str:
-    tier = rank.tier.upper()
-    return rank_label(rank).replace(tier.title(), SHORT_TIERS.get(tier, tier.title()))
+def _share(a: float, b: float) -> float:
+    """Part de la barre à gauche. L'écart est doublé : 7,3 contre 6,7 CS/min doit se voir."""
+    total = a + b
+    return 0.5 + (a - b) / total if total > 0 else 0.5
 
 
 def head_to_head(left: Form, right: Form, matches: list[Match]) -> tuple[int, int]:
@@ -120,55 +108,56 @@ async def _champion_name(key: str) -> str:
 
 async def build_compare_embed(
     left: Form, right: Form, matches: list[Match], lang: str = DEFAULT_LANGUAGE
-) -> tuple[list[discord.Embed], discord.File]:
-    """Affiche « VS », tableau des stats et verdict. `matches` : parties des deux joueurs."""
-    unranked = t(lang, "live_unranked")
-    points = [0, 0]
-    rows = []
+) -> tuple[discord.Embed, discord.File]:
+    """Verdict, puis affiche « VS » avec les stats. `matches` : parties des deux joueurs."""
+    duels: list[Duel] = []
 
     def add(label: str, texts: tuple[str, str], values: tuple[float | None, float | None]) -> None:
-        # Une valeur absente perd.
+        # Une valeur absente perd. Même texte affiché : égalité, même si les valeurs diffèrent un peu.
         a, b = (-1.0 if v is None else v for v in values)
-        winner = (a > b) - (a < b)
-        if winner:
-            points[0 if winner > 0 else 1] += 1
-        rows.append(_row(label, *texts, winner))
+        winner = 0 if texts[0] == texts[1] else (a > b) - (a < b)
+        duels.append(Duel(label, *texts, winner, _share(max(a, 0), max(b, 0)) if winner else 0.5))
 
-    ranks = tuple(_short_rank(f.rank) if f.rank else unranked for f in (left, right))
-    add(t(lang, "compare_rank"), (ranks[0], ranks[1]), (_rank_value(left), _rank_value(right)))
+    def rank_text(form: Form) -> str:
+        if form.rank is None:
+            return t(lang, "live_unranked")
+        return rank_label(form.rank) + (f" · {form.rank.lp} LP" if form.rank.lp is not None else "")
+
+    add(t(lang, "compare_rank"), (rank_text(left), rank_text(right)), (_rank_value(left), _rank_value(right)))
     for key, get, fmt in STATS:
-        a, b = get(left), get(right)
-        texts = tuple("–" if v is None else fmt.format(v) for v in (a, b))
-        # Même texte affiché : égalité, même si les valeurs diffèrent un peu.
-        add(t(lang, key), (texts[0], texts[1]), (a, a if texts[0] == texts[1] else b))
+        values = (get(left), get(right))
+        texts = tuple("–" if v is None else fmt.format(v) for v in values)
+        add(t(lang, key), (texts[0], texts[1]), values)
+    points = (sum(d.winner > 0 for d in duels), sum(d.winner < 0 for d in duels))
 
     async def side(form: Form, score: int) -> Side:
-        lp = f" · {form.rank.lp} LP" if form.rank and form.rank.lp is not None else ""
+        games = plural(lang, form.champion_games, "game")
         return Side(
             name=form.player.riot_id,
             champion=form.champion,
-            caption=f"{await _champion_name(form.champion)} · {plural(lang, form.champion_games, 'game')}",
+            caption=f"{await _champion_name(form.champion)} · {games}",
             rank=form.rank,
-            rank_text=rank_label(form.rank) + lp if form.rank else unranked,
             points=score,
         )
 
     sides = (await side(left, points[0]), await side(right, points[1]))
     # Texte de remplacement : ce que montre l'affiche, pour les lecteurs d'écran.
-    alt = " VS ".join(f"{s.name} ({s.rank_text}, {s.caption}) {s.points}" for s in sides)
-    file = discord.File(await build_versus_image(*sides), filename="versus.jpg", description=alt)
+    alt = " VS ".join(f"{s.name} ({s.caption}) {s.points}" for s in sides)
+    alt += "".join(f"\n{d.label} : {d.left} / {d.right}" for d in duels)
+    file = discord.File(await build_versus_image(*sides, duels), filename="versus.jpg", description=alt)
 
-    lines = ["```", *rows, "```"]
+    lines = [_verdict(left, right, points, lang)]
     wins = head_to_head(left, right, matches)
     if any(wins):
         lines.append(t(lang, "compare_direct", left=wins[0], right=wins[1]))
-    lines.append(_verdict(left, right, (points[0], points[1]), lang))
-    # Deux cartes : dans une seule, Discord mettrait l'affiche sous le tableau.
-    poster = discord.Embed(
-        title=f"⚔️  {left.player.display} vs {right.player.display}", color=COLOR_INFO
-    ).set_image(url="attachment://versus.jpg")
-    table = discord.Embed(description="\n".join(lines), color=COLOR_INFO)
-    table.set_footer(
+    # Une seule carte : deux cartes n'ont pas la même largeur dans Discord.
+    embed = discord.Embed(
+        title=f"⚔️  {left.player.display} vs {right.player.display}",
+        description="\n".join(lines),
+        color=COLOR_INFO,
+    )
+    embed.set_image(url="attachment://versus.jpg")
+    embed.set_footer(
         text=t(
             lang,
             "compare_footer",
@@ -176,4 +165,4 @@ async def build_compare_embed(
             right=plural(lang, right.games, "game"),
         )
     )
-    return [poster, table], file
+    return embed, file

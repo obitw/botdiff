@@ -1,4 +1,4 @@
-"""Affiche « VS » de /compare : le champion le plus joué de chacun, séparés par une diagonale."""
+"""Affiche « VS » de /compare : le champion le plus joué de chacun, puis leurs stats en barres de duel."""
 
 from __future__ import annotations
 
@@ -13,15 +13,19 @@ from ranks import APEX_TIERS, Rank
 from . import images
 from .utils import DDRAGON_CHAMPION_ART
 
-WIDTH, HEIGHT = 1000, 460
+# Discord affiche l'image sur 400 px de large et 300 de haut au plus : 1000 × 750 remplit ce cadre.
+WIDTH, HEIGHT = 1000, 379  # partie haute, avec les champions
+ROW_HEIGHT, PANEL_PADDING = 51, 7
+BAR_HEIGHT = 8
 SLANT = 60  # décalage de la diagonale de part et d'autre du milieu
 MARGIN = 32
-EMBLEM_SIZE = 112
+EMBLEM_SIZE = 104
 NAME_WIDTH = 390  # largeur maximale d'un pseudo, réduit au-delà
 SMOOTH = 4  # diagonale dessinée plus grande, pour la lisser
 
 LEFT_COLOR, RIGHT_COLOR = (64, 140, 255), (240, 72, 72)
 WHITE, GREY, BLACK = (255, 255, 255), (208, 212, 220), (12, 13, 18)
+MUTED = (140, 145, 156)
 
 
 @dataclass(frozen=True)
@@ -32,8 +36,18 @@ class Side:
     champion: str  # clé Data Dragon (ex : MonkeyKing)
     caption: str  # « Wukong · 7 parties »
     rank: Rank | None
-    rank_text: str
     points: int
+
+
+@dataclass(frozen=True)
+class Duel:
+    """Une stat des deux joueurs."""
+
+    label: str
+    left: str
+    right: str
+    winner: int  # 1 : à gauche, -1 : à droite, 0 : égalité
+    share: float  # part de la barre à gauche, de 0 à 1
 
 
 def _drawable(text: str) -> bool:
@@ -102,24 +116,53 @@ def draw_versus(left: Side, right: Side, arts: tuple[Image.Image | None, Image.I
 
 
 def _draw_side(canvas: Image.Image, side: Side, x: int, align: str) -> None:
-    """Rang en haut, pseudo et champion en bas, alignés sur le bord du joueur."""
+    """Emblème en haut, pseudo et champion en bas, alignés sur le bord du joueur."""
     draw = ImageDraw.Draw(canvas)
     style = {"stroke_width": 3, "stroke_fill": BLACK}
-    text_x = x
     emblem = images.rank_emblem(side.rank.tier) if side.rank else None
     if emblem is not None:
         emblem.thumbnail((EMBLEM_SIZE, EMBLEM_SIZE), Image.LANCZOS)
-        canvas.paste(emblem, (x if align == "l" else x - emblem.width, 24), emblem)
-        text_x += (emblem.width + 14) * (1 if align == "l" else -1)
-    y = 24 + (emblem.height // 2 if emblem is not None else 20)
-    draw.text((text_x, y), side.rank_text, WHITE, images.load_font(28), anchor=f"{align}m", **style)
+        canvas.paste(emblem, (x if align == "l" else x - emblem.width, 20), emblem)
 
-    draw.text((x, HEIGHT - 28), side.caption, GREY, images.load_font(26), anchor=f"{align}s", **style)
+    draw.text((x, HEIGHT - 22), side.caption, GREY, images.load_font(30), anchor=f"{align}s", **style)
     if _drawable(side.name):  # sinon le titre du message suffit
-        size = 44
+        size = 50
         while size > 20 and images.load_font(size).getlength(side.name) > NAME_WIDTH:
             size -= 2
-        draw.text((x, HEIGHT - 66), side.name, WHITE, images.load_font(size), anchor=f"{align}s", **style)
+        draw.text((x, HEIGHT - 64), side.name, WHITE, images.load_font(size), anchor=f"{align}s", **style)
+
+
+def _draw_duels(duels: list[Duel]) -> Image.Image:
+    """Une ligne par stat : les deux valeurs, et une barre partagée entre les deux couleurs."""
+    panel = Image.new("RGB", (WIDTH, 2 * PANEL_PADDING + ROW_HEIGHT * len(duels)), BLACK)
+    draw = ImageDraw.Draw(panel)
+    bold, small = images.load_font(30), images.load_font(26)
+    for i, duel in enumerate(duels):
+        y = PANEL_PADDING + i * ROW_HEIGHT
+        base = y + 32
+        draw.text((MARGIN, base), duel.left, MUTED if duel.winner < 0 else WHITE, bold, anchor="ls")
+        draw.text((WIDTH - MARGIN, base), duel.right, MUTED if duel.winner > 0 else WHITE, bold, anchor="rs")
+        draw.text((WIDTH // 2, base), duel.label, GREY, small, anchor="ms")
+        # Même écrasé, chacun garde un bout de barre.
+        split = MARGIN + round((WIDTH - 2 * MARGIN) * min(max(duel.share, 0.04), 0.96))
+        top, bottom = base + 7, base + 7 + BAR_HEIGHT
+        for start, end, color, lost in (
+            (MARGIN, split - 3, LEFT_COLOR, duel.winner < 0),
+            (split + 3, WIDTH - MARGIN, RIGHT_COLOR, duel.winner > 0),
+        ):
+            fill = tuple(c * 2 // 5 for c in color) if lost else color
+            draw.rounded_rectangle((start, top, end, bottom), BAR_HEIGHT // 2, fill=fill)
+    return panel
+
+
+def draw_poster(
+    left: Side, right: Side, duels: list[Duel], arts: tuple[Image.Image | None, Image.Image | None]
+) -> Image.Image:
+    panel = _draw_duels(duels)
+    poster = Image.new("RGB", (WIDTH, HEIGHT + panel.height))
+    poster.paste(draw_versus(left, right, arts), (0, 0))
+    poster.paste(panel, (0, HEIGHT))
+    return poster
 
 
 def rank_label(rank: Rank) -> str:
@@ -127,14 +170,14 @@ def rank_label(rank: Rank) -> str:
     return rank.tier.title() if rank.tier.upper() in APEX_TIERS else rank.label
 
 
-async def build_versus_image(left: Side, right: Side) -> io.BytesIO:
+async def build_versus_image(left: Side, right: Side, duels: list[Duel]) -> io.BytesIO:
     arts = await asyncio.gather(
         *(images.download_image(DDRAGON_CHAMPION_ART.format(champion=s.champion)) for s in (left, right))
     )
 
     def render() -> io.BytesIO:
         buf = io.BytesIO()
-        draw_versus(left, right, (arts[0], arts[1])).save(buf, format="JPEG", quality=90)
+        draw_poster(left, right, duels, (arts[0], arts[1])).save(buf, format="JPEG", quality=90)
         buf.seek(0)
         return buf
 

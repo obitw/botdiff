@@ -148,7 +148,7 @@ If lolalytics can't be reached or changes its page, the command says so instead 
 /compare opponent:Faker#T1 [riot_id:Caps#EUW]
 ```
 
-Compares two players on seven points: Solo/Duo rank, winrate, KDA, CS/min, damage, vision and [average rating](how-it-works.md#end-of-game-alert). A "VS" poster pits their **most played champions** against each other, with their ranks and the final score; below it, a table shows who wins each point (◄ ►), and the bot gives its verdict.
+Compares two players on seven points: Solo/Duo rank, winrate, KDA, CS/min, damage, vision and [average rating](how-it-works.md#end-of-game-alert). The bot gives its verdict, with a "VS" poster: their **most played champions**, the final score, and a blue against red bar for each stat.
 
 - Without `riot_id`, it's **your linked account** against the opponent.
 - The tag goes in the name (`Faker#T1`). It is optional for a tracked player whose name is unique on the server.
