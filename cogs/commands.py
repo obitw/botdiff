@@ -520,9 +520,9 @@ class CommandsCog(GoalCommands, commands.Cog):
         await interaction.response.defer(thinking=True)
         left, right = await asyncio.gather(*(self._player(account) for account in accounts))
         with timed("build"):
-            embed = await load_comparison(self.bot.riot, left, right, self.lang(interaction))
+            embeds, file = await load_comparison(self.bot.riot, left, right, self.lang(interaction))
         with timed("send"):
-            await interaction.followup.send(embed=embed)
+            await interaction.followup.send(embeds=embeds, file=file)
 
     @compare.autocomplete("adversaire")
     @compare.autocomplete("riot_id")

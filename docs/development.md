@@ -59,6 +59,7 @@ embeds/               Discord rendering
   help.py             /help: getting started, commands by group
   compare.py          /compare: two players face to face
   daily_lp.py         daily LP recap
+  versus.py           "VS" poster for /compare
   leaderboard.py      /leaderboard and Monday recap
   goals.py            goals (/goal, daily check)
   session.py          session recap
