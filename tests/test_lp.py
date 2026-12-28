@@ -10,13 +10,36 @@ from PIL import Image
 
 from cogs.tracking import _save_rank
 from database import MIGRATIONS, Database
+from embeds.lp import lp_stats
 from embeds.lp_chart import _split_by_tier, draw_lp_chart, grid_levels
 from embeds.views import ProfileButton
-from lp_history import DAY, LpChange, LpPoint, changes, peak, with_current
+from lp_history import (
+    DAY,
+    LpChange,
+    LpHistory,
+    LpPoint,
+    changes,
+    missing_games,
+    peak,
+    with_current,
+    with_estimate,
+)
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO
 from ranks import Rank, rank_from_total
+from riot_api import RiotAPIError
 
-from .conftest import GUILD_2, GUILD_ID, PA, PB, FakeInteraction, embeds_of, files_of, invoke
+from .conftest import (
+    GUILD_2,
+    GUILD_ID,
+    PA,
+    PB,
+    FakeInteraction,
+    embeds_of,
+    files_of,
+    invoke,
+    make_match,
+    make_participant,
+)
 
 NOW = 1_800_000_000
 
@@ -197,3 +220,77 @@ async def test_profil_sans_courbe(bot, cmds, db) -> None:
         assert "Évolution des LP" not in {f.name for f in embed.fields}
         assert embed.footer.text.startswith("Champions favoris : ")
         assert files_of(sent) == ["profile.png"]
+
+
+# ── Courbe estimée avant le suivi ───────────────────────────
+def test_estimation_remonte_les_parties() -> None:
+    now = LpPoint(10_000, 1250)
+    games = [(9_000, True), (8_000, False), (7_000, True)]  # de la plus récente à la plus ancienne
+    assert with_estimate([now], games) == [
+        LpPoint(5_200, 1230, True), LpPoint(7_000, 1250, True), LpPoint(8_000, 1230, True), now,
+    ]  # fmt: skip
+    # Joueur suivi : seules les parties d'avant le premier point comptent.
+    real = [LpPoint(8_500, 1200), LpPoint(9_000, 1222)]
+    assert with_estimate(real, games)[-2:] == real
+    assert [p.total for p in with_estimate(real, games)] == [1200, 1220, 1200, 1222]
+    assert min(p.total for p in with_estimate([LpPoint(10_000, 10)], games[:1] * 3)) == 0  # pas sous Iron IV
+
+
+def test_nombre_de_parties_a_estimer() -> None:
+    now = [LpPoint(1, 100)]
+    assert missing_games(now, 200) == 30
+    assert missing_games(now, 12) == 7  # nouvelle saison : pas avant les placements
+    assert missing_games(now, 3) == 0
+    assert missing_games([], 200) == 0  # non classé
+    assert missing_games(now * 31, 200) == 0  # suivi depuis assez longtemps
+
+
+def test_chiffres_sans_les_points_estimes() -> None:
+    points = [LpPoint(NOW - 40 * DAY, 1000, True), LpPoint(NOW - 10 * DAY, 1300), LpPoint(NOW, 1250)]
+    assert [stat.value for stat in lp_stats(LpHistory(points, NOW))] == ["−50 LP", "−50 LP", "Or III 0 LP"]
+    assert lp_stats(LpHistory(points[:1] + points[-1:], NOW)) == []
+
+
+def test_pointilles_seulement_sur_la_partie_estimee() -> None:
+    def ink(estimated: bool) -> int:
+        points = [LpPoint(i, 1000 + 20 * i, estimated) for i in range(10)]
+        return sum(draw_lp_chart(points, "1", "2").getchannel("A").histogram()[200:])
+
+    assert ink(True) < ink(False)
+
+
+def _solo_games(monkeypatch, riot, wins: list[bool]) -> None:
+    """Classées Solo/Duo terminées de PA, une par jour, de la plus récente à la plus ancienne."""
+    import tests.conftest as conftest
+
+    now, ids = int(time.time()), []
+    for i, win in enumerate(wins):
+        match_id = f"EUW1_9{i:02}"
+        data = make_match(match_id, [make_participant(PA, 100, win), make_participant(PB, 200, not win)])
+        data["info"]["gameEndTimestamp"] = (now - (i + 1) * DAY) * 1000
+        monkeypatch.setitem(conftest.MATCHES, match_id, data)
+        ids.append(match_id)
+    riot.match_ids[PA] = ids
+
+
+async def test_courbe_estimee_d_un_joueur_non_suivi(bot, cmds, riot, monkeypatch) -> None:
+    _solo_games(monkeypatch, riot, [True, True, False])
+    it = FakeInteraction(bot)
+    await invoke(cmds, cmds.profile, it, "Alice", "EUW")
+    (file,) = it.sent[0]["files"]
+    assert Image.open(file.fp).size == (2000, 1500)  # avec la courbe
+    # Mais aucun chiffre : ils ne seraient pas fiables.
+    assert "Évolution des LP" not in {f.name for f in embeds_of(it.sent[0])[0].fields}
+
+
+async def test_estimation_impossible_profil_quand_meme(bot, cmds, riot, monkeypatch) -> None:
+    async def fail(*_, queue=None, **__):
+        if queue is not None:
+            raise RiotAPIError(503, "down")
+        return []
+
+    monkeypatch.setattr(riot, "get_match_ids", fail)
+    it = FakeInteraction(bot)
+    await invoke(cmds, cmds.profile, it, "Alice", "EUW")
+    (file,) = it.sent[0]["files"]
+    assert Image.open(file.fp).height < 1500  # carte sans courbe

@@ -494,6 +494,28 @@ class QueueBlock:
     emblem: Image.Image | None
 
 
+def _lp_line(img: Image.Image, title: str, changes: list[Stat], base: float) -> None:
+    """Titre, variations et pic sur une ligne. Trop long : sans le titre, puis en plus petit."""
+
+    def width(small: int) -> float:
+        """Avec l'écart après chaque variation, sauf la dernière."""
+        texts = (
+            draw.text_width(c.label, small) + draw.text_width(c.value, small + 4, BOLD) + 38 for c in changes
+        )
+        return sum(texts) - 28
+
+    x, small = float(MARGIN), 30
+    title_width = draw.text_width(title, 32, BOLD) + 30
+    if title_width + width(small) <= RIGHT - MARGIN:
+        write(img, (x, base), title, 32, MUTED, BOLD)
+        x += title_width
+    while small > 22 and x + width(small) > RIGHT:
+        small -= 1
+    for change in changes:
+        x += write(img, (x, base), change.label, small, MUTED) + 10
+        x += write(img, (x, base), change.value, small + 4, change.color, BOLD) + 28
+
+
 def draw_profile(
     name: str,
     level: str,
@@ -533,10 +555,7 @@ def draw_profile(
         _stats(img, stats, 290, 104, 48)
     if lp:
         title, changes, chart = lp
-        x = MARGIN + write(img, (MARGIN, base + 38), title.upper(), 32, MUTED, BOLD) + 30
-        for change in changes:
-            x += write(img, (x, base + 38), change.label, 30, MUTED) + 10
-            x += write(img, (x, base + 38), change.value, 34, change.color, BOLD) + 28
+        _lp_line(img, title.upper(), changes, base + 38)
         img.paste(chart.convert("RGB"), (0, (chart_top - 14) * draw.SCALE), chart.getchannel("A"))
     return img
 

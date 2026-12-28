@@ -27,8 +27,10 @@ def _delta(value: int) -> str:
 
 
 def add_lp_field(embed: discord.Embed, history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> None:
-    """Variations sur 30 et 7 jours et pic."""
-    points = history.points
+    """Variations sur 30 et 7 jours et pic. Rien si le bot n'a pas encore enregistré de variation."""
+    points = history.recorded
+    if len(points) < 2:
+        return
     since = _day(points[0].at, lang)
     parts = []
     for change in changes(points, history.now):
@@ -45,7 +47,9 @@ def add_lp_field(embed: discord.Embed, history: LpHistory, lang: str = DEFAULT_L
 
 def lp_stats(history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> list[Stat]:
     """Variations et pic, pour la carte de /profile."""
-    points = history.points
+    points = history.recorded
+    if len(points) < 2:
+        return []
     stats = []
     for change in changes(points, history.now):
         if change.days is None:
@@ -60,4 +64,5 @@ def lp_stats(history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> list[Stat]:
 
 def lp_chart(history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> Image.Image:
     points = history.points
-    return draw_lp_chart(points, _day(points[0].at, lang), _day(points[-1].at, lang))
+    note = t(lang, "lp_estimated") if points[0].estimated else ""
+    return draw_lp_chart(points, _day(points[0].at, lang), _day(points[-1].at, lang), note)

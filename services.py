@@ -18,7 +18,7 @@ from embeds.utils import Champion
 from i18n import DEFAULT_LANGUAGE, t
 from leaderboard import counts_for_leaderboard
 from lolalytics import Lolalytics, LolalyticsError
-from lp_history import LpHistory, with_current
+from lp_history import LpHistory, missing_games, with_current, with_estimate
 from models import QUEUE_RANKED_SOLO, Match, PlayerRef
 from ranks import find_solo_queue, ranks_from_entries
 from riot_api import RiotAPI, RiotAPIError
@@ -70,15 +70,42 @@ async def player_from_puuid(riot: RiotAPI, puuid: str) -> PlayerRef:
     return PlayerRef(account.get("gameName", "?"), account.get("tagLine", "?"), puuid)
 
 
-def _lp_history(
-    db: Database, player: PlayerRef, guild_id: int | None, entries: list[dict[str, Any]]
+async def _last_solo_games(riot: RiotAPI, puuid: str, count: int) -> list[tuple[int, bool]]:
+    """(fin, victoire) des dernières classées Solo/Duo, sans les remakes, de la plus récente à la plus ancienne."""
+    try:
+        match_ids = await riot.ranked_match_ids(puuid, count, QUEUE_RANKED_SOLO, COMMAND_CACHE_S)
+    except RiotAPIError as exc:
+        logger.warning("Courbe des LP non estimée : %s", exc)
+        return []
+    results = await asyncio.gather(*(riot.get_match(mid) for mid in match_ids), return_exceptions=True)
+    games = []
+    for mid, match in zip(match_ids, results, strict=True):
+        if isinstance(match, BaseException):
+            # Sans cette partie, tout ce qui précède serait décalé.
+            logger.warning("Courbe des LP écourtée au match %s : %s", mid, match)
+            break
+        part = match.participant(puuid)
+        if match.ended_at is None:
+            break
+        if part and match.is_ranked_solo and not match.is_remake(part):
+            games.append((match.ended_at, part.win))
+    return games
+
+
+async def _lp_history(
+    riot: RiotAPI, db: Database, player: PlayerRef, guild_id: int | None, entries: list[dict[str, Any]]
 ) -> LpHistory | None:
-    """Courbe Solo/Duo. None si le joueur n'est pas suivi sur ce serveur ou sans historique."""
-    if guild_id is None or all(p.puuid != player.puuid for p in db.list_players(guild_id)):
+    """Courbe Solo/Duo : LP enregistrés si le joueur est suivi sur ce serveur, estimés avant. None si non classé."""
+    solo = find_solo_queue(entries)
+    rank = ranks_from_entries(entries).get(QUEUE_RANKED_SOLO)
+    if solo is None or rank is None:
         return None
     now = int(time.time())
-    rank = ranks_from_entries(entries).get(QUEUE_RANKED_SOLO)
-    points = with_current(db.lp_history(player.puuid, QUEUE_RANKED_SOLO), rank and rank.total_lp, now)
+    tracked = guild_id is not None and any(p.puuid == player.puuid for p in db.list_players(guild_id))
+    recorded = db.lp_history(player.puuid, QUEUE_RANKED_SOLO) if tracked else []
+    points = with_current(recorded, rank.total_lp, now)
+    if count := missing_games(points, solo.get("wins", 0) + solo.get("losses", 0)):
+        points = with_estimate(points, await _last_solo_games(riot, player.puuid, count))
     return LpHistory(points, now) if len(points) >= 2 else None
 
 
@@ -90,7 +117,7 @@ async def load_profile(
         riot.league_entries(player.puuid, COMMAND_CACHE_S),
         riot.get_recent_matches(player.puuid, PROFILE_MATCH_COUNT, COMMAND_CACHE_S),
     )
-    history = _lp_history(db, player, guild_id, league_entries)
+    history = await _lp_history(riot, db, player, guild_id, league_entries)
     embed, files, view = await build_profile_embed(
         player, summoner, league_entries, matches, lang, lp=history
     )

@@ -60,7 +60,9 @@ async def test_commandes_reutilisent_la_boucle_de_suivi(tracked_bot, cmds, riot)
     before = dict(riot.calls)
     await invoke(cmds, cmds.profile, FakeInteraction(tracked_bot), "Alice", None)
     await invoke(cmds, cmds.history, FakeInteraction(tracked_bot), "Alice", None)
-    assert riot.calls["match_ids"] == before["match_ids"] and riot.calls["league"] == before["league"]
+    await invoke(cmds, cmds.profile, FakeInteraction(tracked_bot), "Alice", None)
+    # Une seule liste de plus, celle des classées pour la courbe des LP, réutilisée au second profil.
+    assert riot.calls["match_ids"] == before["match_ids"] + 1 and riot.calls["league"] == before["league"]
 
 
 async def test_joueur_avec_peu_de_parties(riot) -> None:

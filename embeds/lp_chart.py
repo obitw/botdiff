@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from itertools import pairwise
 
 from PIL import Image, ImageDraw
@@ -19,6 +20,7 @@ LEFT, RIGHT, TOP, BOTTOM = 118, draw.MARGIN, 26, 58
 ICON_SIZE = 46
 LINE_WIDTH = 6
 DOT_RADIUS = 11
+DASH, GAP = 12, 11  # pointillés des LP estimés
 MIN_TIERS = 3  # tiers visibles au minimum
 
 GRID = (74, 80, 100, 255)
@@ -54,10 +56,31 @@ def _split_by_tier(a: LpPoint, b: LpPoint) -> list[tuple[float, float, float, fl
     return pieces
 
 
-def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> Image.Image:
+def _dashes(
+    a: tuple[float, float], b: tuple[float, float], done: float
+) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    """Traits du segment a→b. `done` : longueur déjà tracée, pour que les pointillés suivent la courbe."""
+    length, period = math.dist(a, b), (DASH + GAP) * SCALE
+
+    def at(distance: float) -> tuple[float, float]:
+        share = distance / length
+        return a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share
+
+    pieces = []
+    start = -(done % period)
+    while start < length:
+        low, high = max(start, 0), min(start + DASH * SCALE, length)
+        if high > low:
+            pieces.append((at(low), at(high)))
+        start += period
+    return pieces
+
+
+def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str, note: str = "") -> Image.Image:
+    """Les LP estimés sont en pointillés ; `note` les explique, entre les deux dates."""
     # Un cran par classée et non par heure : sinon chaque pause fait un long trait droit et chaque
     # soirée de jeu un trait vertical.
-    points = [LpPoint(i, p.total) for i, p in enumerate(points)]
+    points = [LpPoint(i, p.total, p.estimated) for i, p in enumerate(points)]
     levels = grid_levels(min(p.total for p in points), max(p.total for p in points))
     low, high = levels[0], levels[-1]
     start, end = points[0].at, points[-1].at
@@ -86,13 +109,17 @@ def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> I
             draw.write(img, (104, line_y / SCALE + 9), label, 26, draw.MUTED, align="m", scale=SCALE)
 
     width = LINE_WIDTH * SCALE
+    done = 0.0
     for a, b in pairwise(points):
         for t0, lp0, t1, lp1, middle in _split_by_tier(a, b):
             color = draw.TIER_COLORS[rank_from_total(middle).tier]
-            pen.line((x(t0), y(lp0), x(t1), y(lp1)), fill=color, width=width)
-            for px, py in ((x(t0), y(lp0)), (x(t1), y(lp1))):  # bouts ronds : pas de trou aux angles
-                r = width / 2 - 1
-                pen.ellipse((px - r, py - r, px + r, py + r), fill=color)
+            line = ((x(t0), y(lp0)), (x(t1), y(lp1)))
+            for piece in _dashes(*line, done) if a.estimated else [line]:
+                pen.line(piece, fill=color, width=width)
+                for px, py in piece:  # bouts ronds : pas de trou aux angles
+                    r = width / 2 - 1
+                    pen.ellipse((px - r, py - r, px + r, py + r), fill=color)
+            done += math.dist(*line)
 
     px, py = x(end), y(points[-1].total)
     for radius, color in (
@@ -106,4 +133,6 @@ def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> I
     draw.write(img, (LEFT, text_y), first_label, 30, draw.MUTED, scale=SCALE)
     if last_label != first_label:
         draw.write(img, (WIDTH - RIGHT, text_y), last_label, 30, draw.MUTED, align="r", scale=SCALE)
+    if note:
+        draw.write(img, ((LEFT + WIDTH - RIGHT) / 2, text_y), note, 30, draw.MUTED, align="m", scale=SCALE)
     return img.resize((WIDTH * draw.SCALE, HEIGHT * draw.SCALE), Image.LANCZOS)

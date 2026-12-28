@@ -78,7 +78,7 @@ Without a name, these commands use **your linked account**. They also work for a
 /profile [riot_id:Faker] [tag:T1]
 ```
 
-Ranks, averages over the last 10 games and most played champions. For a tracked player, the card also shows their Solo/Duo LP graph since tracking began.
+Ranks, averages over the last 10 games and most played champions. For a ranked player, the card also shows their Solo/Duo LP graph. Before tracking began, it is estimated from the last 30 ranked games and drawn dotted.
 
 ![/profile](images/profile.png){ width="520" }
 
