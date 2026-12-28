@@ -906,7 +906,7 @@
 <li>A player is tracked by their PUUID, not their name: if they change their name or tag, tracking goes on. The new Riot ID is picked up from their next game, and the next day at the latest (read again once a day). From then on, <code>/remove</code>, <code>/link</code>, <code>/list</code> and the alerts use the new name.</li>
 </ul>
 <h2 id="illustrated-cards">Illustrated cards<a class="headerlink" href="#illustrated-cards" title="Permanent link">&para;</a></h2>
-<p>Alerts and most of the bot's replies are images: champion artwork, rank emblems, bars and colors. Their content also exists as <strong>alt text</strong>, read by screen readers. If an image can't be drawn, the bot sends the same card as text.</p>
+<p>Alerts and most of the bot's replies are images: champion artwork, rank emblems, bars and colors. If an image can't be drawn, the bot sends the same card as text.</p>
 <p><code>/list</code> and <code>/help</code> stay as text, to keep mentions and commands clickable.</p>
 <h2 id="game-started-alert">Game started alert<a class="headerlink" href="#game-started-alert" title="Permanent link">&para;</a></h2>
 <p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence, then an illustrated card with one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The queue is shown too.</p>

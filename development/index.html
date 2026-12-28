@@ -708,10 +708,10 @@ tools/apercus.py      screenshots of the messages for the docs (docs/images/)
 tests/                pytest tests
 </code></pre></div>
 <h2 id="illustrated-cards">Illustrated cards<a class="headerlink" href="#illustrated-cards" title="Permanent link">&para;</a></h2>
-<p>A card is a drawing function in <code>embeds/pictures.py</code> (plain data in, a PIL image out) and a text version, the original embed. <code>draw.illustrate(embed, name, draw, sentence)</code> draws in a thread and returns <code>(embed, files)</code>: the image instead of the text, and the text as alt text. If drawing fails, the text embed is sent as is.</p>
+<p>A card is a drawing function in <code>embeds/pictures.py</code> (plain data in, a PIL image out) and a text version, the original embed. <code>draw.illustrate(embed, name, draw, sentence)</code> draws in a thread and returns <code>(embed, files)</code>: the image instead of the text. If drawing fails, the text embed is sent as is.</p>
 <p><code>card_message(embeds, files, view, sentence)</code> (<code>embeds/message.py</code>) turns them into <code>send()</code> arguments. The message uses Components V2, because in an embed Discord puts a grey margin around the image. So the color bar is drawn in the image, on the left.</p>
 <ul>
-<li>Width: 1000 px. On a phone, about 400 are left: 30 px text reads at 12 px. Above 750 px high, Discord may shrink the image.</li>
+<li>Width: 1000 units, 2 px each (<code>SCALE</code>). Keep text at size 30 or so, to stay readable on a phone, and the height under 750.</li>
 <li>Characters missing from Barlow Condensed (Korean, Chinese, Cyrillic…) are drawn with a system font (<code>FALLBACK_FONTS</code>), installed by the <code>Dockerfile</code>.</li>
 <li>In tests, <code>embeds_of(message)</code> gives the text version of the cards, <code>texts_of(message)</code> the texts shown around the images.</li>
 </ul>

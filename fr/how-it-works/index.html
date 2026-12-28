@@ -906,7 +906,7 @@
 <li>Un joueur est suivi par son PUUID, pas par son pseudo : s'il change de pseudo ou de tag, le suivi continue. Le nouveau Riot ID est repris dès sa prochaine partie, et au plus tard le lendemain (relu une fois par jour). Ensuite, <code>/remove</code>, <code>/link</code>, <code>/list</code> et les alertes utilisent le nouveau nom.</li>
 </ul>
 <h2 id="cartes-illustrees">Cartes illustrées<a class="headerlink" href="#cartes-illustrees" title="Permanent link">&para;</a></h2>
-<p>Les alertes et la plupart des réponses du bot sont des images : illustrations des champions, emblèmes de rang, barres et couleurs. Leur contenu existe aussi en <strong>texte de remplacement</strong>, lu par les lecteurs d'écran. Si une image ne peut pas être dessinée, le bot envoie la même carte en texte.</p>
+<p>Les alertes et la plupart des réponses du bot sont des images : illustrations des champions, emblèmes de rang, barres et couleurs. Si une image ne peut pas être dessinée, le bot envoie la même carte en texte.</p>
 <p><code>/list</code> et <code>/help</code> restent en texte, pour garder les mentions et les commandes cliquables.</p>
 <h2 id="alerte-en-game">Alerte en game<a class="headerlink" href="#alerte-en-game" title="Permanent link">&para;</a></h2>
 <p>Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase, puis une carte illustrée avec une ligne par joueur suivi dans la partie : champion, rang de la file (Solo/Duo ou Flex, en classée seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). La file de jeu est indiquée aussi.</p>

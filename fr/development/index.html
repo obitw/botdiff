@@ -708,10 +708,10 @@ tools/apercus.py      captures des messages pour la doc (docs/images/)
 tests/                tests pytest
 </code></pre></div>
 <h2 id="cartes-illustrees">Cartes illustrées<a class="headerlink" href="#cartes-illustrees" title="Permanent link">&para;</a></h2>
-<p>Une carte, c'est une fonction de dessin dans <code>embeds/pictures.py</code> (des données simples en entrée, une image PIL en sortie) et une version texte, l'embed d'origine. <code>draw.illustrate(embed, nom, dessin, phrase)</code> dessine dans un thread et renvoie <code>(embed, fichiers)</code> : l'image à la place du texte, et le texte en texte de remplacement. Si le dessin échoue, l'embed texte part tel quel.</p>
+<p>Une carte, c'est une fonction de dessin dans <code>embeds/pictures.py</code> (des données simples en entrée, une image PIL en sortie) et une version texte, l'embed d'origine. <code>draw.illustrate(embed, nom, dessin, phrase)</code> dessine dans un thread et renvoie <code>(embed, fichiers)</code> : l'image à la place du texte. Si le dessin échoue, l'embed texte part tel quel.</p>
 <p><code>card_message(embeds, fichiers, vue, phrase)</code> (<code>embeds/message.py</code>) en fait les arguments de <code>send()</code>. Le message part en Components V2, car dans un embed Discord entoure l'image d'une marge grise. La barre de couleur est donc dessinée dans l'image, à gauche.</p>
 <ul>
-<li>Largeur : 1000 px. Sur téléphone, il en reste environ 400 : un texte de 30 px s'y lit à 12 px. Au-delà de 750 px de haut, Discord peut rétrécir l'image.</li>
+<li>Largeur : 1000 unités de 2 px (<code>SCALE</code>). Garder des textes de taille 30 environ, pour rester lisibles sur téléphone, et une hauteur sous 750.</li>
 <li>Les caractères absents de Barlow Condensed (coréen, chinois, cyrillique…) sont dessinés avec une police du système (<code>FALLBACK_FONTS</code>), installée par le <code>Dockerfile</code>.</li>
 <li>Dans les tests, <code>embeds_of(message)</code> donne la version texte des cartes, <code>texts_of(message)</code> les textes affichés autour des images.</li>
 </ul>
