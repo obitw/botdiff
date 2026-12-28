@@ -1,6 +1,5 @@
 # Alerte « en game » : plusieurs joueurs suivis dans la même partie. {names} : pseudos en gras, séparés par des virgules.
 🎮 {names} lancent une partie ensemble !
-🎮 {names} sont en game. Que la synergie soit avec eux.
 🎮 Partie en groupe pour {names}. Le salon retient son souffle.
 🎮 {names} sont en jeu. Les paris sont ouverts.
 🎮 {names} lancent une game. L'union fait la force, paraît-il.
@@ -24,7 +23,6 @@
 🎮 {names} sont en partie. Le matchmaking a parlé.
 🎮 {names} sont en jeu. Pas de spoil, merci.
 🎮 {names} relancent une game. La définition même de la persévérance.
-🎮 {names} sont en game. Que la RNG soit clémente.
 🎮 {names} sont en partie. Préparez les mouchoirs.
 🎮 {names} lancent une game. Les sbires tremblent.
 🎮 {names} sont en jeu. On croise tout ce qui peut se croiser.
@@ -46,11 +44,9 @@
 🎮 {names} sont en partie. Ce soir, on écrit l'histoire. Ou pas.
 🎮 {names} sont en game. Advienne que pourra.
 🎮 {names} lancent une partie. Le salon est à l'écoute.
-🎮 {names} sont en jeu. Que la Faille leur soit douce.
 🎮 {names} sont en partie. Ce n'est qu'un jeu, qu'on se le dise.
 🎮 {names} sont en game. Ce soir, pas de « ff 15 » s'il vous plaît.
 🎮 {names} lancent une game. Le grind ne s'arrête jamais.
-🎮 {names} sont en jeu. Que le meilleur gagne.
 🎮 {names} sont en partie. Personne ne bouge.
 🎮 {names} sont en game. Quelqu'un prévient leurs familles ?
 🎮 {names} lancent une partie. Plus de retour en arrière.
@@ -68,7 +64,6 @@
 🎮 {names} sont en jeu. Rien ne sera plus jamais comme avant.
 🎮 {names} sont en partie. On ne change pas une équipe qui perd.
 🎮 {names} sont en game. Qui va flame qui ? Suspense.
-🎮 {names} lancent une partie ensemble. Que l'amitié survive.
 🎮 {names} sont en jeu. Le ping du vocal va exploser.
 🎮 {names} sont en game. L'équipe de rêve. Ou de cauchemar.
 🎮 {names} lancent une game. Coordination : à vérifier.
