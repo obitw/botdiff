@@ -12,7 +12,7 @@ from discord.app_commands import locale_str as _
 
 from cogs.accounts import RIOT_ID_OR_SELF_DESC, TAG_OPTIONAL_DESC, AccountLookup, can_manage_guild
 from database import TrackedPlayer
-from embeds.goals import build_goals_embed
+from embeds.goals import build_goals_card
 from goals import (
     DIVISIONS,
     GOAL_TIERS,
@@ -167,9 +167,9 @@ class GoalCommands(AccountLookup):
             if riot_id:
                 raise UserFacingError("goal_none", player=players[0].ref.display)
             raise UserFacingError("goal_none_self")
-        await interaction.response.send_message(
-            embed=build_goals_embed(entries, None, lang, picker=self.bot.variants)
-        )
+        await interaction.response.defer(thinking=True)
+        embed, files = await build_goals_card(entries, None, lang, picker=self.bot.variants)
+        await interaction.followup.send(embed=embed, files=files)
 
     async def _goal_remove(
         self, interaction: discord.Interaction, riot_id: str | None, tag: str | None
@@ -197,9 +197,9 @@ class GoalCommands(AccountLookup):
         if not entries:
             await interaction.response.send_message(t(lang, "goals_empty"))
             return
-        await interaction.response.send_message(
-            embed=build_goals_embed(entries, t(lang, "goals_title"), lang, comment=False)
-        )
+        await interaction.response.defer(thinking=True)
+        embed, files = await build_goals_card(entries, t(lang, "goals_title"), lang, comment=False)
+        await interaction.followup.send(embed=embed, files=files)
 
     def _goal_progress(
         self, guild_id: int, players: list[TrackedPlayer]

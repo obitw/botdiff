@@ -226,6 +226,12 @@ def game(
     return PlayedGame(name, "EUW", f"puuid-{name}", match_id, win, k, d, a, vision, champ, team, lp)
 
 
+def award_lines(games: list[PlayedGame], lang: str = "fr") -> list[str]:
+    embed = build_awards_embed(compute_awards(games, lang), lang)
+    assert embed.title == {"fr": "Awards de la semaine", "en": "Awards of the week"}[lang]
+    return embed.description.split("\n")
+
+
 def test_awards_toutes_categories() -> None:
     games = [
         # Alice & Bob en duo : 2 victoires, 1 défaite.
@@ -244,33 +250,27 @@ def test_awards_toutes_categories() -> None:
         game("Dan", "M3", True, team=200),
     ]
 
-    assert compute_awards(games) == [
-        "**Plus gros grimpeur** : **Alice#EUW** (+24 LP)",
-        "**Plus grosse chute** : **Chloé#EUW** (−39 LP)",
-        "**Meilleur duo** : **Alice#EUW** & **Bob#EUW** (2V 1D)",
-        "**Duo maudit** : **Bob#EUW** & **Chloé#EUW** (0V 2D)",
-        "**Meilleur KDA** : **Alice#EUW** (5.57)",
-        "**Le plus de morts** : **Bob#EUW** (32)",
-        "**Pire vision** : **Bob#EUW** (4.0)",
-        "**Champion le plus joué** : **Alice#EUW** (Yasuo, 3 fois)",
+    assert award_lines(games) == [
+        "**Plus gros grimpeur** : Alice#EUW (+24 LP)",
+        "**Plus grosse chute** : Chloé#EUW (−39 LP)",
+        "**Meilleur duo** : Alice#EUW & Bob#EUW (2V 1D)",
+        "**Duo maudit** : Bob#EUW & Chloé#EUW (0V 2D)",
+        "**Meilleur KDA** : Alice#EUW (5.57)",
+        "**Le plus de morts** : Bob#EUW (32)",
+        "**Pire vision** : Bob#EUW (4.0)",
+        "**Champion le plus joué** : Alice#EUW (Yasuo ×3)",
     ]
 
 
 def test_awards_sans_assez_de_parties() -> None:
     games = [game("Alice", "M1", True), game("Alice", "M2", False, champ="Lux")]
     # 2 parties : ni KDA, ni vision, ni champion spammé, ni LP ; seules les morts comptent.
-    assert compute_awards(games) == ["**Le plus de morts** : **Alice#EUW** (10)"]
+    assert award_lines(games) == ["**Le plus de morts** : Alice#EUW (10)"]
 
 
 def test_awards_ignorent_les_parties_sans_stats() -> None:
     old = PlayedGame("Alice", "EUW", "puuid-Alice", "M1", True, None, None, None, None, None, None, None)
     assert compute_awards([old]) == []
-
-
-def test_embed_awards() -> None:
-    assert build_awards_embed([]) is None
-    embed = build_awards_embed(["**Meilleur KDA** : **Alice#EUW** (5.29)"])
-    assert embed.title == "Awards de la semaine"
 
 
 async def test_stats_et_lp_enregistres_par_la_boucle(tracked_bot, tracking, riot, db) -> None:
@@ -299,12 +299,12 @@ async def test_recap_avec_awards(tracked_bot, tracking, db, channel) -> None:
 
     leaderboard, awards = embeds_of(channel.sent[0])
     assert leaderboard.title == "Classement de la semaine dernière"
-    assert awards.description.split("\n")[0] == "**Plus gros grimpeur** : **Alice#EUW** (+60 LP)"
-    assert "**Champion le plus joué** : **Alice#EUW** (Ahri, 3 fois)" in awards.description
+    assert awards.description.split("\n")[0] == "**Plus gros grimpeur** : Alice#EUW (+60 LP)"
+    assert "**Champion le plus joué** : Alice#EUW (Ahri ×3)" in awards.description
 
 
 def test_awards_en_anglais() -> None:
     games = [game("Alice", "M1", False, d=6), game("Alice", "M2", False, d=4)]
-    assert compute_awards(games, "en") == ["**Most deaths**: **Alice#EUW** (10)"]
+    assert award_lines(games, "en") == ["**Most deaths**: Alice#EUW (10)"]
     embed = build_awards_embed(compute_awards(games, "en"), "en")
     assert embed.title == "Awards of the week"

@@ -49,21 +49,11 @@
         <ul>
           {% call message(demo.start.time) %}
             <p>{{ demo.start.text }}</p>
-            <div class="bd-embed bd-embed--live">
-              <img class="bd-embed__champion" src="{{ 'images/home-yasuo.png' | url }}" alt="Yasuo" width="64" height="64">
-              <p>{{ demo.start.line }}</p>
-              <small>{{ demo.start.footer }}</small>
-            </div>
+            <img class="bd-embed bd-embed--live" src="images/home-live.jpg" alt="{{ demo.start.alt }}" width="1000" height="230">
           {% endcall %}
           {% call message(demo.end.time) %}
             <p>{{ demo.end.text }}</p>
-            <div class="bd-embed bd-embed--loss">
-              <img class="bd-embed__champion" src="{{ 'images/home-yasuo.png' | url }}" alt="Yasuo" width="64" height="64">
-              <strong class="bd-embed__title">{{ demo.end.title }}</strong>
-              {% for line in demo.end.lines %}<p>{{ line }}</p>{% endfor %}
-              <img class="bd-embed__build" src="{{ 'images/home-build.png' | url }}" alt="" width="550" height="48">
-              <small>{{ demo.end.footer }}</small>
-            </div>
+            <img class="bd-embed bd-embed--loss" src="images/home-end.jpg" alt="{{ demo.end.alt }}" width="1000" height="420">
           {% endcall %}
           {% call message(demo.tilt.time) %}
             <p>{{ demo.tilt.text }}</p>

@@ -29,26 +29,26 @@ import discord
 from PIL import Image, ImageChops
 
 from daily_lp import DayLp
-from database import PlayerResults, TrackedPlayer
+from database import PlayedGame, PlayerResults, TrackedPlayer
 from embeds import utils as eutils
-from embeds.champion import PlayerAverages, build_champion_embed
+from embeds.champion import PlayerAverages, build_champion_card
 from embeds.compare import Form, build_compare_embed
-from embeds.daily_lp import build_daily_lp_embed
-from embeds.goals import build_goals_embed
+from embeds.daily_lp import build_daily_lp_card
+from embeds.goals import build_goals_card
 from embeds.history import build_history_embed
-from embeds.leaderboard import build_leaderboard_embed
-from embeds.live import build_live_embed
-from embeds.match import alert_text, build_match_embed, build_team_details_embed
+from embeds.leaderboard import build_week_cards
+from embeds.live import build_live_card
+from embeds.match import alert_text, build_match_embed, build_team_details_card
 from embeds.players import build_list_embed
 from embeds.profile import build_profile_embed
-from embeds.session import build_session_embed
+from embeds.session import build_session_card
 from goals import Goal, evaluate
 from i18n import VariantPicker, t, variant
 from leaderboard import TIMEZONE, Week
 from lolalytics import ChampionAverages
 from lp_history import LpHistory, LpPoint
 from models import LiveGame, Match, PlayerRef
-from ranks import Rank, RankChange, lp_line
+from ranks import LpChange, Rank, RankChange
 from sessions import Session, SessionGame
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -88,6 +88,7 @@ ITEMS = {
     "Garen": [3078, 3047, 3053, 0, 0, 0, 3340],
     "Kaisa": [3124, 3006, 3115, 3089, 0, 0, 3363],
     "Nautilus": [3190, 3111, 3109, 0, 0, 0, 3364],
+    "Yasuo": [6673, 3006, 3031, 0, 0, 0, 3340],
 }
 SPELLS = {"Jinx": (7, 4), "Thresh": (14, 4), "Nautilus": (14, 4), "LeeSin": (11, 4), "Zed": (14, 4)}
 
@@ -98,6 +99,7 @@ POSITIONS = {
     "Zed": "JUNGLE",
     "Ahri": "MIDDLE",
     "Lux": "MIDDLE",
+    "Yasuo": "MIDDLE",
     "Jinx": "BOTTOM",
     "Kaisa": "BOTTOM",
     "Thresh": "UTILITY",
@@ -160,6 +162,9 @@ MAIN = match(
 )
 
 
+FILLERS = ("LeeSin", "Thresh", "Darius", "Jinx", "Garen", "Kaisa", "Nautilus", "Zed", "Lux")
+
+
 def history_matches():
     rows = [
         ("Ahri", True, 11, 3, 9, 214, 1912, 420),
@@ -173,12 +178,37 @@ def history_matches():
         out.append(
             match(
                 f"EUW1_70000000{i}",
-                [participant(K.puuid, "Kaelis", 100, win, champ, k, d, a, 20000, cs, 20)],
+                [
+                    participant(K.puuid, "Kaelis", 100, win, champ, k, d, a, 20000, cs, 20),
+                    *(
+                        participant(
+                            f"{i}{n}", "", 100 if n < 4 else 200, win == (n < 4), c, 5, 5, 7, 17000, 150, 20
+                        )
+                        for n, c in enumerate(FILLERS)
+                    ),
+                ],
                 duration=dur,
                 queue=queue,
             )
         )
     return out
+
+
+def week_games() -> list[PlayedGame]:
+    """Quelques parties de la semaine, pour les awards."""
+    rows = [
+        # (joueur, partie, victoire, K, D, A, vision, champion, LP)
+        (K, 1, True, 11, 3, 9, 22, "Ahri", 21), (M, 1, True, 9, 4, 12, 14, "Jinx", 20),
+        (K, 2, True, 7, 2, 11, 24, "Ahri", 22), (M, 2, True, 6, 5, 8, 12, "Jinx", 19),
+        (K, 3, True, 9, 4, 6, 19, "Ahri", 20), (M, 3, False, 4, 7, 5, 13, "Kaisa", -18),
+        (T, 4, False, 1, 11, 3, 6, "Yasuo", -20), (Z, 4, False, 3, 6, 9, 41, "Thresh", -17),
+        (T, 5, False, 2, 9, 4, 7, "Yasuo", -21), (Z, 5, False, 1, 5, 12, 47, "Thresh", -16),
+        (T, 6, False, 4, 10, 2, 5, "Yasuo", -19),
+    ]  # fmt: skip
+    return [
+        PlayedGame(p.riot_id, p.tag, p.puuid, f"W{game}", win, k, d, a, vision, champion, 100, lp)
+        for p, game, win, k, d, a, vision, champion, lp in rows
+    ]
 
 
 # ── Rendu HTML façon Discord ────────────────────────────────
@@ -353,16 +383,47 @@ def lp_history(now: int) -> LpHistory:
     return LpHistory(points, now)
 
 
+async def home_cards(lang: str) -> None:
+    """Cartes de la page d'accueil du site : la game de Tobi, au début et à la fin."""
+    start = LiveGame.from_api(
+        {
+            "gameId": 1,
+            "gameQueueConfigId": 420,
+            "gameType": "MATCHED_GAME",
+            "gameMode": "CLASSIC",
+            "participants": [{"puuid": T.puuid, "championId": 157, "teamId": 100}],
+        }
+    )
+    tobi = tracked(T, "SILVER", "I", 88)
+    tobi.streak = -3
+    _, (live,) = await build_live_card(start, [tobi], lang)
+    others = [c for c in FILLERS if c != "Lux"] + ["Ahri"]
+    game = match(
+        "EUW1_1",
+        [participant(T.puuid, "Tobi", 100, False, "Yasuo", 1, 11, 3, 9800, 141, 9)]
+        + [
+            participant(f"x{i}", "", 100 if i < 4 else 200, i >= 4, c, 6, 4, 8, 21000, 150, 20)
+            for i, c in enumerate(others)
+        ],
+        duration=1570,
+    )
+    lp = {T.puuid: LpChange(Rank("SILVER", "I", 88), Rank("SILVER", "I", 70))}
+    _, (end,), _ = await build_match_embed(game, [T], streaks={T.puuid: -4}, lp=lp, lang=lang)
+    for name, file in (("live", live), ("end", end)):
+        path = IMAGES / f"home-{name}{'' if lang == 'en' else f'.{lang}'}.jpg"
+        path.write_bytes(file.fp.read())
+
+
 async def generate(lang: str) -> None:
     global LANG
     LANG = lang
     # 1. Alerte de fin de partie (premade de deux joueurs suivis).
     lp = {
-        K.puuid: lp_line(Rank("GOLD", "II", 71), Rank("GOLD", "I", 12)),
-        M.puuid: lp_line(Rank("GOLD", "IV", 40), Rank("GOLD", "IV", 62)),
+        K.puuid: LpChange(Rank("GOLD", "II", 71), Rank("GOLD", "I", 12)),
+        M.puuid: LpChange(Rank("GOLD", "IV", 40), Rank("GOLD", "IV", 62)),
     }
     embeds, files, view = await build_match_embed(
-        MAIN, [K, M], streaks={K.puuid: 4, M.puuid: 2}, lp_lines=lp, lang=LANG
+        MAIN, [K, M], streaks={K.puuid: 4, M.puuid: 2}, lp=lp, lang=LANG
     )
     page(
         "alerte",
@@ -373,8 +434,8 @@ async def generate(lang: str) -> None:
     )
 
     # 2. Bouton Détails.
-    details = build_team_details_embed(MAIN, {K.puuid, M.puuid}, LANG)
-    page("details", None, [details], [])
+    details, files = await build_team_details_card(MAIN, {K.puuid: "Kaelis", M.puuid: "Mira"}, LANG)
+    page("details", None, [details], files)
 
     # 3. Profil.
     entries = [
@@ -423,12 +484,8 @@ async def generate(lang: str) -> None:
         PlayerResults("Nyx", "EUW", N.puuid, 4, 1),
     ]
     week = Week.containing(datetime.now(TIMEZONE))
-    page(
-        "leaderboard",
-        None,
-        [build_leaderboard_embed(results, week, t(LANG, "leaderboard_current"), LANG)],
-        [],
-    )
+    embeds, files = await build_week_cards(results, week_games(), week, t(LANG, "leaderboard_current"), LANG)
+    page("leaderboard", None, embeds, files)
 
     # 6. Objectifs de rang.
     now = datetime.now(TIMEZONE)
@@ -458,16 +515,17 @@ async def generate(lang: str) -> None:
         ),
     ]
     entries = [(p, evaluate(g, r, now)) for p, g, r in goal_entries]
-    page("goals", None, [build_goals_embed(entries, t(LANG, "goals_title"), LANG, comment=False)], [])
+    embed, files = await build_goals_card(entries, t(LANG, "goals_title"), LANG, comment=False)
+    page("goals", None, [embed], files)
 
     # 7. Changement de tier, avec bannière.
     change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
-    banner = change.banner()
+    banner = await change.banner()
     embed = discord.Embed(description=change.message(LANG), color=0xFFD700)
     files = []
     if banner is not None:
-        embed.set_image(url="attachment://rank_change.png")
-        files = [discord.File(banner, filename="rank_change.png")]
+        embed.set_image(url="attachment://rank_change.jpg")
+        files = [discord.File(banner, filename="rank_change.jpg")]
     page("rang", None, [embed], files)
 
     # 8. Alerte tilt.
@@ -490,8 +548,8 @@ async def generate(lang: str) -> None:
             )
         )
     )
-    embed = build_session_embed(tracked(T, "SILVER", "I", 88, 34567), session, LANG, OnlyFirst())
-    page("session", None, [embed], [])
+    embed, files = await build_session_card(tracked(T, "SILVER", "I", 88, 34567), session, LANG, OnlyFirst())
+    page("session", None, [embed], files)
 
     # 10. /list.
     players = [
@@ -521,11 +579,12 @@ async def generate(lang: str) -> None:
     )
     live_players = [tracked(K, "GOLD", "I", 12), tracked(M, "GOLD", "IV", 62)]
     live_players[0].streak = 4
+    embed, files = await build_live_card(live, live_players, LANG)
     page(
         "live",
         variant(LANG, "game_started_many", 0, names="**Kaelis#EUW**, **Mira#EUW**"),
-        [await build_live_embed(live, live_players, LANG)],
-        [],
+        [embed],
+        files,
     )
 
     # 12. /champion : Ahri, comparé aux joueurs Gold en mid.
@@ -533,23 +592,27 @@ async def generate(lang: str) -> None:
     reference = ChampionAverages(
         kills=7.3, deaths=6.2, assists=7.5, cs=196.3, damage=26420, gold=12240, games=346536
     )
-    embed = build_champion_embed(K, "Ahri", mine, reference, tier="GOLD", position="MIDDLE", lang=LANG)
-    page("champion", None, [embed], [])
+    embed, files = await build_champion_card(
+        K, eutils.Champion("Ahri", "Ahri"), mine, reference, tier="GOLD", position="MIDDLE", lang=LANG
+    )
+    page("champion", None, [embed], files)
 
     # 13. /compare.
     left = Form(K, Rank("GOLD", "I", 12), 18, 61.1, 3.42, 6.9, 28940, 21, 6.8, "Ahri", 7)
     right = Form(M, Rank("GOLD", "IV", 62), 16, 56.3, 2.87, 7.6, 25310, 17, 6.1, "Jinx", 9)
-    embed, file = await build_compare_embed(left, right, [], LANG)
-    page("compare", None, [embed], [file])
+    embed, files = await build_compare_embed(left, right, [], LANG)
+    page("compare", None, [embed], files)
 
     # 14. Bilan LP du jour.
     days = [DayLp(K, 41, 3, 1), DayLp(Z, 18, 2, 1), DayLp(M, -4, 1, 1), DayLp(T, -61, 0, 3)]
-    page("daily_lp", None, [build_daily_lp_embed(days, now.date(), 1, OnlyFirst(), LANG)], [])
+    embed, files = await build_daily_lp_card(days, now.date(), 1, OnlyFirst(), LANG)
+    page("daily_lp", None, [embed], files)
 
 
 async def main() -> None:
     for lang in LANGUAGES:
         await generate(lang)
+        await home_cards(lang)
     await eutils.close_session()
 
 

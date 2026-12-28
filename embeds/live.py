@@ -2,36 +2,34 @@
 
 from __future__ import annotations
 
+import asyncio
+
 import discord
 
 from database import TrackedPlayer
 from i18n import DEFAULT_LANGUAGE, t
 from leaderboard import COUNTED_QUEUES
 from models import LiveGame
-from ranks import Rank
+from ranks import Rank, short_label
 
-from . import utils
+from . import draw, images, utils
 from .cards import streak_text
-from .utils import COLOR_INFO, DDRAGON_CHAMPION_ICON, TEAM_CONFIG
+from .pictures import LivePlayer, draw_live, signed_color
+from .utils import COLOR_INFO, TEAM_CONFIG
 
 
-def _player_details(player: TrackedPlayer, game: LiveGame, lang: str) -> list[str]:
-    """Rang de la file en classée (Solo/Duo ou Flex), série dans les files qui la comptent."""
-    parts = []
-    if game.is_ranked:
-        if game.is_ranked_solo:
-            tier, division, lp = player.solo_tier, player.solo_rank, player.solo_lp
-        else:
-            tier, division, lp = player.flex_tier, player.flex_rank, player.flex_lp
-        parts.append(Rank(tier, division, lp).label if tier and division else t(lang, "live_unranked"))
-    if game.queue_id in COUNTED_QUEUES and (streak := streak_text(player.streak, lang)):
-        parts.append(streak)
-    return parts
+def _queue_rank(player: TrackedPlayer, game: LiveGame) -> Rank | None:
+    """Rang du joueur dans la file de la partie (Solo/Duo ou Flex)."""
+    if game.is_ranked_solo:
+        tier, division, lp = player.solo_tier, player.solo_rank, player.solo_lp
+    else:
+        tier, division, lp = player.flex_tier, player.flex_rank, player.flex_lp
+    return Rank(tier, division, lp) if tier and division else None
 
 
-async def build_live_embed(
+async def build_live_card(
     game: LiveGame, players: list[TrackedPlayer], lang: str = DEFAULT_LANGUAGE
-) -> discord.Embed:
+) -> tuple[discord.Embed, list[discord.File]]:
     """Champion, rang de la file (en classée) et série en cours de chaque joueur suivi dans la partie.
 
     Ni titre ni emoji : la phrase au-dessus dit déjà qui lance une partie.
@@ -39,25 +37,43 @@ async def build_live_embed(
     champions = await utils.get_champions()
     present = [(pl, part) for pl in players if (part := game.participant(pl.puuid)) is not None]
     present.sort(key=lambda item: item[1].team_id)
+    found = [champions.get(part.champion_id) for _, part in present]
+    arts = await asyncio.gather(*(images.champion_art(c.key if c else None) for c in found))
 
+    alone = len(present) == 1
     opposed = len({part.team_id for _, part in present}) > 1
-    lines, first_key = [], None
-    for player, part in present:
-        champion = champions.get(part.champion_id)
-        first_key = first_key or (champion.key if champion else None)
+    lines, rows = [], []
+    for (player, part), champion, art in zip(present, found, arts, strict=True):
         name = champion.name if champion else f"#{part.champion_id}"
-        if len(present) == 1:
+        rank = _queue_rank(player, game) if game.is_ranked else None
+        rank_label = short_label(rank) if rank else t(lang, "live_unranked") if game.is_ranked else ""
+        # Série : seulement dans les files qui la comptent (ni ARAM, ni Arène).
+        streak = streak_text(player.streak, lang) if game.queue_id in COUNTED_QUEUES else None
+        if alone:
             who = f"**{name}**"  # le pseudo est dans la phrase
         else:
             icon = f"{TEAM_CONFIG.get(part.team_id, TEAM_CONFIG[0])['icon']} " if opposed else ""
             who = f"{icon}**{player.ref.display}** · {name}"
-        lines.append(" · ".join([who, *_player_details(player, game, lang)]))
+        lines.append(" · ".join(text for text in (who, rank_label, streak) if text))
+        rows.append(
+            LivePlayer(
+                name="" if alone else player.riot_id,
+                champion=name,
+                art=art,
+                emblem=images.rank_emblem(rank.tier) if rank else None,
+                rank=rank_label,
+                streak=streak,
+                streak_color=signed_color(player.streak),
+                side=(draw.BLUE if part.team_id == 100 else draw.RED) if opposed else None,
+            )
+        )
     if opposed:
         lines.append(f"-# {t(lang, 'live_opposite_teams')}")
 
+    queue = utils.queue_name(game.queue_id, lang)
     embed = discord.Embed(description="\n".join(lines), color=COLOR_INFO)
-    if first_key:
-        version = await utils.get_ddragon_version()
-        embed.set_thumbnail(url=DDRAGON_CHAMPION_ICON.format(version=version, champion=first_key))
-    embed.set_footer(text=utils.queue_name(game.queue_id, lang))
-    return embed
+    embed.set_footer(text=queue)
+    card, files = await draw.illustrate(embed, "live", lambda: draw_live(rows, queue))
+    if not alone:  # seul, la file est écrite dans l'image
+        card.set_footer(text=f"{queue} · {t(lang, 'live_opposite_teams')}" if opposed else queue)
+    return card, files

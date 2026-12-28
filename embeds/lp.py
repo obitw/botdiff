@@ -14,6 +14,7 @@ from lp_history import LpHistory, changes, peak
 from ranks import rank_from_total
 
 from .lp_chart import draw_lp_chart
+from .pictures import Stat, signed_color
 from .utils import signed_lp
 
 
@@ -40,6 +41,21 @@ def add_lp_field(embed: discord.Embed, history: LpHistory, lang: str = DEFAULT_L
     # Un seul champ sur toute la largeur : Discord met trois champs « inline » par ligne, et les rangs
     # en occupent déjà deux.
     embed.add_field(name=t(lang, "lp_title"), value=" · ".join([*parts, best]), inline=False)
+
+
+def lp_stats(history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> list[Stat]:
+    """Variations et pic, pour la carte de /profile."""
+    points = history.points
+    stats = []
+    for change in changes(points, history.now):
+        if change.days is None:
+            label = t(lang, "lp_since", date=_day(points[0].at, lang), delta="")
+        else:
+            label = t(lang, "lp_period", days=change.days, delta="")
+        stats.append(Stat(label.rstrip(" :"), signed_lp(change.delta), signed_color(change.delta)))
+    top = peak(points)
+    stats.append(Stat(t(lang, "lp_peak_label"), rank_label(rank_from_total(top.total))))
+    return stats
 
 
 def lp_chart(history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> Image.Image:

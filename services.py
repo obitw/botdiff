@@ -10,7 +10,7 @@ from typing import Any
 import discord
 
 from database import Database
-from embeds.champion import PlayerAverages, build_champion_embed, main_position
+from embeds.champion import PlayerAverages, build_champion_card, main_position
 from embeds.compare import Form, build_compare_embed
 from embeds.history import build_history_embed
 from embeds.profile import build_profile_embed
@@ -112,7 +112,7 @@ async def load_champion_comparison(
     lang: str = DEFAULT_LANGUAGE,
     *,
     tier: str | None = None,
-) -> discord.Embed:
+) -> tuple[discord.Embed, list[discord.File]]:
     """Parties du joueur sur ce champion (parmi ses dernières classées Solo/Duo) face à lolalytics.
 
     `tier` : rang auquel se comparer ; par défaut, le rang Solo/Duo du joueur (tous rangs s'il n'est pas classé).
@@ -148,9 +148,9 @@ async def load_champion_comparison(
     except LolalyticsError as exc:
         logger.error("lolalytics indisponible : %s", exc)
         raise UserFacingError("lolalytics_unavailable") from exc
-    return build_champion_embed(
+    return await build_champion_card(
         player,
-        champion.name,
+        champion,
         PlayerAverages.of(parts),
         reference,
         tier=reference_tier,
@@ -161,7 +161,7 @@ async def load_champion_comparison(
 
 async def load_comparison(
     riot: RiotAPI, left: PlayerRef, right: PlayerRef, lang: str = DEFAULT_LANGUAGE
-) -> tuple[discord.Embed, discord.File]:
+) -> tuple[discord.Embed, list[discord.File]]:
     """Deux joueurs face à face : rang Solo/Duo et moyennes sur leurs dernières classées et normales."""
     if left.puuid == right.puuid:
         raise UserFacingError("compare_same_player", player=left.display)

@@ -12,11 +12,17 @@ Every **2 minutes**, the bot looks at the last 5 games of each tracked player (R
 - An error on one player (account not found, API unavailable) doesn't stop the others from being processed.
 - A player is tracked by their PUUID, not their name: if they change their name or tag, tracking goes on. The new Riot ID is picked up from their next game, and the next day at the latest (read again once a day). From then on, `/remove`, `/link`, `/list` and the alerts use the new name.
 
+## Illustrated cards
+
+Alerts and most of the bot's replies are images: champion artwork, rank emblems, bars and colors. Their content also exists as **alt text**, read by screen readers. If an image can't be drawn, the bot sends the same card as text.
+
+`/list` and `/help` stay as text, to keep mentions and commands clickable.
+
 ## Game started alert
 
-When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence, then a card with one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue.
+When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence, then an illustrated card with one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The queue is shown too.
 
-- If several tracked players are in **the same game**, there's only one alert. If they're on opposite teams, it says so (🔹 blue team, 🔸 red team).
+- If several tracked players are in **the same game**, there's only one alert. If they're on opposite teams, it says so (blue or red edge depending on the team).
 - Each game is announced only once, even if the bot restarts while it's being played.
 - No alert for custom games, the practice tool and tutorials.
 - The role isn't shown: Riot only gives it once the game is over.
@@ -31,15 +37,15 @@ For each finished game, an alert is posted in the alert channel. The sentence ab
 
 If several tracked players were in **the same game**, there's only one message, with one card per player. As soon as the game is found for one of them, the bot rereads the others' match history, even if Riot didn't report them as in a game.
 
-Each card contains:
+Each card is an image, with the artwork of the champion played:
 
-- the icon of the role played (Top, Jungle, Mid, ADC or Support), under the champion's picture; nothing in modes without roles, such as ARAM and Arena;
+- the icon of the role played (Top, Jungle, Mid, ADC or Support); nothing in modes without roles, such as ARAM and Arena;
 - the champion and the result (Ahri · Victory), with the matching color; in **Arena**, the final placement (Ahri · 2nd place), a top 4 counting as a win;
 - in **ranked** (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (**+21 LP** · Gold II, 54 LP);
 - a current streak from 3 games (4-game win streak);
-- kills, deaths and assists, with a **rating out of 10** (**11 / 3 / 9** · 7.4/10);
-- in small print, CS per minute, damage and vision score;
-- an image with the items and summoner spells;
+- kills, deaths and assists, with a **rating out of 10**;
+- CS per minute, damage and vision score;
+- the items and summoner spells;
 - the queue and the duration.
 
 ![End-of-game alert](images/alerte.png){ width="560" }
@@ -93,7 +99,7 @@ When a player stops playing, the bot tells the story of their evening. A **sessi
   - **comeback**: the balance climbed back by at least 3 from its lowest point, ending positive (3 L then 4 W);
   - positive record, even, negative;
   - from 8 games, a sentence about endurance instead;
-- the sequence of results (✅✅❌❌❌❌);
+- the sequence of games: champion played, underlined in green for a win, in red for a loss;
 - the LP gained or lost in Ranked Solo/Duo, the time spent in game, the most played champion.
 
 The verdict only talks about LP or the ladder when the whole session was ranked games.

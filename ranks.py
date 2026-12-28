@@ -77,6 +77,11 @@ class Rank:
         return (TIER_ORDER.get(tier, 0) * 4 + division) * LP_PER_DIVISION + self.lp
 
 
+def short_label(rank: Rank) -> str:
+    """« Gold II », sans division à partir de Master."""
+    return rank.tier.title() if rank.tier.upper() in APEX_TIERS else rank.label
+
+
 def rank_from_total(total: int) -> Rank:
     """Inverse de Rank.total_lp. À partir de Master, le tier exact (Grandmaster…) n'est pas connu."""
     if total >= APEX_LP:
@@ -104,6 +109,22 @@ def lp_line(old: Rank | None, new: Rank) -> str:
         return current
     sign = "+" if delta > 0 else "−" if delta < 0 else ""
     return f"**{sign}{abs(delta)} LP** · {current}"
+
+
+@dataclass(frozen=True)
+class LpChange:
+    """LP d'un joueur après une classée : rang actuel, et variation si l'ancien rang est connu."""
+
+    old: Rank | None
+    new: Rank
+
+    @property
+    def delta(self) -> int | None:
+        return lp_delta(self.old, self.new)
+
+    @property
+    def line(self) -> str:
+        return lp_line(self.old, self.new)
 
 
 @dataclass(frozen=True)
@@ -144,13 +165,13 @@ class RankChange:
             new=self.label(self.new, lang),
         )
 
-    def banner(self) -> io.BytesIO | None:
+    async def banner(self) -> io.BytesIO | None:
         """Bannière image, uniquement pour un changement de tier."""
         if not self.tier_changed:
             return None
-        from embeds.images import build_rank_change_image
+        from embeds.rank_banner import build_rank_change_image
 
-        return build_rank_change_image(self.old, self.new, promoted=self.promoted)
+        return await build_rank_change_image(self.old, self.new, promoted=self.promoted)
 
 
 def detect_rank_change(

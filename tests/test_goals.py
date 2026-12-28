@@ -24,7 +24,18 @@ from i18n import MESSAGE_VARIANTS, VariantPicker
 from leaderboard import TIMEZONE
 from ranks import Rank
 
-from .conftest import GUILD_2, GUILD_ID, OTHER_USER_ID, PA, PB, USER_ID, FakeInteraction, embeds_of, invoke
+from .conftest import (
+    GUILD_2,
+    GUILD_ID,
+    OTHER_USER_ID,
+    PA,
+    PB,
+    USER_ID,
+    FakeInteraction,
+    cards_of,
+    embeds_of,
+    invoke,
+)
 
 OTHER_GUILD = GUILD_2
 
@@ -284,9 +295,10 @@ async def test_goal_show_et_goals(tracked_bot, cmds, db) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("show"), None, None, None, None, None)
     (embed,) = embeds_of(it.sent[0])
-    header, bar, state = embed.description.split("\n")
+    header, bar = embed.description.split("\n")
     assert (header, bar) == ("**Alice#EUW** · Gold II 40 LP → **Platinum IV**", "`▓▓▓▓▓▓░░░░` 60%")
-    assert state in one_of("goal_state_on_track", wins="8 victoires")
+    # La phrase reste dans le message, au-dessus de l'image.
+    assert cards_of(it.sent[0])[0].description in one_of("goal_state_on_track", wins="8 victoires")
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("show"), None, None, None, "Bob", None)
@@ -383,14 +395,18 @@ async def test_point_quotidien(tracked_bot, tracking, db, channel) -> None:
     (embed,) = embeds_of(message)
     assert embed.title == "Objectifs du jour"
     alice, bob = embed.description.split("\n\n")
-    header, details, state = alice.split("\n")
+    header, details = alice.split("\n")
+    alice_says, bob_says = cards_of(message)[0].description.split("\n")  # une seule phrase chacun
     assert header == "**Alice#EUW** · Gold I 85 LP → **Platinum IV**"
     assert details == "`▓▓▓▓▓▓▓▓▓░` 91% · +45 LP depuis hier · J-5"
-    assert state in one_of("goal_state_close", remaining=15, wins="1 victoire")
-    header, details, inactive = bob.split("\n")  # une seule phrase, même retombé sous son départ
+    assert alice_says.removeprefix("**Alice#EUW** · ") in one_of(
+        "goal_state_close", remaining=15, wins="1 victoire"
+    )
+    header, details = bob.split("\n")
     assert header == "**Bob#EUW** · Bronze I 20 LP → **Gold IV**"
     assert details == "`░░░░░░░░░░` -140% · −280 LP depuis hier"
-    assert inactive in one_of("goal_inactive", days=5, target="Gold IV")
+    # Inactif et retombé sous son départ : une seule phrase quand même.
+    assert bob_says.removeprefix("**Bob#EUW** · ") in one_of("goal_inactive", days=5, target="Gold IV")
     # Les LP du jour servent de référence pour demain.
     assert Goal.from_row(db.get_goal(PA, GUILD_ID)).last_lp == 1585
     assert Goal.from_row(db.get_goal(PB, GUILD_ID)).last_lp == 720
@@ -473,8 +489,9 @@ async def test_point_quotidien_phrases_differentes_pour_le_meme_etat(
 
     await tracking.post_goal_reminders(now=NOW)
 
-    alice, bob = embeds_of(channel.sent[0])[0].description.split("\n\n")
-    alice_state, bob_state = alice.split("\n")[-1], bob.split("\n")[-1]
+    says = [line.split(" · ", 1) for line in cards_of(channel.sent[0])[0].description.split("\n")]
+    assert {name for name, _ in says} == {"**Alice#EUW**", "**Bob#EUW**"}
+    alice_state, bob_state = (phrase for _, phrase in says)
     assert {alice_state, bob_state} <= one_of("goal_state_far", wins="8 victoires")
     assert alice_state != bob_state
 

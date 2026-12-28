@@ -9,32 +9,19 @@ from PIL import Image, ImageDraw
 from lp_history import LpPoint
 from ranks import APEX_LP, LP_PER_TIER, rank_from_total
 
-from . import images
+from . import draw, images
 
-# Discord affiche l'image sur 400 px de large : elle est dessinée 2,5 fois plus grande (écrans HiDPI),
-# et encore deux fois plus pour lisser les traits.
-WIDTH, HEIGHT = 1000, 440
+# Partie basse de la carte de /profile : même largeur qu'elle, et dessinée deux fois plus grande pour
+# lisser les traits.
+WIDTH, HEIGHT = draw.WIDTH, 264
 SCALE = 2
-LEFT, RIGHT, TOP, BOTTOM = 130, 36, 40, 66
-ICON_SIZE = 56
+LEFT, RIGHT, TOP, BOTTOM = 118, draw.MARGIN, 26, 58
+ICON_SIZE = 46
 LINE_WIDTH = 6
 DOT_RADIUS = 11
 MIN_TIERS = 3  # tiers visibles au minimum
 
-BACKGROUND = (30, 31, 36, 255)
-GRID = (74, 76, 84, 255)
-TEXT = (181, 186, 193, 255)
-# Plus clair que RANK_COLORS, pour rester lisible en trait fin sur fond sombre.
-TIER_COLORS = {
-    "IRON": (150, 138, 130),
-    "BRONZE": (205, 112, 58),
-    "SILVER": (200, 210, 218),
-    "GOLD": (240, 185, 58),
-    "PLATINUM": (63, 184, 169),
-    "EMERALD": (53, 196, 111),
-    "DIAMOND": (86, 156, 255),
-    "MASTER": (205, 110, 235),
-}
+GRID = (74, 80, 100, 255)
 
 
 def grid_levels(low: int, high: int) -> list[int]:
@@ -82,42 +69,41 @@ def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> I
         return (HEIGHT - BOTTOM - (total - low) / (high - low) * (HEIGHT - TOP - BOTTOM)) * SCALE
 
     img = Image.new("RGBA", (WIDTH * SCALE, HEIGHT * SCALE), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle((0, 0, img.width - 1, img.height - 1), 20 * SCALE, fill=BACKGROUND)
-    font = images.load_font(26 * SCALE)
+    pen = ImageDraw.Draw(img)
+    icon_size = min(ICON_SIZE, (HEIGHT - TOP - BOTTOM) // (len(levels) - 1)) * SCALE
 
     for level in levels:
         line_y = y(level)
         for dash in range(LEFT * SCALE, (WIDTH - RIGHT) * SCALE, 22 * SCALE):
-            draw.line((dash, line_y, dash + 12 * SCALE, line_y), fill=GRID, width=2 * SCALE)
+            pen.line((dash, line_y, dash + 12 * SCALE, line_y), fill=GRID, width=2 * SCALE)
         rank = rank_from_total(level)
         emblem = images.rank_emblem(rank.tier)
         if emblem is not None:
-            emblem.thumbnail((ICON_SIZE * SCALE, ICON_SIZE * SCALE), Image.LANCZOS)
-            img.alpha_composite(emblem, (int(44 * SCALE - emblem.width / 2), int(line_y - emblem.height / 2)))
+            emblem.thumbnail((icon_size, icon_size), Image.LANCZOS)
+            img.alpha_composite(emblem, (int(66 * SCALE - emblem.width / 2), int(line_y - emblem.height / 2)))
         if level > APEX_LP:  # au-dessus de Master 0 LP : plus de tiers à LP fixes, seulement des LP
             label = str(level - APEX_LP)
-            draw.text((98 * SCALE, line_y), label, font=font, fill=TEXT, anchor="mm")
+            draw.write(img, (104 * SCALE, line_y + 9 * SCALE), label, 26 * SCALE, draw.MUTED, align="m")
 
     width = LINE_WIDTH * SCALE
     for a, b in pairwise(points):
         for t0, lp0, t1, lp1, middle in _split_by_tier(a, b):
-            color = TIER_COLORS[rank_from_total(middle).tier]
-            draw.line((x(t0), y(lp0), x(t1), y(lp1)), fill=color, width=width)
+            color = draw.TIER_COLORS[rank_from_total(middle).tier]
+            pen.line((x(t0), y(lp0), x(t1), y(lp1)), fill=color, width=width)
             for px, py in ((x(t0), y(lp0)), (x(t1), y(lp1))):  # bouts ronds : pas de trou aux angles
                 r = width / 2 - 1
-                draw.ellipse((px - r, py - r, px + r, py + r), fill=color)
+                pen.ellipse((px - r, py - r, px + r, py + r), fill=color)
 
     px, py = x(end), y(points[-1].total)
     for radius, color in (
-        (DOT_RADIUS + 4, BACKGROUND),
-        (DOT_RADIUS, TIER_COLORS[rank_from_total(points[-1].total).tier]),
+        (DOT_RADIUS + 4, draw.INK),
+        (DOT_RADIUS, draw.TIER_COLORS[rank_from_total(points[-1].total).tier]),
     ):
         r = radius * SCALE
-        draw.ellipse((px - r, py - r, px + r, py + r), fill=color)
+        pen.ellipse((px - r, py - r, px + r, py + r), fill=color)
 
-    text_y = (HEIGHT - 22) * SCALE
-    draw.text((LEFT * SCALE, text_y), first_label, font=font, fill=TEXT, anchor="lm")
+    text_y = (HEIGHT - 16) * SCALE
+    draw.write(img, (LEFT * SCALE, text_y), first_label, 30 * SCALE, draw.MUTED)
     if last_label != first_label:
-        draw.text(((WIDTH - RIGHT) * SCALE, text_y), last_label, font=font, fill=TEXT, anchor="rm")
+        draw.write(img, ((WIDTH - RIGHT) * SCALE, text_y), last_label, 30 * SCALE, draw.MUTED, align="r")
     return img.resize((WIDTH, HEIGHT), Image.LANCZOS)

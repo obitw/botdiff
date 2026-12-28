@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+from collections import Counter
+
 import discord
 
 from database import PlayedGame, PlayerResults
 from i18n import DEFAULT_LANGUAGE, format_day, t
-from leaderboard import Week, compute_awards, rank_by_games, rank_by_wins
+from leaderboard import Award, Week, compute_awards, rank_by_games, rank_by_wins
 
+from . import draw, images
+from .pictures import PodiumRow, draw_awards, draw_leaderboard
 from .utils import COLOR_INFO
 
 COLOR_AWARDS = 0xFFD700
@@ -73,22 +77,48 @@ def build_leaderboard_embed(
     return embed
 
 
-def build_awards_embed(lines: list[str], lang: str = DEFAULT_LANGUAGE) -> discord.Embed | None:
-    """Awards de la semaine, ou None si aucun n'a de gagnant."""
-    if not lines:
-        return None
+def build_awards_embed(awards: list[Award], lang: str = DEFAULT_LANGUAGE) -> discord.Embed:
+    lines = [t(lang, "award_line", label=a.label, winner=a.winner, value=a.value) for a in awards]
     return discord.Embed(title=t(lang, "awards_title"), description="\n".join(lines), color=COLOR_AWARDS)
 
 
-def build_week_embeds(
+async def build_week_cards(
     results: list[PlayerResults],
     games: list[PlayedGame],
     week: Week,
     title: str,
     lang: str = DEFAULT_LANGUAGE,
-) -> list[discord.Embed]:
+) -> tuple[list[discord.Embed], list[discord.File]]:
     """Classement de la semaine, suivi des awards s'il y en a."""
-    embeds = [build_leaderboard_embed(results, week, title, lang)]
-    if awards := build_awards_embed(compute_awards(games, lang), lang):
-        embeds.append(awards)
-    return embeds
+
+    def record(r: PlayerResults) -> str:
+        return t(lang, "record", wins=r.wins, losses=r.losses)
+
+    by_games, by_wins = rank_by_games(results)[:MAX_LINES], rank_by_wins(results)[:MAX_LINES]
+    podiums = [
+        (t(lang, "most_games"), [PodiumRow(r.ref.riot_id, str(r.games), record(r)) for r in by_games]),
+        (t(lang, "most_wins"), [PodiumRow(r.ref.riot_id, str(r.wins), f"{r.winrate:.0%}") for r in by_wins]),
+    ]
+    # En fond, le champion le plus joué de la semaine par le premier.
+    leader = by_games[0].puuid if by_games else None
+    champions = Counter(g.champion for g in games if g.puuid == leader and g.champion)
+    art = await images.champion_art(champions.most_common(1)[0][0] if champions else None)
+    embed = build_leaderboard_embed(results, week, title, lang)
+    empty = t(lang, "leaderboard_empty" if not results else "no_wins")
+    card, files = await draw.illustrate(
+        embed, "leaderboard", lambda: draw_leaderboard(title, format_week(week, lang), podiums, empty, art)
+    )
+    embeds = [card]
+    if awards := compute_awards(games, lang):
+        rows = [(a.label, _short(a.winner), a.value) for a in awards]
+        card, more = await draw.illustrate(
+            build_awards_embed(awards, lang), "awards", lambda: draw_awards(t(lang, "awards_title"), rows)
+        )
+        embeds.append(card)
+        files += more
+    return embeds, files
+
+
+def _short(winner: str) -> str:
+    """Pseudos sans tag, pour tenir dans la case (« Alice & Bob »)."""
+    return " & ".join(name.rpartition("#")[0] for name in winner.split(" & "))

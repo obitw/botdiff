@@ -169,7 +169,7 @@ async def test_history(bot, cmds, riot) -> None:
     desc = embeds_of(msg)[0].description
     assert desc.count("\n-# ") == 2  # une ligne (+ sous-ligne) par partie
     assert "dégâts" not in desc
-    assert files_of(msg) == []
+    assert files_of(msg) == ["history.jpg"]
     assert button_labels(msg["view"]) == ["DPM.LOL"]
 
 
@@ -191,8 +191,8 @@ async def test_profile(bot, cmds, riot) -> None:
         "Flex",
         "2 dernières parties",
     ]
-    assert embed.fields[0].value == "**Silver II** · 50 LP\n10V 8D · 56%"
-    assert files_of(it.sent[0]) == ["rank.png", "champs.png"]
+    assert embed.fields[0].value == "**Silver II · 50 LP**\n10V 8D · 56%"
+    assert files_of(it.sent[0]) == ["profile.jpg"]
 
 
 async def test_test_alert(bot, cmds, riot) -> None:

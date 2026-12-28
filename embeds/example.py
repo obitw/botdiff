@@ -9,11 +9,11 @@ import discord
 from database import TrackedPlayer
 from i18n import DEFAULT_LANGUAGE, VariantPicker
 from models import QUEUE_RANKED_SOLO, Match, Participant, PlayerRef
-from ranks import Rank, lp_line
+from ranks import LpChange, Rank
 from sessions import Session, SessionGame
 
 from .match import alert_text, build_match_embed
-from .session import build_session_embed
+from .session import build_session_card
 from .views import MatchDetailsButton
 
 EXAMPLE_PLAYER = PlayerRef("BotDiff", "DEMO", "example")
@@ -118,7 +118,7 @@ async def build_example_alert(
         EXAMPLE_MATCH,
         [EXAMPLE_PLAYER],
         streaks={puuid: 4},
-        lp_lines={puuid: lp_line(Rank("GOLD", "II", 33), Rank("GOLD", "II", 54))},
+        lp={puuid: LpChange(Rank("GOLD", "II", 33), Rank("GOLD", "II", 54))},
         lang=lang,
     )
     intro = alert_text(EXAMPLE_MATCH, [EXAMPLE_PLAYER], picker, guild_id, lang)
@@ -128,11 +128,11 @@ async def build_example_alert(
     return intro, embeds, files, view
 
 
-def build_example_session(
+async def build_example_session(
     guild_id: int, picker: VariantPicker, lang: str = DEFAULT_LANGUAGE
-) -> discord.Embed:
+) -> tuple[discord.Embed, list[discord.File]]:
     player = EXAMPLE_PLAYER
     tracked = TrackedPlayer(
         player.riot_id, player.tag, player.puuid, guild_id, None, solo_tier="GOLD", solo_rank="II", solo_lp=54
     )
-    return build_session_embed(tracked, example_session(), lang, picker)
+    return await build_session_card(tracked, example_session(), lang, picker)

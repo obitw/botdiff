@@ -19,6 +19,8 @@ from goals import (
 from i18n import VariantPicker, format_day, plural, t
 from leaderboard import TIMEZONE
 
+from . import draw, images
+from .pictures import GoalRow, draw_goals
 from .utils import COLOR_INFO
 
 BAR_LENGTH = 10
@@ -66,10 +68,8 @@ def _state_message(progress: Progress, lang: str, picker: VariantPicker) -> str:
 
 
 def _details(progress: Progress, lang: str, daily: bool) -> list[str]:
-    """Barre de progression, variation du jour et date limite."""
+    """Variation du jour et date limite."""
     details = []
-    if progress.percent is not None:
-        details.append(f"{progress_bar(progress.percent)} {progress.percent:.0%}")
     if daily and progress.daily_delta is not None:
         delta = progress.daily_delta
         if delta > 0:
@@ -100,16 +100,23 @@ def goal_entry(
     picker = picker or VariantPicker()
     current = rank_label(progress.current) if progress.current else t(lang, "unranked")
     lines = [f"**{player.ref.display}** · {current} → **{_target(progress)}**"]
-    if details := _details(progress, lang, daily):
+    details = _details(progress, lang, daily)
+    if progress.percent is not None:
+        details.insert(0, f"{progress_bar(progress.percent)} {progress.percent:.0%}")
+    if details:
         lines.append(" · ".join(details))
+    if phrase := _phrase(progress, lang, picker, comment):
+        lines.append(phrase)
+    return "\n".join(lines)
+
+
+def _phrase(progress: Progress, lang: str, picker: VariantPicker, comment: bool) -> str | None:
+    """Une phrase au plus. Dans la liste du serveur (comment=False), seulement pour un objectif terminé."""
     active = progress.goal.status == GoalStatus.ACTIVE and progress.state is not State.REACHED
-    # Une phrase au plus. Dans la liste du serveur (comment=False), seulement pour un objectif terminé.
     if active and comment and progress.inactive_days >= INACTIVE_DAYS:
         days, target = progress.inactive_days, _target(progress)
-        lines.append(picker.pick(progress.goal.guild_id, lang, "goal_inactive", days=days, target=target))
-    elif comment or not active:
-        lines.append(_state_message(progress, lang, picker))
-    return "\n".join(lines)
+        return picker.pick(progress.goal.guild_id, lang, "goal_inactive", days=days, target=target)
+    return _state_message(progress, lang, picker) if comment or not active else None
 
 
 def _sort_key(progress: Progress) -> tuple[int, float]:
@@ -143,3 +150,37 @@ def build_goals_embed(
     )
     embed.set_footer(text="Solo/Duo")
     return embed
+
+
+async def build_goals_card(
+    entries: list[tuple[TrackedPlayer, Progress]],
+    title: str | None,
+    lang: str,
+    daily: bool = False,
+    picker: VariantPicker | None = None,
+    comment: bool = True,
+) -> tuple[discord.Embed, list[discord.File]]:
+    """L'image montre la progression de chacun ; les phrases restent dans le message, avec le pseudo."""
+    picker = picker or VariantPicker()
+    entries = sorted(entries, key=lambda e: _sort_key(e[1]))[:MAX_ENTRIES]
+    rows, phrases = [], []
+    for player, progress in entries:
+        if phrase := _phrase(progress, lang, picker, comment):
+            phrases.append(phrase if len(entries) == 1 else f"**{player.ref.display}** · {phrase}")
+        current, tier = progress.current, progress.goal.target_tier.upper()
+        rows.append(
+            GoalRow(
+                name=player.riot_id,
+                current=rank_label(current) if current else t(lang, "unranked"),
+                target=_target(progress),
+                current_emblem=images.rank_emblem(current.tier) if current else None,
+                target_emblem=images.rank_emblem(tier),
+                color=draw.TIER_COLORS.get(tier, draw.WHITE),
+                percent=progress.percent,
+                note=" · ".join(_details(progress, lang, daily)),
+            )
+        )
+    # Version texte sans phrases : elles sont déjà dans le message.
+    embed = build_goals_embed(entries, title, lang, daily, picker, comment=False)
+    text = "\n".join(phrases)[:4096] or None
+    return await draw.illustrate(embed, "goals", lambda: draw_goals(title or "", rows), text)

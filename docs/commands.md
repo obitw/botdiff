@@ -132,7 +132,7 @@ For a player **tracked on the server**, the card also shows their LP: gains or l
 Compares your per-game averages on the champion with those of players at your Solo/Duo rank, in the role where you play it the most. The averages come from [lolalytics](https://lolalytics.com) (current patch, Solo/Duo).
 
 - **Your games**: those on this champion among your **last 20 Ranked Solo/Duo games** (remakes don't count).
-- **Compared stats**: KDA, kills, deaths, assists, CS, damage to champions, gold. 🟢 better than average, 🔴 worse, ⚪ within 5% (for deaths, lower is better).
+- **Compared stats**: KDA, kills, deaths, assists, CS, damage to champions, gold. The bar starts from the average: green if you do better, red if you do worse, white within 5% (for deaths, lower is better).
 - **Choosing the rank**: `rank` compares you with another rank, from Iron to Challenger.
 - **Unranked**: without a chosen rank, compared with all ranks.
 - No vision: lolalytics doesn't provide it.

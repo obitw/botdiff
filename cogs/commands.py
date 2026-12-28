@@ -18,10 +18,10 @@ from database import GUILD_OPTIONS, TrackedPlayer
 from embeds import utils as embed_utils
 from embeds.example import build_example_alert, build_example_session
 from embeds.help import HelpView, build_help_embed
-from embeds.leaderboard import build_week_embeds
+from embeds.leaderboard import build_week_cards
 from embeds.match import alert_text, build_match_embed
 from embeds.players import build_list_embed
-from embeds.session import build_session_embed
+from embeds.session import build_session_card
 from embeds.utils import Champion, champion_choices, find_champion
 from i18n import LANGUAGES, t
 from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
@@ -272,7 +272,9 @@ class CommandsCog(GoalCommands, commands.Cog):
         games = db.games_between(interaction.guild_id, week.start, week.end)
         lang = self.lang(interaction)
         title = t(lang, "leaderboard_current" if weeks_ago == 0 else "leaderboard_last")
-        await interaction.response.send_message(embeds=build_week_embeds(results, games, week, title, lang))
+        await interaction.response.defer(thinking=True)
+        embeds, files = await build_week_cards(results, games, week, title, lang)
+        await interaction.followup.send(embeds=embeds, files=files)
 
     # ── Administration ──────────────────────────────────────
     @app_commands.guild_only()
@@ -405,8 +407,8 @@ class CommandsCog(GoalCommands, commands.Cog):
         """Alerte d'exemple (joueur et partie fictifs, sans appel à Riot), précédée d'une ligne qui le dit."""
         assert interaction.guild_id is not None
         if session:
-            embed = build_example_session(interaction.guild_id, self.bot.variants, lang)
-            await interaction.followup.send(notice, embed=embed)
+            embed, files = await build_example_session(interaction.guild_id, self.bot.variants, lang)
+            await interaction.followup.send(notice, embed=embed, files=files)
             return
         intro, embeds, files, view = await build_example_alert(interaction.guild_id, self.bot.variants, lang)
         await interaction.followup.send(f"{notice}\n\n{intro}", embeds=embeds, files=files, view=view)
@@ -421,8 +423,8 @@ class CommandsCog(GoalCommands, commands.Cog):
             await self._send_example(interaction, notice, True, lang)
             return
         tracked = TrackedPlayer(player.riot_id, player.tag, player.puuid, interaction.guild_id, None)
-        embed = build_session_embed(tracked, sessions[-1], lang, self.bot.variants)
-        await interaction.followup.send(embed=embed)
+        embed, files = await build_session_card(tracked, sessions[-1], lang, self.bot.variants)
+        await interaction.followup.send(embed=embed, files=files)
 
     # ── Consultation ────────────────────────────────────────
     @app_commands.guild_only()
@@ -486,7 +488,7 @@ class CommandsCog(GoalCommands, commands.Cog):
         await interaction.response.defer(thinking=True)
         player = await self._player(account)
         with timed("build"):
-            embed = await load_champion_comparison(
+            embed, files = await load_champion_comparison(
                 self.bot.riot,
                 self.bot.lolalytics,
                 player,
@@ -495,7 +497,7 @@ class CommandsCog(GoalCommands, commands.Cog):
                 tier=rang.value if rang else None,
             )
         with timed("send"):
-            await interaction.followup.send(embed=embed)
+            await interaction.followup.send(embed=embed, files=files)
 
     @champion.autocomplete("champion")
     async def _champion_autocomplete(
@@ -520,9 +522,9 @@ class CommandsCog(GoalCommands, commands.Cog):
         await interaction.response.defer(thinking=True)
         left, right = await asyncio.gather(*(self._player(account) for account in accounts))
         with timed("build"):
-            embed, file = await load_comparison(self.bot.riot, left, right, self.lang(interaction))
+            embed, files = await load_comparison(self.bot.riot, left, right, self.lang(interaction))
         with timed("send"):
-            await interaction.followup.send(embed=embed, file=file)
+            await interaction.followup.send(embed=embed, files=files)
 
     @compare.autocomplete("adversaire")
     @compare.autocomplete("riot_id")

@@ -10,7 +10,19 @@ from cogs.tracking import TrackingCog
 from models import LiveGame
 from riot_api import RiotAPI, RiotAPIError
 
-from .conftest import CHANNEL_2, CHANNEL_ID, GUILD_2, GUILD_ID, PA, PB, embeds_of, make_live_game, variants_of
+from .conftest import (
+    CHANNEL_2,
+    CHANNEL_ID,
+    GUILD_2,
+    GUILD_ID,
+    PA,
+    PB,
+    cards_of,
+    embeds_of,
+    files_of,
+    make_live_game,
+    variants_of,
+)
 
 AHRI, WUKONG = 103, 62
 
@@ -28,7 +40,9 @@ async def test_alerte_quand_un_joueur_lance_une_partie(tracked_bot, tracking, ri
     assert embed.title is None  # la phrase le dit déjà
     assert embed.description == "**Ahri** · Gold I · 3 victoires d'affilée"
     assert embed.footer.text == "Classée Solo/Duo"
-    assert embed.thumbnail.url.endswith("/99.1.1/img/champion/Ahri.png")
+    (card,) = cards_of(alert)
+    assert (card.description, card.image.url) == (None, "attachment://live.jpg")
+    assert files_of(alert) == ["live.jpg"]
 
 
 async def test_une_seule_alerte_par_partie(tracked_bot, tracking, riot, channel) -> None:
