@@ -237,32 +237,70 @@ class GoalRow:
 
 
 def draw_goals(title: str, rows: list[GoalRow]) -> Image.Image:
+    """Jusqu'à 5 objectifs, un par ligne ; au-delà, deux colonnes de cases plus compactes."""
     top = 122 if title else 26
-    columns, lines, height, width = _grid(len(rows), top, 172, 4, 104)
+    max_one = 5
+    # En deux colonnes, la note prend une ligne de plus dans la case.
+    tallest, smallest = (
+        (172, 104) if len(rows) <= max_one else (150, 136 if any(r.note for r in rows) else 104)
+    )
+    columns, lines, height, width = _grid(len(rows), top, tallest, max_one, smallest)
     img = draw.canvas(top + lines * height + 20, draw.BLUE)
     if title:
         _header(img, title, "Solo/Duo")
-    icon = min(round(height * 0.6), 100)
+    draw_row = _goal_line if columns == 1 else _goal_cell
     for i, row in enumerate(rows):
         x = MARGIN + (i // lines) * (width + 28)
         y = top + (i % lines) * height
         draw.box(img, (x, y, x + width, y + height - 14), draw.PANEL, 0.05, 18)
-        middle = y + (height - 14) / 2
-        draw.paste_emblem(img, row.current_emblem, (x + 16 + icon / 2, middle), icon)
-        draw.paste_emblem(img, row.target_emblem, (x + width - 16 - icon / 2, middle), icon)
-        left, right = x + icon + 36, x + width - icon - 36
-        big = 42 if height > 130 else 32
-        percent = "" if row.percent is None else f"{row.percent:.0%}"
-        side = write(img, (right, middle - big * 0.45), percent, big, row.color, BOLD, "r")
-        write(
-            img, (left, middle - big * 0.45), row.name, big, WHITE, BOLD, max_width=right - left - side - 16
-        )
-        draw.bar(img, (left, middle - 4, right, middle + 8), row.percent or 0, row.color)
-        small = 30 if height > 130 else 25
-        target = write(img, (right, middle + big * 1.12), row.target, small, WHITE, BOLD, "r")
-        text = " · ".join(part for part in (row.current, row.note) if part)
-        write(img, (left, middle + big * 1.12), text, small, MUTED, max_width=right - left - target - 16)
+        draw_row(img, row, (x, y, x + width, y + height - 14))
     return img
+
+
+def _goal_head(img: Image.Image, row: GoalRow, left: float, right: float, base: float, size: int) -> None:
+    """Pseudo à gauche, pourcentage à droite."""
+    percent = "" if row.percent is None else f"{row.percent:.0%}"
+    side = write(img, (right, base), percent, size, row.color, BOLD, "r")
+    write(img, (left, base), row.name, size, WHITE, BOLD, max_width=right - left - side - 16)
+
+
+def _goal_line(img: Image.Image, row: GoalRow, area: tuple[float, float, float, float]) -> None:
+    """Un objectif sur toute la largeur, entre les emblèmes du rang actuel et du rang visé."""
+    x, y, end, bottom = area
+    height, middle = bottom - y, (y + bottom) / 2
+    icon = min(round(height * 0.7), 100)
+    draw.paste_emblem(img, row.current_emblem, (x + 16 + icon / 2, middle), icon)
+    draw.paste_emblem(img, row.target_emblem, (end - 16 - icon / 2, middle), icon)
+    left, right = x + icon + 36, end - icon - 36
+    big, small = (42, 30) if height > 116 else (36, 28)
+    _goal_head(img, row, left, right, middle - big * 0.45, big)
+    draw.bar(img, (left, middle - 4, right, middle + 8), row.percent or 0, row.color)
+    base = middle + 8 + small * 1.1
+    target = write(img, (right, base), row.target, small, WHITE, BOLD, "r")
+    text = " · ".join(part for part in (row.current, row.note) if part)
+    write(img, (left, base), text, small, MUTED, max_width=right - left - target - 16)
+
+
+def _goal_cell(img: Image.Image, row: GoalRow, area: tuple[float, float, float, float]) -> None:
+    """Un objectif en demi-largeur : petits emblèmes à côté des rangs, pour laisser la place au texte."""
+    x, y, end, bottom = area
+    left, right, small, icon = x + 20, end - 20, 28, 36
+    # Contenu centré dans la case, avec ou sans la ligne de la note.
+    y += (bottom - y - (102 if row.note else 72)) / 2
+    _goal_head(img, row, left, right, y + 25, 34)
+    draw.bar(img, (left, y + 35, right, y + 43), row.percent or 0, row.color)
+    base = y + 71
+    if row.target_emblem is not None:
+        draw.paste_emblem(img, row.target_emblem, (right - icon / 2, base - 9), icon)
+        right -= icon + 8
+    target = write(img, (right, base), row.target, small, WHITE, BOLD, "r")
+    note_left = left
+    if row.current_emblem is not None:
+        draw.paste_emblem(img, row.current_emblem, (left + icon / 2, base - 9), icon)
+        left += icon + 8
+    write(img, (left, base), row.current, small, MUTED, max_width=right - left - target - 16)
+    if row.note:
+        write(img, (note_left, base + 30), row.note, 26, MUTED, max_width=end - 20 - note_left)
 
 
 # ── Classement et awards ────────────────────────────────────
