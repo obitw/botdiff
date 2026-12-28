@@ -1,8 +1,7 @@
 """Boîte à outils des cartes dessinées : police, couleurs, fond, textes, barres et icônes.
 
-Discord affiche l'image d'une carte sur 400 px de large et 300 de haut au plus : toutes les cartes font
-1000 px de large (écrans HiDPI) et, sauf longue liste, 750 de haut au plus. Un texte de 30 px y est donc
-affiché à 12 px, le minimum lisible.
+Toutes les cartes font 1000 px de large (écrans HiDPI) et, sauf longue liste, 750 de haut au plus. Elles sont
+lisibles jusqu'à 400 px de large, la place d'un téléphone : un texte de 30 px y est affiché à 12 px.
 """
 
 from __future__ import annotations
@@ -23,6 +22,7 @@ logger = logging.getLogger("botdiff.embeds.draw")
 
 WIDTH = 1000
 MARGIN = 44
+EDGE = 8  # barre de couleur au bord gauche
 SMOOTH = 4  # formes dessinées plus grandes puis réduites, pour lisser les bords
 
 Color = tuple[int, int, int]
@@ -258,6 +258,11 @@ def paste_art(
     img.paste(art, (left, top), ImageChops.multiply(across, down))
 
 
+def paint_edge(img: Image.Image, color: Color) -> None:
+    """Barre de couleur au bord gauche, comme celle d'un embed (les cartes sont envoyées sans cadre)."""
+    img.paste(color, (0, 0, EDGE, img.height))
+
+
 # ── De l'image au message ───────────────────────────────────
 ALT_LIMIT = 1024  # limite de Discord pour un texte de remplacement
 
@@ -284,15 +289,21 @@ def to_jpeg(img: Image.Image) -> io.BytesIO:
 async def illustrate(
     embed: discord.Embed, name: str, render: Callable[[], Image.Image], text: str | None = None
 ) -> tuple[discord.Embed, list[discord.File]]:
-    """Remplace le contenu d'une carte par une image, en gardant sa couleur et la phrase `text`.
+    """Remplace le contenu d'une carte par une image, bordée de sa couleur, et la phrase `text`.
 
     La version texte devient le texte de remplacement. Si le dessin échoue, c'est elle qui est envoyée :
     une alerte sans image vaut mieux que pas d'alerte.
     """
 
+    def draw_card() -> io.BytesIO:
+        img = render()
+        if embed.color is not None:
+            paint_edge(img, embed.color.to_rgb())
+        return to_jpeg(img)
+
     try:
         # Dans un fil à part : le dessin prend un moment, et le bot doit continuer à répondre.
-        data = await asyncio.to_thread(lambda: to_jpeg(render()))
+        data = await asyncio.to_thread(draw_card)
     except Exception:
         logger.exception("Carte %s impossible à dessiner : version texte envoyée", name)
         if text and text not in (embed.title, (embed.description or "").split("\n")[0]):

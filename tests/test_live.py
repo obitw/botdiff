@@ -17,7 +17,6 @@ from .conftest import (
     GUILD_ID,
     PA,
     PB,
-    cards_of,
     embeds_of,
     files_of,
     make_live_game,
@@ -40,8 +39,6 @@ async def test_alerte_quand_un_joueur_lance_une_partie(tracked_bot, tracking, ri
     assert embed.title is None  # la phrase le dit déjà
     assert embed.description == "**Ahri** · Gold I · 3 victoires d'affilée"
     assert embed.footer.text == "Classée Solo/Duo"
-    (card,) = cards_of(alert)
-    assert (card.description, card.image.url) == (None, "attachment://live.jpg")
     assert files_of(alert) == ["live.jpg"]
 
 
@@ -65,7 +62,9 @@ async def test_joueurs_suivis_dans_la_meme_partie(tracked_bot, tracking, riot, c
     await tracking.run_cycle()
 
     (alert,) = channel.sent
-    assert alert["content"] in variants_of("game_started_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
+    intro, queue = alert["content"].split("\n")
+    assert intro in variants_of("game_started_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
+    assert queue == "-# Classée Solo/Duo · Dans des équipes opposées"
     assert embeds_of(alert)[0].description == (
         "🔹 **Alice#EUW** · Ahri · Non classé\n"
         "🔸 **Bob#EUW** · Wukong · Non classé\n"

@@ -254,12 +254,13 @@ def src(url: str | None, files: dict[str, str]) -> str:
 
 def embed_html(e: discord.Embed, files: dict[str, str]) -> str:
     d = e.to_dict()
+    image = d.get("image", {}).get("url", "")
+    if image.startswith("attachment://"):  # carte dessinée : l'image sans cadre (embeds/message.py)
+        text = f'<div class="content">{md(d["description"])}</div>' if d.get("description") else ""
+        footer = f'<div class="sub">{md(d["footer"]["text"])}</div>' if d.get("footer") else ""
+        return f'{text}<img class="card" src="{src(image, files)}">{footer}'
     color = f"#{d.get('color', 0x1E1F22):06x}"
-    parts, below = [], []
-    # Comme Discord : une grande image fixe la largeur du message (400 px) et passe sous la vignette.
-    image_url = src((d.get("image") or {}).get("url"), files)
-    wide = bool(image_url) and Image.open(OUT / LANG / image_url).width >= 400
-    end = below if wide else parts
+    parts = []
     if a := d.get("author"):
         icon = f'<img class="author-icon" src="{src(a.get("icon_url"), files)}">' if a.get("icon_url") else ""
         parts.append(f'<div class="author">{icon}{html.escape(a["name"])}</div>')
@@ -275,20 +276,16 @@ def embed_html(e: discord.Embed, files: dict[str, str]) -> str:
                 f'<div class="field {span}"><div class="fname">{md(f["name"])}</div><div>{md(f["value"])}</div></div>'
             )
         parts.append(f'<div class="fields">{"".join(cells)}</div>')
-    if image_url:
-        end.append(f'<img class="image" src="{image_url}">')
     if footer := d.get("footer"):
         text = footer["text"]
         if e.timestamp is not None:
             when = e.timestamp.astimezone(TIMEZONE).strftime("%H:%M")
             text += "  •  " + CHROME[LANG]["today"].format(time=when)
-        end.append(f'<div class="footer">{html.escape(text)}</div>')
+        parts.append(f'<div class="footer">{html.escape(text)}</div>')
     thumb = ""
     if th := d.get("thumbnail"):
         thumb = f'<img class="thumb" src="{src(th["url"], files)}">'
     body = f'<div class="ebody">{"".join(parts)}</div>{thumb}'
-    if wide:
-        body = f'<div class="wide"><div class="row">{body}</div>{"".join(below)}</div>'
     return f'<div class="embed" style="border-left-color:{color}">{body}</div>'
 
 
@@ -319,9 +316,6 @@ body { margin:0; background:#313338; font-family:'Noto Sans','DejaVu Sans',sans-
 .embed { display:flex; background:#2b2d31; border-left:4px solid; border-radius:4px; padding:10px 16px 14px 12px;
   max-width:520px; margin-top:6px; font-size:14px; line-height:1.4; }
 .ebody { flex:1; min-width:0; }
-.wide { width:400px; }
-.embed:has(.wide) { width:fit-content; }
-.row { display:flex; }
 .thumb { width:80px; height:80px; object-fit:contain; margin-left:16px; border-radius:4px; flex:none; }
 .author { display:flex; align-items:center; font-weight:600; font-size:14px; color:#f2f3f5; margin-bottom:6px; }
 .author-icon { width:24px; height:24px; border-radius:50%; margin-right:8px; }
@@ -337,7 +331,7 @@ a { color:#00a8fc; }
 .field.inline { flex:1 1 30%; min-width:140px; }
 .field.full { flex:1 1 100%; }
 .fname { font-weight:700; color:#f2f3f5; margin-bottom:2px; }
-.image { display:block; max-width:100%; margin-top:12px; border-radius:4px; }
+.card { display:block; width:550px; margin-top:6px; border-radius:8px; }
 .footer { font-size:12px; color:#b5bac1; margin-top:8px; }
 .buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .btn { background:#4e5058; color:#fff; font-size:14px; font-weight:500; padding:5px 14px; border-radius:3px; }
@@ -521,7 +515,7 @@ async def generate(lang: str) -> None:
     # 7. Changement de tier, avec bannière.
     change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
     banner = await change.banner()
-    embed = discord.Embed(description=change.message(LANG), color=0xFFD700)
+    embed = discord.Embed(description=change.message(LANG))
     files = []
     if banner is not None:
         embed.set_image(url="attachment://rank_change.jpg")

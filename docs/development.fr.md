@@ -48,6 +48,7 @@ database.py           stockage SQLite et migrations
 version.py            version du bot, lue dans le fichier VERSION écrit par le déploiement
 embeds/               rendu Discord
   cards.py            carte d'une partie (alerte)
+  message.py          envoi des cartes : images sans cadre (Components V2)
   match.py            alerte complète, tableau « Détails »
   history.py          /history
   profile.py          /profile
@@ -80,9 +81,11 @@ tests/                tests pytest
 
 Une carte, c'est une fonction de dessin dans `embeds/pictures.py` (des données simples en entrée, une image PIL en sortie) et une version texte, l'embed d'origine. `draw.illustrate(embed, nom, dessin, phrase)` dessine dans un thread et renvoie `(embed, fichiers)` : l'image à la place du texte, et le texte en texte de remplacement. Si le dessin échoue, l'embed texte part tel quel.
 
-- Largeur : 1000 px. Discord affiche au plus 400 × 300 px : au-delà de 750 px de haut, l'image est rétrécie. Un texte de 30 px s'y lit à environ 12 px.
+`card_message(embeds, fichiers, vue, phrase)` (`embeds/message.py`) en fait les arguments de `send()`. Le message part en Components V2, car dans un embed Discord entoure l'image d'une marge grise. La barre de couleur est donc dessinée dans l'image, à gauche.
+
+- Largeur : 1000 px. Sur téléphone, il en reste environ 400 : un texte de 30 px s'y lit à 12 px. Au-delà de 750 px de haut, Discord peut rétrécir l'image.
 - Les caractères absents de Barlow Condensed (coréen, chinois, cyrillique…) sont dessinés avec une police du système (`FALLBACK_FONTS`), installée par le `Dockerfile`.
-- Dans les tests, `embeds_of(message)` donne la version texte, `cards_of(message)` ce qui est vraiment envoyé.
+- Dans les tests, `embeds_of(message)` donne la version texte des cartes, `texts_of(message)` les textes affichés autour des images.
 
 ## Captures de la doc
 

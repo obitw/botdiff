@@ -170,7 +170,7 @@ async def test_history(bot, cmds, riot) -> None:
     assert desc.count("\n-# ") == 2  # une ligne (+ sous-ligne) par partie
     assert "dégâts" not in desc
     assert files_of(msg) == ["history.jpg"]
-    assert button_labels(msg["view"]) == ["DPM.LOL"]
+    assert button_labels(msg) == ["DPM.LOL"]
 
 
 async def test_history_sans_partie(bot, cmds, riot) -> None:
@@ -201,7 +201,7 @@ async def test_test_alert(bot, cmds, riot) -> None:
     await invoke(cmds, cmds.test_alert, it, "Alice", "EUW")
     msg = it.sent[0]
     assert msg["content"] in variants_of("game_won_ranked", names="**Alice#EUW**")
-    assert button_labels(msg["view"]) == ["Profil", "Détails", "DPM.LOL"]
+    assert button_labels(msg) == ["Profil", "Détails", "DPM.LOL"]
 
 
 async def test_test_alert_recap_de_session(bot, cmds, riot, monkeypatch) -> None:

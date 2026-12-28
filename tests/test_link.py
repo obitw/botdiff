@@ -212,7 +212,7 @@ async def test_history_et_profile_sans_pseudo_utilisent_le_compte_lie(tracked_bo
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.history, it, None, None)
-    assert button_labels(it.sent[0]["view"]) == ["DPM.LOL"]
+    assert button_labels(it.sent[0]) == ["DPM.LOL"]
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.profile, it, None, None)
