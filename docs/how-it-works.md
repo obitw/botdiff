@@ -22,7 +22,7 @@ At the end of each game, the bot posts a sentence, more or less mocking dependin
 
 ![End-of-game alert](images/alerte.png){ width="560" }
 
-**The rating out of 10** compares the player with their team: KDA, damage (or vision for a support), kill participation and deaths. An average player is around 5. It is computed by the bot, it isn't a Riot rating. If the worst player of the game is tracked on the server, the bot teases them.
+**The rating out of 10** is inspired by the DPM Score: KDA, farm, gold, damage, vision, matchup against the direct opponent and objectives. In ARAM, it compares the player with their team. An average player is around 5. If the worst player of the game is tracked on the server, the bot teases them.
 
 No rating in Arena or co-op modes. Remakes are ignored everywhere.
 
