@@ -38,10 +38,17 @@ Each card contains:
 - in **ranked** (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (📈 **+21 LP** • Gold II (54 LP));
 - a current streak from 3 games (🔥 4-game win streak, 🥶 3-game losing streak);
 - the KDA, CS (and CS/min), damage and vision score;
+- a **rating out of 10** with a comment (📝 **7.8/10** · did the job, and everyone else's);
 - an image with the items and summoner spells;
 - the queue and the duration.
 
 ![End-of-game alert](images/alerte.png){ width="560" }
+
+**The rating** compares the player with their team: KDA (35%), damage (25%, or vision for a support if it scores higher), kill participation (20%) and share of the deaths (20%), plus half a point for a win and minus half a point for a loss. An average player is around 5. It is computed by the bot, it isn't a Riot rating.
+
+Above the cards, the bot also names the **worst player of the game**: the lowest rating across both teams. A player tracked on the server is named; for anyone else, only the champion is mentioned.
+
+No rating or worst player in Arena and in co-op modes.
 
 Under the alert, buttons:
 

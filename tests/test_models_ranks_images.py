@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 from PIL import Image
 
 import embeds.images as images
-from embeds.cards import build_game_card
-from embeds.match import intro_key
+from embeds.cards import SCORE_COMMENTS, build_game_card, format_score, score_text
+from embeds.match import alert_text, intro_key
+from i18n import VariantPicker
 from models import Match, PlayerRef, match_sort_key
 from ranks import Rank, detect_rank_change, find_solo_queue, rank_value
 
@@ -261,3 +264,76 @@ def test_phrase_selon_la_performance_a_plusieurs() -> None:
 
 def test_pas_de_performance_en_arene() -> None:
     assert _perf_match(True, CARRY, queue=1700).performance(_perf_match(True, CARRY).participants[0]) is None
+
+
+# ── Note de performance et pire joueur ──────────────────────
+def _full_match(*players: tuple, enemies: tuple = (), **kwargs) -> Match:
+    """Équipe 100 gagnante (p0…) contre équipe 200 (e0…), complétées par des joueurs moyens."""
+    average = (5, 5, 6, 20000, "")
+    parts = []
+    for prefix, team, given in (("p", 100, players), ("e", 200, enemies)):
+        for i, (k, d, a, dmg, position) in enumerate((*given, *[average] * (5 - len(given)))):
+            part = make_participant(f"{prefix}{i}", team, team == 100, "Ahri", k, d, a, dmg)
+            parts.append({**part, "teamPosition": position})
+    return Match.from_api(make_match("EUW1_1", parts, **kwargs))
+
+
+def _score(match: Match, puuid: str) -> float:
+    score = match.score(match.participant(puuid))
+    assert score is not None
+    return score
+
+
+def test_note_selon_la_partie() -> None:
+    match = _full_match(CARRY, FEEDER, AVERAGE)
+    assert _score(match, "p0") > 7.5
+    assert _score(match, "p1") < 3
+    assert 4 < _score(match, "p2") < 6.5
+    perfect = _full_match((40, 0, 20, 200000, "MIDDLE"))
+    assert 9 < _score(perfect, "p0") <= 10
+    assert _score(_full_match(enemies=((0, 20, 0, 0, "TOP"),)), "e0") == 0
+
+
+def test_note_du_support_sur_la_vision() -> None:
+    match = _full_match((1, 4, 18, 6000, "UTILITY"), (1, 4, 18, 6000, "TOP"))
+    support = match.participant("p0")
+    warded = replace(match, participants=(replace(support, vision=80), *match.participants[1:]))
+    assert _score(warded, "p0") > _score(warded, "p1")
+
+
+@pytest.mark.parametrize("kwargs", [{"queue": 1700}, {"duration": 200}])
+def test_pas_de_note_en_arene_ni_en_remake(kwargs) -> None:
+    match = _full_match(CARRY, **kwargs)
+    assert match.score(match.participants[0]) is None
+    assert match.worst_player() is None
+
+
+def test_pas_de_note_sans_deux_vraies_equipes() -> None:
+    assert _perf_match(True, CARRY).worst_player() is None  # mode coopératif : une seule équipe
+    assert Match.from_api(MATCHES["EUW1_200"]).worst_player() is None
+    assert Match.from_api(make_match("EUW1_1", [])).worst_player() is None
+
+
+def test_pire_joueur_jamais_un_bot() -> None:
+    match = _full_match(FEEDER, enemies=((0, 15, 0, 2000, "TOP"),))
+    assert match.worst_player().puuid == "e0"
+    bot = replace(match.participant("e0"), puuid="BOT")
+    parts = tuple(bot if p.puuid == "e0" else p for p in match.participants)
+    assert replace(match, participants=parts).worst_player().puuid == "p0"
+
+
+def test_pire_joueur_nomme_seulement_s_il_est_suivi() -> None:
+    match = _full_match(CARRY, FEEDER)
+    worst = match.worst_player()
+    kda, score = "1/11/4", format_score(match.score(worst))
+    carry, feeder = PlayerRef("Alice", "EUW", "p0"), PlayerRef("Bob", "EUW", "p1")
+    line = alert_text(match, [carry], VariantPicker(), 1).split("\n")[1]
+    assert line in variants_of("worst_player", name="**Ahri**", kda=kda, score=score)
+    line = alert_text(match, [carry, feeder], VariantPicker(), 1).split("\n")[1]
+    assert line in variants_of("worst_player", name="**Bob#EUW** (Ahri)", kda=kda, score=score)
+
+
+def test_une_appreciation_pour_chaque_note() -> None:
+    for lang in ("fr", "en"):
+        assert len({score_text(n / 10, lang).split("·")[1] for n in range(101)}) == len(SCORE_COMMENTS)
+    assert score_text(7.8, "en").startswith("📝 **7.8/10**")

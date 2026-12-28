@@ -43,6 +43,7 @@ Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte
 | `game_lost_unlucky` / `game_lost_feed` | Défaite malgré une très bonne partie / avec beaucoup de morts et peu d'apport (versions `game_lost_many_…`) | `{names}` |
 | `game_finished_many` | Plusieurs joueurs suivis dans des équipes opposées : phrase neutre | `{names}` |
 | `game_finished` | Phrase neutre pour un joueur : `/test_alert` sur un remake | `{names}` |
+| `worst_player` | Deuxième ligne de l'alerte de fin de partie : la pire note de la partie, gagnée ou perdue (tous les modes : ni LP, ni lane, ni résultat) | `{name}` (en gras : champion, ou pseudo et champion d'un joueur suivi), `{kda}` (« 1/11/2 »), `{score}` (« 1,2/10 ») |
 | `rank_up` / `rank_down` | Montée / descente de division dans le même tier (Gold II → Gold I) | `{name}` (en gras), `{old}`, `{new}` (« Gold I ») |
 | `tier_up` / `tier_down` | Changement de tier (Gold I → Platinum IV) | `{name}` (en gras), `{old}`, `{new}` |
 | `tilt` | 4ᵉ défaite d'affilée | `{player}`, `{count}` (nombre de défaites) |

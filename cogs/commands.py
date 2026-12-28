@@ -18,7 +18,7 @@ from embeds import utils as embed_utils
 from embeds.example import build_example_alert, build_example_session
 from embeds.help import HelpView, build_help_embed
 from embeds.leaderboard import build_week_embeds
-from embeds.match import build_match_embed, intro_key
+from embeds.match import alert_text, build_match_embed
 from embeds.players import build_list_embed
 from embeds.session import build_session_embed
 from embeds.utils import Champion, champion_choices, find_champion
@@ -390,9 +390,7 @@ class CommandsCog(GoalCommands, commands.Cog):
         match = await self.bot.riot.get_match(match_ids[0])
         embeds, files, view = await build_match_embed(match, [player], lang=lang)
         await interaction.followup.send(
-            content=self.bot.variants.pick(
-                interaction.guild_id, lang, intro_key(match, [player.puuid]), names=f"**{player.display}**"
-            ),
+            content=alert_text(match, [player], self.bot.variants, interaction.guild_id, lang),
             embeds=embeds,
             files=files,
             view=view,

@@ -32,10 +32,13 @@ async def test_sans_joueur(bot, cmds, db, no_riot) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.test_alert, it)
     (msg,) = it.sent
-    notice, intro = msg["content"].split("\n\n")
+    notice, text = msg["content"].split("\n\n")
+    intro, worst = text.split("\n")
     assert notice.startswith("🧪 Exemple avec un joueur et une partie fictifs.")
     assert intro in variants_of("game_won_carry", names="**BotDiff#DEMO**")
+    assert worst in variants_of("worst_player", name="**Garen**", kda="3/6/2", score="3,1/10")
     card = embeds_of(msg)[0].description
+    assert "📝 **7,8/10** · le taf, et celui des autres" in card
     assert "Ahri — Victoire" in card and "+21 LP" in card and "11 / 2 / 9" in card
     assert files_of(msg) == ["match_0.png"]
     assert button_labels(msg["view"]) == ["Détails"]  # ni Profil ni DPM.LOL : le joueur n'existe pas

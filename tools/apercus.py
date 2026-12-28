@@ -35,7 +35,7 @@ from embeds.goals import build_goals_embed
 from embeds.history import build_history_embed
 from embeds.leaderboard import build_leaderboard_embed
 from embeds.live import build_live_embed
-from embeds.match import build_match_embed, build_team_details_embed
+from embeds.match import alert_text, build_match_embed, build_team_details_embed
 from embeds.players import build_list_embed
 from embeds.profile import build_profile_embed
 from embeds.session import build_session_embed
@@ -363,7 +363,7 @@ async def generate(lang: str) -> None:
     )
     page(
         "alerte",
-        variant(LANG, "game_won_many", 0, names="**Kaelis#EUW**, **Mira#EUW**"),
+        alert_text(MAIN, [K, M], OnlyFirst(), 1, LANG),
         embeds,
         files,
         view,

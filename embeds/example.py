@@ -12,7 +12,7 @@ from models import QUEUE_RANKED_SOLO, Match, Participant, PlayerRef
 from ranks import Rank, lp_line
 from sessions import Session, SessionGame
 
-from .match import build_match_embed, intro_key
+from .match import alert_text, build_match_embed
 from .session import build_session_embed
 from .views import MatchDetailsButton
 
@@ -121,9 +121,7 @@ async def build_example_alert(
         lp_lines={puuid: lp_line(Rank("GOLD", "II", 33), Rank("GOLD", "II", 54))},
         lang=lang,
     )
-    intro = picker.pick(
-        guild_id, lang, intro_key(EXAMPLE_MATCH, [puuid]), names=f"**{EXAMPLE_PLAYER.display}**"
-    )
+    intro = alert_text(EXAMPLE_MATCH, [EXAMPLE_PLAYER], picker, guild_id, lang)
     # Ni Profil ni DPM.LOL : ce joueur n'existe pas. Détails marche (voir MatchDetailsButton.callback).
     view = discord.ui.View(timeout=None)
     view.add_item(MatchDetailsButton(EXAMPLE_MATCH_ID, lang))

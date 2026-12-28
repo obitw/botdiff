@@ -100,7 +100,7 @@ Allowed for the linked member themselves, or for a manager.
 /history [riot_id:Faker] [tag:T1]
 ```
 
-One line per game: result, champion, KDA, CS, queue and duration. Button to DPM.LOL.
+One line per game: result, champion, KDA, CS, queue, duration and [rating out of 10](how-it-works.md#end-of-game-alert). Button to DPM.LOL.
 
 ![/history](images/history.png){ width="420" }
 

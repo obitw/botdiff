@@ -77,6 +77,7 @@ def _played_outside_ranked(key: str) -> bool:
         return False
     return (
         key in PERFORMANCE_KEYS
+        or key == "worst_player"
         or key.endswith(("_aram", "_arena"))
         or any(f"{key}_{mode}" in MESSAGE_VARIANTS for mode in VARIANT_MODES)
     )
