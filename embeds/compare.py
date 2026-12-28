@@ -134,15 +134,15 @@ async def build_compare_embed(
         )
 
     sides = (await side(left, points[0]), await side(right, points[1]))
-    # Texte de remplacement : ce que montre la carte, pour les lecteurs d'écran.
-    alt = " VS ".join(f"{s.name} ({s.caption}) {s.points}" for s in sides)
-    alt += "".join(f"\n{d.label} : {d.left} / {d.right}" for d in duels)
+    # Version texte, envoyée si l'image ne peut pas être dessinée.
+    text = " VS ".join(f"{s.name} ({s.caption}) {s.points}" for s in sides)
+    text += "".join(f"\n{d.label} : {d.left} / {d.right}" for d in duels)
     lines = [_verdict(left, right, points, lang)]
     wins = head_to_head(left, right, matches)
     if any(wins):
         lines.append(t(lang, "compare_direct", left=wins[0], right=wins[1]))
     verdict = "\n".join(lines)
-    embed = discord.Embed(title=verdict, description=alt, color=COLOR_INFO)
+    embed = discord.Embed(title=verdict, description=text, color=COLOR_INFO)
     footer = t(lang, "compare_footer", left=left.games, right=right.games)
     embed.set_footer(text=footer)
     arts = await load_arts(*sides)

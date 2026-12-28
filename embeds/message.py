@@ -28,7 +28,7 @@ def card_message(
     """
     # Un texte de composant notifie les membres cités, contrairement à un embed : une carte ne notifie personne.
     message: dict[str, Any] = {"files": files, "allowed_mentions": discord.AllowedMentions.none()}
-    images = {f"attachment://{file.filename}": file for file in files}
+    images = {f"attachment://{file.filename}" for file in files}
     if not embeds or any(embed.image.url not in images for embed in embeds):
         message["embeds"] = embeds
         if content:
@@ -46,7 +46,7 @@ def card_message(
         url = embed.image.url
         assert url is not None
         gallery = discord.ui.MediaGallery()
-        gallery.add_item(media=url, description=images[url].description)
+        gallery.add_item(media=url)
         layout.add_item(gallery)
         if embed.footer.text:
             layout.add_item(discord.ui.TextDisplay(f"-# {embed.footer.text}"))

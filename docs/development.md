@@ -79,11 +79,11 @@ tests/                pytest tests
 
 ## Illustrated cards
 
-A card is a drawing function in `embeds/pictures.py` (plain data in, a PIL image out) and a text version, the original embed. `draw.illustrate(embed, name, draw, sentence)` draws in a thread and returns `(embed, files)`: the image instead of the text, and the text as alt text. If drawing fails, the text embed is sent as is.
+A card is a drawing function in `embeds/pictures.py` (plain data in, a PIL image out) and a text version, the original embed. `draw.illustrate(embed, name, draw, sentence)` draws in a thread and returns `(embed, files)`: the image instead of the text. If drawing fails, the text embed is sent as is.
 
 `card_message(embeds, files, view, sentence)` (`embeds/message.py`) turns them into `send()` arguments. The message uses Components V2, because in an embed Discord puts a grey margin around the image. So the color bar is drawn in the image, on the left.
 
-- Width: 1000 px. On a phone, about 400 are left: 30 px text reads at 12 px. Above 750 px high, Discord may shrink the image.
+- Width: 1000 units, 2 px each (`SCALE`). Keep text at size 30 or so, to stay readable on a phone, and the height under 750.
 - Characters missing from Barlow Condensed (Korean, Chinese, Cyrillic…) are drawn with a system font (`FALLBACK_FONTS`), installed by the `Dockerfile`.
 - In tests, `embeds_of(message)` gives the text version of the cards, `texts_of(message)` the texts shown around the images.
 

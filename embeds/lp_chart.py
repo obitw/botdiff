@@ -14,7 +14,7 @@ from . import draw, images
 # Partie basse de la carte de /profile : même largeur qu'elle, et dessinée deux fois plus grande pour
 # lisser les traits.
 WIDTH, HEIGHT = draw.WIDTH, 264
-SCALE = 2
+SCALE = 2 * draw.SCALE  # pixels par unité, avant réduction
 LEFT, RIGHT, TOP, BOTTOM = 118, draw.MARGIN, 26, 58
 ICON_SIZE = 46
 LINE_WIDTH = 6
@@ -83,7 +83,7 @@ def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> I
             img.alpha_composite(emblem, (int(66 * SCALE - emblem.width / 2), int(line_y - emblem.height / 2)))
         if level > APEX_LP:  # au-dessus de Master 0 LP : plus de tiers à LP fixes, seulement des LP
             label = str(level - APEX_LP)
-            draw.write(img, (104 * SCALE, line_y + 9 * SCALE), label, 26 * SCALE, draw.MUTED, align="m")
+            draw.write(img, (104, line_y / SCALE + 9), label, 26, draw.MUTED, align="m", scale=SCALE)
 
     width = LINE_WIDTH * SCALE
     for a, b in pairwise(points):
@@ -102,8 +102,8 @@ def draw_lp_chart(points: list[LpPoint], first_label: str, last_label: str) -> I
         r = radius * SCALE
         pen.ellipse((px - r, py - r, px + r, py + r), fill=color)
 
-    text_y = (HEIGHT - 16) * SCALE
-    draw.write(img, (LEFT * SCALE, text_y), first_label, 30 * SCALE, draw.MUTED)
+    text_y = HEIGHT - 16
+    draw.write(img, (LEFT, text_y), first_label, 30, draw.MUTED, scale=SCALE)
     if last_label != first_label:
-        draw.write(img, ((WIDTH - RIGHT) * SCALE, text_y), last_label, 30 * SCALE, draw.MUTED, align="r")
-    return img.resize((WIDTH, HEIGHT), Image.LANCZOS)
+        draw.write(img, (WIDTH - RIGHT, text_y), last_label, 30, draw.MUTED, align="r", scale=SCALE)
+    return img.resize((WIDTH * draw.SCALE, HEIGHT * draw.SCALE), Image.LANCZOS)

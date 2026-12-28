@@ -45,19 +45,19 @@ def _game(**changes) -> GamePicture:
 
 
 def test_carte_de_partie_sans_aucune_image() -> None:
-    assert pictures.draw_game(_game()).size == (1000, 420)
+    assert pictures.draw_game(_game()).size == (2000, 840)
     art = Image.new("RGBA", (1280, 720), (200, 0, 0, 255))
-    with_art = pictures.draw_game(_game(art=art)).getpixel((900, 20))
+    with_art = pictures.draw_game(_game(art=art)).getpixel((1800, 40))
     assert with_art[0] > 150  # l'illustration est visible à droite…
-    assert pictures.draw_game(_game(art=art)).getpixel((20, 300)) == pictures.draw_game(_game()).getpixel(
-        (20, 300)
+    assert pictures.draw_game(_game(art=art)).getpixel((40, 600)) == pictures.draw_game(_game()).getpixel(
+        (40, 600)
     )  # … et pas sous les textes, à gauche
 
 
 @pytest.mark.parametrize("count", [1, 2, 5])
 def test_alerte_en_game(count) -> None:
     player = LivePlayer("Alice", "Ahri", None, None, "Gold I", None, draw.WIN, draw.BLUE)
-    assert pictures.draw_live([player] * count, "ARAM").height <= pictures.MAX_HEIGHT
+    assert pictures.draw_live([player] * count, "ARAM").height <= pictures.MAX_HEIGHT * draw.SCALE
 
 
 @pytest.mark.parametrize("count", [1, 7, 8, 25])
@@ -67,7 +67,7 @@ def test_longues_listes(count) -> None:
     goal = GoalRow("Alice", "Gold I", "Platinum IV", None, None, draw.GOLD, -1.4, "")
     goals = pictures.draw_goals("Objectifs", [goal] * min(count, 15))
     # Une image plus haute serait réduite en largeur par Discord : seulement pour les très longues listes.
-    assert max(lp.height, goals.height) <= (1000 if count > 8 else 800)
+    assert max(lp.height, goals.height) <= (1000 if count > 8 else 800) * draw.SCALE
 
 
 @pytest.mark.parametrize("count", [1, 5, 6, 15])
@@ -89,15 +89,12 @@ def test_objectifs_pseudos_et_rangs_entiers(count, note, monkeypatch) -> None:
     assert cut == []
 
 
-async def test_version_texte_en_texte_de_remplacement() -> None:
-    embed = discord.Embed(title="Titre", description="### **Ahri** · Victoire\n-# `▓▓░░` 50%", color=1)
-    embed.add_field(name="Champ", value="**1**")
+async def test_carte_en_double_resolution_sans_badge_alt() -> None:
+    embed = discord.Embed(title="Titre", description="Contenu", color=1)
     card, (file,) = await ILLUSTRATE(embed, "x", lambda: draw.canvas(100), "Phrase")
     assert (card.description, card.image.url, card.color.value) == ("Phrase", "attachment://x.jpg", 1)
-    assert file.description == "Titre\nAhri · Victoire\n50%\nChamp\n1"
-    assert Image.open(file.fp).size == (1000, 100)
-    embed.description = "x" * 3000
-    assert len(draw.alt_text(embed)) == draw.ALT_LIMIT
+    assert file.description is None  # sinon Discord affiche « ALT » sur l'image
+    assert Image.open(file.fp).size == (2000, 200)
 
 
 async def test_dessin_impossible_version_texte_envoyee(caplog) -> None:

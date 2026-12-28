@@ -76,7 +76,8 @@ def _draw_duel(img: Image.Image, duel: Duel, base: float) -> None:
 def draw_versus(
     left: Side, right: Side, duels: list[Duel], arts: tuple[Image.Image | None, Image.Image | None]
 ) -> Image.Image:
-    img = draw.canvas(TOP + ROW_HEIGHT * len(duels) + 26, draw.BLUE)
+    height = TOP + ROW_HEIGHT * len(duels) + 26
+    img = draw.canvas(height, draw.BLUE)
     left_art, right_art = arts
     if right_art is not None and left.champion == right.champion:
         right_art = ImageOps.mirror(right_art)  # même champion : face à lui-même
@@ -86,7 +87,7 @@ def draw_versus(
     write(img, (MARGIN, 240), left.caption, 32, WHITE, stroke=2)
     write(img, (RIGHT, 240), right.caption, 32, WHITE, align="r", stroke=2)
     _draw_score(img, left.points, right.points)
-    panel = (MARGIN - 18, TOP - 8, RIGHT + 18, img.height - 14)
+    panel = (MARGIN - 18, TOP - 8, RIGHT + 18, height - 14)
     draw.box(img, panel, draw.INK, 0.6, 20)
     draw.box(img, panel, draw.PANEL, 0.05, 20)
     for i, duel in enumerate(duels):

@@ -18,6 +18,7 @@ from .conftest import (
     PA,
     PB,
     FakeInteraction,
+    card_text,
     embeds_of,
     files_of,
     invoke,
@@ -36,14 +37,14 @@ async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
     assert lines[0] == "😏 **Alice#EUW** bat **Bob#EUW** de justesse."
     assert lines[1] == "Face-à-face récents : **1** – **0**"  # la même partie, comptée une fois
     assert lines[2:] == ["-# Sur 1 et 1 parties, classées et normales"]
-    alt = it.sent[0]["files"][0].description.split("\n")[2:]  # après le verdict
-    assert alt[0] == "Alice (Ahri · 1 partie) 2 VS Bob (Zed · 1 partie) 0"
-    assert alt[1:4] == [
+    text = card_text(it.sent[0]["files"][0]).split("\n")
+    assert text[0] == "Alice (Ahri · 1 partie) 2 VS Bob (Zed · 1 partie) 0"
+    assert text[1:4] == [
         "Rang : Gold I · 50 LP / Silver II · 50 LP",
         "Winrate : 100% / 0%",
         "KDA : 6.00 / 6.00",
     ]
-    assert alt[7] == "Note : – / –"  # équipes incomplètes : parties sans note
+    assert text[7] == "Note : – / –"  # équipes incomplètes : parties sans note
 
 
 async def test_compte_lie_par_defaut(tracked_bot, cmds, db) -> None:
@@ -53,7 +54,7 @@ async def test_compte_lie_par_defaut(tracked_bot, cmds, db) -> None:
     db.link_discord(PA, it.guild_id, it.user.id)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob")
-    assert "\nAlice (Ahri" in it.sent[0]["files"][0].description
+    assert "Alice (Ahri" in card_text(it.sent[0]["files"][0])
 
 
 async def test_joueurs_non_suivis_avec_tag(bot, cmds) -> None:
@@ -127,7 +128,7 @@ def test_champion_le_plus_joue() -> None:
 async def test_nom_affiche_du_champion() -> None:
     left = replace(_form(ALICE), champion="MonkeyKing")
     _, (file,) = await build_compare_embed(left, _form(BOB), [])
-    assert "Wukong · 3 parties" in file.description
+    assert "Wukong · 3 parties" in card_text(file)
 
 
 def test_barres_de_duel() -> None:
@@ -145,8 +146,8 @@ async def test_carte_sans_illustration_ni_police(monkeypatch) -> None:
     monkeypatch.setattr("embeds.images.download_image", nothing)
     faker = PlayerRef("페이커", "KR1", PA)
     _, (file,) = await build_compare_embed(_form(faker), _form(BOB, Rank("MASTER", "I", 80)), [])
-    assert Image.open(file.fp).size == (1000, 742)
-    assert "Master · 80 LP" in file.description  # pas de division à partir de Master
+    assert Image.open(file.fp).size == (2000, 1484)
+    assert "Master · 80 LP" in card_text(file)  # pas de division à partir de Master
 
 
 def test_carte_barre_vers_le_gagnant_et_textes_entiers(monkeypatch) -> None:
@@ -170,7 +171,12 @@ def test_carte_barre_vers_le_gagnant_et_textes_entiers(monkeypatch) -> None:
     assert cut == []
     for i, green in enumerate(((True, False), (False, True), (False, False))):
         y = TOP + i * ROW_HEIGHT + 50
-        assert tuple(img.getpixel((x, y)) == draw.WIN for x in (CENTER - 20, CENTER + 20)) == green
+        assert (
+            tuple(
+                img.getpixel((x * draw.SCALE, y * draw.SCALE)) == draw.WIN for x in (CENTER - 20, CENTER + 20)
+            )
+            == green
+        )
 
 
 async def test_autocompletion_avec_le_tag(tracked_bot, cmds) -> None:
