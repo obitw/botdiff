@@ -162,7 +162,7 @@ async def load_champion_comparison(
 
 async def load_comparison(
     riot: RiotAPI, left: PlayerRef, right: PlayerRef, lang: str = DEFAULT_LANGUAGE
-) -> discord.Embed:
+) -> tuple[list[discord.Embed], discord.File]:
     """Deux joueurs face à face : rang Solo/Duo et moyennes sur leurs dernières classées et normales."""
     if left.puuid == right.puuid:
         raise UserFacingError("compare_same_player", player=left.display)
@@ -185,4 +185,4 @@ async def load_comparison(
         return Form.of(player, ranks_from_entries(entries).get(QUEUE_RANKED_SOLO), kept), kept
 
     (a, a_matches), (b, b_matches) = await asyncio.gather(load(left), load(right))
-    return build_compare_embed(a, b, a_matches + b_matches, lang)
+    return await build_compare_embed(a, b, a_matches + b_matches, lang)

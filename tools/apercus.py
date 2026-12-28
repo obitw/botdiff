@@ -188,6 +188,9 @@ NAMES = {"12345": "Kaelis", "23456": "Mira", "34567": "Tobi", "42": "Zephyr"}
 def md(text: str | None) -> str:
     if not text:
         return ""
+    if "```" in text:  # bloc de code : seul son contenu garde ses espaces
+        before, code, after = text.split("```")
+        return f"{md(before)}<pre>{html.escape(code.strip(chr(10)))}</pre>{md(after.lstrip(chr(10)))}"
     out = []
     for line in text.split("\n"):
         cls = ""
@@ -300,6 +303,7 @@ body { margin:0; background:#313338; font-family:'Noto Sans','DejaVu Sans',sans-
 .h3 { font-size:17px; font-weight:700; color:#f2f3f5; margin:2px 0 4px; }
 .sub { font-size:12px; color:#949ba4; }
 code { white-space:pre; background:#1e1f22; border-radius:3px; padding:0 3px; font-family:'DejaVu Sans Mono',monospace; font-size:12.5px; }
+pre { background:#1e1f22; border:1px solid #232428; border-radius:4px; padding:8px; margin:0 0 6px; font-family:'DejaVu Sans Mono',monospace; font-size:13px; }
 b { color:#f2f3f5; }
 a { color:#00a8fc; }
 .mention { background:rgba(88,101,242,.3); color:#c9cdfb; border-radius:3px; padding:0 2px; font-weight:500; }
@@ -539,9 +543,10 @@ async def generate(lang: str) -> None:
     page("champion", None, [embed], [])
 
     # 13. /compare.
-    left = Form(K, Rank("GOLD", "I", 12), 18, 61.1, 3.42, 6.9, 28940, 21, 6.8)
-    right = Form(M, Rank("GOLD", "IV", 62), 16, 56.3, 2.87, 7.6, 25310, 17, 6.1)
-    page("compare", None, [build_compare_embed(left, right, [], LANG)], [])
+    left = Form(K, Rank("GOLD", "I", 12), 18, 61.1, 3.42, 6.9, 28940, 21, 6.8, "Ahri", 7)
+    right = Form(M, Rank("GOLD", "IV", 62), 16, 56.3, 2.87, 7.6, 25310, 17, 6.1, "Jinx", 9)
+    embeds, file = await build_compare_embed(left, right, [], LANG)
+    page("compare", None, embeds, [file])
 
     # 14. Bilan LP du jour.
     days = [DayLp(K, 41, 3, 1), DayLp(Z, 18, 2, 1), DayLp(M, -4, 1, 1), DayLp(T, -61, 0, 3)]

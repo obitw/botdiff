@@ -16,6 +16,8 @@ logger = logging.getLogger("botdiff.embeds.utils")
 DDRAGON_VERSION_URL = "https://ddragon.leagueoflegends.com/api/versions.json"
 DDRAGON_CHAMPIONS_URL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_US/champion.json"
 DDRAGON_CHAMPION_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/champion/{champion}.png"
+# Illustration du champion, cadrée sur lui (1280 × 720).
+DDRAGON_CHAMPION_ART = "https://ddragon.leagueoflegends.com/cdn/img/champion/centered/{champion}_0.jpg"
 DDRAGON_PROFILE_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/profileicon/{icon_id}.png"
 DDRAGON_ITEMS_URL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/en_US/item.json"
 DDRAGON_ITEM_ICON = "https://ddragon.leagueoflegends.com/cdn/{version}/img/item/{item_id}.png"
