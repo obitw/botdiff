@@ -65,7 +65,7 @@ async def build_profile_embed(
     top = champions.most_common(TOP_CHAMPIONS)
     level = t(lang, "profile_level", level=summoner["summonerLevel"])
 
-    # Version texte : texte de remplacement de l'image.
+    # Version texte, envoyée si l'image ne peut pas être dessinée.
     best_tier = "UNRANKED"
     queues = []
     embed = discord.Embed()

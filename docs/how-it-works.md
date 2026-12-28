@@ -14,7 +14,7 @@ Every **2 minutes**, the bot looks at the last 5 games of each tracked player (R
 
 ## Illustrated cards
 
-Alerts and most of the bot's replies are images: champion artwork, rank emblems, bars and colors. Their content also exists as **alt text**, read by screen readers. If an image can't be drawn, the bot sends the same card as text.
+Alerts and most of the bot's replies are images: champion artwork, rank emblems, bars and colors. If an image can't be drawn, the bot sends the same card as text.
 
 `/list` and `/help` stay as text, to keep mentions and commands clickable.
 

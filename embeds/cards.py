@@ -59,7 +59,7 @@ async def build_game_card(
     cs_per_min = f"{p.cs / max(match.duration / 60, 1):.1f}"
     context = f"{utils.queue_name(match.queue_id, lang)} · {utils.format_duration(match.duration)}"
 
-    # Version texte : texte de remplacement de l'image.
+    # Version texte, envoyée si l'image ne peut pas être dessinée.
     note = f" · {format_score(score, lang)}" if score is not None else ""
     lines = [f"### {champion} · {result}", f"**{p.kills} / {p.deaths} / {p.assists}**{note}"]
     lines += [line for line in (lp.line if lp else "", streak_label) if line]

@@ -69,7 +69,7 @@ def test_segment_coupe_a_chaque_tier() -> None:
 @pytest.mark.parametrize("totals", [(0, 20), (1250, 1250), (1190, 1210), (2700, 3900), (0, 3000)])
 def test_image_de_la_courbe(totals) -> None:
     chart = draw_lp_chart([LpPoint(i, total) for i, total in enumerate(totals)], "1", "2")
-    assert chart.size == (1000, 264)
+    assert chart.size == (2000, 528)
 
 
 def test_classees_espacees_regulierement() -> None:
@@ -157,7 +157,7 @@ async def test_courbe_dans_le_profil(tracked_bot, cmds, db) -> None:
         "30 jours : **+350 LP** · 7 jours : **−30 LP** · pic Gold I 80 LP ("
     )
     (file,) = it.sent[0]["files"]
-    assert Image.open(file.fp).size == (1000, 750)  # ce que Discord affiche sans réduire la largeur
+    assert Image.open(file.fp).size == (2000, 1500)  # proportions que Discord affiche sans réduire la largeur
 
 
 async def test_pas_de_courbe_flex(tracked_bot, cmds, db) -> None:

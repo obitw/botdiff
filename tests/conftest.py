@@ -286,7 +286,7 @@ _TEXTS: dict[int, tuple[Any, Any]] = {}
 
 
 def embeds_of(message: dict[str, Any]) -> list[Any]:
-    """Cartes du message, en version texte : c'est le contenu de l'image, et son texte de remplacement."""
+    """Cartes du message, en version texte : c'est le contenu de l'image."""
     if isinstance(message.get("view"), discord.ui.LayoutView):
         return [_TEXTS[id(file)][1] for file in message["files"]]
     if message.get("embeds"):
@@ -294,6 +294,11 @@ def embeds_of(message: dict[str, Any]) -> list[Any]:
     if message.get("embed") is not None:
         return [message["embed"]]
     return []
+
+
+def card_text(file: discord.File) -> str:
+    """Version texte de la carte dessinée dans ce fichier."""
+    return _TEXTS[id(file)][1].description
 
 
 def files_of(message: dict[str, Any]) -> list[str]:

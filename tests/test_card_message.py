@@ -22,7 +22,7 @@ TYPES = discord.ComponentType
 def _card(name: str, text: str | None = None) -> tuple[discord.Embed, discord.File]:
     embed = discord.Embed(description=text)
     embed.set_image(url=f"attachment://{name}.jpg")
-    return embed, discord.File(io.BytesIO(b"x"), filename=f"{name}.jpg", description=f"alt {name}")
+    return embed, discord.File(io.BytesIO(b"x"), filename=f"{name}.jpg")
 
 
 def _types(message: dict) -> list[discord.ComponentType]:
@@ -40,8 +40,8 @@ def test_une_image_par_carte_sans_embed() -> None:
     assert texts_of(message) == ["Phrase", "Verdict", "-# ARAM"]
     items = [item for child in message["view"].children if child.type is gallery for item in child.items]
     assert [(i.media.url, i.description) for i in items] == [
-        ("attachment://a.jpg", "alt a"),
-        ("attachment://b.jpg", "alt b"),
+        ("attachment://a.jpg", None),
+        ("attachment://b.jpg", None),
     ]
 
 
@@ -102,6 +102,6 @@ async def test_barre_de_couleur_dans_l_image() -> None:
     embed = discord.Embed(description="Contenu", color=0x2ECC71)
     _, (file,) = await draw.illustrate(embed, "x", lambda: draw.canvas(100))
     img = Image.open(file.fp)
-    edge = img.getpixel((2, 50))
+    edge = img.getpixel((4, 100))
     assert all(abs(a - b) <= 4 for a, b in zip(edge, (0x2E, 0xCC, 0x71), strict=True))
-    assert max(img.getpixel((draw.EDGE + 12, 50))) < 90  # le fond sombre reprend juste après
+    assert max(img.getpixel(((draw.EDGE + 12) * draw.SCALE, 100))) < 90  # le fond sombre reprend juste après

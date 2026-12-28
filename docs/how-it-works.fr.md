@@ -14,7 +14,7 @@ Toutes les **2 minutes**, le bot regarde les 5 dernières parties de chaque joue
 
 ## Cartes illustrées
 
-Les alertes et la plupart des réponses du bot sont des images : illustrations des champions, emblèmes de rang, barres et couleurs. Leur contenu existe aussi en **texte de remplacement**, lu par les lecteurs d'écran. Si une image ne peut pas être dessinée, le bot envoie la même carte en texte.
+Les alertes et la plupart des réponses du bot sont des images : illustrations des champions, emblèmes de rang, barres et couleurs. Si une image ne peut pas être dessinée, le bot envoie la même carte en texte.
 
 `/list` et `/help` restent en texte, pour garder les mentions et les commandes cliquables.
 

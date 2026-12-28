@@ -453,14 +453,14 @@ def draw_champion(
     champion: str, player: str, reference: str, average: str, rows: list[AverageRow], art: Image.Image | None
 ) -> Image.Image:
     top, height = 218, 73
-    img = draw.canvas(top + len(rows) * height + 18, draw.BLUE)
+    bottom = top + len(rows) * height + 18
+    img = draw.canvas(bottom, draw.BLUE)
     draw.paste_art(img, art, (WIDTH * 3 // 10, 0, WIDTH, 330))
     write(img, (MARGIN, 58), player, 40, MUTED, BOLD, max_width=500)
     write(img, (MARGIN - 4, 142), champion.upper(), 96, WHITE, TITLE, max_width=760)
     write(img, (MARGIN, 186), reference, 34, WHITE, stroke=2)
     write(img, (RIGHT, 186), average.upper(), 28, WHITE, align="r", stroke=2)
-    draw.box(img, (MARGIN - 18, top - 10, RIGHT + 18, img.height - 14), draw.INK, 0.6, 20)
-    pen = ImageDraw.Draw(img)
+    draw.box(img, (MARGIN - 18, top - 10, RIGHT + 18, bottom - 14), draw.INK, 0.6, 20)
     left, right = 390, 800
     middle = (left + right) / 2
     for i, row in enumerate(rows):
@@ -475,7 +475,7 @@ def draw_champion(
             draw.box(
                 img, (min(middle, middle + reach), y - 7, max(middle, middle + reach), y + 7), row.color, 1, 5
             )
-        pen.rectangle((middle - 1, y - 15, middle + 1, y + 15), fill=WHITE)
+        draw.box(img, (middle - 1.5, y - 15, middle + 1.5, y + 15), WHITE, 1, 0)
         write(img, (RIGHT, base), row.average, 40, MUTED, BOLD, "r")
     return img
 
@@ -503,7 +503,7 @@ def draw_profile(
     """`lp` : (titre, variations et pic, courbe), pour un joueur suivi."""
     base = 410 if stats else 290
     chart_top = base + 66
-    img = draw.canvas(chart_top + lp[2].height + 10 if lp else base + 10, color)
+    img = draw.canvas(chart_top + lp[2].height // draw.SCALE + 10 if lp else base + 10, color)
     draw.paste_art(img, art, (WIDTH * 35 // 100, 0, WIDTH, 300), 0.8)
     draw.paste_icon(img, icon, (MARGIN, 32), 108, 18)
     write(img, (MARGIN + 132, 92), name, 68, WHITE, TITLE, max_width=480)
@@ -532,7 +532,7 @@ def draw_profile(
         for change in changes:
             x += write(img, (x, base + 38), change.label, 30, MUTED) + 10
             x += write(img, (x, base + 38), change.value, 34, change.color, BOLD) + 28
-        img.paste(chart.convert("RGB"), (0, chart_top - 14), chart.getchannel("A"))
+        img.paste(chart.convert("RGB"), (0, (chart_top - 14) * draw.SCALE), chart.getchannel("A"))
     return img
 
 
@@ -552,10 +552,14 @@ def draw_rank_change(
     write(img, (690, 362), label.upper(), 82, color, TITLE, "m", stroke=3)
     # Chevrons à la couleur du sens : vers le haut ou vers le bas du classement.
     tint = WIN if promoted else LOSS
-    big = Image.new("L", (img.width, img.height))
+    left, top, width, height = 370, 120, 130, 100
+    scale = draw.SCALE * draw.SMOOTH
+    big = Image.new("L", (width * scale, height * scale))
     pen = ImageDraw.Draw(big)
     for i in range(3):
-        x = 385 + i * 34
-        pen.line([(x, 135), (x + 28, 170), (x, 205)], fill=110 + i * 72, width=13, joint="curve")
-    img.paste(tint, (0, 0, *img.size), big)
+        x = 15 + i * 34
+        points = [(px * scale, py * scale) for px, py in ((x, 15), (x + 28, 50), (x, 85))]
+        pen.line(points, fill=110 + i * 72, width=13 * scale, joint="curve")
+    mask = big.resize((width * draw.SCALE, height * draw.SCALE), Image.LANCZOS)
+    img.paste(tint, (left * draw.SCALE, top * draw.SCALE), mask)
     return img
