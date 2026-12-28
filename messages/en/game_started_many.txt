@@ -49,7 +49,6 @@
 🎮 {names} are in game. Tonight we make history. Or not.
 🎮 {names} are in game. Come what may.
 🎮 {names} started a game. The chat is listening.
-🎮 {names} are in game. May the Rift be kind.
 🎮 {names} are in game. It's just a game, remember.
 🎮 {names} are in game. No "ff 15" tonight, please.
 🎮 {names} started a game. The grind never stops.

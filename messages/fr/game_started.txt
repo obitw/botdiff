@@ -78,7 +78,6 @@
 🎮 {names} retente sa chance. Le courage, ça ne s'invente pas.
 🎮 {names} est en partie. Rendez-vous de l'autre côté.
 🎮 {names} lance une game. Les cartes sont redistribuées.
-🎮 {names} est en jeu. Que la Faille lui soit douce.
 🎮 {names} est en game. Ce soir, pas de « ff 15 » s'il vous plaît.
 🎮 {names} lance une partie. On verra bien qui portera qui.
 🎮 {names} est en partie. La suite au prochain épisode.

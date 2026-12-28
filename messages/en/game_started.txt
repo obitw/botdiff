@@ -78,7 +78,6 @@
 🎮 {names} is trying again. That's courage.
 🎮 {names} is in game. See you on the other side.
 🎮 {names} started a game. Fresh cards, fresh hopes.
-🎮 {names} is in game. May the Rift be kind.
 🎮 {names} is in game. No "ff 15" tonight, please.
 🎮 {names} started a game. We'll see who carries whom.
 🎮 {names} is in game. To be continued.

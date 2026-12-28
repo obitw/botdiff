@@ -46,7 +46,6 @@
 🎮 {names} sont en partie. Ce soir, on écrit l'histoire. Ou pas.
 🎮 {names} sont en game. Advienne que pourra.
 🎮 {names} lancent une partie. Le salon est à l'écoute.
-🎮 {names} sont en jeu. Que la Faille leur soit douce.
 🎮 {names} sont en partie. Ce n'est qu'un jeu, qu'on se le dise.
 🎮 {names} sont en game. Ce soir, pas de « ff 15 » s'il vous plaît.
 🎮 {names} lancent une game. Le grind ne s'arrête jamais.
