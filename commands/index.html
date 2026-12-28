@@ -1276,13 +1276,13 @@
 <h3 id="history-last-5-games"><code>/history</code> — last 5 games<a class="headerlink" href="#history-last-5-games" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/history [riot_id:Faker] [tag:T1]
 </code></pre></div>
-<p>One line per game: result, champion, KDA, CS, queue, duration and <a href="../how-it-works/#end-of-game-alert">rating out of 10</a>. Button to DPM.LOL.</p>
+<p>For each game: result, champion, KDA, <a href="../how-it-works/#end-of-game-alert">rating out of 10</a>, queue and duration. Button to DPM.LOL.</p>
 <p><img alt="/history" src="../images/history.png" width="420" /></p>
 <p>Without a name, the command uses <strong>your linked account</strong> (if you have several, you need to say which one). It also works for players who aren't tracked, as long as you give the tag.</p>
 <h3 id="profile-full-profile"><code>/profile</code> — full profile<a class="headerlink" href="#profile-full-profile" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/profile [riot_id:Faker] [tag:T1]
 </code></pre></div>
-<p>Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the last 10 games (KDA, CS/min, damage) and the 3 most played champions. Same rules as <code>/history</code> for the name.</p>
+<p>Level, Solo/Duo and Flex rank (LP, wins, losses, win rate), averages over the last 10 games (KDA, CS/min, damage) and icons of the 3 most played champions. Same rules as <code>/history</code> for the name.</p>
 <p>For a player <strong>tracked on the server</strong>, the card also shows their LP: gains or losses over 30 and 7 days, peak, and the <strong>LP graph</strong>. Each dashed line is a tier, and the line takes the color of the tier it goes through. Ranked games are evenly spaced, however much time passed between them.</p>
 <ul>
 <li>Riot only gives the current rank, not the past: the graph starts when the bot begins tracking the player, and grows after each ranked game. Until there are 30 days of history, the change is counted from the first point.</li>
@@ -1362,12 +1362,12 @@
 <li>Optional <strong>deadline</strong>: <code>31/12</code>, <code>31/12/2026</code> or <code>2026-12-31</code> (day first).</li>
 <li>Without a name, the goal is for your linked account (if you have several, say which one). A manager can set the goal of any account, as long as it's linked to a member.</li>
 <li>Refused if the player has already reached that rank. A new goal replaces the old one.</li>
-<li>The bot comments on the goal, more and more mocking as the distance grows: formality (less than a division), reasonable, ambitious, "hope springs eternal", crazy, delusional (Iron → Master). An unranked player aiming for Diamond or higher gets called crazy, and an impossible deadline (more than 8 wins a day) has its own comment. About a hundred phrasings per level.</li>
+<li>The bot comments on the goal, more and more mocking as the distance grows: formality (less than a division), reasonable, ambitious, "hope springs eternal", crazy, delusional (Iron → Master). An unranked player aiming for Diamond or higher gets called crazy, and an impossible deadline (more than 8 wins a day) has its own comment. Dozens of phrasings per level.</li>
 </ul>
 <h3 id="see-a-goal">See a goal<a class="headerlink" href="#see-a-goal" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/goal action:See a goal [riot_id:Faker] [tag:T1]
 </code></pre></div>
-<p>Progress, LP left, estimated number of wins, time left before the deadline.</p>
+<p>Current rank, progress, deadline, and a sentence from the bot about what's next.</p>
 <h3 id="give-up-my-goal">Give up my goal<a class="headerlink" href="#give-up-my-goal" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/goal action:Give up my goal [riot_id:Faker] [tag:T1]
 </code></pre></div>

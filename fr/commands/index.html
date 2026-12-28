@@ -1276,13 +1276,13 @@
 <h3 id="history-5-dernieres-parties"><code>/history</code> — 5 dernières parties<a class="headerlink" href="#history-5-dernieres-parties" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/history [riot_id:Faker] [tag:T1]
 </code></pre></div>
-<p>Une ligne par partie : résultat, champion, KDA, CS, file, durée et <a href="../how-it-works/#alerte-de-fin-de-partie">note sur 10</a>. Bouton vers DPM.LOL.</p>
+<p>Pour chaque partie : résultat, champion, KDA, <a href="../how-it-works/#alerte-de-fin-de-partie">note sur 10</a>, file et durée. Bouton vers DPM.LOL.</p>
 <p><img alt="/history" src="../images/history.png" width="420" /></p>
 <p>Sans pseudo, la commande prend <strong>ton compte lié</strong> (s'il y en a plusieurs, il faut préciser lequel). Elle marche aussi pour des joueurs non suivis, à condition de donner le tag.</p>
 <h3 id="profile-profil-complet"><code>/profile</code> — profil complet<a class="headerlink" href="#profile-profil-complet" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/profile [riot_id:Faker] [tag:T1]
 </code></pre></div>
-<p>Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et 3 champions les plus joués. Mêmes règles que <code>/history</code> pour le pseudo.</p>
+<p>Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et icônes des 3 champions les plus joués. Mêmes règles que <code>/history</code> pour le pseudo.</p>
 <p>Pour un joueur <strong>suivi sur le serveur</strong>, la carte montre aussi ses LP : gains ou pertes sur 30 et 7 jours, pic, et la <strong>courbe des LP</strong>. Chaque ligne pointillée est un tier, et la courbe prend la couleur du tier traversé. Les classées sont espacées régulièrement, quel que soit le temps passé entre deux.</p>
 <ul>
 <li>Riot ne donne que le rang actuel, pas le passé : la courbe commence quand le bot suit le joueur, et se complète après chaque classée. Tant qu'il n'y a pas 30 jours d'historique, la variation est comptée depuis le premier point.</li>
@@ -1362,12 +1362,12 @@
 <li><strong>Date limite</strong> facultative : <code>31/12</code>, <code>31/12/2026</code> ou <code>2026-12-31</code>.</li>
 <li>Sans pseudo, l'objectif concerne ton compte lié (s'il y en a plusieurs, précise lequel). Un gestionnaire peut fixer l'objectif de n'importe quel compte, à condition qu'il soit lié à un membre.</li>
 <li>Refusé si le joueur a déjà atteint ce rang. Un nouvel objectif remplace l'ancien.</li>
-<li>Le bot commente l'objectif, de plus en plus moqueur avec la distance : formalité (moins d'une division), raisonnable, ambitieux, « l'espoir fait vivre », fou, délirant (Iron → Master). Un joueur non classé qui vise Diamond ou plus se fait traiter de fou, et une date limite intenable (plus de 8 victoires par jour) a son propre commentaire. Une centaine de formulations par niveau.</li>
+<li>Le bot commente l'objectif, de plus en plus moqueur avec la distance : formalité (moins d'une division), raisonnable, ambitieux, « l'espoir fait vivre », fou, délirant (Iron → Master). Un joueur non classé qui vise Diamond ou plus se fait traiter de fou, et une date limite intenable (plus de 8 victoires par jour) a son propre commentaire. Des dizaines de formulations par niveau.</li>
 </ul>
 <h3 id="voir-un-objectif">Voir un objectif<a class="headerlink" href="#voir-un-objectif" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/goal action:Voir un objectif [riot_id:Faker] [tag:T1]
 </code></pre></div>
-<p>Progression, LP restants, nombre de victoires estimé, temps restant avant la date limite.</p>
+<p>Rang actuel, progression, date limite, et une phrase du bot sur la suite.</p>
 <h3 id="abandonner-mon-objectif">Abandonner mon objectif<a class="headerlink" href="#abandonner-mon-objectif" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/goal action:Abandonner mon objectif [riot_id:Faker] [tag:T1]
 </code></pre></div>

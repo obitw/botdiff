@@ -884,9 +884,9 @@
 <li>A player is tracked by their PUUID, not their name: if they change their name or tag, tracking goes on. The new Riot ID is picked up from their next game, and the next day at the latest (read again once a day). From then on, <code>/remove</code>, <code>/link</code>, <code>/list</code> and the alerts use the new name.</li>
 </ul>
 <h2 id="game-started-alert">Game started alert<a class="headerlink" href="#game-started-alert" title="Permanent link">&para;</a></h2>
-<p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence on top, then one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue and the start time.</p>
+<p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence, then a card with one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue.</p>
 <ul>
-<li>If several tracked players are in <strong>the same game</strong>, there's only one alert. If they're on opposite teams, it says so (⚔️).</li>
+<li>If several tracked players are in <strong>the same game</strong>, there's only one alert. If they're on opposite teams, it says so (🔹 blue team, 🔸 red team).</li>
 <li>Each game is announced only once, even if the bot restarts while it's being played.</li>
 <li>No alert for custom games, the practice tool and tutorials.</li>
 <li>The role isn't shown: Riot only gives it once the game is over.</li>
@@ -900,23 +900,23 @@
 <p>Each card contains:</p>
 <ul>
 <li>the icon of the role played (Top, Jungle, Mid, ADC or Support), under the champion's picture; nothing in modes without roles, such as ARAM and Arena;</li>
-<li>the champion and the result (🏆 Victory, 💀 Defeat), with the matching color; in <strong>Arena</strong>, the final placement (🥈 2nd place), a top 4 counting as a win;</li>
-<li>in <strong>ranked</strong> (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (📈 <strong>+21 LP</strong> • Gold II (54 LP));</li>
-<li>a current streak from 3 games (🔥 4-game win streak, 🥶 3-game losing streak);</li>
-<li>the KDA, CS (and CS/min), damage and vision score;</li>
-<li>a <strong>rating out of 10</strong> with a comment (📝 <strong>7.8/10</strong> · did the job, and everyone else's);</li>
+<li>the champion and the result (Ahri · Victory), with the matching color; in <strong>Arena</strong>, the final placement (Ahri · 2nd place), a top 4 counting as a win;</li>
+<li>in <strong>ranked</strong> (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (<strong>+21 LP</strong> · Gold II, 54 LP);</li>
+<li>a current streak from 3 games (4-game win streak);</li>
+<li>kills, deaths and assists, with a <strong>rating out of 10</strong> (<strong>11 / 3 / 9</strong> · 7.4/10);</li>
+<li>in small print, CS per minute, damage and vision score;</li>
 <li>an image with the items and summoner spells;</li>
 <li>the queue and the duration.</li>
 </ul>
 <p><img alt="End-of-game alert" src="../images/alerte.png" width="560" /></p>
 <p><strong>The rating</strong> compares the player with their team: KDA (35%), damage (25%, or vision for a support if it scores higher), kill participation (20%) and share of the deaths (20%), plus half a point for a win and minus half a point for a loss. An average player is around 5. It is computed by the bot, it isn't a Riot rating.</p>
-<p>Above the cards, the bot also names the <strong>worst player of the game</strong>: the lowest rating across both teams. A player tracked on the server is named; for anyone else, only the champion is mentioned.</p>
+<p>Above the cards, in small print, the bot also names the <strong>worst player of the game</strong>: the lowest rating across both teams. A player tracked on the server is named; for anyone else, only the champion is mentioned.</p>
 <p>No rating or worst player in Arena and in co-op modes.</p>
 <p>Under the alert, buttons:</p>
 <ul>
-<li><strong>👤 Profile</strong>: shows the player's profile (like <code>/profile</code>);</li>
-<li><strong>📊 Details</strong>: table of the 10 players in the game (KDA, damage), tracked players in bold;</li>
-<li><strong>DPM.LOL</strong>: link to the player's page.</li>
+<li><strong>Profile</strong>: shows the player's profile (like <code>/profile</code>); with several players, one button named after each;</li>
+<li><strong>Details</strong>: table of the 10 players in the game (KDA, damage), tracked players in bold;</li>
+<li><strong>DPM.LOL</strong>: link to the player's page; with several players, it is under each profile.</li>
 </ul>
 <p>The buttons keep working after the bot restarts.</p>
 <p><img alt="Details button" src="../images/details.png" width="520" /></p>
@@ -937,21 +937,21 @@
 <h2 id="session-recap">Session recap<a class="headerlink" href="#session-recap" title="Permanent link">&para;</a></h2>
 <p>When a player stops playing, the bot tells the story of their evening. A <strong>session</strong> is a run of games with less than <strong>2 h</strong> between the end of one and the start of the next. Two hours after the last game, the bot posts a recap, <strong>even for a single game</strong>:</p>
 <ul>
-<li>a verdict, which depends on the <strong>order</strong> of wins and losses, not just the record:</li>
-<li>🎯 a single game won ("one game, one win, bedtime"), 🚪 a single game lost;</li>
-<li>🏆 only wins, 💀 only losses;</li>
-<li>🛑 <strong>should have stopped</strong>: the wins − losses balance, positive at some point, dropped by at least 3 (2 W then 4 L: "should have stopped after 2 games");</li>
-<li>🔄 <strong>comeback</strong>: the balance climbed back by at least 3 from its lowest point, ending positive (3 L then 4 W);</li>
-<li>😎 positive record, 😐 even, 📉 negative;</li>
-<li>🥵 an extra line from 8 games;</li>
-<li>the number of games, wins and losses, and the sequence of results (✅✅❌❌❌❌);</li>
+<li>a one-sentence verdict, which depends on the <strong>order</strong> of wins and losses, not just the record:</li>
+<li>a single game won ("one game, one win, bedtime"), a single game lost;</li>
+<li>only wins, only losses;</li>
+<li><strong>should have stopped</strong>: the wins − losses balance, positive at some point, dropped by at least 3 (2 W then 4 L: "should have stopped after 2 games");</li>
+<li><strong>comeback</strong>: the balance climbed back by at least 3 from its lowest point, ending positive (3 L then 4 W);</li>
+<li>positive record, even, negative;</li>
+<li>from 8 games, a sentence about endurance instead;</li>
+<li>the sequence of results (✅✅❌❌❌❌);</li>
 <li>the LP gained or lost in Ranked Solo/Duo, the time spent in game, the most played champion.</li>
 </ul>
 <p>The verdict only talks about LP or the ladder when the whole session was ranked games.</p>
 <p><img alt="Session recap" src="../images/session.png" width="520" /></p>
 <p>Like the leaderboard, the recap only counts ranked and normal games: an ARAM doesn't extend a session. A session that ended more than 12 h ago (bot down overnight, for example) gets no recap, and neither do games played before the feature was set up.</p>
 <h2 id="daily-lp-recap">Daily LP recap<a class="headerlink" href="#daily-lp-recap" title="Permanent link">&para;</a></h2>
-<p>Every night at <strong>0:15</strong>, the bot posts the LP gained or lost during the day (midnight to midnight, in the <code>BOTDIFF_TIMEZONE</code> time zone): one line per player, from the biggest gain to the biggest loss, with their wins and losses, then the server total.</p>
+<p>Every night at <strong>0:15</strong>, the bot posts the LP gained or lost during the day (midnight to midnight, in the <code>BOTDIFF_TIMEZONE</code> time zone): one line per player, from the biggest gain to the biggest loss, with their wins and losses. The sentence at the top gives the server total.</p>
 <ul>
 <li>Only <strong>Solo/Duo</strong> ranked counts. Nothing is posted if nobody played it.</li>
 <li>Only games detected by the bot count. A player in placements, whose LP aren't known, isn't listed.</li>
@@ -959,13 +959,14 @@
 </ul>
 <p><img alt="Daily LP recap" src="../images/daily_lp.png" width="520" /></p>
 <h2 id="messages-that-change">Messages that change<a class="headerlink" href="#messages-that-change" title="Permanent link">&para;</a></h2>
-<p>Messages that come back often have about a hundred phrasings each, in French and English, so you don't read the same sentence twice in a week. The tone is mocking, with memes and famous lines slipped into the messages:</p>
+<p>Messages that come back often have dozens of phrasings each, in French and English, so you don't read the same sentence twice in a week. The tone is mocking, with memes and famous lines slipped into the messages:</p>
 <ul>
 <li>the game started and end-of-game announcements (one player or several in the same game);</li>
 <li>division and tier ups and downs;</li>
 <li>the tilt alert;</li>
 <li>the rank goal messages;</li>
-<li>the session recap verdicts.</li>
+<li>the session recap verdicts;</li>
+<li>the daily LP recap comment (about fifteen).</li>
 </ul>
 <p>The phrasing is <strong>picked at random</strong> for each message, excluding the most recent ones on the server (half of the list): two messages in a row are never identical, even for two different players. For example, two people who set their goal one after the other get two different comments, and in the daily check, two players in the same situation don't get the same sentence. Phrasings that talk about LP or climbing only come up after a ranked game (Solo/Duo or Flex), never in ARAM or Swiftplay; ARAM and Arena have their own extra phrasings. The texts live in <code>messages/&lt;language&gt;/&lt;situation&gt;.txt</code>, one phrasing per line: to add one, just add a line (rules and list of situations in <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>). The draw is done by <code>VariantPicker</code> (<code>i18n.py</code>).</p>
 <h2 id="weekly-leaderboard">Weekly leaderboard<a class="headerlink" href="#weekly-leaderboard" title="Permanent link">&para;</a></h2>
@@ -982,7 +983,7 @@
 <ul>
 <li><strong>Distance</strong>: computed in cumulative LP (one division = 100 LP). The number of wins left is estimated at about <strong>20 LP per win</strong>.</li>
 <li><strong>Progress</strong>: starts from the rank when the goal was set; for an unranked player, from their first ranked game.</li>
-<li><strong>Daily check at 19:00</strong> in the alert channel, without mentioning anyone: progress, LP gained or lost since the day before, countdown when the deadline is near. The tone changes with the situation: very close (less than a division), on track, still far, unranked, dropped below their starting rank, no ranked game for 3 days.</li>
+<li><strong>Daily check at 19:00</strong> in the alert channel, without mentioning anyone: progress, LP gained or lost since the day before, countdown when the deadline is near, and a sentence. The tone changes with the situation: very close (less than a division), on track, still far, unranked, dropped below their starting rank, no ranked game for 3 days.</li>
 <li><strong>After a ranked game</strong>: the linked member is mentioned when they reach their goal, and once when they get within a division.</li>
 <li><strong>Deadline passed</strong>: the goal is announced as failed at the next check, then closed.</li>
 </ul>

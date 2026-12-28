@@ -645,7 +645,7 @@ ruff<span class="w"> </span>check<span class="w"> </span>.<span class="w"> </spa
 bot.py                classe BotDiff : charge les cogs, boutons persistants, traduction des commandes
 command_sync.py       commandes slash envoyées à Discord seulement quand elles changent (empreinte dans data/commands.sha256)
 i18n.py               textes du bot (fr / en), tirage des variantes, traduction des commandes slash
-messages/             messages à variantes : une centaine de formulations par situation et par langue
+messages/             messages à variantes : des dizaines de formulations par situation et par langue
 cogs/commands.py      commandes slash
 cogs/goals.py         commande /goal (incluse dans CommandsCog)
 cogs/accounts.py      compte visé par une commande : pseudo et tag, joueur suivi, compte lié
@@ -722,10 +722,10 @@ tests/                tests pytest
 <li>les logs (<code>logger.info</code>…) restent en français, non traduits.</li>
 </ul>
 <h3 id="messages-a-variantes">Messages à variantes<a class="headerlink" href="#messages-a-variantes" title="Permanent link">&para;</a></h3>
-<p>Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont une centaine de formulations, dans <code>messages/&lt;langue&gt;/&lt;clé&gt;.txt</code> : une par ligne, la première contient tous les paramètres. Le bot en tire une au hasard, sans reprendre les dernières utilisées sur le serveur :</p>
+<p>Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont des dizaines de formulations, dans <code>messages/&lt;langue&gt;/&lt;clé&gt;.txt</code> : une par ligne, la première contient tous les paramètres. Le bot en tire une au hasard, sans reprendre les dernières utilisées sur le serveur :</p>
 <div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bot</span><span class="o">.</span><span class="n">variants</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">guild_id</span><span class="p">,</span> <span class="n">lang</span><span class="p">,</span> <span class="s2">"tilt"</span><span class="p">,</span> <span class="n">player</span><span class="o">=...</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 </code></pre></div>
-<p>Pour une nouvelle situation, crée les deux fichiers (<code>fr</code> et <code>en</code>). Le format, le ton et la liste des situations sont dans <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>, et <code>tests/test_messages.py</code> vérifie les fichiers (au moins 100 formulations, pas de doublon, paramètres connus).</p>
+<p>Pour une nouvelle situation, crée les deux fichiers (<code>fr</code> et <code>en</code>). Le format, le ton et la liste des situations sont dans <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>, et <code>tests/test_messages.py</code> vérifie les fichiers (au moins 50 formulations de 120 caractères au plus, un emoji au plus, pas de doublon, paramètres connus).</p>
 <p>Les formulations qui n'ont de sens que dans un mode de jeu vont dans <code>&lt;clé&gt;_&lt;mode&gt;.txt</code> : <code>_ranked</code> (LP, climb, ladder…), <code>_aram</code>, <code>_arena</code>. Dans ce mode, le bot tire dans les deux fichiers (<code>variant_key(clé, match.mode)</code>, modes dans <code>models.game_mode_of</code>), sinon dans <code>&lt;clé&gt;.txt</code> seulement.</p>
 <p>Pour une très bonne ou très mauvaise partie (<code>Match.performance</code>, seuils dans <code>models.py</code>), l'alerte de fin de partie tire <strong>seulement</strong> dans <code>game_won_carry</code> / <code>game_won_carried</code> ou <code>game_lost_unlucky</code> / <code>game_lost_feed</code> (et leurs versions <code>game_won_many_…</code>, <code>game_lost_many_…</code>).</p>
 <h2 id="base-de-donnees-et-migrations">Base de données et migrations<a class="headerlink" href="#base-de-donnees-et-migrations" title="Permanent link">&para;</a></h2>
