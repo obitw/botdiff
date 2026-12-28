@@ -9,6 +9,7 @@ from PIL import Image
 from embeds import draw, pictures
 from embeds.pictures import GamePicture, GoalRow, LivePlayer, LpRow, Stat
 
+FIT = draw.fit
 ILLUSTRATE = draw.illustrate  # la vraie : no_network en met une version enregistrée
 
 
@@ -67,6 +68,25 @@ def test_longues_listes(count) -> None:
     goals = pictures.draw_goals("Objectifs", [goal] * min(count, 15))
     # Une image plus haute serait réduite en largeur par Discord : seulement pour les très longues listes.
     assert max(lp.height, goals.height) <= (1000 if count > 8 else 800)
+
+
+@pytest.mark.parametrize("count", [1, 5, 6, 15])
+@pytest.mark.parametrize("note", ["", "+24 LP depuis hier"])
+def test_objectifs_pseudos_et_rangs_entiers(count, note, monkeypatch) -> None:
+    cut = []
+
+    def fit(text, size, weight, max_width):
+        fitted = FIT(text, size, weight, max_width)
+        if fitted[0] != text:
+            cut.append(text)
+        return fitted
+
+    monkeypatch.setattr(draw, "fit", fit)
+    emblem = Image.new("RGBA", (100, 100))
+    # Pseudo de 16 caractères larges et rangs les plus longs.
+    longest = GoalRow("W" * 16, "Platinum III 100 LP", "Platinum III", emblem, emblem, draw.GOLD, -1.5, note)
+    pictures.draw_goals("Objectifs du serveur", [longest] * count)
+    assert cut == []
 
 
 async def test_version_texte_en_texte_de_remplacement() -> None:
