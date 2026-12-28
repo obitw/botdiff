@@ -441,6 +441,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#illustrated-cards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Illustrated cards
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#game-started-alert" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -710,6 +721,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#illustrated-cards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Illustrated cards
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#game-started-alert" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -883,10 +905,13 @@
 <li>An error on one player (account not found, API unavailable) doesn't stop the others from being processed.</li>
 <li>A player is tracked by their PUUID, not their name: if they change their name or tag, tracking goes on. The new Riot ID is picked up from their next game, and the next day at the latest (read again once a day). From then on, <code>/remove</code>, <code>/link</code>, <code>/list</code> and the alerts use the new name.</li>
 </ul>
+<h2 id="illustrated-cards">Illustrated cards<a class="headerlink" href="#illustrated-cards" title="Permanent link">&para;</a></h2>
+<p>Alerts and most of the bot's replies are images: champion artwork, rank emblems, bars and colors. Their content also exists as <strong>alt text</strong>, read by screen readers. If an image can't be drawn, the bot sends the same card as text.</p>
+<p><code>/list</code> and <code>/help</code> stay as text, to keep mentions and commands clickable.</p>
 <h2 id="game-started-alert">Game started alert<a class="headerlink" href="#game-started-alert" title="Permanent link">&para;</a></h2>
-<p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence, then a card with one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The footer shows the queue.</p>
+<p>When a tracked player starts a game, the bot says so in the alert channel (Riot Spectator-V5 API, at the same pace as tracking: every 2 minutes). A sentence, then an illustrated card with one line per tracked player in the game: champion, rank in the game's queue (Solo/Duo or Flex, only in ranked) and current streak from 3 games (in the queues that count it, not in ARAM or Arena). The queue is shown too.</p>
 <ul>
-<li>If several tracked players are in <strong>the same game</strong>, there's only one alert. If they're on opposite teams, it says so (🔹 blue team, 🔸 red team).</li>
+<li>If several tracked players are in <strong>the same game</strong>, there's only one alert. If they're on opposite teams, it says so (blue or red edge depending on the team).</li>
 <li>Each game is announced only once, even if the bot restarts while it's being played.</li>
 <li>No alert for custom games, the practice tool and tutorials.</li>
 <li>The role isn't shown: Riot only gives it once the game is over.</li>
@@ -897,15 +922,15 @@
 <h2 id="end-of-game-alert">End-of-game alert<a class="headerlink" href="#end-of-game-alert" title="Permanent link">&para;</a></h2>
 <p>For each finished game, an alert is posted in the alert channel. The sentence above the cards depends on the result: "🏆 GG <strong>Faker#T1</strong>, another one in the bag!" after a win, "💀 <strong>Faker#T1</strong> lost. Jungle's fault, obviously." after a loss. It also takes the performance into account (KDA, share of the team's kills and damage): a carry gets praised, even in a loss, and a 1/11 game gets roasted. If tracked players were on opposite teams, the sentence stays neutral. Some sentences only show up in their mode: LP and climbing in ranked, the bridge and rerolls in ARAM, the top 4 in Arena. Remakes don't get an alert.</p>
 <p>If several tracked players were in <strong>the same game</strong>, there's only one message, with one card per player. As soon as the game is found for one of them, the bot rereads the others' match history, even if Riot didn't report them as in a game.</p>
-<p>Each card contains:</p>
+<p>Each card is an image, with the artwork of the champion played:</p>
 <ul>
-<li>the icon of the role played (Top, Jungle, Mid, ADC or Support), under the champion's picture; nothing in modes without roles, such as ARAM and Arena;</li>
+<li>the icon of the role played (Top, Jungle, Mid, ADC or Support); nothing in modes without roles, such as ARAM and Arena;</li>
 <li>the champion and the result (Ahri · Victory), with the matching color; in <strong>Arena</strong>, the final placement (Ahri · 2nd place), a top 4 counting as a win;</li>
 <li>in <strong>ranked</strong> (Solo/Duo or Flex): the LP gained or lost and the current rank in that queue (<strong>+21 LP</strong> · Gold II, 54 LP);</li>
 <li>a current streak from 3 games (4-game win streak);</li>
-<li>kills, deaths and assists, with a <strong>rating out of 10</strong> (<strong>11 / 3 / 9</strong> · 7.4/10);</li>
-<li>in small print, CS per minute, damage and vision score;</li>
-<li>an image with the items and summoner spells;</li>
+<li>kills, deaths and assists, with a <strong>rating out of 10</strong>;</li>
+<li>CS per minute, damage and vision score;</li>
+<li>the items and summoner spells;</li>
 <li>the queue and the duration.</li>
 </ul>
 <p><img alt="End-of-game alert" src="../images/alerte.png" width="560" /></p>
@@ -944,7 +969,7 @@
 <li><strong>comeback</strong>: the balance climbed back by at least 3 from its lowest point, ending positive (3 L then 4 W);</li>
 <li>positive record, even, negative;</li>
 <li>from 8 games, a sentence about endurance instead;</li>
-<li>the sequence of results (✅✅❌❌❌❌);</li>
+<li>the sequence of games: champion played, underlined in green for a win, in red for a loss;</li>
 <li>the LP gained or lost in Ranked Solo/Duo, the time spent in game, the most played champion.</li>
 </ul>
 <p>The verdict only talks about LP or the ladder when the whole session was ranked games.</p>
