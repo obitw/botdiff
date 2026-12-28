@@ -9,7 +9,7 @@
 - un bot Discord, créé sur le [portail développeur](https://discord.com/developers/applications) :
   - scopes `bot` et `applications.commands` ;
   - permissions `Send Messages`, `Embed Links`, `Attach Files`, `Use Application Commands` ;
-- une clé API Riot ([portail développeur Riot](https://developer.riotgames.com/)).
+- une clé API Riot ([portail développeur Riot](https://developer.riotgames.com/)). Une clé de développement expire toutes les 24 h : pour un usage permanent, il faut une clé personnelle ou de production.
 
 ## Lancer le bot
 
@@ -28,14 +28,14 @@ Ensuite, sur le serveur Discord : `/setup_channel` dans le salon des alertes, pu
 | --- | --- | --- |
 | `DISCORD_TOKEN` | | Token du bot Discord |
 | `RIOT_API_KEY` | | Clé API Riot |
-| `RIOT_PLATFORM` | `euw1` | Serveur de jeu par défaut (`euw1`, `eun1`, `na1`, `kr`…). Le serveur de chaque joueur est détecté automatiquement ; celui-ci ne sert que si Riot ne le donne pas |
-| `RIOT_REGION` | déduite | Région de routage des recherches de comptes, déduite du serveur (`euw1` → `europe`) |
-| `RIOT_RATE_LIMITS` | `20:1,100:120` | Limites de débit de la clé (`requêtes:secondes`, séparées par des virgules) |
-| `MAX_PLAYERS_PER_GUILD` | `25` | Nombre maximum de joueurs suivis sur chaque serveur Discord (`0` : sans limite). Un serveur déjà au-dessus garde ses joueurs, mais ne peut plus en ajouter |
-| `BOTDIFF_DATA_DIR` | `/app/data` | Dossier de la base SQLite et du cache (`cache.db`, `cache/images/`) |
-| `BOTDIFF_TIMEZONE` | `Europe/Paris` | Fuseau des semaines du classement et de l'heure du récap du lundi |
-| `BOTDIFF_FORCE_SYNC` | | `1` pour envoyer les commandes slash à Discord au démarrage même si elles n'ont pas changé (normalement fait seulement quand elles changent) |
-| `BACKUP_WEBHOOK` | | URL d'un webhook Discord pour les sauvegardes de la base (facultatif, voir plus bas) |
+| `RIOT_PLATFORM` | `euw1` | Serveur de jeu à utiliser quand celui d'un joueur n'est pas détecté |
+| `RIOT_REGION` | déduite | Région de recherche des comptes, déduite du serveur (`euw1` → `europe`) |
+| `RIOT_RATE_LIMITS` | `20:1,100:120` | Limites de débit de la clé (`requêtes:secondes`) |
+| `MAX_PLAYERS_PER_GUILD` | `25` | Joueurs suivis au maximum par serveur Discord (`0` : sans limite) |
+| `BOTDIFF_DATA_DIR` | `/app/data` | Dossier de la base et du cache |
+| `BOTDIFF_TIMEZONE` | `Europe/Paris` | Fuseau horaire du classement et des messages quotidiens |
+| `BOTDIFF_FORCE_SYNC` | | `1` pour renvoyer les commandes slash à Discord au démarrage |
+| `BACKUP_WEBHOOK` | | Webhook Discord des [sauvegardes](#sauvegardes-de-la-base) (facultatif) |
 
 ## Docker
 
@@ -45,66 +45,47 @@ docker compose restart                     # redémarrer
 git pull && docker compose up -d --build   # mettre à jour à la main
 ```
 
-La base SQLite est dans le volume `botdiff_data`. Le bot tourne sous un utilisateur sans droits root et redémarre tout seul s'il plante (`restart: unless-stopped`).
+Les données sont dans le volume `botdiff_data`.
 
 ## Sauvegardes de la base
 
-Toute la mémoire du bot est dans un fichier SQLite (`botdiff.db`, volume `botdiff_data`) : joueurs suivis, liaisons Discord, salons, langue, historique du classement, objectifs. Le cache (`cache.db` et `cache/images/`, dans le même volume) n'est pas sauvegardé : il peut être supprimé à tout moment, le bot le reconstruit. Pour ne pas la perdre (volume supprimé, panne du VPS, migration ratée), le bot l'envoie dans un **salon Discord privé** (#saves sur le serveur de dev) :
-
-- **chaque nuit à 4 h**, et **à chaque démarrage** (donc après chaque déploiement) ;
-- copie cohérente (API de sauvegarde de SQLite, même pendant que le bot écrit), compressée : `botdiff-AAAA-MM-JJ-HHMM.db.gz` ;
-- avec un résumé : joueurs suivis, serveurs, objectifs en cours, parties enregistrées.
-
-Pour l'activer, ajoute dans le `.env` **du VPS** l'URL du webhook du salon, puis redémarre (`docker compose up -d`) :
+Le bot peut envoyer une copie de sa base dans un salon Discord **privé**, chaque nuit à 4 h et à chaque démarrage. Pour l'activer, ajoute l'URL du webhook du salon dans le `.env`, puis relance `docker compose up -d` :
 
 ```
 BACKUP_WEBHOOK=https://discord.com/api/webhooks/...
 ```
 
-⚠️ Cette URL permet à n'importe qui de poster dans le salon : ne la mets jamais dans le dépôt (il est public). Le salon doit rester privé, car la base contient les identifiants Discord des membres et les comptes Riot suivis.
+⚠️ Ne mets jamais cette URL dans le dépôt, et garde le salon privé : la base contient les ID Discord des membres et les comptes suivis.
 
 ### Restaurer une sauvegarde
 
-Sur le VPS, dans le dossier du bot, après avoir téléchargé le fichier voulu depuis le salon :
+Télécharge le fichier depuis le salon, puis, dans le dossier du bot :
 
 ```bash
-gunzip botdiff-2026-12-03-0400.db.gz                            # → botdiff-2026-12-03-0400.db
+gunzip botdiff-2026-12-03-0400.db.gz
 docker compose stop botdiff
+docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./avant-restauration.db   # copie de la base actuelle
 docker cp botdiff-2026-12-03-0400.db "$(docker compose ps -aq botdiff)":/app/data/botdiff.db
 docker compose start botdiff
 ```
 
-Les droits du fichier sont remis en place au démarrage. Si la sauvegarde vient d'une version plus ancienne du bot, les migrations manquantes s'appliquent toutes seules. Avant de restaurer, garde une copie de la base actuelle : `docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./botdiff-avant-restauration.db`.
+Une sauvegarde d'une ancienne version du bot marche aussi.
 
 ## Changer de clé Riot
 
-Riot chiffre les identifiants des comptes (PUUID) pour chaque clé : avec une autre, ceux de la base peuvent être refusés. Rien à faire à la main : mettre la nouvelle clé dans le `.env`, puis redémarrer (`docker compose up -d`). Avant de se connecter à Discord, le bot vérifie un PUUID enregistré avec la clé actuelle. S'il n'est pas reconnu :
+Mets la nouvelle clé dans le `.env`, puis relance `docker compose up -d`. Riot donne d'autres identifiants de comptes à chaque clé : le bot sauvegarde la base dans `/app/data/backups/`, puis les remplace tout seul. Il peut rester hors ligne quelques minutes.
 
-1. il sauvegarde la base dans `/app/data/backups/` (volume `botdiff_data`), et dans le salon des sauvegardes s'il y en a un. Si la sauvegarde ne peut pas être écrite, rien n'est changé ;
-2. il vide la partie Riot de son cache, qui se retélécharge au besoin ;
-3. il retrouve chaque joueur par son Riot ID et remplace son PUUID partout. LP, séries, objectifs, classement et liens Discord sont gardés.
-
-Il faut environ deux requêtes par compte : le bot est hors ligne pendant ce temps (quelques secondes, ou plusieurs minutes avec beaucoup de joueurs et une clé de développement).
-
-- **Joueur introuvable** : pseudo changé juste avant la clé, ou repris par un autre compte (le bot compare avec la dernière partie connue). Ses données sont gardées, mais ses alertes sont en pause : il est nommé dans les logs et dans le salon des sauvegardes, et marqué ⚠️ dans `/list`. Le bot réessaie à chaque démarrage.
-- **Arrêt au milieu** : le démarrage suivant reprend là où il en était. Si Riot est en panne, le bot démarre et réessaie toutes les 10 minutes.
-- **PUUID toujours reconnus** (même clé, par exemple) : rien ne change.
-
-Le fichier de `/app/data/backups/` n'est jamais supprimé automatiquement. Pour revenir en arrière, remettre l'ancienne clé : le bot fait la même opération dans l'autre sens.
+Un joueur introuvable garde ses données, mais ses alertes sont en pause : il est marqué ⚠️ dans `/list`, et le bot réessaie à chaque démarrage.
 
 ## Déploiement automatique (GitHub Actions)
 
-Le workflow `.github/workflows/deploy.yml` :
+Sur chaque pull request, `.github/workflows/deploy.yml` lance `ruff` et `pytest`. À chaque merge sur `main`, il déploie aussi le bot sur le VPS en SSH, publie la release et annonce les changements dans #github.
 
-1. sur chaque **pull request** : lance `ruff` et `pytest` ;
-2. sur chaque **push sur `main`** (donc chaque merge) : lance les tests, puis, s'ils passent, calcule la nouvelle version (voir plus bas) et se connecte en SSH au VPS pour faire `git pull` et `docker compose up -d --build` ;
-3. après un déploiement réussi : publie la release GitHub de la nouvelle version et annonce les changements dans le salon **#github** (voir plus bas).
-
-On peut aussi relancer un déploiement à la main : onglet *Actions* → *CI / Déploiement* → *Run workflow*, ou `gh workflow run deploy.yml`. Ça redémarre le bot (utile après avoir changé un réglage sur le portail Discord), sans nouvelle annonce.
+Pour redéployer à la main : `gh workflow run deploy.yml`.
 
 ### Secrets
 
-À créer dans l'environnement GitHub `production` (*Settings → Environments*), ou avec `gh secret set <NOM> --env production` :
+À créer dans l'environnement GitHub `production`, ou avec `gh secret set <NOM> --env production` :
 
 | Secret | Contenu |
 | --- | --- |
@@ -114,45 +95,17 @@ On peut aussi relancer un déploiement à la main : onglet *Actions* → *CI / D
 | `VPS_APP_DIR` | chemin du dépôt cloné sur le VPS |
 | `VPS_SSH_KEY` | clé privée dédiée au déploiement |
 | `VPS_KNOWN_HOSTS` | sortie de `ssh-keyscan -p <port> <host>`, lancée depuis ta machine |
-| `DISCORD_NEWS_WEBHOOK` | URL du webhook du salon #github (facultatif) |
+| `DISCORD_NEWS_WEBHOOK` | webhook du salon #github, pour les annonces (facultatif) |
 
 ### Versions
 
-Les versions sont les tags git `vX.Y.Z`, chacun avec sa [release GitHub](https://github.com/obitw/botdiff/releases) qui liste ses changements. Rien à faire à la main : à chaque déploiement, `.github/scripts/release.py` lit les titres mergés depuis le dernier tag et choisit le numéro suivant d'après leur préfixe :
+Chaque déploiement choisit le numéro de version d'après les titres des PR mergées depuis la dernière :
 
-| Titres depuis la dernière version | Nouvelle version |
+| Titres depuis la version `1.4.2` | Nouvelle version |
 | --- | --- |
 | un `!` après le préfixe (`feat!:`, `fix!:`…) : changement incompatible | `2.0.0` |
 | au moins un `feat:` | `1.5.0` |
 | au moins un `fix:`, `perf:`, `refactor:` ou un titre sans préfixe | `1.4.3` |
-| seulement des `docs:`, `test:`, `ci:`, `chore:` | aucune, le bot reste en `1.4.2` |
+| seulement des `docs:`, `test:`, `ci:`, `chore:` | aucune |
 
-Le déploiement écrit la version dans un fichier `VERSION` sur le VPS (ignoré par git), copié dans l'image. Le bot l'affiche en statut Discord (`v1.4.2`) et dans son log de démarrage ; sans ce fichier (en local), c'est `dev`. L'annonce #github l'affiche en pied de message.
-
-Pour voir la version que publiera le prochain déploiement : `python3 .github/scripts/release.py`.
-
-### Annonces dans #github
-
-Après chaque déploiement, `.github/scripts/announce.py` poste dans #github la liste des changements déployés :
-
-- le **titre de chaque pull request** mergée, avec son lien ;
-- ou le message du commit, pour un push direct sur `main`.
-
-Le préfixe du titre devient un emoji : `feat:` ✨, `fix:` 🐛, `perf:` ⚡, `refactor:` ♻️, `docs:` 📝, `test:` 🧪, `ci:` ⚙️, `chore:` 🔧. D'où l'intérêt de titres de PR clairs.
-
-Pour créer le webhook : paramètres du salon → *Intégrations* → *Webhooks* → *Nouveau webhook* → *Copier l'URL*, puis `gh secret set DISCORD_NEWS_WEBHOOK --env production`. Sans ce secret, l'étape ne fait rien. Si l'envoi échoue, le déploiement reste réussi.
-
-Pour tester le message sans rien envoyer :
-
-```bash
-ANNOUNCE_DRY_RUN=1 GITHUB_REPOSITORY=obitw/botdiff python3 .github/scripts/announce.py <sha avant> <sha après>
-```
-
-## Branche `main` protégée
-
-Sur `main` :
-
-- on passe **par une pull request** (pas de push direct, sauf pour l'admin du dépôt) ;
-- le check **`tests`** doit passer avant de merger ;
-- **aucune approbation** n'est exigée : chaque collaborateur peut merger sa PR lui-même ;
-- force-push et suppression de `main` interdits.
+Ces titres sont repris dans la [release GitHub](https://github.com/obitw/botdiff/releases) et l'annonce #github. Le bot affiche sa version dans son statut Discord.

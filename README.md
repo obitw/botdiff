@@ -27,10 +27,7 @@
 
 </div>
 
-It tells you when a player starts a game, and at the end of every game it posts an alert in a channel: champion, KDA, CS, damage, items and LP gained or lost. It also announces rank changes, win and lose streaks and tilts, tells the story of everyone's session when they stop playing, keeps a weekly leaderboard of the tracked players and tracks everyone's rank goals.
-
-> [!TIP]
-> The bot speaks English or French: it picks the language of whoever sets it up, and `/language` changes it.
+It speaks English and French.
 
 ## Preview
 
@@ -70,7 +67,7 @@ It tells you when a player starts a game, and at the end of every game it posts 
 | | |
 | --- | --- |
 | 🎮 **Live games** | An alert as soon as a tracked player starts a game |
-| 📊 **End-of-game alerts** | Champion, KDA, items, LP gained or lost, a rating out of 10, a jab if one of yours was the worst player of the game, and a Details button |
+| 📊 **End-of-game alerts** | Champion, KDA, items, LP gained or lost, and a rating out of 10 |
 | 🏅 **Ranks** | Promotions and demotions announced in the channel |
 | 🔥 **Streaks & tilt** | Win and lose streaks, and a warning when someone is tilting |
 | 📖 **Session recap** | The story of everyone's session once they stop playing |
@@ -91,9 +88,7 @@ cp .env.example .env   # fill in DISCORD_TOKEN and RIOT_API_KEY
 docker compose up -d
 ```
 
-Then, on Discord: `/setup_channel` in the alert channel, and `/add Faker T1` for each player to follow. `/help` sums it all up in Discord.
-
-Each server can track up to 25 players by default; change it with `MAX_PLAYERS_PER_GUILD` in `.env`.
+See [Installation](docs/installation.md) for the settings.
 
 ## Commands
 
@@ -110,11 +105,11 @@ Each server can track up to 25 players by default; change it with `MAX_PLAYERS_P
 | `/champion` | Your stats on a champion against the average at your rank (lolalytics) |
 | `/compare` | Two players face to face |
 | `/leaderboard` | This week's leaderboard |
-| `/goal` | Rank goals: set one, see one (`show`), whole server (`all`), give up (`remove`) |
+| `/goal` | Rank goals: set one, see one, whole server, give up |
 | `/setup_channel` 🔒 | Choose the alert channel |
 | `/language` 🔒 | Bot language on the server |
-| `/settings` 🔒 | Server settings: who can add and remove players, game started alerts |
-| `/test_alert` 🔒 | Preview an alert: example, or a player's last game or session |
+| `/settings` 🔒 | Server settings |
+| `/test_alert` 🔒 | See what an alert looks like |
 
 🔒: restricted to members with the "Manage Server" permission.
 
@@ -123,9 +118,9 @@ Each server can track up to 25 players by default; change it with `MAX_PLAYERS_P
 📖 **Online documentation: https://obitw.github.io/botdiff/** (English, with a French version)
 
 - [Commands](docs/commands.md): every command in detail
-- [How it works](docs/how-it-works.md): alerts, ranks, tilt, session recap, leaderboard, rank goals, linked accounts, language
-- [Installation and deployment](docs/installation.md): configuration, Docker, CI/CD, secrets, #github announcements
-- [Development](docs/development.md): architecture, tests, adding a command, translations, migrations, contributing
+- [How it works](docs/how-it-works.md): alerts, recaps, leaderboard, goals
+- [Installation and deployment](docs/installation.md): host your own instance
+- [Development](docs/development.md): contribute to the code
 
 ## License
 
