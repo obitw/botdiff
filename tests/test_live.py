@@ -92,7 +92,7 @@ async def test_rang_seulement_en_classee(tracked_bot, tracking, riot, channel, d
     (alert,) = channel.sent
     description = embeds_of(alert)[0].description
     assert description.startswith("**Ahri**")
-    assert "Gold" not in description
+    assert "Or I" not in description
 
 
 async def test_aram_ni_serie_ni_phrase_de_classee(tracked_bot, tracking, riot, channel, db) -> None:
@@ -235,3 +235,46 @@ async def test_alerte_de_fin_gardee_quand_celle_du_debut_est_coupee(
     await tracking.run_cycle()
     (alert,) = channel.sent
     assert "Victoire" in embeds_of(alert)[0].description
+
+
+# ── L'alerte de fin répond à celle de début ─────────────────
+async def _play(tracking, riot, game_id: int = 200) -> None:
+    """Alice lance la partie `game_id`, puis la termine."""
+    await tracking.run_cycle()  # premier passage : point de départ
+    riot.live_games[PA] = make_live_game(game_id, [(PA, AHRI, 100)])
+    await tracking.run_cycle()
+    riot.live_games.clear()
+    riot.match_ids[PA] = ["EUW1_200", "EUW1_100"]
+
+
+async def test_alerte_de_fin_en_reponse_au_debut(tracked_bot, tracking, riot, channel) -> None:
+    await _play(tracking, riot)
+    await TrackingCog(tracked_bot).run_cycle()  # même après un redémarrage
+    start, end = channel.sent[:2]
+    assert files_of(start) == ["live.png"] and files_of(end) == ["match_0.png"]
+    assert "reference" not in start
+    reference = end["reference"]
+    assert (reference.message_id, reference.channel_id) == (CHANNEL_ID * 1000 + 1, CHANNEL_ID)
+    assert reference.fail_if_not_exists is False  # alerte supprimée : celle de fin part quand même
+
+
+async def test_pas_de_reponse_a_une_autre_partie(tracked_bot, tracking, riot, channel) -> None:
+    await _play(tracking, riot, game_id=199)
+    await tracking.run_cycle()
+    assert files_of(channel.sent[1]) == ["match_0.png"] and "reference" not in channel.sent[1]
+
+
+async def test_pas_de_reponse_dans_un_autre_salon(tracked_bot, tracking, riot, channel, db) -> None:
+    await _play(tracking, riot)
+    channel.id = CHANNEL_2  # le salon d'alerte a changé pendant la partie
+    await tracking.run_cycle()
+    assert files_of(channel.sent[1]) == ["match_0.png"] and "reference" not in channel.sent[1]
+
+
+def test_anciennes_alertes_de_debut_oubliees(db) -> None:
+    db.save_live_alert(GUILD_ID, 1, CHANNEL_ID, 10)
+    with db.conn:
+        db.conn.execute("UPDATE live_alerts SET sent_at = sent_at - 2 * 86400")
+    db.save_live_alert(GUILD_ID, 2, CHANNEL_ID, 20)
+    assert db.live_alert(GUILD_ID, 1, CHANNEL_ID) is None
+    assert db.live_alert(GUILD_ID, 2, CHANNEL_ID) == 20
