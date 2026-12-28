@@ -21,6 +21,7 @@ ARENA_WIN_PLACEMENT = 4
 # Performance d'un joueur dans sa partie (phrases de l'alerte : voir Match.performance).
 PERF_GOOD, PERF_BAD = "good", "bad"
 PERF_MIN_TEAM = 3  # en dessous, les parts de l'équipe ne veulent rien dire
+GOOD_MIN_SCORE = 7.5  # note sur 10 (Match.score) : une telle partie est bonne, quelles que soient les parts
 GOOD_MIN_KDA = 2.5
 GOOD_KILL_SHARE = 0.35  # part des kills de l'équipe
 GOOD_DAMAGE_SHARE = 0.27  # part des dégâts de l'équipe (20 % = la moyenne à cinq)
@@ -180,13 +181,16 @@ class Match:
     def performance(self, participant: Participant) -> str | None:
         """PERF_GOOD (a porté l'équipe), PERF_BAD (beaucoup de morts, peu d'apport) ou None (entre les deux).
 
-        Comparée à l'équipe : un KDA seul ne dit pas qui a fait la partie. None aussi en Arène et dans
-        un remake, où ces parts ne veulent rien dire.
+        Comparée à l'équipe : un KDA seul ne dit pas qui a fait la partie. Une très bonne note suffit : un
+        13/0 dans une équipe où tout le monde a tué n'a pas une grosse part des kills. None aussi en Arène
+        et dans un remake, où ces parts ne veulent rien dire.
         """
         p = participant
         team = [x for x in self.participants if x.team_id == p.team_id]
         if self.is_arena or self.is_remake(p) or len(team) < PERF_MIN_TEAM:
             return None
+        if (self.score(p) or 0) >= GOOD_MIN_SCORE:
+            return PERF_GOOD
         team_kills = max(sum(x.kills for x in team), 1)
         damage_share = p.damage / max(sum(x.damage for x in team), 1)
         if p.kda >= GOOD_MIN_KDA:
