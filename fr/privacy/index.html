@@ -783,7 +783,7 @@
 
 
 <h1 id="politique-de-confidentialite">Politique de confidentialité<a class="headerlink" href="#politique-de-confidentialite" title="Permanent link">&para;</a></h1>
-<p><em>Dernière mise à jour : 17 décembre 2026</em></p>
+<p><em>Dernière mise à jour : 28 décembre 2026</em></p>
 <p>Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses contributeurs (« nous »). Son <a href="https://github.com/obitw/botdiff">code source</a> est public : tout ce qui suit peut être vérifié. Si quelqu'un héberge sa propre copie du bot, c'est cette personne qui en est responsable, pas nous.</p>
 <h2 id="ce-que-le-bot-enregistre">Ce que le bot enregistre<a class="headerlink" href="#ce-que-le-bot-enregistre" title="Permanent link">&para;</a></h2>
 <p><strong>Sur chaque compte League of Legends suivi</strong>, pour chaque serveur Discord :</p>
@@ -798,7 +798,7 @@
 <p><strong>Sur chaque serveur Discord</strong> : son ID, l'ID du salon des alertes, la langue et les réglages.</p>
 <p>Toute personne qui peut utiliser <code>/add</code> sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec <code>/settings</code>.</p>
 <h2 id="messages-et-logs">Messages et logs<a class="headerlink" href="#messages-et-logs" title="Permanent link">&para;</a></h2>
-<p>Pour reconnaître les commandes <code>$</code>, le bot reçoit les messages des salons qu'il peut voir. Il ignore les autres, et n'enregistre pas les messages dans sa base.</p>
+<p>Le bot ne lit pas les conversations du serveur : Discord ne lui transmet que le contenu des messages qui le mentionnent, et de ceux qu'on lui envoie en privé. Il n'enregistre pas ces messages dans sa base.</p>
 <p>Ses logs techniques contiennent, pour chaque commande : la commande et ses arguments, la date, l'ID et le nom du serveur, l'ID Discord et le nom affiché de l'utilisateur, et l'erreur éventuelle. Ils contiennent aussi les événements du bot, comme les alertes envoyées et les Riot ID concernés. Ils servent à corriger les problèmes et à suivre le fonctionnement du bot.</p>
 <h2 id="cache">Cache<a class="headerlink" href="#cache" title="Permanent link">&para;</a></h2>
 <p>Pour ne pas demander deux fois la même chose à Riot, le bot garde sur son serveur :</p>

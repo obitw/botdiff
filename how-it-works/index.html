@@ -967,7 +967,7 @@
 <li><strong>The first <code>/setup_channel</code></strong> saves that language for the server: automatic alerts use it, and so do all replies from then on.</li>
 <li><strong><code>/language</code></strong> changes it at any time.</li>
 </ul>
-<p><code>$</code> commands don't tell the bot the user's language: as long as no language is saved, they reply in French, and <code>$setup_channel</code> saves French. Mentioning the bot (<code>@BotDiff</code>) gets a reply in both languages until then.</p>
+<p>A message doesn't tell the bot its author's language: as long as no language is saved, mentioning the bot (<code>@BotDiff</code>) gets a reply in both languages.</p>
 <p>The <strong>slash command descriptions</strong> follow each member's Discord language: French for a French Discord, English otherwise. Discord doesn't allow setting them per server.</p>
 <p>Command names (<code>/add</code>, <code>/history</code>…) are the same in both languages.</p>
 <h2 id="riot-api-limits">Riot API limits<a class="headerlink" href="#riot-api-limits" title="Permanent link">&para;</a></h2>
@@ -989,8 +989,8 @@ on the <code>botdiff.audit</code> logger:</p>
 EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EUW']"}
 </code></pre></div>
 <ul>
-<li><code>src</code>: <code>slash</code> or <code>prefix</code> (<code>$</code> commands).</li>
-<li>Durations: <code>ms</code> is the total time seen by the user (from click to reply), <code>bot_ms</code> the processing by the bot (reply included), <code>discord_ms</code> the delay between the click and the bot receiving it (slash commands only).</li>
+<li><code>src</code>: always <code>slash</code> (<code>prefix</code> in logs from before version 2.0.0).</li>
+<li>Durations: <code>ms</code> is the total time seen by the user (from click to reply), <code>bot_ms</code> the processing by the bot (reply included), <code>discord_ms</code> the delay between the click and the bot receiving it.</li>
 <li><code>status</code>: <code>ok</code>, <code>user_error</code> (error explained to the user, <code>error</code> holds the message key) or <code>error</code> (bug, details are also in the <code>ERROR</code> logs).</li>
 <li>Events: <code>match_alert</code> (game alert sent), <code>live_alert</code> (game started alert sent), <code>weekly_recap</code> (weekly leaderboard), <code>goal_reminder</code> (goal check), <code>session_recap</code> (session recap), <code>riot_id_changed</code> (a tracked player's name or tag changed).</li>
 </ul>

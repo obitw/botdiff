@@ -783,7 +783,7 @@
 
 
 <h1 id="privacy-policy">Privacy Policy<a class="headerlink" href="#privacy-policy" title="Permanent link">&para;</a></h1>
-<p><em>Last updated: December 17, 2026</em></p>
+<p><em>Last updated: December 28, 2026</em></p>
 <p>This page covers the public BotDiff bot and this website. BotDiff is run by its contributors ("we"). Its <a href="https://github.com/obitw/botdiff">source code</a> is public, so everything below can be checked. If someone else hosts their own copy of the bot, they are responsible for it, not us.</p>
 <h2 id="what-the-bot-stores">What the bot stores<a class="headerlink" href="#what-the-bot-stores" title="Permanent link">&para;</a></h2>
 <p><strong>About each tracked League of Legends account</strong>, per Discord server:</p>
@@ -798,7 +798,7 @@
 <p><strong>About each Discord server</strong>: its ID, the alert channel's ID, the language and the settings.</p>
 <p>Anyone who can use <code>/add</code> on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with <code>/settings</code>.</p>
 <h2 id="messages-and-logs">Messages and logs<a class="headerlink" href="#messages-and-logs" title="Permanent link">&para;</a></h2>
-<p>To recognize <code>$</code> commands, the bot receives the messages of the channels it can see. It ignores the others, and does not save messages in its database.</p>
+<p>The bot doesn't read the server's conversations: Discord only gives it the content of messages that mention it, and of those sent to it privately. It does not save these messages in its database.</p>
 <p>Its technical logs contain, for each command: the command and its arguments, the date, the server's ID and name, the user's Discord ID and display name, and any error. They also contain the events of the bot, such as the alerts sent and the Riot IDs concerned. They are used to fix problems and follow how the bot is running.</p>
 <h2 id="cache">Cache<a class="headerlink" href="#cache" title="Permanent link">&para;</a></h2>
 <p>To avoid asking Riot for the same thing twice, the bot keeps on its server:</p>

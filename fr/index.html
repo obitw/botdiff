@@ -773,7 +773,7 @@
 <em>Modifier le salon → Permissions → Ajouter des membres ou des rôles → BotDiff</em>, avec « Voir le salon »,
 « Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
 Sans ça, les commandes <code>/</code> répondent quand même (Discord les affiche sans vérifier l'accès du bot),
-mais les alertes et les commandes <code>$</code> n'arrivent jamais. Pour vérifier : tapez <code>$list</code> dans le salon, le bot doit répondre.</p>
+mais les alertes n'arrivent jamais. Pour vérifier : relancez <code>/setup_channel</code> dans le salon, le bot dit s'il lui manque une permission.</p>
 </div>
 <h2 id="questions-frequentes">Questions fréquentes<a class="headerlink" href="#questions-frequentes" title="Permanent link">&para;</a></h2>
 <details class="question">
@@ -793,16 +793,12 @@ mais les alertes et les commandes <code>$</code> n'arrivent jamais. Pour vérifi
 <p>Français ou anglais : il prend la langue Discord de la personne qui lance <code>/setup_channel</code>, et <code>/language</code> la change à tout moment.</p>
 </details>
 <details class="question">
-<summary>Faut-il utiliser les commandes slash ?</summary>
-<p>Non. Toutes les commandes marchent aussi avec le préfixe <code>$</code>, comme Mudae : <code>$history Hide on bush#KR1</code>.</p>
-</details>
-<details class="question">
 <summary>Comment arrêter de suivre un joueur ?</summary>
 <p>Avec <code>/remove</code>. Ses parties et son objectif sur votre serveur sont effacés de la base du bot.</p>
 </details>
 <h2 id="pour-aller-plus-loin">Pour aller plus loin<a class="headerlink" href="#pour-aller-plus-loin" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="commands/"><strong>Commandes</strong></a> : chaque commande en détail, et comment écrire les arguments avec <code>$</code>.</li>
+<li><a href="commands/"><strong>Commandes</strong></a> : chaque commande en détail.</li>
 <li><a href="how-it-works/"><strong>Fonctionnement</strong></a> : alertes, rangs, tilt, récap de session, classement, objectifs.</li>
 <li><a href="installation/"><strong>Héberger le bot</strong></a> : faire tourner votre propre instance de BotDiff avec Docker, si vous préférez ne pas utiliser le bot public.</li>
 </ul>

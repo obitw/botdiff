@@ -773,7 +773,7 @@
 <em>Edit Channel → Permissions → Add members or roles → BotDiff</em>, with "View Channel",
 "Send Messages", "Embed Links" and "Attach Files".
 Without it, <code>/</code> commands still reply (Discord shows them without checking the bot's access),
-but alerts and <code>$</code> commands never arrive. To check: type <code>$list</code> in the channel, the bot should reply.</p>
+but alerts never arrive. To check: run <code>/setup_channel</code> again in the channel, the bot says if a permission is missing.</p>
 </div>
 <h2 id="frequently-asked-questions">Frequently asked questions<a class="headerlink" href="#frequently-asked-questions" title="Permanent link">&para;</a></h2>
 <details class="question">
@@ -793,16 +793,12 @@ but alerts and <code>$</code> commands never arrive. To check: type <code>$list<
 <p>English or French: it picks the Discord language of the person who runs <code>/setup_channel</code>, and <code>/language</code> changes it at any time.</p>
 </details>
 <details class="question">
-<summary>Do I have to use slash commands?</summary>
-<p>No. Every command also works with the <code>$</code> prefix, like Mudae: <code>$history Hide on bush#KR1</code>.</p>
-</details>
-<details class="question">
 <summary>How do I stop following a player?</summary>
 <p>With <code>/remove</code>. The player's games and goal on your server are deleted from the bot's database.</p>
 </details>
 <h2 id="learn-more">Learn more<a class="headerlink" href="#learn-more" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="commands/"><strong>Commands</strong></a>: every command in detail, and how to write the arguments with <code>$</code>.</li>
+<li><a href="commands/"><strong>Commands</strong></a>: every command in detail.</li>
 <li><a href="how-it-works/"><strong>How it works</strong></a>: alerts, ranks, tilt, session recap, leaderboard, goals.</li>
 <li><a href="installation/"><strong>Host the bot</strong></a>: run your own BotDiff instance with Docker, if you'd rather not use the public bot.</li>
 </ul>

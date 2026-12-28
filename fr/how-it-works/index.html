@@ -966,7 +966,7 @@
 <li><strong>Le premier <code>/setup_channel</code></strong> enregistre cette langue pour le serveur : les alertes automatiques l'utilisent, et toutes les réponses aussi à partir de là.</li>
 <li><strong><code>/language</code></strong> la change à tout moment.</li>
 </ul>
-<p>Les commandes <code>$</code> n'indiquent pas la langue de l'utilisateur : tant qu'aucune langue n'est enregistrée, elles répondent en français, et <code>$setup_channel</code> enregistre le français. Une mention du bot (<code>@BotDiff</code>) reçoit d'ici là une réponse dans les deux langues.</p>
+<p>Un message n'indique pas la langue de son auteur : tant qu'aucune langue n'est enregistrée, une mention du bot (<code>@BotDiff</code>) reçoit une réponse dans les deux langues.</p>
 <p>Les <strong>descriptions des commandes slash</strong> suivent la langue du Discord de chaque membre : français pour un Discord en français, anglais sinon. Discord ne permet pas de les régler par serveur.</p>
 <p>Les noms des commandes (<code>/add</code>, <code>/history</code>…) restent les mêmes dans les deux langues.</p>
 <h2 id="limites-de-lapi-riot">Limites de l'API Riot<a class="headerlink" href="#limites-de-lapi-riot" title="Permanent link">&para;</a></h2>
@@ -988,8 +988,8 @@ sur le logger <code>botdiff.audit</code> :</p>
 EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EUW']"}
 </code></pre></div>
 <ul>
-<li><code>src</code> : <code>slash</code> ou <code>prefix</code> (commandes « $ »).</li>
-<li>Durées : <code>ms</code> est la durée totale vue par l'utilisateur (du clic à la réponse), <code>bot_ms</code> le traitement par le bot (réponse comprise), <code>discord_ms</code> le délai entre le clic et la réception par le bot (commandes slash uniquement).</li>
+<li><code>src</code> : toujours <code>slash</code> (<code>prefix</code> dans les logs antérieurs à la version 2.0.0).</li>
+<li>Durées : <code>ms</code> est la durée totale vue par l'utilisateur (du clic à la réponse), <code>bot_ms</code> le traitement par le bot (réponse comprise), <code>discord_ms</code> le délai entre le clic et la réception par le bot.</li>
 <li><code>status</code> : <code>ok</code>, <code>user_error</code> (erreur expliquée à l'utilisateur, <code>error</code> contient la clé du message) ou <code>error</code> (bug, le détail est aussi dans les logs <code>ERROR</code>).</li>
 <li>Événements : <code>match_alert</code> (alerte de partie envoyée), <code>live_alert</code> (alerte en game envoyée), <code>weekly_recap</code> (classement hebdo), <code>goal_reminder</code> (point objectifs), <code>session_recap</code> (récap de session), <code>riot_id_changed</code> (pseudo ou tag d'un joueur suivi changé).</li>
 </ul>
