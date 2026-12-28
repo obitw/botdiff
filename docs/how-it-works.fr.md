@@ -18,7 +18,7 @@ Pas d'alerte pour les parties personnalisées, l'entraînement et les tutoriels.
 
 ## Alerte de fin de partie
 
-À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus.
+À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. Le message répond à l'alerte en game de la même partie.
 
 ![Alerte de fin de partie](images/alerte.png){ width="560" }
 

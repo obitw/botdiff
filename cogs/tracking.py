@@ -219,14 +219,13 @@ def _last_ranked_matches(
     return last
 
 
-async def _send(channel: Any, what: str, **message: Any) -> bool:
-    """Envoie un message ; en cas de refus de Discord, l'erreur est journalisée (« Impossible d'envoyer … »)."""
+async def _send(channel: Any, what: str, **message: Any) -> discord.Message | None:
+    """Envoie un message. Refusé par Discord : None, et l'erreur est journalisée (« Impossible d'envoyer … »)."""
     try:
-        await channel.send(**message)
+        return await channel.send(**message)
     except discord.HTTPException as exc:
         logger.error("Impossible d'envoyer %s : %s", what, exc)
-        return False
-    return True
+        return None
 
 
 class TrackingCog(commands.Cog):
@@ -628,7 +627,10 @@ class TrackingCog(commands.Cog):
         )
         intro = alert_text(match, refs, self.bot.variants, players[0].guild_id, lang)
         what = f"l'alerte du match {match.match_id}"
-        if not await _send(channel, what, **card_message(embeds, files, view, intro)):
+        message = card_message(embeds, files, view, intro)
+        if (reference := self._live_alert_reference(match, players[0].guild_id, channel)) is not None:
+            message["reference"] = reference
+        if not await _send(channel, what, **message):
             return
         logger.info("Alerte envoyée pour le match %s (serveur %s).", match.match_id, players[0].guild_id)
         log_event(
@@ -641,6 +643,18 @@ class TrackingCog(commands.Cog):
             key = variant_key("tilt", match.mode)
             index = self.bot.variants.index(player.guild_id, lang, key)
             await _send(channel, "l'alerte tilt", content=tilt_message(player, lang, index, key))
+
+    def _live_alert_reference(
+        self, match: Match, guild_id: int, channel: Any
+    ) -> discord.MessageReference | None:
+        """L'alerte de début de cette partie, pour y répondre. Supprimée entre-temps : Discord l'ignore."""
+        game_id = match.match_id.rpartition("_")[2]  # « EUW1_123 » → 123, le numéro donné par Spectator-V5
+        message_id = self.bot.db.live_alert(guild_id, int(game_id), channel.id) if game_id.isdigit() else None
+        if message_id is None:
+            return None
+        return discord.MessageReference(
+            message_id=message_id, channel_id=channel.id, guild_id=guild_id, fail_if_not_exists=False
+        )
 
     def _record_result(self, match: Match, player: TrackedPlayer, lp_change: int | None) -> bool:
         """Enregistre la partie et la série du joueur. True s'il vient d'atteindre la série de l'alerte tilt."""
@@ -708,7 +722,8 @@ class TrackingCog(commands.Cog):
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed, files = await build_live_card(game, game_players, lang)
             message = card_message([embed], files, content=intro)
-            if await _send(channel, f"l'alerte en game (partie {game_id})", **message):
+            if sent := await _send(channel, f"l'alerte en game (partie {game_id})", **message):
+                self.bot.db.save_live_alert(guild_id, game_id, channel.id, sent.id)
                 log_event(
                     "live_alert",
                     game_id=game_id,

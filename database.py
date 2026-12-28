@@ -7,6 +7,7 @@ Tables :
   • guild_settings   – langue de chaque serveur
   • guild_options    – réglages oui/non de chaque serveur (/settings), seulement ceux qui ont été changés
   • goals            – objectif de rang de chaque compte suivi (voir goals.py)
+  • live_alerts      – alertes de début de partie, auxquelles l'alerte de fin répond
   • lp_history       – LP de chaque compte après ses classées Solo/Duo (courbe de /profile, voir lp_history.py)
 
 tracked_players.session_recap_at : fin de la dernière partie prise en compte par les récaps
@@ -343,6 +344,21 @@ def _migration_16_unused(conn: sqlite3.Connection) -> None:
     conn.execute("CREATE TABLE IF NOT EXISTS backup_messages (message_id INTEGER PRIMARY KEY)")
 
 
+def _migration_17_live_alerts(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS live_alerts (
+            guild_id   INTEGER NOT NULL,
+            game_id    INTEGER NOT NULL,
+            channel_id INTEGER NOT NULL,
+            message_id INTEGER NOT NULL,
+            sent_at    INTEGER NOT NULL,
+            PRIMARY KEY (guild_id, game_id)
+        )
+        """
+    )
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -361,7 +377,10 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_14_guild_options,
     _migration_15_key_change,
     _migration_16_unused,
+    _migration_17_live_alerts,
 ]
+
+LIVE_ALERT_KEPT_S = 24 * 3600  # une partie est finie bien avant
 
 # Tables à mettre à jour quand un PUUID change (un test vérifie qu'il n'en manque pas).
 PUUID_TABLES = ("tracked_players", "match_results", "lp_history", "goals")
@@ -565,6 +584,25 @@ class Database:
                 "UPDATE tracked_players SET live_game_id=? WHERE puuid=? AND guild_id=?",
                 (game_id, puuid, guild_id),
             )
+
+    def save_live_alert(self, guild_id: int, game_id: int, channel_id: int, message_id: int) -> None:
+        """Retient l'alerte de début d'une partie, et oublie celles des parties finies depuis longtemps."""
+        now = int(time.time())
+        with self.conn:
+            self.conn.execute("DELETE FROM live_alerts WHERE sent_at < ?", (now - LIVE_ALERT_KEPT_S,))
+            self.conn.execute(
+                "INSERT OR REPLACE INTO live_alerts (guild_id, game_id, channel_id, message_id, sent_at)"
+                " VALUES (?, ?, ?, ?, ?)",
+                (guild_id, game_id, channel_id, message_id, now),
+            )
+
+    def live_alert(self, guild_id: int, game_id: int, channel_id: int) -> int | None:
+        """Message de l'alerte de début de cette partie, s'il est dans ce salon."""
+        row = self.conn.execute(
+            "SELECT message_id FROM live_alerts WHERE guild_id=? AND game_id=? AND channel_id=?",
+            (guild_id, game_id, channel_id),
+        ).fetchone()
+        return row["message_id"] if row else None
 
     def update_streak(self, puuid: str, guild_id: int, streak: int) -> None:
         with self.conn:

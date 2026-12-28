@@ -228,8 +228,9 @@ class FakeChannel:
         self.id = channel_id
         self.sent: list[dict[str, Any]] = []
 
-    async def send(self, content: str | None = None, **kwargs: Any) -> None:
+    async def send(self, content: str | None = None, **kwargs: Any) -> Any:
         self.sent.append(_received(content, kwargs))
+        return types.SimpleNamespace(id=self.id * 1000 + len(self.sent))
 
 
 class FakeInteraction:
