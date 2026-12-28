@@ -9,6 +9,7 @@ import types
 import pytest
 
 from audit import command_options, log_command, log_event
+from riot_api import RiotAPIError
 
 from .conftest import FakeInteraction, invoke  # noqa: F401
 
@@ -52,6 +53,22 @@ async def test_slash_errors_are_journaled(caplog, bot, cmds) -> None:
     (cmd,) = records(caplog)
     assert cmd["cmd"] == "history" and cmd["src"] == "slash" and cmd["status"] == "user_error"
     assert cmd["error"]  # clé du message montré à l'utilisateur
+
+
+@pytest.mark.parametrize(
+    ("status", "expected", "error"),
+    [(404, "user_error", "error_not_found"), (503, "error", "RiotAPIError: Riot API 503: boom")],
+)
+async def test_compte_introuvable_n_est_pas_un_bug(caplog, bot, cmds, riot, status, expected, error) -> None:
+    async def get_player(*_args):
+        raise RiotAPIError(status, "boom")
+
+    riot.get_player = get_player
+    caplog.set_level(logging.INFO)
+    await invoke(cmds, cmds.add, FakeInteraction(bot), "Inconnu", "EUW")
+    (cmd,) = records(caplog)
+    assert (cmd["status"], cmd["error"]) == (expected, error)
+    assert any(r.levelno == logging.ERROR for r in caplog.records) is (expected == "error")
 
 
 async def test_durees_separees_discord_et_bot(caplog, bot) -> None:
