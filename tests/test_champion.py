@@ -8,7 +8,6 @@ import pytest
 from discord import app_commands
 
 import lolalytics
-from cogs.prefix import split_arguments
 from embeds.champion import compare
 from embeds.utils import Champion, find_champion
 from lolalytics import ChampionAverages, LolalyticsError, champion_slug, parse_averages, tier_param
@@ -83,23 +82,6 @@ async def test_comparaison(bot, cmds, ahri_games, fake_lola) -> None:
     assert embed.footer.text == "Moyennes par partie : lolalytics.com · patch actuel · Solo/Duo"
 
 
-async def test_lee_sin_en_deux_mots(bot, cmds, ahri_games, fake_lola, monkeypatch) -> None:
-    """« $champion Lee Sin » : le 2e mot n'est pas un pseudo."""
-    import embeds.utils
-
-    async def champions() -> dict[int, Champion]:
-        return {64: Champion("LeeSin", "Lee Sin")}
-
-    monkeypatch.setattr(embeds.utils, "get_champions", champions)
-    bot.db.add_player("Alice", "EUW", PA, 1)
-    bot.db.link_discord(PA, 1, 42)
-    it = FakeInteraction(bot)
-    await invoke(cmds, cmds.champion, it, "Lee", "Sin")
-    assert it.sent[0]["content"] == (
-        "❌ Aucune partie de **Lee Sin** dans les 20 dernières classées Solo/Duo de **Alice#EUW**."
-    )
-
-
 async def test_champion_inconnu(bot, cmds, fake_lola) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.champion, it, "Pikachu", "Alice", "EUW")
@@ -139,23 +121,6 @@ async def test_rang_choisi(bot, cmds, ahri_games, fake_lola) -> None:
     await invoke(cmds, cmds.champion, it, "Ahri", "Alice", "EUW", diamond)
     assert fake_lola.calls == [("Ahri", "DIAMOND", "MIDDLE")]
     assert embeds_of(it.sent[0])[0].description.startswith("Comparé aux joueurs **Diamond** en **mid**")
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("Ahri", {"champion": "Ahri"}),
-        ("Ahri gold", {"champion": "Ahri", "rang": "gold"}),
-        ("Lee Sin Gold", {"champion": "Lee", "riot_id": "Sin", "rang": "Gold"}),
-        ("Ahri Faker T1 gold", {"champion": "Ahri", "riot_id": "Faker", "tag": "T1", "rang": "gold"}),
-        ("Ahri Faker#T1 gold", {"champion": "Ahri", "riot_id": "Faker", "tag": "T1", "rang": "gold"}),
-        ("Lee Sin Faker#T1", {"champion": "Lee Sin", "riot_id": "Faker", "tag": "T1"}),
-        ("Lee Sin Faker#T1 gold", {"champion": "Lee Sin", "riot_id": "Faker", "tag": "T1", "rang": "gold"}),
-        ("Ahri Gold#EUW", {"champion": "Ahri", "riot_id": "Gold", "tag": "EUW"}),
-    ],
-)
-def test_rang_avec_le_prefixe(cmds, text: str, expected: dict[str, str]) -> None:
-    assert split_arguments(cmds.champion, text) == expected
 
 
 def test_morts_plus_bas_c_est_mieux() -> None:

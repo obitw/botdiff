@@ -164,13 +164,10 @@ MESSAGES: dict[str, dict[str, str]] = {
     "help_more": {
         "fr": (
             "🌐 `/language` change la langue du bot (français ou anglais).\n"
-            "⌨️ Chaque commande marche aussi avec `$` : `$history Hide on bush#KR1`.\n"
             "📖 Documentation complète : {docs}"
         ),
         "en": (
-            "🌐 `/language` changes the bot's language (English or French).\n"
-            "⌨️ Every command also works with `$`: `$history Hide on bush#KR1`.\n"
-            "📖 Full documentation: {docs}"
+            "🌐 `/language` changes the bot's language (English or French).\n📖 Full documentation: {docs}"
         ),
     },
     "help_mention": {
@@ -223,22 +220,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "Aucune partie récente trouvée pour **{player}**.",
         "en": "No recent games found for **{player}**.",
     },
-    # ── Commandes préfixées ($list…) ───────────────────────
-    "prefix_usage": {"fr": "Utilisation : `{usage}`", "en": "Usage: `{usage}`"},
-    "prefix_usage_group": {"fr": "Utilisation : {usage}", "en": "Usage: {usage}"},
-    "prefix_forbidden": {
-        "fr": "❌ Il faut la permission « Gérer le serveur » pour cette commande.",
-        "en": "❌ This command needs the “Manage Server” permission.",
-    },
-    "prefix_bad_choice": {
-        "fr": "❌ Valeur invalide pour `{param}` : choisis parmi {choices}.",
-        "en": "❌ Invalid value for `{param}`: pick one of {choices}.",
-    },
-    "prefix_bad_member": {
-        "fr": "❌ Membre introuvable : {member}. Mentionne-le avec @.",
-        "en": "❌ Member not found: {member}. Mention them with @.",
-    },
-    "prefix_bad_value": {"fr": "❌ Valeur invalide pour `{param}`.", "en": "❌ Invalid value for `{param}`."},
     # ── Erreurs ────────────────────────────────────────────
     "error_not_found": {
         "fr": "❌ Joueur ou partie introuvable. Vérifie le pseudo et le tag.",

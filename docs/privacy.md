@@ -4,7 +4,7 @@ description: What BotDiff stores, why, for how long, and how to have it deleted.
 
 # Privacy Policy
 
-*Last updated: December 17, 2026*
+*Last updated: December 28, 2026*
 
 This page covers the public BotDiff bot and this website. BotDiff is run by its contributors ("we"). Its [source code](https://github.com/obitw/botdiff) is public, so everything below can be checked. If someone else hosts their own copy of the bot, they are responsible for it, not us.
 
@@ -26,7 +26,7 @@ Anyone who can use `/add` on a server can have an account tracked there, includi
 
 ## Messages and logs
 
-To recognize `$` commands, the bot receives the messages of the channels it can see. It ignores the others, and does not save messages in its database.
+The bot doesn't read the server's conversations: Discord only gives it the content of messages that mention it, and of those sent to it privately. It does not save these messages in its database.
 
 Its technical logs contain, for each command: the command and its arguments, the date, the server's ID and name, the user's Discord ID and display name, and any error. They also contain the events of the bot, such as the alerts sent and the Riot IDs concerned. They are used to fix problems and follow how the bot is running.
 

@@ -55,19 +55,12 @@ def test_serveur_inconnu(started, monkeypatch) -> None:
         main.main()
 
 
-def test_sans_intent_message_content_le_bot_demarre_quand_meme(started, monkeypatch) -> None:
-    import discord
-
-    attempts = []
-
-    def run(self, *args, **kwargs):
-        attempts.append(self.intents.message_content)
-        if self.intents.message_content:
-            raise discord.PrivilegedIntentsRequired(None)
-
-    monkeypatch.setattr(main.BotDiff, "run", run)
+def test_aucun_intent_privilegie(started, monkeypatch) -> None:
+    intents = []
+    monkeypatch.setattr(main.BotDiff, "run", lambda self, *a, **k: intents.append(self.intents))
     main.main()
-    assert attempts == [True, False]
+    (used,) = intents
+    assert not (used.message_content or used.members or used.presences)
 
 
 @pytest.mark.parametrize(("value", "expected"), [(None, 25), ("", 25), ("100", 100), ("0", 0)])

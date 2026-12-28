@@ -30,7 +30,7 @@
 It tells you when a player starts a game, and at the end of every game it posts an alert in a channel: champion, KDA, CS, damage, items and LP gained or lost. It also announces rank changes, win and lose streaks and tilts, tells the story of everyone's session when they stop playing, keeps a weekly leaderboard of the tracked players and tracks everyone's rank goals.
 
 > [!TIP]
-> Commands work as slash commands (`/history`) or with the `$` prefix, like Mudae (`$history Faker#T1`). The bot speaks English or French: it picks the language of whoever sets it up, and `/language` changes it.
+> The bot speaks English or French: it picks the language of whoever sets it up, and `/language` changes it.
 
 ## Preview
 
@@ -91,31 +91,31 @@ Each server can track up to 25 players by default; change it with `MAX_PLAYERS_P
 
 ## Commands
 
-| Slash | With `$` | What it does |
-| --- | --- | --- |
-| `/help` | `$help` | How the bot works and list of commands |
-| `/add` | `$add Faker#T1` | Track a player |
-| `/remove` | `$remove Faker` | Stop tracking a player |
-| `/list` | `$list` | List the tracked players |
-| `/link` | `$link Faker` | Link a tracked account to a Discord member |
-| `/unlink` | `$unlink Faker` | Remove that link |
-| `/history` | `$history` | Last 5 games (without a name: your linked account) |
-| `/profile` | `$profile` | Ranks, LP graph, averages, favorite champions |
-| `/champion` | `$champion Ahri` | Your stats on a champion against the average at your rank (lolalytics) |
-| `/leaderboard` | `$leaderboard last week` | This week's leaderboard |
-| `/goal` | `$goal set platinum IV 31/12` | Rank goals: set one, see one (`show`), whole server (`all`), give up (`remove`) |
-| `/setup_channel` 🔒 | `$setup_channel` | Choose the alert channel |
-| `/language` 🔒 | `$language en` | Bot language on the server |
-| `/settings` 🔒 | `$settings managers_only on` | Server settings: who can add and remove players, game started alerts |
-| `/test_alert` 🔒 | `$test_alert` | Preview an alert: example, or a player's last game or session |
+| Command | What it does |
+| --- | --- |
+| `/help` | How the bot works and list of commands |
+| `/add` | Track a player |
+| `/remove` | Stop tracking a player |
+| `/list` | List the tracked players |
+| `/link` | Link a tracked account to a Discord member |
+| `/unlink` | Remove that link |
+| `/history` | Last 5 games (without a name: your linked account) |
+| `/profile` | Ranks, LP graph, averages, favorite champions |
+| `/champion` | Your stats on a champion against the average at your rank (lolalytics) |
+| `/leaderboard` | This week's leaderboard |
+| `/goal` | Rank goals: set one, see one (`show`), whole server (`all`), give up (`remove`) |
+| `/setup_channel` 🔒 | Choose the alert channel |
+| `/language` 🔒 | Bot language on the server |
+| `/settings` 🔒 | Server settings: who can add and remove players, game started alerts |
+| `/test_alert` 🔒 | Preview an alert: example, or a player's last game or session |
 
-🔒: restricted to members with the "Manage Server" permission. **Every** command works with `$`.
+🔒: restricted to members with the "Manage Server" permission.
 
 ## Documentation
 
 📖 **Online documentation: https://obitw.github.io/botdiff/** (English, with a French version)
 
-- [Commands](docs/commands.md): every command in detail, and how to write the arguments with `$`
+- [Commands](docs/commands.md): every command in detail
 - [How it works](docs/how-it-works.md): alerts, ranks, tilt, session recap, leaderboard, rank goals, linked accounts, language
 - [Installation and deployment](docs/installation.md): configuration, Docker, CI/CD, secrets, #github announcements
 - [Development](docs/development.md): architecture, tests, adding a command, translations, migrations, contributing

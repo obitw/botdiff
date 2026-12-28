@@ -84,7 +84,7 @@ That's it: the next game finished by a tracked player will show up in the channe
     *Edit Channel → Permissions → Add members or roles → BotDiff*, with "View Channel",
     "Send Messages", "Embed Links" and "Attach Files".
     Without it, `/` commands still reply (Discord shows them without checking the bot's access),
-    but alerts and `$` commands never arrive. To check: type `$list` in the channel, the bot should reply.
+    but alerts never arrive. To check: run `/setup_channel` again in the channel, the bot says if a permission is missing.
 
 ## Frequently asked questions
 
@@ -100,14 +100,11 @@ That's it: the next game finished by a tracked player will show up in the channe
 ??? question "Which language does the bot speak?"
     English or French: it picks the Discord language of the person who runs `/setup_channel`, and `/language` changes it at any time.
 
-??? question "Do I have to use slash commands?"
-    No. Every command also works with the `$` prefix, like Mudae: `$history Hide on bush#KR1`.
-
 ??? question "How do I stop following a player?"
     With `/remove`. The player's games and goal on your server are deleted from the bot's database.
 
 ## Learn more
 
-- [**Commands**](commands.md): every command in detail, and how to write the arguments with `$`.
+- [**Commands**](commands.md): every command in detail.
 - [**How it works**](how-it-works.md): alerts, ranks, tilt, session recap, leaderboard, goals.
 - [**Host the bot**](installation.md): run your own BotDiff instance with Docker, if you'd rather not use the public bot.

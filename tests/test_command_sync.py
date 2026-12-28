@@ -86,12 +86,12 @@ async def test_empreinte_des_vraies_commandes_stable(riot, db) -> None:
     for _ in range(2):
         bot = BotDiff(riot_api=riot, db=db)
         bot._connection.application_id = 123
-        for ext in ("cogs.commands", "cogs.prefix"):
+        for ext in ("cogs.commands", "cogs.mention"):
             await bot.load_extension(ext)
         await bot.tree.set_translator(CommandTranslator())
         payload = await command_payload(bot.tree)
         assert len(payload) > 5
         prints.append(fingerprint(123, payload))
-        for ext in ("cogs.commands", "cogs.prefix"):
+        for ext in ("cogs.commands", "cogs.mention"):
             await bot.unload_extension(ext)
     assert prints[0] == prints[1]

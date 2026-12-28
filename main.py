@@ -61,35 +61,18 @@ def main() -> None:
     # Statut du bot sur Discord : sa version (« v1.4.2 »), sauf hors déploiement.
     activity = discord.CustomActivity(name=f"v{version}") if version != DEV else None
 
-    def run(message_content: bool) -> None:
-        disk = DiskCache(DATA_DIR / "cache.db")
-        riot = RiotAPI(
-            api_key=riot_api_key,
-            region=region,
-            rate_limits=rate_limits,
-            disk=disk,
-            platform=platform,
-        )
-        bot = BotDiff(
-            riot_api=riot,
-            db=Database(),
-            message_content=message_content,
-            disk=disk,
-            max_players=max_players,
-            activity=activity,
-        )
-        bot.run(discord_token, log_handler=None)
+    disk = DiskCache(DATA_DIR / "cache.db")
+    riot = RiotAPI(
+        api_key=riot_api_key,
+        region=region,
+        rate_limits=rate_limits,
+        disk=disk,
+        platform=platform,
+    )
+    bot = BotDiff(riot_api=riot, db=Database(), disk=disk, max_players=max_players, activity=activity)
 
     logging.info("Démarrage de BotDiff %s (serveur par défaut %s, région %s)…", version, platform, region)
-    try:
-        run(message_content=True)
-    except discord.PrivilegedIntentsRequired:
-        # Sans l'intent « Message Content », le bot tourne quand même, sans les commandes « $ ».
-        logging.error(
-            "Intent Message Content non activé sur le portail développeur Discord :"
-            " commandes « $ » désactivées, seules les commandes slash marchent."
-        )
-        run(message_content=False)
+    bot.run(discord_token, log_handler=None)
 
 
 if __name__ == "__main__":

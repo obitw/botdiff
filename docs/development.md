@@ -27,7 +27,7 @@ command_sync.py       slash commands sent to Discord only when they change (fing
 i18n.py               bot texts (fr / en), variant picking, slash command translation
 messages/             variant messages: about a hundred phrasings per situation and language
 cogs/commands.py      slash commands
-cogs/prefix.py        "$" commands: turns the message into a call to the slash command
+cogs/mention.py       reply to a bare mention of the bot (@BotDiff): points to /help
 cogs/backup.py        database backup to a Discord channel (4:00 and on startup)
 cogs/tracking.py      tracking loop (every 2 min), alerts, ranks, tilt, Monday recap, 19:00 goal check, session recaps
 services.py           profile / history loading, errors shown to the user
@@ -78,10 +78,10 @@ Each screenshot is made in English (`images/x.png`, used by the English pages an
 
 ## Add a command
 
-1. Write it in `cogs/commands.py` with `@app_commands.command` (for several actions, prefer a choice parameter like `/goal`'s `action` over an `app_commands.Group`: each subcommand would show up as one more entry in Discord's list). It will **automatically** work with `$` too (`cogs/prefix.py` reuses the slash commands).
+1. Write it in `cogs/commands.py` with `@app_commands.command` (for several actions, prefer a choice parameter like `/goal`'s `action` over an `app_commands.Group`: each subcommand would show up as one more entry in Discord's list).
 2. Description and parameters **in English**, wrapped in `_()` (`from discord.app_commands import locale_str as _`), and their French translation in `COMMAND_TEXTS_FR` (`i18n.py`). A test fails if one is missing.
 3. Messages sent go through `t(lang, "key")` (see below), with `lang = self.lang(interaction)`.
-4. For a restricted command: `@app_commands.default_permissions(manage_guild=True)`. The `$` version checks the same permission.
+4. For a restricted command: `@app_commands.default_permissions(manage_guild=True)`.
 5. Add its name in `COMMAND_GROUPS` (`embeds/help.py`, for `/help`) and in `tests/test_startup.py`, tests in `tests/`, and a line in [Commands](commands.md) (English and French pages).
 6. Nothing to do for Discord: at startup, the bot sees that the commands changed (new command, option, description or translation) and sends them. Otherwise it doesn't resend them.
 

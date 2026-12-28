@@ -1,19 +1,41 @@
-"""/help, $help et réponse à une simple mention du bot."""
+"""/help et réponse à une simple mention du bot."""
 
 from __future__ import annotations
 
 import types
+from typing import Any
 
 import pytest
 
 from cogs.commands import CommandsCog
+from cogs.mention import MentionCog
 from embeds.help import COMMAND_GROUPS, DOCS_URL, VOTE_URL, build_help_embed
 from i18n import COMMAND_TEXTS_FR, LANGUAGES, MESSAGES
 
-from .conftest import GUILD_ID, FakeInteraction, embeds_of, invoke
-from .test_prefix import message, prefix, send  # noqa: F401  (fixture)
+from .conftest import CHANNEL_ID, GUILD_ID, USER_ID, FakeChannel, FakeInteraction, embeds_of, invoke
 
 BOT_ID = 777
+
+
+def message(content: str, from_bot: bool = False) -> Any:
+    return types.SimpleNamespace(
+        content=content,
+        author=types.SimpleNamespace(id=USER_ID, bot=from_bot),
+        guild=types.SimpleNamespace(id=GUILD_ID),
+        channel=FakeChannel(CHANNEL_ID),
+    )
+
+
+@pytest.fixture
+def mention(tracked_bot) -> MentionCog:
+    tracked_bot._connection.user = types.SimpleNamespace(id=BOT_ID)
+    return MentionCog(tracked_bot)
+
+
+async def send(mention: MentionCog, content: str, **kwargs: Any) -> list[dict[str, Any]]:
+    msg = message(content, **kwargs)
+    await mention.on_message(msg)
+    return msg.channel.sent
 
 
 def _text(embed) -> str:
@@ -70,25 +92,20 @@ async def test_help_en_message_prive(bot, cmds) -> None:
     assert embeds_of(it.sent[0])
 
 
-async def test_help_avec_le_prefixe(prefix) -> None:  # noqa: F811
-    (reply,) = await send(prefix, "$help")
-    assert DOCS_URL in _text(embeds_of(reply)[0])
-    assert reply["view"].children[0].url == VOTE_URL
-    assert "ephemeral" not in reply  # n'existe pas pour un message normal
-
-
 @pytest.mark.parametrize("content", [f"<@{BOT_ID}>", f" <@!{BOT_ID}> ", f"<@{BOT_ID}> help"])
-async def test_mention_du_bot(prefix, content) -> None:  # noqa: F811
-    prefix.bot._connection.user = types.SimpleNamespace(id=BOT_ID)
-    (reply,) = await send(prefix, content)
+async def test_mention_du_bot(mention, content) -> None:
+    (reply,) = await send(mention, content)
     assert "`/help`" in reply["content"]
     assert reply["reference"] is not None and reply["mention_author"] is False
 
 
-@pytest.mark.parametrize("content", ["<@123>", f"<@{BOT_ID}> t'es nul", f"salut <@{BOT_ID}>"])
-async def test_autres_mentions_ignorees(prefix, content) -> None:  # noqa: F811
-    prefix.bot._connection.user = types.SimpleNamespace(id=BOT_ID)
-    assert await send(prefix, content) == []
+@pytest.mark.parametrize("content", ["<@123>", f"<@{BOT_ID}> t'es nul", f"salut <@{BOT_ID}>", "", "$list"])
+async def test_autres_mentions_ignorees(mention, content) -> None:
+    assert await send(mention, content) == []
+
+
+async def test_mention_par_un_bot_ignoree(mention) -> None:
+    assert await send(mention, f"<@{BOT_ID}>", from_bot=True) == []
 
 
 async def test_aide_integree_de_discord_py_desactivee(bot, monkeypatch) -> None:
@@ -103,12 +120,11 @@ async def test_aide_integree_de_discord_py_desactivee(bot, monkeypatch) -> None:
     assert processed == []
 
 
-async def test_mention_bilingue_tant_que_la_langue_n_est_pas_enregistree(prefix, db) -> None:  # noqa: F811
-    prefix.bot._connection.user = types.SimpleNamespace(id=BOT_ID)
+async def test_mention_bilingue_tant_que_la_langue_n_est_pas_enregistree(mention, db) -> None:
     fr, en = MESSAGES["help_mention"]["fr"], MESSAGES["help_mention"]["en"]
-    (reply,) = await send(prefix, f"<@{BOT_ID}>")
+    (reply,) = await send(mention, f"<@{BOT_ID}>")
     assert reply["content"] == f"{fr}\n{en}"
     for lang, expected in (("fr", fr), ("en", en)):
         db.set_language(GUILD_ID, lang)
-        (reply,) = await send(prefix, f"<@{BOT_ID}>")
+        (reply,) = await send(mention, f"<@{BOT_ID}>")
         assert reply["content"] == expected

@@ -26,7 +26,7 @@ from storage import storage_report
 
 logger = logging.getLogger("botdiff.bot")
 
-EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.prefix", "cogs.backup")
+EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.mention", "cogs.backup")
 RIOT_STATS_INTERVAL_S = 60
 STORAGE_INTERVAL_S = 600
 KEY_CHANGE_RETRY_S = 600
@@ -38,15 +38,12 @@ class BotDiff(commands.Bot):
         self,
         riot_api: RiotAPI,
         db: Database,
-        message_content: bool = True,
         disk: DiskCache | None = None,
         max_players: int = DEFAULT_MAX_PLAYERS,
         **kwargs: Any,
     ) -> None:
-        intents = discord.Intents.default()
-        # Commandes « $list » : intent privilégié, à activer sur le portail développeur Discord.
-        intents.message_content = message_content
-        super().__init__(command_prefix=commands.when_mentioned, intents=intents, **kwargs)
+        # Aucun intent privilégié : le bot ne reçoit le contenu que des messages qui le mentionnent.
+        super().__init__(command_prefix=commands.when_mentioned, intents=discord.Intents.default(), **kwargs)
         self.riot = riot_api
         self.db = db
         # Joueurs suivis par serveur, 0 = sans limite : chacun coûte au moins une requête Riot par cycle.
@@ -100,7 +97,7 @@ class BotDiff(commands.Bot):
         """Langue de la réponse : celle du serveur, sinon celle du client Discord de l'utilisateur.
 
         Pas de guild.preferred_locale : il vaut en-US par défaut, même sur beaucoup de serveurs français.
-        Une commande « $ » n'a pas de locale : français.
+        Sans locale : français.
         """
         saved = self.db.saved_language(interaction.guild_id)
         if saved is not None:
@@ -147,10 +144,10 @@ class BotDiff(commands.Bot):
     async def on_app_command_completion(
         self, interaction: discord.Interaction, command: app_commands.Command | app_commands.ContextMenu
     ) -> None:
-        log_command(interaction, command_name(command), source="slash")
+        log_command(interaction, command_name(command))
 
     async def on_message(self, message: discord.Message) -> None:
-        """Pas de commandes discord.py classiques : les messages sont traités par cogs/prefix.py.
+        """Pas de commandes discord.py classiques : les mentions du bot sont traitées par cogs/mention.py.
 
         Sinon « @BotDiff help » afficherait en plus l'aide intégrée de discord.py, vide ici (voir /help).
         """

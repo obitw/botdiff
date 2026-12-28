@@ -84,7 +84,7 @@ C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le
     *Modifier le salon → Permissions → Ajouter des membres ou des rôles → BotDiff*, avec « Voir le salon »,
     « Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
     Sans ça, les commandes `/` répondent quand même (Discord les affiche sans vérifier l'accès du bot),
-    mais les alertes et les commandes `$` n'arrivent jamais. Pour vérifier : tapez `$list` dans le salon, le bot doit répondre.
+    mais les alertes n'arrivent jamais. Pour vérifier : relancez `/setup_channel` dans le salon, le bot dit s'il lui manque une permission.
 
 ## Questions fréquentes
 
@@ -100,14 +100,11 @@ C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le
 ??? question "Quelle langue parle le bot ?"
     Français ou anglais : il prend la langue Discord de la personne qui lance `/setup_channel`, et `/language` la change à tout moment.
 
-??? question "Faut-il utiliser les commandes slash ?"
-    Non. Toutes les commandes marchent aussi avec le préfixe `$`, comme Mudae : `$history Hide on bush#KR1`.
-
 ??? question "Comment arrêter de suivre un joueur ?"
     Avec `/remove`. Ses parties et son objectif sur votre serveur sont effacés de la base du bot.
 
 ## Pour aller plus loin
 
-- [**Commandes**](commands.md) : chaque commande en détail, et comment écrire les arguments avec `$`.
+- [**Commandes**](commands.md) : chaque commande en détail.
 - [**Fonctionnement**](how-it-works.md) : alertes, rangs, tilt, récap de session, classement, objectifs.
 - [**Héberger le bot**](installation.md) : faire tourner votre propre instance de BotDiff avec Docker, si vous préférez ne pas utiliser le bot public.

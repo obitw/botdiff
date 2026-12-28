@@ -7,7 +7,6 @@ from typing import Any
 from models import PlayerRef
 
 from .conftest import CHANNEL_ID, GUILD_2, GUILD_ID, PA, FakeInteraction, invoke
-from .test_prefix import prefix, send  # noqa: F401  (fixture)
 
 FULL = (
     "❌ Ce serveur suit déjà 2 joueurs, et la limite est de 2. "
@@ -75,9 +74,3 @@ async def test_zero_sans_limite(tracked_bot, cmds, riot) -> None:
     riot.accounts["puuid-C"] = ("Carol", "EUW")
     it = await add(cmds, tracked_bot, "Carol", "EUW")
     assert it.sent[0]["content"].startswith("✅")
-
-
-async def test_prefixe(prefix, db) -> None:  # noqa: F811
-    prefix.bot.max_players = 2
-    (reply,) = await send(prefix, "$add Carol#EUW")
-    assert reply["content"] == FULL

@@ -8,8 +8,7 @@ from discord import app_commands
 
 from embeds.views import MatchDetailsButton
 
-from .conftest import CHANNEL_ID, GUILD_ID, USER_ID, FakeInteraction, invoke
-from .test_prefix import member, prefix, send  # noqa: F401  (fixture)
+from .conftest import GUILD_ID, FakeInteraction, invoke
 
 FR, EN, DE = discord.Locale.french, discord.Locale.american_english, discord.Locale.german
 
@@ -64,12 +63,4 @@ async def test_language_l_emporte_sur_la_locale(bot, cmds, db) -> None:
     it = FakeInteraction(bot, locale=EN)
     await invoke(cmds, cmds.language, it, app_commands.Choice(name="Français", value="fr"))
     await invoke(cmds, cmds.setup_channel, FakeInteraction(bot, locale=EN))
-    assert db.saved_language(GUILD_ID) == "fr"
-
-
-async def test_prefixe_sans_locale_en_francais(prefix, db) -> None:  # noqa: F811
-    with db.conn:
-        db.conn.execute("DELETE FROM config")
-    (reply,) = await send(prefix, "$setup_channel", author=member(USER_ID, manage_guild=True))
-    assert reply["content"] == f"📢 Les alertes de fin de partie seront envoyées dans <#{CHANNEL_ID}>."
     assert db.saved_language(GUILD_ID) == "fr"
