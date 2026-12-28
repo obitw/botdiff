@@ -1120,7 +1120,7 @@
 
 <h1 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h1>
 <p>Type <code>/</code> in Discord: it suggests the commands and fills in the parameters one by one.</p>
-<p>A Riot ID is a name and a tag (<code>Faker#T1</code>), each in its own parameter: <code>riot_id:Faker tag:T1</code>. For a player who is <strong>already tracked</strong>, the tag is optional: the bot finds it. If several tracked players share the same name, it asks you to be more specific.</p>
+<p>A Riot ID is a name and a tag (<code>Faker#T1</code>), in two parameters (<code>riot_id:Faker tag:T1</code>) or in a single one (<code>riot_id:Faker#T1</code>). For a player who is <strong>already tracked</strong>, the tag is optional: the bot finds it. If several tracked players share the same name, it asks you to be more specific.</p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1153,7 +1153,7 @@
 </tr>
 <tr>
 <td><code>/link</code></td>
-<td>Link a tracked account to a Discord member</td>
+<td>Link an account to a Discord member</td>
 <td>everyone (to themselves)</td>
 </tr>
 <tr>
@@ -1218,7 +1218,7 @@
 <h3 id="add-track-a-player"><code>/add</code> — track a player<a class="headerlink" href="#add-track-a-player" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/add riot_id:Faker tag:T1 [member:@Someone]
 </code></pre></div>
-<p>The bot checks that the account exists at Riot, then adds it to this server's tracking. With a member, the account is also linked to them (see <code>/link</code>). The tag is required here, since the player isn't tracked yet. Upper or lower case doesn't matter: the bot uses the exact name given by Riot.</p>
+<p>The bot checks that the account exists at Riot, then adds it to this server's tracking. With a member, the account is also linked to them (see <code>/link</code>). The tag (separate, or in <code>Faker#T1</code>) is required here, since the player isn't tracked yet. Upper or lower case doesn't matter: the bot uses the exact name given by Riot.</p>
 <p>Each server can track up to <strong>25 players</strong> (limit set by whoever hosts the bot, see <a href="../installation/#configuration-env">Installation</a>). Beyond that, remove one with <code>/remove</code> first.</p>
 <p>From then on, every game this player finishes triggers an alert in the channel chosen with <code>/setup_channel</code>. Games played <strong>before</strong> the player was added are not fetched.</p>
 <h3 id="remove-stop-tracking-a-player"><code>/remove</code> — stop tracking a player<a class="headerlink" href="#remove-stop-tracking-a-player" title="Permanent link">&para;</a></h3>
@@ -1233,6 +1233,7 @@
 <h3 id="link-link-an-account-to-a-discord-member"><code>/link</code> — link an account to a Discord member<a class="headerlink" href="#link-link-an-account-to-a-discord-member" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/link riot_id:Faker [tag:T1] [member:@Someone]
 </code></pre></div>
+<p>Not tracked yet? The account is added at the same time, with the same rules as <code>/add</code> (tag required, player limit, server settings). No need to run <code>/add</code> first.</p>
 <p>A linked account lets you use <code>/history</code> and <code>/profile</code> without typing anything. Rules:</p>
 <ul>
 <li>anyone can link an account <strong>to themselves</strong>;</li>
@@ -1373,7 +1374,7 @@ but alerts never arrive. To check: run <code>/setup_channel</code> again in the 
 <tr>
 <td>Only managers can add and remove players</td>
 <td>off</td>
-<td><code>/add</code> and <code>/remove</code> require the "Manage Server" permission. Useful on a large server</td>
+<td><code>/add</code> and <code>/remove</code> require the "Manage Server" permission, and so does <code>/link</code> for an account that isn't tracked yet. Useful on a large server</td>
 </tr>
 <tr>
 <td>Game started alerts</td>

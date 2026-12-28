@@ -796,7 +796,7 @@
 </ul>
 <p><strong>About Discord members</strong>: the Discord ID of a member linked to a tracked account (<code>/link</code>, or <code>/add</code> with a member). Nothing is stored in the database for other members.</p>
 <p><strong>About each Discord server</strong>: its ID, the alert channel's ID, the language and the settings.</p>
-<p>Anyone who can use <code>/add</code> on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with <code>/settings</code>.</p>
+<p>Anyone who can use <code>/add</code> or <code>/link</code> on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with <code>/settings</code>.</p>
 <h2 id="messages-and-logs">Messages and logs<a class="headerlink" href="#messages-and-logs" title="Permanent link">&para;</a></h2>
 <p>The bot doesn't read the server's conversations: Discord only gives it the content of messages that mention it, and of those sent to it privately. It does not save these messages in its database.</p>
 <p>Its technical logs contain, for each command: the command and its arguments, the date, the server's ID and name, the user's Discord ID and display name, and any error. They also contain the events of the bot, such as the alerts sent and the Riot IDs concerned. They are used to fix problems and follow how the bot is running.</p>

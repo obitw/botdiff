@@ -1120,7 +1120,7 @@
 
 <h1 id="commandes">Commandes<a class="headerlink" href="#commandes" title="Permanent link">&para;</a></h1>
 <p>Tape <code>/</code> dans Discord : il propose les commandes et remplit les paramètres un par un.</p>
-<p>Un Riot ID, c'est un pseudo et un tag (<code>Faker#T1</code>), à mettre chacun dans son paramètre : <code>riot_id:Faker tag:T1</code>. Pour un joueur <strong>déjà suivi</strong>, le tag est facultatif : le bot le retrouve. Si plusieurs joueurs suivis ont le même pseudo, il demande de préciser.</p>
+<p>Un Riot ID, c'est un pseudo et un tag (<code>Faker#T1</code>), à mettre dans deux paramètres (<code>riot_id:Faker tag:T1</code>) ou dans un seul (<code>riot_id:Faker#T1</code>). Pour un joueur <strong>déjà suivi</strong>, le tag est facultatif : le bot le retrouve. Si plusieurs joueurs suivis ont le même pseudo, il demande de préciser.</p>
 <h2 id="vue-densemble">Vue d'ensemble<a class="headerlink" href="#vue-densemble" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1153,7 +1153,7 @@
 </tr>
 <tr>
 <td><code>/link</code></td>
-<td>Lier un compte suivi à un membre Discord</td>
+<td>Lier un compte à un membre Discord</td>
 <td>tout le monde (soi-même)</td>
 </tr>
 <tr>
@@ -1218,7 +1218,7 @@
 <h3 id="add-suivre-un-joueur"><code>/add</code> — suivre un joueur<a class="headerlink" href="#add-suivre-un-joueur" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/add riot_id:Faker tag:T1 [member:@Quelqu'un]
 </code></pre></div>
-<p>Le bot vérifie que le compte existe chez Riot, puis l'ajoute au suivi de ce serveur. Avec un membre, le compte lui est aussi lié (voir <code>/link</code>). Le tag est obligatoire ici, puisque le joueur n'est pas encore suivi. Majuscules ou minuscules, peu importe : le bot utilise le nom exact donné par Riot.</p>
+<p>Le bot vérifie que le compte existe chez Riot, puis l'ajoute au suivi de ce serveur. Avec un membre, le compte lui est aussi lié (voir <code>/link</code>). Le tag (à part, ou dans <code>Faker#T1</code>) est obligatoire ici, puisque le joueur n'est pas encore suivi. Majuscules ou minuscules, peu importe : le bot utilise le nom exact donné par Riot.</p>
 <p>Chaque serveur peut suivre jusqu'à <strong>25 joueurs</strong> (limite fixée par l'hébergeur du bot, voir <a href="../installation/#configuration-env">Installation</a>). Au-delà, il faut d'abord en retirer un avec <code>/remove</code>.</p>
 <p>À partir de là, chaque partie terminée par ce joueur déclenche une alerte dans le salon choisi avec <code>/setup_channel</code>. Les parties jouées <strong>avant</strong> l'ajout ne sont pas récupérées.</p>
 <h3 id="remove-ne-plus-suivre-un-joueur"><code>/remove</code> — ne plus suivre un joueur<a class="headerlink" href="#remove-ne-plus-suivre-un-joueur" title="Permanent link">&para;</a></h3>
@@ -1233,6 +1233,7 @@
 <h3 id="link-lier-un-compte-a-un-membre-discord"><code>/link</code> — lier un compte à un membre Discord<a class="headerlink" href="#link-lier-un-compte-a-un-membre-discord" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/link riot_id:Faker [tag:T1] [member:@Quelqu'un]
 </code></pre></div>
+<p>Pas encore suivi ? Le compte est ajouté en même temps, avec les mêmes règles que <code>/add</code> (tag obligatoire, limite de joueurs, réglages du serveur). Pas besoin de lancer <code>/add</code> avant.</p>
 <p>Un compte lié permet d'utiliser <code>/history</code> et <code>/profile</code> sans rien taper. Règles :</p>
 <ul>
 <li>chacun peut lier un compte <strong>à soi-même</strong> ;</li>
@@ -1373,7 +1374,7 @@ mais les alertes n'arrivent jamais. Pour vérifier : relancez <code>/setup_chann
 <tr>
 <td>Ajout et retrait réservés aux gestionnaires</td>
 <td>désactivé</td>
-<td><code>/add</code> et <code>/remove</code> demandent la permission « Gérer le serveur ». Utile sur un gros serveur</td>
+<td><code>/add</code> et <code>/remove</code> demandent la permission « Gérer le serveur », comme <code>/link</code> pour un compte pas encore suivi. Utile sur un gros serveur</td>
 </tr>
 <tr>
 <td>Alertes de début de partie</td>
