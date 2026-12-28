@@ -9,7 +9,6 @@ import pytest
 from models import PlayerRef, name_key
 
 from .conftest import GUILD_2, GUILD_ID, PA, USER_ID, FakeInteraction, embeds_of, invoke
-from .test_prefix import member, prefix, send  # noqa: F401  (fixture)
 
 EXACT = ("Rebeu2Konoha", "HAR")
 
@@ -145,12 +144,12 @@ async def test_add_deux_fois(bot, cmds, db, typed) -> None:
     assert len(names(db)) == 1
 
 
-async def test_prefixe_remove(prefix, db) -> None:  # noqa: F811
-    db.add_player("Hide on bush", "KR1", "puuid-H", GUILD_ID)
-    for text in ("hideonbush#kr1", "hideonbush", "HIDE ON BUSH#KR1"):
+async def test_remove_sans_casse_ni_espaces(bot, cmds, db) -> None:
+    for args in (("hideonbush", "kr1"), ("hideonbush",), ("HIDE ON BUSH", "KR1")):
         db.add_player("Hide on bush", "KR1", "puuid-H", GUILD_ID)
-        (reply,) = await send(prefix, f"$remove {text}", author=member(USER_ID))
-        assert reply["content"].startswith("🗑️ **Hide on bush#KR1**"), text
+        it = FakeInteraction(bot)
+        await invoke(cmds, cmds.remove, it, *args)
+        assert it.sent[0]["content"].startswith("🗑️ **Hide on bush#KR1**"), args
 
 
 def test_remove_ne_touche_pas_aux_autres(db) -> None:

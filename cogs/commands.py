@@ -103,7 +103,6 @@ class CommandsCog(commands.Cog):
         log_command(
             interaction,
             command_name(command),
-            source="prefix" if hasattr(interaction, "message") else "slash",
             status="user_error" if user_facing else "error",
             error=getattr(original, "key", None) if user_facing else original,
         )
@@ -485,9 +484,6 @@ class CommandsCog(commands.Cog):
         rang: app_commands.Choice[str] | None = None,
     ) -> None:
         champions = await embed_utils.get_champions()
-        if riot_id and not tag and (both := find_champion(f"{champion} {riot_id}", champions)):
-            # « $champion Lee Sin » : les deux mots forment le nom du champion.
-            champion, riot_id = both.name, None
         found = find_champion(champion, champions)
         if found is None:
             raise UserFacingError("champion_unknown", champion=champion)

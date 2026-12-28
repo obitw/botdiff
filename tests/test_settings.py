@@ -9,8 +9,7 @@ from cogs.commands import SETTING_NAMES
 from database import GUILD_OPTIONS
 from i18n import MESSAGES
 
-from .conftest import GUILD_2, GUILD_ID, USER_ID, FakeInteraction, invoke
-from .test_prefix import member, prefix, send  # noqa: F401  (fixture)
+from .conftest import GUILD_2, GUILD_ID, FakeInteraction, invoke
 
 REFUSED = "❌ Sur ce serveur, il faut la permission « Gérer le serveur » pour ajouter ou retirer un joueur."
 
@@ -77,18 +76,3 @@ async def test_add_et_remove_reserves(tracked_bot, cmds, db, riot) -> None:
     await invoke(cmds, cmds.remove, it, "Alice", "EUW")
     await invoke(cmds, cmds.add, FakeInteraction(tracked_bot, manage_guild=True), "Alice", "EUW")
     assert len(db.list_players(GUILD_ID)) == 2
-
-
-async def test_prefixe(prefix, db) -> None:  # noqa: F811
-    admin = member(USER_ID, manage_guild=True)
-    (reply,) = await send(prefix, "$settings managers_only on")
-    assert "Gérer le serveur" in reply["content"]
-    assert db.get_option(GUILD_ID, "managers_only") is False
-
-    (reply,) = await send(prefix, "$settings managers_only on", author=admin)
-    assert reply["content"].endswith("**activé**")
-    for text in ("$add Alice#EUW", "$remove Bob"):
-        (reply,) = await send(prefix, text)
-        assert reply["content"] == REFUSED
-    (reply,) = await send(prefix, "$remove Bob", author=admin)
-    assert reply["content"].startswith("🗑️")

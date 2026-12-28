@@ -806,7 +806,7 @@ class Database:
         return row["language"] if row else None
 
     def get_language(self, guild_id: int | None) -> str:
-        """Langue du serveur hors d'une interaction (alertes, commandes « $ ») : français si rien n'est enregistré."""
+        """Langue du serveur hors d'une interaction (alertes, mentions) : français si rien n'est enregistré."""
         return self.saved_language(guild_id) or DEFAULT_LANGUAGE
 
     # ── Réglages (/settings) ────────────────────────────────

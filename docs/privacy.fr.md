@@ -4,7 +4,7 @@ description: Ce que BotDiff enregistre, pourquoi, combien de temps, et comment l
 
 # Politique de confidentialité
 
-*Dernière mise à jour : 17 décembre 2026*
+*Dernière mise à jour : 28 décembre 2026*
 
 Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses contributeurs (« nous »). Son [code source](https://github.com/obitw/botdiff) est public : tout ce qui suit peut être vérifié. Si quelqu'un héberge sa propre copie du bot, c'est cette personne qui en est responsable, pas nous.
 
@@ -26,7 +26,7 @@ Toute personne qui peut utiliser `/add` sur un serveur peut y faire suivre un co
 
 ## Messages et logs
 
-Pour reconnaître les commandes `$`, le bot reçoit les messages des salons qu'il peut voir. Il ignore les autres, et n'enregistre pas les messages dans sa base.
+Le bot ne lit pas les conversations du serveur : Discord ne lui transmet que le contenu des messages qui le mentionnent, et de ceux qu'on lui envoie en privé. Il n'enregistre pas ces messages dans sa base.
 
 Ses logs techniques contiennent, pour chaque commande : la commande et ses arguments, la date, l'ID et le nom du serveur, l'ID Discord et le nom affiché de l'utilisateur, et l'erreur éventuelle. Ils contiennent aussi les événements du bot, comme les alertes envoyées et les Riot ID concernés. Ils servent à corriger les problèmes et à suivre le fonctionnement du bot.
 

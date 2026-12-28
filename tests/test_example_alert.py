@@ -109,5 +109,4 @@ def test_help_propose_test_alert_sans_joueur(cmds, lang) -> None:
     assert "**3.** `/test_alert` " in start
     # Exemples qu'on peut copier : Faker#T1 n'a pas de partie récente.
     assert "`/add riot_id:Hide on bush tag:KR1`" in start
-    assert "`$history Hide on bush#KR1`" in embed.fields[-1].value
     assert "Faker" not in str(embed.to_dict())

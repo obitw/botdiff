@@ -9,7 +9,6 @@
 - a Discord bot, created on the [developer portal](https://discord.com/developers/applications):
   - scopes `bot` and `applications.commands`;
   - permissions `Send Messages`, `Embed Links`, `Attach Files`, `Use Application Commands`;
-  - **Message Content** intent enabled (*Bot → Privileged Gateway Intents*), for `$` commands. Without it, the bot still starts, but only slash commands work (a message says so in the logs);
 - a Riot API key ([Riot developer portal](https://developer.riotgames.com/)).
 
 ## Run the bot

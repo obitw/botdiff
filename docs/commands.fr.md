@@ -1,64 +1,40 @@
 # Commandes
 
-Chaque commande existe en **deux versions** :
+Tape `/` dans Discord : il propose les commandes et remplit les paramètres un par un.
 
-- **slash** : on tape `/`, Discord propose les commandes et remplit les paramètres un par un ;
-- **préfixe `$`** (comme Mudae) : on tape tout sur une ligne, par exemple `$history Faker#T1`.
-
-Les deux font exactement la même chose, avec les mêmes réponses. **Toutes** les commandes du tableau marchent avec `$`.
+Un Riot ID, c'est un pseudo et un tag (`Faker#T1`), à mettre chacun dans son paramètre : `riot_id:Faker tag:T1`. Pour un joueur **déjà suivi**, le tag est facultatif : le bot le retrouve. Si plusieurs joueurs suivis ont le même pseudo, il demande de préciser.
 
 ## Vue d'ensemble
 
-| Slash | Avec `$` | À quoi ça sert | Qui peut |
-| --- | --- | --- | --- |
-| `/help` | `$help` | Comment marche le bot et liste des commandes | tout le monde |
-| `/add` | `$add Faker#T1` | Suivre un joueur | tout le monde ([peut être réservé](#settings)) |
-| `/remove` | `$remove Faker` | Ne plus suivre un joueur | tout le monde ([peut être réservé](#settings)) |
-| `/list` | `$list` | Liste des joueurs suivis | tout le monde |
-| `/link` | `$link Faker` | Lier un compte suivi à un membre Discord | tout le monde (soi-même) |
-| `/unlink` | `$unlink Faker` | Retirer cette liaison | le membre lié, ou un gestionnaire |
-| `/history` | `$history` | 5 dernières parties | tout le monde |
-| `/profile` | `$profile` | Rangs, courbe des LP, moyennes, champions favoris | tout le monde |
-| `/champion` | `$champion Ahri` | Tes stats sur un champion face à la moyenne de ton rang | tout le monde |
-| `/leaderboard` | `$leaderboard` | Classement de la semaine | tout le monde |
-| `/goal` | `$goal set gold II` | Objectifs de rang : se fixer, voir, tout le serveur, abandonner | voir [Objectifs de rang](#objectifs-de-rang) |
-| `/setup_channel` | `$setup_channel` | Choisir le salon des alertes | gestionnaires |
-| `/language` | `$language en` | Langue du bot sur le serveur | gestionnaires |
-| `/settings` | `$settings managers_only on` | Voir ou changer les réglages du serveur | gestionnaires |
-| `/test_alert` | `$test_alert` | Tester le rendu d'une alerte (fin de partie ou récap de session) | gestionnaires |
+| Commande | À quoi ça sert | Qui peut |
+| --- | --- | --- |
+| `/help` | Comment marche le bot et liste des commandes | tout le monde |
+| `/add` | Suivre un joueur | tout le monde ([peut être réservé](#settings)) |
+| `/remove` | Ne plus suivre un joueur | tout le monde ([peut être réservé](#settings)) |
+| `/list` | Liste des joueurs suivis | tout le monde |
+| `/link` | Lier un compte suivi à un membre Discord | tout le monde (soi-même) |
+| `/unlink` | Retirer cette liaison | le membre lié, ou un gestionnaire |
+| `/history` | 5 dernières parties | tout le monde |
+| `/profile` | Rangs, courbe des LP, moyennes, champions favoris | tout le monde |
+| `/champion` | Tes stats sur un champion face à la moyenne de ton rang | tout le monde |
+| `/leaderboard` | Classement de la semaine | tout le monde |
+| `/goal` | Objectifs de rang : se fixer, voir, tout le serveur, abandonner | voir [Objectifs de rang](#objectifs-de-rang) |
+| `/setup_channel` | Choisir le salon des alertes | gestionnaires |
+| `/language` | Langue du bot sur le serveur | gestionnaires |
+| `/settings` | Voir ou changer les réglages du serveur | gestionnaires |
+| `/test_alert` | Tester le rendu d'une alerte (fin de partie ou récap de session) | gestionnaires |
 
-« Gestionnaires » : membres qui ont la permission **Gérer le serveur**. Pour les commandes slash, ces permissions se changent dans *Paramètres du serveur → Intégrations → BotDiff* ; les commandes `$` vérifient toujours « Gérer le serveur ».
+« Gestionnaires » : membres qui ont la permission **Gérer le serveur**. Ces permissions se changent dans *Paramètres du serveur → Intégrations → BotDiff*.
 
 ## `/help` — aide
 
 ```
 /help
-$help
 ```
 
-Ce que fait le bot, comment démarrer, la liste des commandes, un lien vers cette documentation et un bouton pour voter pour le bot sur Top.gg. Utilisable par tout le monde, aussi en message privé (en slash), même avant la configuration du serveur. En slash, toi seul vois la réponse.
+Ce que fait le bot, comment démarrer, la liste des commandes, un lien vers cette documentation et un bouton pour voter pour le bot sur Top.gg. Utilisable par tout le monde, aussi en message privé, même avant la configuration du serveur. Toi seul vois la réponse.
 
 Mentionner simplement le bot (`@BotDiff`) marche aussi : il renvoie vers `/help`.
-
-## Écrire un Riot ID avec `$`
-
-Un Riot ID, c'est un pseudo et un tag : `Faker#T1`. Trois façons de l'écrire :
-
-| Écriture | Exemple | Quand l'utiliser |
-| --- | --- | --- |
-| `Pseudo#TAG` | `$history Hide on bush#KR1` | Toujours possible, et la seule simple si le pseudo contient des espaces |
-| `Pseudo TAG` | `$history Faker T1` | Pseudo sans espace |
-| `"Pseudo" TAG` | `$history "Hide on bush" KR1` | Les guillemets regroupent un argument |
-
-Pour un joueur **déjà suivi**, le tag est facultatif : `$remove Faker` suffit, le bot retrouve le tag. Si plusieurs joueurs suivis ont le même pseudo, il demande de préciser.
-
-Si un argument manque ou est invalide, le bot répond avec la façon d'utiliser la commande, par exemple ``Utilisation : `$add <Pseudo#TAG> [member]` ``.
-
-Pour `/goal`, l'action vient juste après : `$goal set gold`, `$goal show`, `$goal all`, `$goal remove`. `$goal` seul rappelle comment l'utiliser.
-
-Dans les commandes où le Riot ID n'est pas le premier argument (`$goal set gold II Faker#T1`, `$goal show Faker#T1`), il s'écrit forcément `Pseudo#TAG`, sans espace dans le pseudo.
-
-Les messages qui commencent par `$` mais ne sont pas une commande du bot (`$wa` de Mudae, par exemple) sont ignorés.
 
 ## Gestion des joueurs suivis
 
@@ -66,8 +42,6 @@ Les messages qui commencent par `$` mais ne sont pas une commande du bot (`$wa` 
 
 ```
 /add riot_id:Faker tag:T1 [member:@Quelqu'un]
-$add Faker#T1
-$add Faker#T1 @Quelqu'un
 ```
 
 Le bot vérifie que le compte existe chez Riot, puis l'ajoute au suivi de ce serveur. Avec un membre, le compte lui est aussi lié (voir `/link`). Le tag est obligatoire ici, puisque le joueur n'est pas encore suivi. Majuscules ou minuscules, peu importe : le bot utilise le nom exact donné par Riot.
@@ -80,8 +54,6 @@ Chaque serveur peut suivre jusqu'à **25 joueurs** (limite fixée par l'héberge
 
 ```
 /remove riot_id:Faker [tag:T1]
-$remove Faker
-$remove Faker#T1
 ```
 
 Retire le joueur du suivi **et efface ses résultats** du classement. Sa courbe de LP est effacée aussi, sauf si un autre serveur le suit encore.
@@ -90,7 +62,6 @@ Retire le joueur du suivi **et efface ses résultats** du classement. Sa courbe 
 
 ```
 /list
-$list
 ```
 
 Affiche les joueurs suivis sur le serveur, avec le membre Discord lié à chacun.
@@ -101,8 +72,6 @@ Affiche les joueurs suivis sur le serveur, avec le membre Discord lié à chacun
 
 ```
 /link riot_id:Faker [tag:T1] [member:@Quelqu'un]
-$link Faker                 → lie Faker à toi
-$link Faker#T1 @Quelqu'un   → lie Faker à quelqu'un d'autre
 ```
 
 Un compte lié permet d'utiliser `/history` et `/profile` sans rien taper. Règles :
@@ -117,7 +86,6 @@ Les messages du bot citent les membres sans les notifier.
 
 ```
 /unlink riot_id:Faker [tag:T1]
-$unlink Faker
 ```
 
 Possible pour le membre lié lui-même, ou pour un gestionnaire.
@@ -128,9 +96,6 @@ Possible pour le membre lié lui-même, ou pour un gestionnaire.
 
 ```
 /history [riot_id:Faker] [tag:T1]
-$history              → ton compte lié
-$history Faker        → un joueur suivi
-$history Faker#T1     → n'importe quel joueur
 ```
 
 Une ligne par partie : résultat, champion, KDA, CS, file et durée. Bouton vers DPM.LOL.
@@ -143,8 +108,6 @@ Sans pseudo, la commande prend **ton compte lié** (s'il y en a plusieurs, il fa
 
 ```
 /profile [riot_id:Faker] [tag:T1]
-$profile
-$profile Faker#T1
 ```
 
 Niveau, rang Solo/Duo et Flex (LP, victoires, défaites, winrate), moyennes sur les 10 dernières parties (KDA, CS/min, dégâts) et 3 champions les plus joués. Mêmes règles que `/history` pour le pseudo.
@@ -161,22 +124,16 @@ Pour un joueur **suivi sur le serveur**, la carte montre aussi ses LP : gains ou
 
 ```
 /champion champion:Ahri [riot_id:Faker] [tag:T1] [rank:Gold]
-$champion Ahri
-$champion Lee Sin
-$champion Ahri Faker#T1
-$champion "Lee Sin" "Hide on bush#KR1"
-$champion Ahri diamond          → comparé aux joueurs Diamond
-$champion Ahri Faker#T1 gold
 ```
 
 Compare tes moyennes par partie sur le champion à celles des joueurs de ton rang Solo/Duo, au poste où tu le joues le plus. Les moyennes viennent de [lolalytics](https://lolalytics.com) (patch actuel, Solo/Duo).
 
 - **Tes parties** : celles sur ce champion parmi tes **20 dernières classées Solo/Duo** (les remakes ne comptent pas).
 - **Stats comparées** : KDA, kills, morts, assists, CS, dégâts aux champions, or. 🟢 mieux que la moyenne, 🔴 moins bien, ⚪ à moins de 5 % (pour les morts, moins c'est mieux).
-- **Choisir le rang** : `rank` (`rang` si ton Discord est en français) compare à un autre rang, d'Iron à Challenger. Avec `$`, il se met en dernier ; pour un joueur dont le pseudo ou le tag est un rang, écris `Gold#EUW`.
+- **Choisir le rang** : `rank` (`rang` si ton Discord est en français) compare à un autre rang, d'Iron à Challenger.
 - **Non classé** : sans rang choisi, comparaison avec tous les rangs.
 - Pas de vision : lolalytics ne la donne pas.
-- Le nom du champion se tape comme on veut : `wukong`, `leesin`, `Lee Sin`, ou juste le début s'il n'y a pas d'ambiguïté (`lee`). Avec `$`, un pseudo qui contient des espaces se met entre guillemets.
+- Le nom du champion se tape comme on veut : `wukong`, `leesin`, `Lee Sin`, ou juste le début s'il n'y a pas d'ambiguïté (`lee`).
 
 Si lolalytics est injoignable ou change sa page, la commande le dit au lieu d'afficher des chiffres faux.
 
@@ -186,10 +143,6 @@ Si lolalytics est injoignable ou change sa page, la commande le dit au lieu d'af
 
 ```
 /leaderboard [week:This week|Last week]
-$leaderboard                    → semaine en cours
-$leaderboard last week          → semaine dernière
-$leaderboard semaine dernière   → pareil
-$leaderboard 1                  → pareil
 ```
 
 Deux classements : le plus de parties jouées, et le plus de victoires (à égalité, le meilleur winrate). Détails dans [Fonctionnement](how-it-works.md#classement-de-la-semaine).
@@ -200,12 +153,12 @@ Deux classements : le plus de parties jouées, et le plus de victoires (à égal
 
 Une seule commande, `/goal`, pour ne pas encombrer la liste des commandes de Discord. Son premier paramètre, **action**, est proposé par Discord :
 
-| Action | `$` | Rôle | Qui |
-| --- | --- | --- | --- |
-| Fixer mon objectif | `$goal set gold II` | Se fixer un objectif de rang | soi-même (gestionnaires : tout compte lié) |
-| Voir un objectif | `$goal show` | Où on en est de son objectif | tout le monde |
-| Tout le serveur | `$goal all` | Tous les objectifs du serveur | tout le monde |
-| Abandonner mon objectif | `$goal remove` | Abandonner son objectif | soi-même (gestionnaires : tout compte lié) |
+| Action | Rôle | Qui |
+| --- | --- | --- |
+| Fixer mon objectif | Se fixer un objectif de rang | soi-même (gestionnaires : tout compte lié) |
+| Voir un objectif | Où on en est de son objectif | tout le monde |
+| Tout le serveur | Tous les objectifs du serveur | tout le monde |
+| Abandonner mon objectif | Abandonner son objectif | soi-même (gestionnaires : tout compte lié) |
 
 Il faut d'abord avoir **lié son compte** avec `/link`. Le fonctionnement (point quotidien, alertes) est détaillé dans [Fonctionnement](how-it-works.md#objectifs-de-rang).
 
@@ -213,11 +166,6 @@ Il faut d'abord avoir **lié son compte** avec `/link`. Le fonctionnement (point
 
 ```
 /goal action:Fixer mon objectif rank:Gold [division:II] [deadline:31/12/2026] [riot_id:Faker] [tag:T1]
-$goal set gold                   → Gold IV
-$goal set platinum II            → Platinum II
-$goal set emerald IV 31/12       → avant le 31 décembre
-$goal set master                 → pas de division pour Master
-$goal set gold II Faker#T1       → pour un autre compte lié (gestionnaires)
 ```
 
 - **Rang** : de Iron à Master. **Division** : IV par défaut.
@@ -230,8 +178,6 @@ $goal set gold II Faker#T1       → pour un autre compte lié (gestionnaires)
 
 ```
 /goal action:Voir un objectif [riot_id:Faker] [tag:T1]
-$goal show             → tes objectifs
-$goal show Faker#T1    → celui d'un joueur suivi
 ```
 
 Progression, LP restants, nombre de victoires estimé, temps restant avant la date limite.
@@ -240,7 +186,6 @@ Progression, LP restants, nombre de victoires estimé, temps restant avant la da
 
 ```
 /goal action:Abandonner mon objectif [riot_id:Faker] [tag:T1]
-$goal remove
 ```
 
 Mêmes droits que pour fixer un objectif.
@@ -249,7 +194,6 @@ Mêmes droits que pour fixer un objectif.
 
 ```
 /goal action:Tout le serveur
-$goal all
 ```
 
 Les objectifs en cours sur le serveur, avec la progression de chacun.
@@ -262,27 +206,24 @@ Les objectifs en cours sur le serveur, avec la progression de chacun.
 
 ```
 /setup_channel
-$setup_channel
 ```
 
 À lancer **dans le salon** qui doit recevoir les alertes de fin de partie, les changements de rang et le récap du lundi. Sans salon configuré, le bot ne suit personne sur le serveur.
 Le bot vérifie qu'il peut poster dans le salon : s'il lui manque une permission, il refuse et dit laquelle.
 
-La première fois, le bot enregistre aussi la langue du serveur : français si ton Discord est en français, anglais sinon (toujours français avec `$setup_channel`). `/language` la change.
+La première fois, le bot enregistre aussi la langue du serveur : français si ton Discord est en français, anglais sinon. `/language` la change.
 
 !!! warning "Salon privé : ajoutez le rôle BotDiff"
     Si le salon des alertes est privé (cadenas à côté du nom), ajoutez le rôle **BotDiff** à ses membres :
     *Modifier le salon → Permissions → Ajouter des membres ou des rôles → BotDiff*, avec « Voir le salon »,
     « Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
     Sans ça, les commandes `/` répondent quand même (Discord les affiche sans vérifier l'accès du bot),
-    mais les alertes et les commandes `$` n'arrivent jamais. Pour vérifier : tapez `$list` dans le salon, le bot doit répondre.
+    mais les alertes n'arrivent jamais. Pour vérifier : relancez `/setup_channel` dans le salon, le bot dit s'il lui manque une permission.
 
 ### `/language` — langue du bot
 
 ```
 /language language:English
-$language en          $language English
-$language fr          $language Français
 ```
 
 Passe tous les messages du bot en anglais ou en français, pour tout le serveur. Sans cette commande, la langue du serveur est celle enregistrée par le premier `/setup_channel` ([détails](how-it-works.md#langue)). Les descriptions des commandes slash, elles, suivent la langue du Discord de chacun.
@@ -292,23 +233,17 @@ Passe tous les messages du bot en anglais ou en français, pour tout le serveur.
 ```
 /settings                                   → affiche les réglages
 /settings réglage:Ajout et retrait réservés aux gestionnaires valeur:Activé
-$settings
-$settings managers_only on
 ```
 
-| Réglage | Avec `$` | Par défaut | Effet |
-| --- | --- | --- | --- |
-| Ajout et retrait réservés aux gestionnaires | `managers_only` | désactivé | `/add` et `/remove` (et `$add`, `$remove`) demandent la permission « Gérer le serveur ». Utile sur un gros serveur |
-| Alertes de début de partie | `live_alerts` | activé | Désactivé : plus d'alerte quand un joueur lance une partie. Les alertes de fin de partie et le reste ne changent pas |
+| Réglage | Par défaut | Effet |
+| --- | --- | --- |
+| Ajout et retrait réservés aux gestionnaires | désactivé | `/add` et `/remove` demandent la permission « Gérer le serveur ». Utile sur un gros serveur |
+| Alertes de début de partie | activé | Désactivé : plus d'alerte quand un joueur lance une partie. Les alertes de fin de partie et le reste ne changent pas |
 
 ### `/test_alert` — tester une alerte
 
 ```
 /test_alert [riot_id:Faker] [tag:T1] [alert:Fin de partie|Récap de session]
-$test_alert                    → exemple avec une partie fictive
-$test_alert session            → exemple de récap de session
-$test_alert Faker#T1
-$test_alert Faker#T1 session
 ```
 
 Sans joueur, le bot poste un **exemple** avec un joueur et une partie fictifs : pratique pour voir tout de suite à quoi ressemble une alerte. Si le joueur n'a pas de partie récente, le bot le dit et montre aussi l'exemple. Le tag est facultatif si le joueur est suivi.

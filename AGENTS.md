@@ -31,7 +31,7 @@ pytest   # hors ligne : Riot, Discord et Data Dragon sont simulés
 - Aucun texte visible par l'utilisateur en dur : tout passe par `t(lang, "clé")` et `MESSAGES` dans `i18n.py`,
   en `fr` **et** `en`, avec les mêmes `{paramètres}`. Les logs restent en français.
 - Commandes slash : description et paramètres en anglais dans `_()`, traduction française dans
-  `COMMAND_TEXTS_FR`. Elles marchent automatiquement avec le préfixe `$`.
+  `COMMAND_TEXTS_FR`.
 - Schéma de la base : nouvelle migration **à la fin** de `MIGRATIONS` (`database.py`), et mettre à jour
   `schema_version` dans `tests/test_database.py`.
 - Docs : chaque page existe en anglais (`page.md`) et en français (`page.fr.md`) ; garder les deux à jour.

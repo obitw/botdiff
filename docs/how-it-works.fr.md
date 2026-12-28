@@ -146,7 +146,7 @@ Tous les messages du bot (réponses, erreurs, alertes, classement, boutons) sont
 - **Le premier `/setup_channel`** enregistre cette langue pour le serveur : les alertes automatiques l'utilisent, et toutes les réponses aussi à partir de là.
 - **`/language`** la change à tout moment.
 
-Les commandes `$` n'indiquent pas la langue de l'utilisateur : tant qu'aucune langue n'est enregistrée, elles répondent en français, et `$setup_channel` enregistre le français. Une mention du bot (`@BotDiff`) reçoit d'ici là une réponse dans les deux langues.
+Un message n'indique pas la langue de son auteur : tant qu'aucune langue n'est enregistrée, une mention du bot (`@BotDiff`) reçoit une réponse dans les deux langues.
 
 Les **descriptions des commandes slash** suivent la langue du Discord de chaque membre : français pour un Discord en français, anglais sinon. Discord ne permet pas de les régler par serveur.
 
@@ -174,8 +174,8 @@ CMD {"cmd":"goal set","src":"slash","status":"ok","ms":412,"guild_id":1,"guild":
 EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EUW']"}
 ```
 
-- `src` : `slash` ou `prefix` (commandes « $ »).
-- Durées : `ms` est la durée totale vue par l'utilisateur (du clic à la réponse), `bot_ms` le traitement par le bot (réponse comprise), `discord_ms` le délai entre le clic et la réception par le bot (commandes slash uniquement).
+- `src` : toujours `slash` (`prefix` dans les logs antérieurs à la version 2.0.0).
+- Durées : `ms` est la durée totale vue par l'utilisateur (du clic à la réponse), `bot_ms` le traitement par le bot (réponse comprise), `discord_ms` le délai entre le clic et la réception par le bot.
 - `status` : `ok`, `user_error` (erreur expliquée à l'utilisateur, `error` contient la clé du message) ou `error` (bug, le détail est aussi dans les logs `ERROR`).
 - Événements : `match_alert` (alerte de partie envoyée), `live_alert` (alerte en game envoyée), `weekly_recap` (classement hebdo), `goal_reminder` (point objectifs), `session_recap` (récap de session), `riot_id_changed` (pseudo ou tag d'un joueur suivi changé).
 

@@ -27,7 +27,7 @@ command_sync.py       commandes slash envoyées à Discord seulement quand elles
 i18n.py               textes du bot (fr / en), tirage des variantes, traduction des commandes slash
 messages/             messages à variantes : une centaine de formulations par situation et par langue
 cogs/commands.py      commandes slash
-cogs/prefix.py        commandes « $ » : convertit le message en appel de la commande slash
+cogs/mention.py       réponse à une simple mention du bot (@BotDiff) : renvoie vers /help
 cogs/backup.py        sauvegarde de la base dans un salon Discord (4 h et au démarrage)
 cogs/tracking.py      boucle de suivi (toutes les 2 min), alertes, rangs, tilt, récap du lundi, point objectifs de 19 h, récaps de session
 services.py           chargement profil / historique, erreurs montrées à l'utilisateur
@@ -78,10 +78,10 @@ Chaque capture existe en anglais (`images/x.png`, pour les pages anglaises et le
 
 ## Ajouter une commande
 
-1. Écris-la dans `cogs/commands.py` avec `@app_commands.command` (pour plusieurs actions, préférer un paramètre à choix comme `action` de `/goal` plutôt qu'un `app_commands.Group` : chaque sous-commande apparaîtrait comme une entrée de plus dans la liste de Discord). Elle marchera **automatiquement** avec `$` aussi (`cogs/prefix.py` réutilise les commandes slash).
+1. Écris-la dans `cogs/commands.py` avec `@app_commands.command` (pour plusieurs actions, préférer un paramètre à choix comme `action` de `/goal` plutôt qu'un `app_commands.Group` : chaque sous-commande apparaîtrait comme une entrée de plus dans la liste de Discord).
 2. Description et paramètres **en anglais**, entourés de `_()` (`from discord.app_commands import locale_str as _`), et leur traduction française dans `COMMAND_TEXTS_FR` (`i18n.py`). Un test échoue s'il en manque une.
 3. Les messages envoyés passent par `t(lang, "clé")` (voir ci-dessous), avec `lang = self.lang(interaction)`.
-4. Pour une commande réservée : `@app_commands.default_permissions(manage_guild=True)`. La version `$` vérifie la même permission.
+4. Pour une commande réservée : `@app_commands.default_permissions(manage_guild=True)`.
 5. Ajoute son nom dans `COMMAND_GROUPS` (`embeds/help.py`, pour `/help`) et dans `tests/test_startup.py`, des tests dans `tests/`, et une ligne dans [Commandes](commands.md) (pages anglaise et française).
 6. Rien à faire côté Discord : au démarrage, le bot voit que les commandes ont changé (nouvelle commande, option, description ou traduction) et les envoie. Sinon, il ne les renvoie pas.
 

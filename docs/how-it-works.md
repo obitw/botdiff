@@ -148,7 +148,7 @@ All the bot's messages (replies, errors, alerts, leaderboard, buttons) are in **
 - **The first `/setup_channel`** saves that language for the server: automatic alerts use it, and so do all replies from then on.
 - **`/language`** changes it at any time.
 
-`$` commands don't tell the bot the user's language: as long as no language is saved, they reply in French, and `$setup_channel` saves French. Mentioning the bot (`@BotDiff`) gets a reply in both languages until then.
+A message doesn't tell the bot its author's language: as long as no language is saved, mentioning the bot (`@BotDiff`) gets a reply in both languages.
 
 The **slash command descriptions** follow each member's Discord language: French for a French Discord, English otherwise. Discord doesn't allow setting them per server.
 
@@ -176,8 +176,8 @@ CMD {"cmd":"goal set","src":"slash","status":"ok","ms":412,"guild_id":1,"guild":
 EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EUW']"}
 ```
 
-- `src`: `slash` or `prefix` (`$` commands).
-- Durations: `ms` is the total time seen by the user (from click to reply), `bot_ms` the processing by the bot (reply included), `discord_ms` the delay between the click and the bot receiving it (slash commands only).
+- `src`: always `slash` (`prefix` in logs from before version 2.0.0).
+- Durations: `ms` is the total time seen by the user (from click to reply), `bot_ms` the processing by the bot (reply included), `discord_ms` the delay between the click and the bot receiving it.
 - `status`: `ok`, `user_error` (error explained to the user, `error` holds the message key) or `error` (bug, details are also in the `ERROR` logs).
 - Events: `match_alert` (game alert sent), `live_alert` (game started alert sent), `weekly_recap` (weekly leaderboard), `goal_reminder` (goal check), `session_recap` (session recap), `riot_id_changed` (a tracked player's name or tag changed).
 
