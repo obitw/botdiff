@@ -178,7 +178,7 @@ EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EU
 
 - `src`: always `slash` (`prefix` in logs from before version 2.0.0).
 - Durations: `ms` is the total time seen by the user (from click to reply), `bot_ms` the processing by the bot (reply included), `discord_ms` the delay between the click and the bot receiving it.
-- `status`: `ok`, `user_error` (error explained to the user, `error` holds the message key) or `error` (bug, details are also in the `ERROR` logs).
+- `status`: `ok`, `user_error` (error explained to the user, account not found included; `error` holds the message key) or `error` (bug, details are also in the `ERROR` logs).
 - Events: `match_alert` (game alert sent), `live_alert` (game started alert sent), `weekly_recap` (weekly leaderboard), `goal_reminder` (goal check), `session_recap` (session recap), `riot_id_changed` (a tracked player's name or tag changed).
 
 Every minute, a `RIOT {json}` line sums up Riot API usage since the previous one:

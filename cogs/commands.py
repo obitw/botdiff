@@ -41,6 +41,7 @@ from i18n import LANGUAGES, format_day, plural, t
 from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
 from models import PlayerRef, name_key
 from ranks import APEX_TIERS, TIER_ORDER, Rank, find_solo_queue
+from riot_api import RiotAPIError
 from services import (
     COMMAND_CACHE_S,
     UserFacingError,
@@ -97,14 +98,18 @@ class CommandsCog(commands.Cog):
     ) -> None:
         original = getattr(error, "original", error)
         command = getattr(error, "command", None) or getattr(interaction, "command", None)
-        user_facing = isinstance(original, UserFacingError)
-        if not user_facing:
+        if isinstance(original, UserFacingError):
+            key = original.key
+        elif isinstance(original, RiotAPIError) and original.status == 404:
+            key = "error_not_found"  # pseudo ou tag mal tapé : pas un bug
+        else:
+            key = None
             logger.error("Erreur dans /%s", command and command.name, exc_info=original)
         log_command(
             interaction,
             command_name(command),
-            status="user_error" if user_facing else "error",
-            error=getattr(original, "key", None) if user_facing else original,
+            status="user_error" if key else "error",
+            error=key or original,
         )
         message = user_error_message(original, self.lang(interaction))
         if interaction.response.is_done():
