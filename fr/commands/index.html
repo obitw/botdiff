@@ -542,6 +542,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#compare-deux-joueurs-face-a-face" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /compare — deux joueurs face à face
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#leaderboard-classement-de-la-semaine" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -961,6 +972,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#compare-deux-joueurs-face-a-face" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /compare — deux joueurs face à face
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#leaderboard-classement-de-la-semaine" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1177,6 +1199,11 @@
 <td>tout le monde</td>
 </tr>
 <tr>
+<td><code>/compare</code></td>
+<td>Deux joueurs face à face</td>
+<td>tout le monde</td>
+</tr>
+<tr>
 <td><code>/leaderboard</code></td>
 <td>Classement de la semaine</td>
 <td>tout le monde</td>
@@ -1277,6 +1304,17 @@
 </ul>
 <p>Si lolalytics est injoignable ou change sa page, la commande le dit au lieu d'afficher des chiffres faux.</p>
 <p><img alt="/champion" src="../images/champion.png" width="520" /></p>
+<h3 id="compare-deux-joueurs-face-a-face"><code>/compare</code> — deux joueurs face à face<a class="headerlink" href="#compare-deux-joueurs-face-a-face" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/compare opponent:Faker#T1 [riot_id:Caps#EUW]
+</code></pre></div>
+<p>Compare deux joueurs sur sept points : rang Solo/Duo, winrate, KDA, CS/min, dégâts, vision et <a href="../how-it-works/#alerte-de-fin-de-partie">note moyenne</a>. La flèche et le gras montrent le meilleur, et le bot rend son verdict.</p>
+<ul>
+<li>Sans <code>riot_id</code>, c'est <strong>ton compte lié</strong> contre l'adversaire (<code>adversaire</code> si ton Discord est en français).</li>
+<li>Le tag se met dans le nom (<code>Faker#T1</code>). Il est facultatif pour un joueur suivi dont le pseudo est unique sur le serveur.</li>
+<li><strong>Parties comptées</strong> : les classées et les normales parmi les <strong>20 dernières parties</strong> de chacun. Ni ARAM, ni Arène, ni remakes.</li>
+<li>S'ils se sont affrontés dans ces parties, le score de leurs face-à-face est affiché.</li>
+</ul>
+<p><img alt="/compare" src="../images/compare.png" width="520" /></p>
 <h3 id="leaderboard-classement-de-la-semaine"><code>/leaderboard</code> — classement de la semaine<a class="headerlink" href="#leaderboard-classement-de-la-semaine" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/leaderboard [week:This week|Last week]
 </code></pre></div>

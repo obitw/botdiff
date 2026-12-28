@@ -542,6 +542,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#compare-two-players-face-to-face" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /compare — two players face to face
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#leaderboard-this-weeks-leaderboard" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -961,6 +972,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#compare-two-players-face-to-face" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /compare — two players face to face
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#leaderboard-this-weeks-leaderboard" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1177,6 +1199,11 @@
 <td>everyone</td>
 </tr>
 <tr>
+<td><code>/compare</code></td>
+<td>Two players face to face</td>
+<td>everyone</td>
+</tr>
+<tr>
 <td><code>/leaderboard</code></td>
 <td>This week's leaderboard</td>
 <td>everyone</td>
@@ -1277,6 +1304,17 @@
 </ul>
 <p>If lolalytics can't be reached or changes its page, the command says so instead of showing wrong numbers.</p>
 <p><img alt="/champion" src="../images/champion.png" width="520" /></p>
+<h3 id="compare-two-players-face-to-face"><code>/compare</code> — two players face to face<a class="headerlink" href="#compare-two-players-face-to-face" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/compare opponent:Faker#T1 [riot_id:Caps#EUW]
+</code></pre></div>
+<p>Compares two players on seven points: Solo/Duo rank, winrate, KDA, CS/min, damage, vision and <a href="../how-it-works/#end-of-game-alert">average rating</a>. The arrow and the bold text show who is better, and the bot gives its verdict.</p>
+<ul>
+<li>Without <code>riot_id</code>, it's <strong>your linked account</strong> against the opponent.</li>
+<li>The tag goes in the name (<code>Faker#T1</code>). It is optional for a tracked player whose name is unique on the server.</li>
+<li><strong>Games counted</strong>: ranked and normal games among each player's <strong>last 20 games</strong>. No ARAM, Arena or remakes.</li>
+<li>If they played against each other in those games, the score of their encounters is shown.</li>
+</ul>
+<p><img alt="/compare" src="../images/compare.png" width="520" /></p>
 <h3 id="leaderboard-this-weeks-leaderboard"><code>/leaderboard</code> — this week's leaderboard<a class="headerlink" href="#leaderboard-this-weeks-leaderboard" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/leaderboard [week:This week|Last week]
 </code></pre></div>
