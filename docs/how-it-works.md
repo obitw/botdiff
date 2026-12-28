@@ -52,7 +52,7 @@ Each card is an image, with the artwork of the champion played:
 
 **The rating** compares the player with their team: KDA (35%), damage (25%, or vision for a support if it scores higher), kill participation (20%) and share of the deaths (20%), plus half a point for a win and minus half a point for a loss. An average player is around 5. It is computed by the bot, it isn't a Riot rating.
 
-Above the cards, in small print, the bot also names the **worst player of the game**: the lowest rating across both teams. A player tracked on the server is named; for anyone else, only the champion is mentioned.
+If the **worst player of the game** (the lowest rating across both teams) is tracked on the server, the bot teases them in small print above the cards. If it's a stranger, it says nothing.
 
 No rating or worst player in Arena and in co-op modes.
 

@@ -70,7 +70,7 @@ It tells you when a player starts a game, and at the end of every game it posts 
 | | |
 | --- | --- |
 | 🎮 **Live games** | An alert as soon as a tracked player starts a game |
-| 📊 **End-of-game alerts** | Champion, KDA, items, LP gained or lost, a rating out of 10, the worst player of the game, and a Details button |
+| 📊 **End-of-game alerts** | Champion, KDA, items, LP gained or lost, a rating out of 10, a jab if one of yours was the worst player of the game, and a Details button |
 | 🏅 **Ranks** | Promotions and demotions announced in the channel |
 | 🔥 **Streaks & tilt** | Win and lose streaks, and a warning when someone is tilting |
 | 📖 **Session recap** | The story of everyone's session once they stop playing |

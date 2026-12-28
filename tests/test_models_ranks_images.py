@@ -308,12 +308,11 @@ def test_pire_joueur_jamais_un_bot() -> None:
     assert replace(match, participants=parts).worst_player().puuid == "p0"
 
 
-def test_pire_joueur_nomme_seulement_s_il_est_suivi() -> None:
+def test_pire_joueur_cite_seulement_s_il_est_suivi() -> None:
     match = _full_match(CARRY, FEEDER)
     worst = match.worst_player()
     kda, score = "1/11/4", format_score(match.score(worst))
     carry, feeder = PlayerRef("Alice", "EUW", "p0"), PlayerRef("Bob", "EUW", "p1")
-    line = alert_text(match, [carry], VariantPicker(), 1).split("\n-# ")[1]
-    assert line in variants_of("worst_player", name="**Ahri**", kda=kda, score=score)
+    assert "\n" not in alert_text(match, [carry], VariantPicker(), 1)  # un inconnu : rien
     line = alert_text(match, [carry, feeder], VariantPicker(), 1).split("\n-# ")[1]
     assert line in variants_of("worst_player", name="**Bob#EUW** (Ahri)", kda=kda, score=score)

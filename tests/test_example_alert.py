@@ -32,11 +32,10 @@ async def test_sans_joueur(bot, cmds, db, no_riot) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.test_alert, it)
     (msg,) = it.sent
-    notice, text = msg["content"].split("\n\n")
-    intro, worst = text.split("\n-# ")
+    notice, intro = msg["content"].split("\n\n")
     assert notice.startswith("🧪 Exemple, avec une partie fictive.")
     assert intro in variants_of("game_won_carry", names="**BotDiff#DEMO**")
-    assert worst in variants_of("worst_player", name="**Garen**", kda="3/6/2", score="3,1/10")
+    assert "\n-# " not in intro  # le pire joueur de l'exemple n'est pas suivi
     card = embeds_of(msg)[0].description
     assert "**11 / 2 / 9** · 7,8/10" in card
     assert "Ahri · Victoire" in card and "+21 LP" in card and "11 / 2 / 9" in card
