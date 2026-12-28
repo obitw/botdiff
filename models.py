@@ -42,6 +42,13 @@ def game_mode_of(queue_id: int, game_mode: str = "") -> str | None:
     return None
 
 
+def split_riot_id(name: str, tag: str | None) -> tuple[str, str | None]:
+    """Sépare « Pseudo#TAG » (un pseudo ne contient jamais de #). Un tag donné à part l'emporte."""
+    name, _, end = name.partition("#")
+    tag = (tag or "").strip().removeprefix("#") or end
+    return name.strip(), tag.strip() or None
+
+
 def name_key(text: str) -> str:
     """Pseudo ou tag réduit à ce que Riot compare : sans casse (accents compris) ni espaces.
 

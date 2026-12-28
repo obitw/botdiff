@@ -22,7 +22,7 @@ This page covers the public BotDiff bot and this website. BotDiff is run by its 
 
 **About each Discord server**: its ID, the alert channel's ID, the language and the settings.
 
-Anyone who can use `/add` on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with `/settings`.
+Anyone who can use `/add` or `/link` on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with `/settings`.
 
 ## Messages and logs
 
