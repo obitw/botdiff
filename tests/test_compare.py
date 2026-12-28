@@ -40,7 +40,7 @@ async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
     text = card_text(it.sent[0]["files"][0]).split("\n")
     assert text[0] == "Alice (Ahri · 1 partie) 2 VS Bob (Zed · 1 partie) 0"
     assert text[1:4] == [
-        "Rang : Gold I · 50 LP / Silver II · 50 LP",
+        "Rang : Or I · 50 LP / Argent II · 50 LP",
         "Winrate : 100% / 0%",
         "KDA : 6.00 / 6.00",
     ]
@@ -147,7 +147,7 @@ async def test_carte_sans_illustration_ni_police(monkeypatch) -> None:
     faker = PlayerRef("페이커", "KR1", PA)
     _, (file,) = await build_compare_embed(_form(faker), _form(BOB, Rank("MASTER", "I", 80)), [])
     assert Image.open(file.fp).size == (2000, 1484)
-    assert "Master · 80 LP" in card_text(file)  # pas de division à partir de Master
+    assert "Maître · 80 LP" in card_text(file)  # pas de division à partir de Master
 
 
 def test_carte_barre_vers_le_gagnant_et_textes_entiers(monkeypatch) -> None:
@@ -163,7 +163,7 @@ def test_carte_barre_vers_le_gagnant_et_textes_entiers(monkeypatch) -> None:
     left = Side("Rebellious Night", "Ahri", "Ahri · 7 parties", 1)
     right = Side("Squeezie du 9393", "Jinx", "Jinx · 9 parties", 1)
     duels = [
-        Duel("Rang", "Grandmaster · 1204 LP", "Platinum III · 100 LP", 1, 0.7),
+        Duel("Rang", "Grandmaster · 1204 LP", "Platine III · 100 LP", 1, 0.7),
         Duel("KDA", "2.00", "4.00", -1, 0.2),
         Duel("Vision", "20", "20", 0, 0.5),
     ]

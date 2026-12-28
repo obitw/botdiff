@@ -7,6 +7,7 @@ Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont
 - Un fichier par situation et par langue : `messages/fr/tilt.txt`, `messages/en/tilt.txt`.
 - **Une formulation par ligne.** Les lignes vides et celles qui commencent par `#` sont ignorées.
 - Les paramètres s'écrivent entre accolades : `{player}`, `{count}`… La **première ligne** du fichier contient tous les paramètres de la situation. Les autres lignes en utilisent autant qu'elles veulent, mais aucun autre.
+- Les rangs sont traduits (« Or II » / « Gold II »). « de {target} » devient tout seul « d'Or II » ; éviter « le » et « du » devant un rang.
 - Markdown Discord permis : `**gras**`, `*italique*`, `` `code` ``. Pas d'accolades en dehors des paramètres.
 - **Court** : une seule idée, 70 caractères de préférence, 120 au plus. Pas de doublon.
 - **Un emoji au plus**, au début. Aucun dans les phrases affichées dans une carte ou sous une ligne qui a déjà le sien : `session_*`, `daily_lp_*`, `goal_set_*`, `goal_state_*`, `goal_inactive`, `worst_player`.
@@ -46,7 +47,7 @@ Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte
 | `game_finished` | Phrase neutre pour un joueur : `/test_alert` sur un remake | `{names}` |
 | `worst_player` | Deuxième ligne de l'alerte de fin de partie, si un joueur suivi a la pire note de la partie, gagnée ou perdue (tous les modes : ni LP, ni lane, ni résultat) | `{name}` (pseudo en gras et champion), `{kda}` (« 1/11/2 »), `{score}` (« 1,2/10 ») |
 | `rank_up` / `rank_down` | Montée / descente de division dans le même tier (Gold II → Gold I) | `{name}` (en gras), `{old}`, `{new}` (« Gold I ») |
-| `rank_down_last` | Descente en division IV : le tier d'en dessous approche (Emerald III → Emerald IV ; au moins 15 formulations) | `{name}` (en gras), `{old}`, `{new}`, `{below}` (« Platinum », jamais après « de » ou « le » : « de Emerald » serait faux) |
+| `rank_down_last` | Descente en division IV : le tier d'en dessous approche (Emerald III → Emerald IV ; au moins 15 formulations) | `{name}` (en gras), `{old}`, `{new}`, `{below}` (« le Platine », « l'Or » : article compris, donc jamais en début de phrase ni après « de ») |
 | `tier_up` / `tier_down` | Changement de tier (Gold I → Platinum IV) | `{name}` (en gras), `{old}`, `{new}` |
 | `daily_lp_up` / `daily_lp_down` | Commentaire du bilan LP du jour : total du serveur positif / négatif (au moins 15 formulations, une fois par jour au plus) | `{lp}` (nombre de LP, sans signe) |
 | `tilt` | 4ᵉ défaite d'affilée | `{player}`, `{count}` (nombre de défaites) |

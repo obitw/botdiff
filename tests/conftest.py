@@ -276,9 +276,9 @@ class FakeInteraction:
 
 def variants_of(key: str, lang: str = "fr", **params: Any) -> set[str]:
     """Toutes les formulations possibles d'un message à variantes (voir i18n.MESSAGE_VARIANTS)."""
-    from i18n import MESSAGE_VARIANTS
+    from i18n import variant, variant_count
 
-    return {text.format(**params) for text in MESSAGE_VARIANTS[key][lang]}
+    return {variant(lang, key, index, **params) for index in range(variant_count(lang, key))}
 
 
 # Image d'une carte → (image, version texte de la carte) : voir no_network.

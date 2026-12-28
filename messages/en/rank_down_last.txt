@@ -1,20 +1,20 @@
-📉 {name} goes from {old} to **{new}**. {below} is starting to come into view.
-🫠 {name} melts down into **{new}**. Below, {below} is getting the mop ready.
-📉 {name} drops to **{new}**. You can almost make out {below} down there.
+📉 {old} ➔ **{new}**. {name} can start to see {below}.
+🫠 {name} is slowly melting into **{new}**. {below} isn't far.
+📉 {name} drops to **{new}**. {below} is coming into view.
 📉 **{new}** for {name}. Next stop: {below}.
 📉 {name} slips to **{new}**. Last step before {below}.
-📉 {name} falls to **{new}**. Lovely view of {below} from the window.
-🔭 {name} is **{new}**. No telescope needed to see {below} anymore.
-📉 {old} ➔ **{new}**. {name}, don't look down: that's {below}.
-📉 {name} drops to **{new}**. {below} already set an extra plate.
-📉 {name} falls to **{new}**. One more division and it's {below}.
-📉 {name} is **{new}**. Their phone is already picking up {below}.
-📉 {old} ➔ **{new}**. {name} can already hear the pings from {below}.
-📉 {name} is hanging on to **{new}**. Under their feet: {below}.
-📉 {name} drops to **{new}**. The GPS is already announcing {below}.
-📉 {name} loses {old}. **{new}** is nice, but it overlooks {below}.
-📉 {name} falls to **{new}**. Down there, {below} is waving.
-🧗 {name} is clinging to **{new}**. Below is {below}, and it's slippery.
-📉 {old} ➔ **{new}**. {name} has a seat booked in {below}, by the window.
-📉 {name} lands in **{new}**. Mind the gap: {below} is next.
-📉 **{new}** for {name}. At this pace, {below} will be here by dinner.
+📉 {name} falls to **{new}**. {below} view.
+🔭 {name} is **{new}**. {below} in sight.
+📉 {old} ➔ **{new}**. {name}, that's {below} down there.
+📉 {name} drops to **{new}**. {below} is getting closer.
+📉 {name} falls to **{new}**. Right below: {below}.
+📉 {name} is **{new}**. {below} says hi.
+📉 {old} ➔ **{new}**. {name} can already hear {below}.
+📉 {name} is hanging on to **{new}**. Below, it's {below}.
+📉 {name} drops to **{new}**. Heading for {below}?
+📉 {name} loses {old}. After **{new}**, it's {below}.
+📉 {name} falls to **{new}**. {below} is waiting.
+🧗 {name} is clinging to **{new}**. {below} is right there.
+📉 {old} ➔ **{new}**. {below} is saving a seat for {name}.
+📉 {name} lands in **{new}**. Careful, {below} is close.
+📉 **{new}** for {name}. {below} soon?

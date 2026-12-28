@@ -7,7 +7,7 @@ import string
 from discord import app_commands
 
 from bot import EXTENSIONS
-from i18n import COMMAND_TEXTS_FR, LANGUAGES, MESSAGES, CommandTranslator
+from i18n import COMMAND_TEXTS_FR, LANGUAGES, MESSAGES, CommandTranslator, t
 
 from .conftest import GUILD_ID, PB, FakeInteraction, button_labels, embeds_of, invoke, variants_of
 
@@ -134,3 +134,13 @@ def test_noms_des_autres_files() -> None:
     assert queue_name(880, "fr") == "Coop vs IA"
     assert queue_name(880, "en") == "Co-op vs AI"
     assert queue_name(1830, "en") == "Swarm"
+
+
+def test_elision_devant_un_rang() -> None:
+    def text(target: str, lang: str = "fr") -> str:
+        return t(lang, "goal_already_there", player="Alice", current="Fer I", target=target)
+
+    assert text("Or IV").endswith("vise plus haut qu'Or IV.")
+    assert text("Émeraude IV").endswith("vise plus haut qu'Émeraude IV.")
+    assert text("Platine IV").endswith("vise plus haut que Platine IV.")
+    assert text("Iron IV", "en").endswith("aim higher than Iron IV.")

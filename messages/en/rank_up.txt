@@ -9,57 +9,57 @@
 📈 {old} ➔ **{new}** for {name}. Who did you pay?
 📈 {name} hits **{new}**. Account sharing? Just asking questions.
 📈 {name} is **{new}** now. The teammates would like their cut.
-🍀 {name} reaches **{new}**. Luck is a skill, right? Right?
+🍀 {name} reaches **{new}**. Luck is a skill.
 📈 {name} is now **{new}**. Screenshot it before it disappears.
-📈 Huge news: {name} is **{new}**. Okay, medium news. Small news.
-📈 {name} hits **{new}**. One division up, ten years of bragging.
+📈 Huge news: {name} is **{new}**.
+📈 {name} hits **{new}**. Bragging rights unlocked.
 📈 {name} climbs to **{new}**. Is this the comeback arc?
-📈 {name} is **{new}** now. I'm as surprised as you are.
-📈 {name} gets to **{new}**. Remember: LP is only borrowed.
+📈 {name} is **{new}** now. I'm surprised too.
+📈 {name} gets to **{new}**. LP is only borrowed.
 🫡 {name} ranks up to **{new}**. Respect. For now.
-📈 {name} leaves {old} for **{new}**. A rise worthy of an escalator.
+📈 {name} leaves {old} for **{new}**.
 📈 **{new}**! Did {name} finally learn what wards are for?
 📈 {name} is now **{new}**. Changes nothing, feels great.
 📈 {old} ➔ **{new}** for {name}. It's not Worlds, but we'll take it.
-📈 {name} climbs to **{new}**. Faker has been notified. No reply yet.
+📈 {name} climbs to **{new}**. Faker has been notified.
 📈 {name} reaches **{new}**. Amazing what happens when you stop inting.
-📈 {name} is **{new}**. Chat claps politely. Slow clap, but still.
-📈 {name} reaches **{new}**. That's not a rank up, that's a statement.
+📈 {name} is **{new}**. Chat claps.
+📈 {name} reaches **{new}**. That's a statement.
 📈 {name} moves into **{new}**. The locals are concerned.
-📈 {name} climbs to **{new}**! Every empire starts with one division.
+📈 {name} climbs to **{new}**! Good start.
 📈 {name} hits **{new}**. The invisible coach did great work.
-📈 {name} reaches **{new}**. The LP arrived. So did the ego.
-📈 PSA: {name} is **{new}**. Nobody asked, but here we are.
-📈 {name} climbs to **{new}**. Respect or suspicion? A bit of both.
-📈 Congrats to {name}, now **{new}**! And to the teammates, mostly.
-📈 {name} goes from {old} to **{new}**. Huge. Tiny. Both.
+📈 {name} reaches **{new}**. So did the ego.
+📈 PSA: {name} is **{new}**.
+📈 {name} climbs to **{new}**. Respect or suspicion?
+📈 Congrats to {name}, now **{new}**!
+📈 {name} goes from {old} to **{new}**. Nice.
 📈 {name} reaches **{new}**. Stonks.
-📈 {name} is **{new}**. Waiting for the "how I climbed" YouTube video.
-📈 {name} unlocks **{new}**. Rare achievement, screenshot recommended.
-📈 {name} is now **{new}**. Next stop: we don't dare say it.
-📈 {name} reaches **{new}**! Worth a tweet. A small one.
-📈 {name} hits **{new}**. We say congrats and keep a close eye on it.
-📈 {name} climbs to **{new}**. Gamers rise up (by one division).
+📈 {name} is **{new}**. Guide when?
+📈 {name} unlocks **{new}**. Rare achievement.
+📈 {name} is now **{new}**. What's next?
+📈 {name} reaches **{new}**! Worth a tweet.
+📈 {name} hits **{new}**. Congrats, we're watching.
+📈 {name} climbs to **{new}**. Gamers rise up.
 📈 {name} reaches **{new}**. Clearly the enemy jungler was AFK.
 📈 {name} ranks up to **{new}**. Main character energy detected.
-📈 {name} is now **{new}**. Don't let it go to your head. Too late.
+📈 {name} is now **{new}**. Stay humble.
 📈 {name} hits **{new}**. Hard stuck? Never heard of her.
 📈 Achievement unlocked: {name} reaches **{new}**.
 📈 {name} goes {old} ➔ **{new}**. This is the way.
 📈 {name} reaches **{new}**. Big brain plays, or big luck plays?
 📈 {name} climbs to **{new}**. We're so back. (For now.)
-📈 {name} hits **{new}**. Patch notes: {name} buffed, nobody knows why.
+📈 {name} hits **{new}**. {name} got buffed.
 📈 {name} is **{new}**. Let them cook.
-📈 {name} hits **{new}**. Okay, okay, we see you.
+📈 {name} hits **{new}**. We see you.
 📈 {name} reaches **{new}**. Certified climber moment.
-📈 {name} ranks up to **{new}**. Enjoy the view, it's not that high.
+📈 {name} ranks up to **{new}**. Enjoy the view.
 📈 {name} is now **{new}**. Calm down, it's not a tier.
-📈 {name} climbs to **{new}**. The real MVP was the enemy team's tilt.
+📈 {name} climbs to **{new}**. Thanks to the enemy tilt.
 📈 {name} reaches **{new}**. Somewhere, an enemy laner is uninstalling.
-📈 {name} is **{new}**. Big if true. It is true. Still weird.
-📈 {name} climbs to **{new}**. Breaking: local gamer does the thing.
+📈 {name} is **{new}**. Big if true.
+📈 Breaking: {name} climbs to **{new}**.
 🤨 {name} reaches **{new}**. Has this account changed owners?
 📈 {name} hits **{new}**. One more division, one less excuse.
-📈 {name} is **{new}**. The ladder is offering a goodwill gesture.
-📈 {name} is **{new}** now. Mom said it's my turn on the ranked queue.
-🚨 Progress alert: {name} reaches **{new}**. This is not a drill.
+📈 {name} is **{new}**. The ladder is being nice.
+📈 {name} is **{new}** now. Well played.
+🚨 Progress alert: {name} reaches **{new}**.

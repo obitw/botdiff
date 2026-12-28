@@ -1,20 +1,20 @@
-📉 {old} ➔ **{new}**. {name} commence à apercevoir {below} en dessous.
-🫠 {name} fond doucement vers **{new}**. En dessous, {below} prépare la serpillière.
-📉 {name} redescend en **{new}**. En bas, on commence à distinguer {below}.
+📉 {old} ➔ **{new}**. {name} commence à apercevoir {below}.
+🫠 {name} fond doucement vers **{new}**. Bientôt {below} ?
+📉 {name} redescend en **{new}**. On commence à voir {below}.
 📉 **{new}** pour {name}. Prochain arrêt : {below}.
 📉 {name} glisse en **{new}**. Dernière marche avant {below}.
-📉 {name} chute en **{new}**. Par la fenêtre, vue imprenable sur {below}.
-🔭 {name} est en **{new}**. Plus besoin de longue-vue pour voir {below}.
-📉 {old} ➔ **{new}**. {name}, ne regarde pas en bas : il y a {below}.
-📉 {name} recule en **{new}**. {below} a déjà mis un couvert de plus.
-📉 {name} retombe en **{new}**. Encore une division et c'est {below}.
-📉 {name} est en **{new}**. Le téléphone capte déjà {below}.
-📉 {old} ➔ **{new}**. {name} entend déjà les pings depuis {below}.
-📉 {name} s'accroche à **{new}**. Sous ses pieds : {below}.
-📉 {name} descend en **{new}**. Le GPS annonce déjà {below}.
-📉 {name} perd {old}. **{new}**, c'est joli, mais ça donne sur {below}.
-📉 {name} tombe en **{new}**. En bas, {below} fait coucou.
-🧗 {name} se retient à **{new}**. En dessous, c'est {below}, et ça glisse.
-📉 {old} ➔ **{new}**. {name} a une place réservée en {below}, côté fenêtre.
-📉 {name} atterrit en **{new}**. Attention à la marche : après, c'est {below}.
-📉 **{new}** pour {name}. À ce rythme, {below} sera là pour le dîner.
+📉 {name} chute en **{new}**. Vue sur {below}.
+🔭 {name} est en **{new}**, avec {below} en vue.
+📉 {old} ➔ **{new}**. {name}, en bas c'est {below}.
+📉 {name} recule en **{new}**. On sent déjà {below}.
+📉 {name} retombe en **{new}**. Juste en dessous : {below}.
+📉 {name} est en **{new}**. On devine {below} au loin.
+📉 {old} ➔ **{new}**. {name} entend déjà {below}.
+📉 {name} s'accroche à **{new}**. En dessous, c'est {below}.
+📉 {name} descend en **{new}**. Direction {below} ?
+📉 {name} perd {old}. Après **{new}**, c'est {below}.
+📉 {name} tombe en **{new}**. Encore une division et c'est {below}.
+🧗 {name} se retient à **{new}**. Juste en bas, {below}.
+📉 {old} ➔ **{new}**. {name} a déjà un pied dans {below}.
+📉 {name} atterrit en **{new}**. Attention, {below} est tout près.
+📉 **{new}** pour {name}. La suite, c'est {below}.

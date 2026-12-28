@@ -85,7 +85,7 @@ Rangs, moyennes sur les 10 dernières parties et champions les plus joués. Pour
 ### `/champion` — tes stats face à la moyenne de ton rang
 
 ```
-/champion champion:Ahri [riot_id:Faker] [tag:T1] [rank:Gold]
+/champion champion:Ahri [riot_id:Faker] [tag:T1] [rank:Or]
 ```
 
 Compare tes parties sur ce champion, parmi tes 20 dernières classées Solo/Duo, aux moyennes de [lolalytics](https://lolalytics.com). `rank` permet de choisir un autre rang que le tien.
@@ -115,13 +115,13 @@ Voir [ce qui compte](how-it-works.md#classement-de-la-semaine).
 ## Objectifs de rang
 
 ```
-/goal action:Fixer mon objectif rank:Gold [division:II] [deadline:31/12/2026]
+/goal action:Fixer mon objectif rank:Or [division:II] [deadline:31/12/2026]
 /goal action:Voir un objectif [riot_id:Faker]
 /goal action:Tout le serveur
 /goal action:Abandonner mon objectif
 ```
 
-Il faut d'abord **lier son compte** avec `/link`. Le rang va d'Iron à Master ; sans division, c'est IV. Un nouvel objectif remplace l'ancien.
+Il faut d'abord **lier son compte** avec `/link`. Le rang va de Fer à Maître ; sans division, c'est IV. Un nouvel objectif remplace l'ancien.
 
 Tout le monde peut voir les objectifs. Un gestionnaire peut aussi fixer ou retirer celui d'un autre membre. Voir [le point quotidien](how-it-works.md#objectifs-de-rang).
 

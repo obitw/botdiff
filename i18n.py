@@ -10,6 +10,7 @@ de chaque membre : texte de base en anglais, traduit en français par CommandTra
 from __future__ import annotations
 
 import random
+import re
 from collections import defaultdict, deque
 from collections.abc import Hashable
 from datetime import date
@@ -293,7 +294,7 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "**{player}** is already **{current}**: aim higher than {target}.",
     },
     "goal_rank_missing": {
-        "fr": "Précise le rang visé avec l'option `rank` (ex : `/goal action:Fixer mon objectif rank:Gold`).",
+        "fr": "Précise le rang visé avec l'option `rank` (ex : `/goal action:Fixer mon objectif rank:Or`).",
         "en": "Give the rank you're aiming for with the `rank` option (e.g. `/goal action:Set my goal rank:Gold`).",
     },
     "goal_bad_date": {
@@ -430,6 +431,24 @@ MESSAGES: dict[str, dict[str, str]] = {
     },
     # ── Alerte « en game » ─────────────────────────────────
     "live_unranked": {"fr": "Non classé", "en": "Unranked"},
+    # ── Rangs ──────────────────────────────────────────────
+    "tier_name_iron": {"fr": "Fer", "en": "Iron"},
+    "tier_name_bronze": {"fr": "Bronze", "en": "Bronze"},
+    "tier_name_silver": {"fr": "Argent", "en": "Silver"},
+    "tier_name_gold": {"fr": "Or", "en": "Gold"},
+    "tier_name_platinum": {"fr": "Platine", "en": "Platinum"},
+    "tier_name_emerald": {"fr": "Émeraude", "en": "Emerald"},
+    "tier_name_diamond": {"fr": "Diamant", "en": "Diamond"},
+    "tier_name_master": {"fr": "Maître", "en": "Master"},
+    "tier_name_grandmaster": {"fr": "Grand Maître", "en": "Grandmaster"},
+    "tier_name_challenger": {"fr": "Challenger", "en": "Challenger"},
+    # Tier juste en dessous, avec son article (rank_down_last).
+    "tier_below_iron": {"fr": "le Fer", "en": "Iron"},
+    "tier_below_bronze": {"fr": "le Bronze", "en": "Bronze"},
+    "tier_below_silver": {"fr": "l'Argent", "en": "Silver"},
+    "tier_below_gold": {"fr": "l'Or", "en": "Gold"},
+    "tier_below_platinum": {"fr": "le Platine", "en": "Platinum"},
+    "tier_below_emerald": {"fr": "l'Émeraude", "en": "Emerald"},
     "rank_flex": {"fr": "{rank} (Flex)", "en": "{rank} (Flex)"},
     "live_opposite_teams": {"fr": "Dans des équipes opposées", "en": "On opposite teams"},
     # ── Files de jeu ───────────────────────────────────────
@@ -482,6 +501,7 @@ def variant_key(key: str, mode: str | None) -> str:
 
 MESSAGE_VARIANTS = load_variants()
 
+VOWELS = ("A", "E", "É", "I", "O", "U")
 MONTHS = {
     "fr": (
         "janvier", "février", "mars", "avril", "mai", "juin",
@@ -491,10 +511,25 @@ MONTHS = {
 }  # fmt: skip
 
 
+# « de {target} » devient « d'Or IV » : seulement devant un rang, jamais devant un pseudo.
+_ELISION = re.compile(r"\b(d|qu)e (\*\*)?\{(old|new|target|current)\}", re.IGNORECASE)
+
+
+def _fill(lang: str, text: str, kwargs: dict[str, object]) -> str:
+    if lang == "fr":
+        text = _ELISION.sub(
+            lambda m: (
+                f"{m[1]}'{m[2] or ''}{{{m[3]}}}" if str(kwargs.get(m[3], "")).startswith(VOWELS) else m[0]
+            ),
+            text,
+        )
+    return text.format(**kwargs)
+
+
 def t(lang: str, key: str, **kwargs: object) -> str:
     """Message `key` dans la langue `lang` (français si la langue ou la traduction manque)."""
     texts = MESSAGES[key]
-    return texts.get(lang, texts[DEFAULT_LANGUAGE]).format(**kwargs)
+    return _fill(lang, texts.get(lang, texts[DEFAULT_LANGUAGE]), kwargs)
 
 
 def variant_count(lang: str, key: str) -> int:
@@ -506,7 +541,7 @@ def variant(lang: str, key: str, index: int, **kwargs: object) -> str:
     """Une des formulations de `key` : la n° `index` (modulo leur nombre)."""
     texts = MESSAGE_VARIANTS[key]
     options = texts.get(lang) or texts[DEFAULT_LANGUAGE]
-    return options[index % len(options)].format(**kwargs)
+    return _fill(lang, options[index % len(options)], kwargs)
 
 
 class VariantPicker:
@@ -613,19 +648,19 @@ COMMAND_TEXTS_FR = {
     "rank": "rang",
     "division": "division",
     "Division to reach (IV by default, ignored for Master)": (
-        "Division à atteindre (IV par défaut, ignorée pour Master)"
+        "Division à atteindre (IV par défaut, ignorée pour Maître)"
     ),
     "deadline": "date_limite",
     "Optional deadline, DD/MM/YYYY (e.g. 31/12/2026)": "Date limite facultative, JJ/MM/AAAA (ex : 31/12/2026)",
-    "Iron": "Iron",
+    "Iron": "Fer",
     "Bronze": "Bronze",
-    "Silver": "Silver",
-    "Gold": "Gold",
-    "Platinum": "Platinum",
-    "Emerald": "Emerald",
-    "Diamond": "Diamond",
-    "Master": "Master",
-    "Grandmaster": "Grandmaster",
+    "Silver": "Argent",
+    "Gold": "Or",
+    "Platinum": "Platine",
+    "Emerald": "Émeraude",
+    "Diamond": "Diamant",
+    "Master": "Maître",
+    "Grandmaster": "Grand Maître",
     "Challenger": "Challenger",
     "IV": "IV",
     "III": "III",

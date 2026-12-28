@@ -515,7 +515,7 @@ async def generate(lang: str) -> None:
 
     # 7. Changement de tier, avec bannière.
     change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
-    banner = await change.banner()
+    banner = await change.banner(LANG)
     embed = discord.Embed(description=change.message(LANG))
     files = []
     if banner is not None:

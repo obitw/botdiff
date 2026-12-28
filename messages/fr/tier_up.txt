@@ -4,47 +4,47 @@
 🚀 {name} décolle : bienvenue en **{new}** ! ({old}, c'est fini)
 👑 {name} est maintenant **{new}**. {old} ? Connais pas.
 🏆 Promotion validée pour {name} : {old} ➔ **{new}**
-🚀 {name} décolle en **{new}**. Houston, on a… pas de problème, pour une fois.
-🎉 {name} rejoint **{new}** ! {old}, c'est comme une ex : on n'en parle plus.
-👑 {name} règne désormais sur **{new}**. Enfin, règne… habite.
-🏆 {old} ➔ **{new}** ! {name} a sûrement promis quelque chose à quelqu'un.
-🎉 {name} est **{new}** ! On veut voir le replay. Et le nom du duo.
+🚀 {name} décolle en **{new}**. Aucun problème, Houston.
+🎉 {name} rejoint **{new}** ! {old}, on n'en parle plus.
+👑 {name} règne désormais sur **{new}**.
+🏆 {old} ➔ **{new}** ! Bien joué, {name}.
+🎉 {name} est **{new}** ! On veut le replay.
 🎊 L'émission a commencé : {name} débarque en **{new}** !
-🏆 {name} passe en **{new}**. On ne va pas se mentir, personne n'y croyait.
-🎉 {old} ➔ **{new}**. {name} est en mission, et la mission avance.
-🚀 {name} sort de {old} comme une fusée. Atterrissage en **{new}**.
-🏆 {name} gagne sa promo : **{new}**. La bordure de profil n'en revient pas.
-🏆 {old} ➔ **{new}** pour {name} ! Le salon dresse une haie d'honneur. Courte.
-👑 {name} passe en **{new}**. Faker a liké. Non, pas vraiment, mais on y croit.
-🏆 {name} atteint **{new}**. Ça mérite une chanson. Ou au moins un emoji.
+🏆 {name} passe en **{new}**. Personne n'y croyait.
+🎉 {old} ➔ **{new}**. {name} est en mission.
+🚀 {name} quitte {old} et atterrit en **{new}**.
+🏆 {name} gagne sa promo : **{new}**. Belle bordure.
+🏆 {old} ➔ **{new}** pour {name} ! Haie d'honneur.
+👑 {name} passe en **{new}**. Faker a liké.
+🏆 {name} atteint **{new}**. Ça mérite une chanson.
 🎉 {old} ➔ **{new}** ! {name} va le mettre sur son CV.
-🏆 {name} passe en **{new}**. La plus belle montée depuis le dernier escalator.
+🏆 {name} passe en **{new}**. Belle montée.
 🥇 {name} décroche **{new}** ! Ça, c'est un vrai bon point.
-🏆 {name} est en **{new}**. On veut un discours. Court. Très court.
-🚀 {name} : {old} ➔ **{new}**. Le gap, cette fois, est dans le bon sens.
+🏆 {name} est en **{new}**. Un discours !
+🚀 {name} : {old} ➔ **{new}**. Le gap est dans le bon sens.
 🔑 {name} emménage en **{new}**. Les clés sont sous le paillasson.
-🎉 {name} est **{new}** ! On se calme, on se calme. Non, en fait, on fête.
-🏆 {name} sort enfin de {old}. **{new}** ouvre ses portes, et un peu ses yeux.
-🎉 {name} passe en **{new}**. Les copains, on fait semblant de se réjouir ?
+🎉 {name} est **{new}** ! On fête ça.
+🏆 {name} sort enfin de {old}. Bienvenue en **{new}**.
+🎉 {name} passe en **{new}**. On est contents, promis.
 🏆 {old} ➔ **{new}**. {name} a eu les mains, pour une fois.
-🏆 {name} décroche **{new}** ! On organise une fête. Places limitées : une.
-🚀 {name} saute en **{new}**. L'ascenseur social existe, au moins sur LoL.
+🏆 {name} décroche **{new}** ! On organise une fête.
+🚀 {name} saute en **{new}**.
 🎉 Tier up pour {name} : **{new}** ! Ça, c'est de la gagne.
 👑 {name} entre en **{new}**. Tremblez, mortels de {old}.
 🎉 {name} atteint **{new}** ! Il faudrait presque prévenir la LEC.
 🎆 {name} atteint **{new}** ! Feu d'artifice dans le salon.
-🏆 {name} est **{new}**. On espère que les LP ont été gagnés honnêtement.
+🏆 {name} est **{new}**. Et honnêtement, on espère.
 🏆 {name} monte en **{new}**. Le ladder a ouvert les vannes.
 🥳 {name} passe en **{new}** ! Une soirée qui se termine bien, ça existe.
-🚀 {name} : direction **{new}**. Et pas en touriste, pour une fois.
+🚀 {name} : direction **{new}**.
 🏆 {name} atteint **{new}**. Le 1v9, c'était donc possible.
 🏆 {name} monte en **{new}**. Le jungle diff a enfin joué en ta faveur.
-🏆 {name} passe en **{new}**. Le salon est fier. Un peu jaloux aussi.
-🚀 {name} sort de l'atmosphère de {old}. Mise en orbite en **{new}**.
-🏆 {name} atteint **{new}** ! Et dire que certains en doutaient (nous).
+🏆 {name} passe en **{new}**. Le salon est fier.
+🚀 {name} quitte {old}. En orbite en **{new}**.
+🏆 {name} atteint **{new}** ! On n'a jamais douté.
 🎉 {name} atteint **{new}**. Le ladder a perdu son pari.
-🏆 {name} est **{new}** ! Le salon réclame un tuto, de préférence gratuit.
+🏆 {name} est **{new}** ! Le salon réclame un tuto.
 🎉 {name} entre en **{new}**. Qui a dit que c'était impossible ?
-🏆 {name} quitte enfin {old} ! **{new}**, on y est. On n'y croyait plus.
-🦾 {name} décroche **{new}** à la force du poignet. Et des mates.
+🏆 {name} quitte enfin {old} ! **{new}**, on y est.
+🦾 {name} décroche **{new}** à la force du poignet.
 🎉 {name} passe en **{new}** ! La file classée a enfin cédé.

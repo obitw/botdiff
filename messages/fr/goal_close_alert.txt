@@ -2,7 +2,7 @@
 🔥 {who} **{target}** en ligne de mire : plus que **{remaining} LP** pour **{player}** !
 🔥 {who} **{player}**, plus que **{remaining} LP** avant **{target}**. Pas de dodge, pas de tilt !
 🔥 {who} **{remaining} LP**. C'est tout ce qui sépare **{player}** de **{target}**.
-🔥 {who} **{player}** sent déjà l'odeur du **{target}** : **{remaining} LP** restants !
+🔥 {who} **{player}** sent déjà l'odeur de **{target}** : **{remaining} LP** restants !
 🔥 {who} **{remaining} LP** ! **{player}** sent **{target}** à plein nez. Pas de faux pas.
 🎯 {who} **{target}** à **{remaining} LP** pour **{player}**. Pas de pick « pour rigoler », merci.
 🔥 {who} **{player}**, **{target}** est à **{remaining} LP**. Mute all, focus, et hydratation.

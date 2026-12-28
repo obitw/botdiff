@@ -1,4 +1,4 @@
-Aucune classée depuis {days} jours, le {target} ne viendra pas tout seul.
+Aucune classée depuis {days} jours, {target} ne viendra pas tout seul.
 {days} jours sans classée. Le {target} commence à se sentir seul.
 Ça fait {days} jours… la file classée s'ennuie de toi.
 {days} jours de pause. Le {target}, ça se mérite.

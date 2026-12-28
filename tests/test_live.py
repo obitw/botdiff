@@ -37,7 +37,7 @@ async def test_alerte_quand_un_joueur_lance_une_partie(tracked_bot, tracking, ri
     assert alert["content"] in variants_of("game_started_ranked", names="**Alice#EUW**")
     embed = embeds_of(alert)[0]
     assert embed.title is None  # la phrase le dit déjà
-    assert embed.description == "**Ahri** · Gold I · 3 victoires d'affilée"
+    assert embed.description == "**Ahri** · Or I · 3 victoires d'affilée"
     assert embed.footer.text == "Classée Solo/Duo"
     assert files_of(alert) == ["live.png"]
 
@@ -79,7 +79,7 @@ async def test_rang_flex_en_flex(tracked_bot, tracking, riot, channel, db) -> No
 
     await tracking.run_cycle()
 
-    assert embeds_of(channel.sent[0])[0].description == "**Ahri** · Silver III"
+    assert embeds_of(channel.sent[0])[0].description == "**Ahri** · Argent III"
 
 
 @pytest.mark.parametrize("queue", [450, 480])  # ARAM, Swiftplay

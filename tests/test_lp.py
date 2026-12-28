@@ -154,7 +154,7 @@ async def test_courbe_dans_le_profil(tracked_bot, cmds, db) -> None:
     (embed,) = embeds_of(it.sent[0])
     fields = {f.name: f.value for f in embed.fields}
     assert fields["Évolution des LP"].startswith(
-        "30 jours : **+350 LP** · 7 jours : **−30 LP** · pic Gold I 80 LP ("
+        "30 jours : **+350 LP** · 7 jours : **−30 LP** · pic Or I 80 LP ("
     )
     (file,) = it.sent[0]["files"]
     assert Image.open(file.fp).size == (2000, 1500)  # proportions que Discord affiche sans réduire la largeur

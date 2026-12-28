@@ -105,7 +105,7 @@ class GoalCommands(AccountLookup):
             if deadline < today:
                 raise UserFacingError("goal_past_date")
         target_division = "I" if tier in APEX_TIERS else (division or "IV")
-        target = target_label(tier, target_division)
+        target = target_label(tier, target_division, lang)
 
         await interaction.response.defer(thinking=True)
         entries = await self.bot.riot.league_entries(player.puuid, COMMAND_CACHE_S)
@@ -120,7 +120,10 @@ class GoalCommands(AccountLookup):
         assert target_lp is not None
         if current is not None and current_lp is not None and current_lp >= target_lp:
             raise UserFacingError(
-                "goal_already_there", player=player.ref.display, current=rank_label(current), target=target
+                "goal_already_there",
+                player=player.ref.display,
+                current=rank_label(current, lang),
+                target=target,
             )
 
         self.bot.db.set_goal(
@@ -146,7 +149,7 @@ class GoalCommands(AccountLookup):
             lang,
             key,
             target=target,
-            current=rank_label(current) if current else t(lang, "unranked"),
+            current=rank_label(current, lang) if current else t(lang, "unranked"),
             wins=plural(lang, math.ceil(max(target_lp - (current_lp or 0), 0) / LP_PER_WIN), "goal_win"),
             days=max(days_left or 1, 1),
         )
@@ -187,7 +190,7 @@ class GoalCommands(AccountLookup):
                 self.lang(interaction),
                 "goal_removed",
                 player=player.ref.display,
-                target=target_label(goal.target_tier, goal.target_division),
+                target=target_label(goal.target_tier, goal.target_division, self.lang(interaction)),
             )
         )
 

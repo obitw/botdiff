@@ -115,7 +115,7 @@ async def build_compare_embed(
     def rank_text(form: Form) -> str:
         if form.rank is None:
             return t(lang, "live_unranked")
-        return short_label(form.rank) + (f" · {form.rank.lp} LP" if form.rank.lp is not None else "")
+        return short_label(form.rank, lang) + (f" · {form.rank.lp} LP" if form.rank.lp is not None else "")
 
     add(t(lang, "compare_rank"), (rank_text(left), rank_text(right)), (_rank_value(left), _rank_value(right)))
     for key, get, fmt in STATS:

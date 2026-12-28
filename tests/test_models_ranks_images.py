@@ -12,7 +12,7 @@ from embeds.cards import format_score
 from embeds.match import alert_text, intro_key
 from i18n import VariantPicker
 from models import Match, PlayerRef, match_sort_key
-from ranks import Rank, detect_rank_change, find_solo_queue, rank_value
+from ranks import TIER_ORDER, Rank, detect_rank_change, find_solo_queue, rank_value, tier_name
 
 from .conftest import MATCHES, PA, PB, make_match, make_participant, variants_of
 
@@ -102,20 +102,30 @@ def test_pas_de_changement() -> None:
 def test_messages_de_changement(old, new, key) -> None:
     change = detect_rank_change(ALICE, old, new)
     assert change.key == key
-    params = {"name": "**Alice#EUW**", "old": old.label, "new": new.label}
+    params = {"name": "**Alice#EUW**", "old": old.label("fr"), "new": new.label("fr")}
     expected = variants_of(key, **params)
     # Toutes les formulations sont atteignables, et toutes citent le nouveau rang.
     assert {change.message(index=i) for i in range(len(expected))} == expected
-    assert all(f"**{new.label}**" in text for text in expected)
+    assert all(f"**{new.label('fr')}**" in text for text in expected)
 
 
 def test_descente_en_division_iv_cite_le_tier_en_dessous() -> None:
     change = detect_rank_change(ALICE, Rank("EMERALD", "III"), Rank("EMERALD", "IV"))
     assert change.key == "rank_down_last"
-    params = {"name": "**Alice#EUW**", "old": "Emerald III", "new": "Emerald IV", "below": "Platinum"}
+    params = {"name": "**Alice#EUW**", "old": "Émeraude III", "new": "Émeraude IV", "below": "le Platine"}
     expected = variants_of("rank_down_last", **params)
     assert {change.message(index=i) for i in range(len(expected))} == expected
-    assert all("**Emerald IV**" in text and "Platinum" in text for text in expected)
+    assert all("**Émeraude IV**" in text and "le Platine" in text for text in expected)
+
+
+def test_noms_des_rangs_dans_chaque_langue() -> None:
+    assert [tier_name(tier, "fr") for tier in TIER_ORDER] == [
+        "Fer", "Bronze", "Argent", "Or", "Platine", "Émeraude", "Diamant", "Maître", "Grand Maître", "Challenger",
+    ]  # fmt: skip
+    assert [tier_name(tier, "en") for tier in TIER_ORDER] == [tier.title() for tier in TIER_ORDER]
+    change = detect_rank_change(ALICE, Rank("GOLD", "III"), Rank("GOLD", "IV"))
+    assert change.message("fr").endswith("commence à apercevoir l'Argent.")
+    assert change.message("en").endswith("can start to see Silver.")
 
 
 async def test_banniere_seulement_si_le_tier_change() -> None:
@@ -191,15 +201,15 @@ async def test_cache_borne(real_download, monkeypatch) -> None:
 def test_lp_line() -> None:
     from ranks import lp_line
 
-    assert lp_line(Rank("GOLD", "II", 90), Rank("GOLD", "I", 12)) == "**+22 LP** · Gold I, 12 LP"
-    assert lp_line(Rank("GOLD", "IV", 10), Rank("SILVER", "I", 85)) == "**−25 LP** · Silver I, 85 LP"
-    assert lp_line(Rank("DIAMOND", "I", 90), Rank("MASTER", "I", 15)) == "**+25 LP** · Master I, 15 LP"
-    assert lp_line(Rank("MASTER", "I", 400), Rank("GRANDMASTER", "I", 420)) == (
-        "**+20 LP** · Grandmaster I, 420 LP"
+    assert lp_line(Rank("GOLD", "II", 90), Rank("GOLD", "I", 12), "fr") == "**+22 LP** · Or I, 12 LP"
+    assert lp_line(Rank("GOLD", "IV", 10), Rank("SILVER", "I", 85), "fr") == "**−25 LP** · Argent I, 85 LP"
+    assert lp_line(Rank("DIAMOND", "I", 90), Rank("MASTER", "I", 15), "fr") == "**+25 LP** · Maître I, 15 LP"
+    assert lp_line(Rank("MASTER", "I", 400), Rank("GRANDMASTER", "I", 420), "fr") == (
+        "**+20 LP** · Grand Maître I, 420 LP"
     )
     # Ancien LP inconnu (joueur suivi avant la mise à jour) : rang seul.
-    assert lp_line(Rank("GOLD", "I"), Rank("GOLD", "I", 12)) == "Gold I, 12 LP"
-    assert lp_line(None, Rank("GOLD", "I", 12)) == "Gold I, 12 LP"
+    assert lp_line(Rank("GOLD", "I"), Rank("GOLD", "I", 12), "fr") == "Or I, 12 LP"
+    assert lp_line(None, Rank("GOLD", "I", 12), "fr") == "Or I, 12 LP"
 
 
 # ── Images de la carte ──────────────────────────────────────

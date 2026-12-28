@@ -13,7 +13,7 @@ from enum import Enum
 
 from database import TrackedPlayer
 from leaderboard import TIMEZONE
-from ranks import APEX_TIERS, Rank
+from ranks import APEX_TIERS, Rank, short_label
 
 # Grandmaster et Challenger dépendent de seuils de LP qui bougent : on s'arrête à Master.
 GOAL_TIERS = ("IRON", "BRONZE", "SILVER", "GOLD", "PLATINUM", "EMERALD", "DIAMOND", "MASTER")
@@ -102,13 +102,13 @@ def player_rank(player: TrackedPlayer) -> Rank | None:
     return Rank(player.solo_tier, player.solo_rank, player.solo_lp)
 
 
-def target_label(tier: str, division: str) -> str:
-    return tier.title() if tier.upper() in APEX_TIERS else f"{tier.title()} {division}"
+def target_label(tier: str, division: str, lang: str) -> str:
+    return short_label(Rank(tier, division), lang)
 
 
-def rank_label(rank: Rank) -> str:
-    """« Gold II 40 LP », « Master 120 LP »."""
-    return f"{target_label(rank.tier, rank.division)} {rank.lp or 0} LP"
+def rank_label(rank: Rank, lang: str) -> str:
+    """« Or II 40 LP », « Maître 120 LP »."""
+    return f"{short_label(rank, lang)} {rank.lp or 0} LP"
 
 
 def set_comment_key(current_lp: int | None, target_lp: int, days_left: int | None) -> str:

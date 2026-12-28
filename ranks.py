@@ -6,7 +6,7 @@ import io
 from dataclasses import dataclass
 from typing import Any
 
-from i18n import DEFAULT_LANGUAGE, t, variant
+from i18n import DEFAULT_LANGUAGE, has, t, variant
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, PlayerRef
 
 TIER_ORDER = {
@@ -27,6 +27,12 @@ APEX_TIERS = frozenset({"MASTER", "GRANDMASTER", "CHALLENGER"})
 LP_PER_DIVISION = 100
 LP_PER_TIER = 4 * LP_PER_DIVISION
 APEX_LP = TIER_ORDER["MASTER"] * LP_PER_TIER  # LP cumulés à Master 0 LP
+
+
+def tier_name(tier: str, lang: str) -> str:
+    """« Platine » / « Platinum »."""
+    key = f"tier_name_{tier.lower()}"
+    return t(lang, key) if has(key) else tier.title()
 
 
 def rank_value(tier: str, division: str) -> int:
@@ -61,9 +67,9 @@ class Rank:
     division: str
     lp: int | None = None
 
-    @property
-    def label(self) -> str:
-        return f"{self.tier.title()} {self.division}"
+    def label(self, lang: str) -> str:
+        """« Or II » / « Gold II »."""
+        return f"{tier_name(self.tier, lang)} {self.division}"
 
     @property
     def total_lp(self) -> int | None:
@@ -77,9 +83,9 @@ class Rank:
         return (TIER_ORDER.get(tier, 0) * 4 + division) * LP_PER_DIVISION + self.lp
 
 
-def short_label(rank: Rank) -> str:
-    """« Gold II », sans division à partir de Master."""
-    return rank.tier.title() if rank.tier.upper() in APEX_TIERS else rank.label
+def short_label(rank: Rank, lang: str) -> str:
+    """« Or II », sans division à partir de Master."""
+    return tier_name(rank.tier, lang) if rank.tier.upper() in APEX_TIERS else rank.label(lang)
 
 
 def rank_from_total(total: int) -> Rank:
@@ -99,11 +105,11 @@ def lp_delta(old: Rank | None, new: Rank | None) -> int | None:
     return new.total_lp - old.total_lp
 
 
-def lp_line(old: Rank | None, new: Rank) -> str:
+def lp_line(old: Rank | None, new: Rank, lang: str) -> str:
     """Ligne « LP » de la carte d'une partie classée : variation et rang actuel."""
     if new.lp is None:
         return ""
-    current = f"{new.label}, {new.lp} LP"
+    current = f"{new.label(lang)}, {new.lp} LP"
     delta = lp_delta(old, new)
     if delta is None:
         return current
@@ -122,9 +128,8 @@ class LpChange:
     def delta(self) -> int | None:
         return lp_delta(self.old, self.new)
 
-    @property
-    def line(self) -> str:
-        return lp_line(self.old, self.new)
+    def line(self, lang: str) -> str:
+        return lp_line(self.old, self.new, lang)
 
 
 @dataclass(frozen=True)
@@ -152,18 +157,18 @@ class RankChange:
 
     @property
     def below(self) -> str:
-        """« Platinum » pour Emerald IV : tier juste en dessous. Vide hors division IV, et en Iron."""
+        """« PLATINUM » pour Emerald IV : tier juste en dessous. Vide hors division IV, et en Iron."""
         tier = self.new.tier.upper()
         order = TIER_ORDER.get(tier, 0)
         if self.new.division != "IV" or tier in APEX_TIERS or order == 0:
             return ""
-        return list(TIER_ORDER)[order - 1].title()
+        return list(TIER_ORDER)[order - 1]
 
     def label(self, rank: Rank, lang: str) -> str:
-        """« Gold II », ou « Gold II (Flex) » pour le rang Flex."""
+        """« Or II », ou « Or II (Flex) » pour le rang Flex."""
         if self.queue_id == QUEUE_RANKED_FLEX:
-            return t(lang, "rank_flex", rank=rank.label)
-        return rank.label
+            return t(lang, "rank_flex", rank=rank.label(lang))
+        return rank.label(lang)
 
     def message(self, lang: str = DEFAULT_LANGUAGE, index: int = 0) -> str:
         """Message de montée / descente, formulation n° `index`."""
@@ -174,16 +179,16 @@ class RankChange:
             name=f"**{self.player.display}**",
             old=self.label(self.old, lang),
             new=self.label(self.new, lang),
-            below=self.below,
+            below=t(lang, f"tier_below_{self.below.lower()}") if self.below else "",
         )
 
-    async def banner(self) -> io.BytesIO | None:
+    async def banner(self, lang: str = DEFAULT_LANGUAGE) -> io.BytesIO | None:
         """Bannière image, uniquement pour un changement de tier."""
         if not self.tier_changed:
             return None
         from embeds.rank_banner import build_rank_change_image
 
-        return await build_rank_change_image(self.old, self.new, promoted=self.promoted)
+        return await build_rank_change_image(self.old, self.new, self.promoted, lang)
 
 
 def detect_rank_change(
