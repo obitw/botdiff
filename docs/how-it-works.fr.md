@@ -52,7 +52,7 @@ Chaque carte est une image, avec l'illustration du champion joué :
 
 **La note** compare le joueur à son équipe : KDA (35 %), dégâts (25 %, ou la vision pour un support si elle lui rapporte plus), participation aux kills (20 %) et part des morts (20 %), avec un demi-point en plus pour une victoire et en moins pour une défaite. Un joueur moyen est autour de 5. C'est un calcul du bot, pas une note de Riot.
 
-Au-dessus des cartes, en petit, le bot désigne aussi le **pire joueur de la partie** : la note la plus basse des deux équipes. S'il est suivi sur le serveur, il est nommé ; sinon, seul son champion est cité.
+Si le **pire joueur de la partie** (la note la plus basse des deux équipes) est suivi sur le serveur, le bot le chambre en petit au-dessus des cartes. Si c'est un inconnu, il ne dit rien.
 
 Pas de note ni de pire joueur en Arène et dans les modes coopératifs.
 

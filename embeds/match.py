@@ -50,20 +50,20 @@ def intro_key(match: Match, puuids: list[str]) -> str:
 def alert_text(
     match: Match, players: list[PlayerRef], picker: VariantPicker, guild_id: int, lang: str = DEFAULT_LANGUAGE
 ) -> str:
-    """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie."""
+    """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie s'il est suivi."""
     names = ", ".join(f"**{p.display}**" for p in players)
     text = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
     worst = match.worst_player()
     score = match.score(worst) if worst else None
-    if worst is None or score is None:
+    # On ne chambre que les joueurs suivis : un inconnu n'intéresse personne sur le serveur.
+    tracked = next((p for p in players if worst and p.puuid == worst.puuid), None)
+    if worst is None or score is None or tracked is None:
         return text
-    # Un inconnu n'est désigné que par son champion : on ne chambre par leur nom que les joueurs suivis.
-    tracked = next((p for p in players if p.puuid == worst.puuid), None)
     line = picker.pick(
         guild_id,
         lang,
         "worst_player",
-        name=f"**{tracked.display}** ({worst.champion})" if tracked else f"**{worst.champion}**",
+        name=f"**{tracked.display}** ({worst.champion})",
         kda=f"{worst.kills}/{worst.deaths}/{worst.assists}",
         score=format_score(score, lang),
     )
