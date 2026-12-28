@@ -112,7 +112,7 @@ async def test_banniere_seulement_si_le_tier_change() -> None:
     assert await detect_rank_change(ALICE, Rank("GOLD", "II"), Rank("GOLD", "I")).banner() is None
     banner = await detect_rank_change(ALICE, Rank("GOLD", "I"), Rank("PLATINUM", "IV")).banner()
     img = Image.open(banner)
-    assert img.format == "JPEG" and img.size == (2000, 800)
+    assert img.format == "PNG" and img.size == (2000, 800)
 
 
 # ── Cache d'images ──────────────────────────────────────────

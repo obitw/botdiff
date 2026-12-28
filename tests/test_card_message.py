@@ -21,8 +21,8 @@ TYPES = discord.ComponentType
 
 def _card(name: str, text: str | None = None) -> tuple[discord.Embed, discord.File]:
     embed = discord.Embed(description=text)
-    embed.set_image(url=f"attachment://{name}.jpg")
-    return embed, discord.File(io.BytesIO(b"x"), filename=f"{name}.jpg")
+    embed.set_image(url=f"attachment://{name}.png")
+    return embed, discord.File(io.BytesIO(b"x"), filename=f"{name}.png")
 
 
 def _types(message: dict) -> list[discord.ComponentType]:
@@ -40,8 +40,8 @@ def test_une_image_par_carte_sans_embed() -> None:
     assert texts_of(message) == ["Phrase", "Verdict", "-# ARAM"]
     items = [item for child in message["view"].children if child.type is gallery for item in child.items]
     assert [(i.media.url, i.description) for i in items] == [
-        ("attachment://a.jpg", None),
-        ("attachment://b.jpg", None),
+        ("attachment://a.png", None),
+        ("attachment://b.png", None),
     ]
 
 

@@ -54,11 +54,11 @@ async def test_premade_un_seul_message_et_changements_de_rang(tracked_bot, track
     alert, tier_up, division_up = channel.sent
     assert alert["content"] in variants_of("game_won_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
     assert len(embeds_of(alert)) == 2
-    assert files_of(alert) == ["match_0.jpg", "match_1.jpg"]
+    assert files_of(alert) == ["match_0.png", "match_1.png"]
     assert button_labels(alert) == ["Alice", "Bob", "Détails"]
     # Changement de tier → bannière image.
     assert tier_up["content"] in variants_of("tier_up", name="**Alice#EUW**", old="Gold I", new="Platinum IV")
-    assert files_of(tier_up) == ["rank_change.jpg"]
+    assert files_of(tier_up) == ["rank_change.png"]
     # Changement de division → simple texte.
     assert division_up["content"] in variants_of(
         "rank_up", name="**Bob#EUW**", old="Silver II", new="Silver I"
@@ -85,7 +85,7 @@ async def test_carte_de_partie(tracked_bot, tracking, riot, channel) -> None:
     )
     assert players_by_puuid(tracked_bot)[PA].solo_lp == 72
     assert embed.footer.text == "Classée Solo/Duo · 30m 00s"
-    assert files_of(channel.sent[0]) == ["match_0.jpg"]
+    assert files_of(channel.sent[0]) == ["match_0.png"]
 
 
 async def test_remake_ignore(tracked_bot, tracking, riot, channel) -> None:

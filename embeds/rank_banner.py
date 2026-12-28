@@ -14,7 +14,7 @@ EDGE_COLOR = (255, 215, 0)
 
 
 async def build_rank_change_image(old: Rank, new: Rank, promoted: bool) -> io.BytesIO | None:
-    """JPEG, ou None si un emblème est introuvable."""
+    """PNG, ou None si un emblème est introuvable."""
     sides = []
     for rank in (old, new):
         emblem = images.rank_emblem(rank.tier)
@@ -25,6 +25,6 @@ async def build_rank_change_image(old: Rank, new: Rank, promoted: bool) -> io.By
     def render() -> io.BytesIO:
         img = draw_rank_change(sides[0], sides[1], promoted)
         draw.paint_edge(img, EDGE_COLOR)
-        return draw.to_jpeg(img)
+        return draw.to_png(img)
 
     return await asyncio.to_thread(render)

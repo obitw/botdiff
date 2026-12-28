@@ -275,11 +275,13 @@ def paint_edge(img: Image.Image, color: Color) -> None:
 
 
 # ── De l'image au message ───────────────────────────────────
-def to_jpeg(img: Image.Image) -> io.BytesIO:
-    """Un peu accentuée : Discord l'affiche en 600 px sur un ordinateur, ce qui l'adoucit."""
+def to_png(img: Image.Image) -> io.BytesIO:
+    """Un peu accentuée : Discord l'affiche en 600 px sur un ordinateur, ce qui l'adoucit.
+
+    PNG et pas JPEG : l'aperçu de Discord est alors bien plus net (testé dans Discord).
+    """
     buf = io.BytesIO()
-    sharp = img.convert("RGB").filter(SHARPEN)
-    sharp.save(buf, format="JPEG", quality=92, subsampling=0)  # couleurs nettes sur les textes
+    img.convert("RGB").filter(SHARPEN).save(buf, format="PNG")
     buf.seek(0)
     return buf
 
@@ -297,7 +299,7 @@ async def illustrate(
         img = render()
         if embed.color is not None:
             paint_edge(img, embed.color.to_rgb())
-        return to_jpeg(img)
+        return to_png(img)
 
     try:
         # Dans un fil à part : le dessin prend un moment, et le bot doit continuer à répondre.
@@ -308,5 +310,5 @@ async def illustrate(
             embed.description = f"{text}\n\n{embed.description or ''}".strip()
         return embed, []
     picture = discord.Embed(description=text, color=embed.color)
-    picture.set_image(url=f"attachment://{name}.jpg")
-    return picture, [discord.File(data, filename=f"{name}.jpg")]
+    picture.set_image(url=f"attachment://{name}.png")
+    return picture, [discord.File(data, filename=f"{name}.png")]
