@@ -27,7 +27,7 @@ def _format_queue_entry(entry: dict[str, Any], lang: str) -> tuple[str, str]:
     wins, losses = entry["wins"], entry["losses"]
     winrate = wins / (wins + losses) * 100 if wins + losses else 0
     return (
-        f"{short_label(Rank(entry['tier'], entry['rank']))} · {entry['leaguePoints']} LP",
+        f"{short_label(Rank(entry['tier'], entry['rank']), lang)} · {entry['leaguePoints']} LP",
         f"{t(lang, 'record', wins=wins, losses=losses)} · {winrate:.0f}%",
     )
 

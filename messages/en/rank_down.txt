@@ -1,67 +1,51 @@
-📉 {name} ranked down! ({old} ➔ **{new}**) LoL clearly isn't for everyone
+📉 {name} loses a division. {old} ➔ **{new}**
 📉 {name} steps back a notch: **{new}**.
-📉 {old} ➔ **{new}**. {name}, maybe take a short break?
+📉 {old} ➔ **{new}**. {name}, short break?
 📉 Oops, {name} drops back to **{new}**.
-📉 {name} loses a division ({old} ➔ **{new}**). The ladder is cruel.
+📉 {old} ➔ **{new}** for {name}. The ladder is cruel.
 📉 **{new}** for {name}. We've seen better days.
-📉 {old} ➔ **{new}**. {name}, the ladder goes up too, you know.
-📉 {name} loses a division: **{new}**. We all saw this coming.
-📉 {name} falls to **{new}**. The LP left without a forwarding address.
-📉 {name} drops back to **{new}**. Blame the team, it's tradition.
-📉 {old} ➔ **{new}** for {name}. That's what we call reverse progress.
-📉 {name} slips to **{new}**. Caution: wet floor.
-📉 {name} drops to **{new}**. Not a fall, a "strategic retreat." Sure.
+📉 {old} ➔ **{new}**. {name}, wrong way.
+📉 {name} falls to **{new}**.
+📉 {name} drops back to **{new}**. Blame the team.
+📉 {name} is back in **{new}**. Don't panic.
+📉 {old} ➔ **{new}**: {name} hits reverse.
+📉 {name} slips to **{new}**. Wet floor.
+📉 {name} drops to **{new}**. GG to the enemy jungler.
 📉 {name} loses a division: **{new}**. Were wards optional?
-📉 {name} drops to **{new}**. Everyone saw. Sorry.
-📉 {name} is back in **{new}**. The locals waved, they missed you.
-📉 {name} falls to **{new}**. Gravity works on the Rift too.
-📉 {old} ➔ **{new}**: {name} went skiing. Lovely descent.
-📉 {old} ➔ **{new}**. {name}, this isn't a ladder, it's a slide.
-📉 {name} drops to **{new}**. Chat sympathizes. Chat is also laughing.
-📉 {name} loses {old} and a bit of dignity. Welcome to **{new}**.
-📉 {name} falls to **{new}**. The real jungle diff was your evening.
-📉 {old} ➔ **{new}**: {name} took the elevator. The one going down.
-📉 {name} falls to **{new}**. Our palms are sweaty just watching.
-📉 {name} is **{new}**. Matchmaking was against you? Matchmaking won.
-📉 {name} loses a division: **{new}**. An ff15 would have been cheaper.
-📉 {old} ➔ **{new}**. {name}, even your match history is looking away.
-📉 {name} drops to **{new}**. "I wasn't focused" — denied, try again.
-📉 {name} falls to **{new}**. A moment of silence for {old}.
-📉 {old} ➔ **{new}** for {name}. The ladder hit the brakes.
-📉 {name} drops to **{new}**. 1v9? More like 0v5.
-📉 {name} loses {old}. **{new}** is basically the same, right? No.
-📉 {name} drops to **{new}**. We found the LP: the enemy team has it.
-📉 {name} falls to **{new}**. When in doubt, blame the ping.
-📉 {name} is back in **{new}**. Back to basics, but less glorious.
-📉 {old} ➔ **{new}**: {name} took a step forward. Off a cliff.
-📉 {name} loses a division. **{new}**: the retirement home of dreams.
-📉 {name} falls to **{new}**. Please don't mention {old} around {name}.
-📉 {name} slips to **{new}**. Should've warded the LP.
-📉 {name} drops to **{new}**. Nothing serious, just the whole evening.
-📉 {name} is **{new}**. The enemy team is already typing "ez."
-📉 {name} falls to **{new}**. The enemy smurf sends regards.
-📉 {old} ➔ **{new}**. {name} put the LP in airplane mode.
-📉 {name} drops to **{new}**. The KDA filed a complaint.
+📉 {name} drops to **{new}**. Everyone saw.
+📉 {name} drops to **{new}**. A strategic retreat.
+📉 {name} falls to **{new}**. Gravity.
+📉 {old} ➔ **{new}**. Lovely descent, {name}.
+📉 {name} moves to **{new}**. The wrong direction.
+📉 {name} trades {old} for **{new}**. Bad deal.
+📉 {old} ➔ **{new}**. {name} took the slide.
+📉 {name} drops to **{new}**. Chat sympathizes.
+📉 {name} falls to **{new}**. Too late to dodge.
+📉 {name} falls to **{new}**. Jungle diff.
+📉 {name} is back in **{new}**. Back to basics.
+📉 {old} ➔ **{new}**. {name} took the elevator.
+📉 {name} slips to **{new}**. Long evening.
+📉 {name} loses a division: **{new}**. Should've ff'd at 15.
+📉 {name} drops to **{new}**. At least the skins stay.
+📉 {old} ➔ **{new}**. {name}, it'll be fine.
+📉 {name} falls to **{new}**. Comeback when?
+📉 {name} falls to **{new}**. Goodbye {old}.
+📉 {name} is **{new}**. It's just one below.
+📉 {old} ➔ **{new}**. {name} tapped the brakes.
+📉 {name} drops to **{new}**. 0v5.
+📉 {name} loses {old}. **{new}** is basically the same.
+📉 {name} falls to **{new}**. Probably the ping.
+📉 {name} drops to **{new}**. Ouch.
+📉 {name} tumbles to **{new}**.
 📉 {name} falls to **{new}**. It's so over.
-📉 {name} drops to **{new}**. Hardstuck speedrun any%.
+📉 One division less for {name}: **{new}**.
+📉 {name} slips to **{new}**. Nobody warded.
+📉 {name} drops to **{new}**. Nothing serious.
+📉 {name} falls to **{new}**. The enemy smurf says thanks.
+📉 {old} ➔ **{new}**. {name}'s LP left.
+📉 {name} drops to **{new}**. Same time tomorrow?
+🫠 {name} is slowly melting into **{new}**.
 📉 {name} loses a division: **{new}**. This is fine.
-📉 {old} ➔ **{new}**. {name} said "trust me" and we trusted. Mistake.
-📉 {name} falls to **{new}**. Press F to pay respects to {old}.
-📉 {name} drops to **{new}**. Certified throw moment.
-📉 {name} drops to **{new}**. Copium shipments are on the way.
+🧭 {name} got lost. Next stop: **{new}**.
 📉 {name} falls to **{new}**. Emotional damage.
-📉 {old} ➔ **{new}**. {name}, this is why we can't have nice things.
-📉 {name} drops to **{new}**. The LP? Gone. Reduced to atoms.
-📉 {name} drops to **{new}**. Mission failed, we'll get 'em next time.
-📉 {name} slips to **{new}**. Speedrunning the ladder in reverse.
-📉 {name} drops to **{new}**. You had one job.
-📉 {name} loses a division: **{new}**. The ranked queue is undefeated.
-📉 {old} ➔ **{new}**. {name} chose violence and violence chose back.
-📉 {name} drops to **{new}**. We're not mad, just disappointed.
-📉 {name} falls to **{new}**. It's not a demotion, it's a plot twist.
-📉 {name} drops to **{new}**. The ladder has spoken. It said "no."
-📉 {name} slides to **{new}**. Return to sender.
-🫠 {name} melts down into **{new}**. Like ice cream in July.
-🧭 {name} lost their way, and {old} with it. Next stop: **{new}**.
-📉 {name} falls to **{new}**. Low ground acquired. It's over, {name}.
-📉 {old} ➔ **{new}**. {name} found the hard mode of life.
+📉 {name} drops to **{new}**. We'll get 'em next time.

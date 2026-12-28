@@ -11,6 +11,7 @@ import discord
 from i18n import DEFAULT_LANGUAGE, plural, t
 from lolalytics import ChampionAverages
 from models import Participant, PlayerRef
+from ranks import tier_name
 
 from . import draw, images
 from .pictures import AverageRow, draw_champion
@@ -89,7 +90,7 @@ async def build_champion_card(
     position: str | None,
     lang: str = DEFAULT_LANGUAGE,
 ) -> tuple[discord.Embed, list[discord.File]]:
-    tier_label = tier.title() if tier else t(lang, "champ_all_tiers")
+    tier_label = tier_name(tier, lang) if tier else t(lang, "champ_all_tiers")
     lane_label = t(lang, f"lane_{position}") if position else t(lang, "champ_main_lane")
     games = plural(lang, mine.games, "game")
     lines = [t(lang, "champ_reference", games=games, tier=tier_label, lane=lane_label)]

@@ -37,7 +37,7 @@ def add_lp_field(embed: discord.Embed, history: LpHistory, lang: str = DEFAULT_L
         else:
             parts.append(t(lang, "lp_period", days=change.days, delta=_delta(change.delta)))
     top = peak(points)
-    best = t(lang, "lp_peak", rank=rank_label(rank_from_total(top.total)), date=_day(top.at, lang))
+    best = t(lang, "lp_peak", rank=rank_label(rank_from_total(top.total), lang), date=_day(top.at, lang))
     # Un seul champ sur toute la largeur : Discord met trois champs « inline » par ligne, et les rangs
     # en occupent déjà deux.
     embed.add_field(name=t(lang, "lp_title"), value=" · ".join([*parts, best]), inline=False)
@@ -54,7 +54,7 @@ def lp_stats(history: LpHistory, lang: str = DEFAULT_LANGUAGE) -> list[Stat]:
             label = t(lang, "lp_period", days=change.days, delta="")
         stats.append(Stat(label.rstrip(" :"), signed_lp(change.delta), signed_color(change.delta)))
     top = peak(points)
-    stats.append(Stat(t(lang, "lp_peak_label"), rank_label(rank_from_total(top.total))))
+    stats.append(Stat(t(lang, "lp_peak_label"), rank_label(rank_from_total(top.total), lang)))
     return stats
 
 

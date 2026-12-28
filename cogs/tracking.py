@@ -796,7 +796,7 @@ class TrackingCog(commands.Cog):
             key,
             who=f"<@{player.discord_id}>" if player.discord_id else "",
             player=player.ref.display,
-            target=target_label(goal.target_tier, goal.target_division),
+            target=target_label(goal.target_tier, goal.target_division, lang),
             remaining=progress.remaining_lp,
         )
         await _send(
@@ -809,7 +809,7 @@ class TrackingCog(commands.Cog):
     async def _send_rank_change(
         self, change: RankChange, channel: Any, lang: str = DEFAULT_LANGUAGE, index: int = 0
     ) -> None:
-        what, text, banner = "le changement de rang", change.message(lang, index), await change.banner()
+        what, text, banner = "le changement de rang", change.message(lang, index), await change.banner(lang)
         if banner is None:
             await _send(channel, what, content=text)
             return

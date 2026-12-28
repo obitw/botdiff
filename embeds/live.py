@@ -46,7 +46,7 @@ async def build_live_card(
     for (player, part), champion, art in zip(present, found, arts, strict=True):
         name = champion.name if champion else f"#{part.champion_id}"
         rank = _queue_rank(player, game) if game.is_ranked else None
-        rank_label = short_label(rank) if rank else t(lang, "live_unranked") if game.is_ranked else ""
+        rank_label = short_label(rank, lang) if rank else t(lang, "live_unranked") if game.is_ranked else ""
         # Série : seulement dans les files qui la comptent (ni ARAM, ni Arène).
         streak = streak_text(player.streak, lang) if game.queue_id in COUNTED_QUEUES else None
         if alone:

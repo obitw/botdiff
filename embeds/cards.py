@@ -62,7 +62,7 @@ async def build_game_card(
     # Version texte, envoyée si l'image ne peut pas être dessinée.
     note = f" · {format_score(score, lang)}" if score is not None else ""
     lines = [f"### {champion} · {result}", f"**{p.kills} / {p.deaths} / {p.assists}**{note}"]
-    lines += [line for line in (lp.line if lp else "", streak_label) if line]
+    lines += [line for line in (lp.line(lang) if lp else "", streak_label) if line]
     details = (f"{cs_per_min} CS/min", t(lang, "damage", damage=f"{p.damage:,}"), f"{p.vision} vision")
     lines.append("-# " + " · ".join(details))
     embed = discord.Embed(color=color, description="\n".join(lines), title=player or None)
@@ -97,7 +97,7 @@ async def build_game_card(
         items=items,
         position=position,
         emblem=images.rank_emblem(ranked.tier) if ranked else None,
-        rank=short_label(ranked) if ranked else "",
+        rank=short_label(ranked, lang) if ranked else "",
         lp=f"{ranked.lp} LP" if ranked else "",
     )
     return await draw.illustrate(embed, image_name, lambda: draw_game(picture))

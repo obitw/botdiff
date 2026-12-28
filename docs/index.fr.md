@@ -19,7 +19,7 @@ home:
     start:
       time: Aujourd'hui à 21:12
       text: "🎮 <b>Tobi#EUW</b> lance une game. Le LP, ça ne se gagne pas tout seul."
-      alt: "Yasuo, Silver I, 3 défaites d'affilée"
+      alt: "Yasuo, Argent I, 3 défaites d'affilée"
     end:
       time: Aujourd'hui à 21:40
       text: "💀 <b>Tobi#EUW</b> a tout donné. Surtout des golds."
@@ -36,7 +36,7 @@ home:
       - title: Les montées et les descentes
         text: La montée a droit à son annonce. La chute aussi.
         image: rang
-        alt: Annonce d'un passage de Gold I à Platinum IV
+        alt: Annonce d'un passage d'Or I à Platine IV
       - title: Le récap de session
         text: Quand un joueur s'arrête, BotDiff raconte comment s'est passée la soirée.
         image: session

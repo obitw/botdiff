@@ -2,49 +2,49 @@
 🪦 RIP {old}. {name} atterrit en **{new}**.
 📉 {name} redécouvre **{new}**. Les souvenirs remontent ?
 🥶 {name} chute en **{new}**. {old}, c'était bien tant que ça a duré.
-🪦 Ci-gît {old}. {name} rejoint **{new}**. Pas de fleurs, des LP.
+🪦 {old}, c'est fini. {name} rejoint **{new}**.
 💀 {old} ➔ **{new}**. {name}, le ladder n'est pas un toboggan.
-🥶 {name} redescend en **{new}**. On ne laissera pas faire… ah si, c'est fait.
-💀 {name} chute en **{new}**. Mais c'est une catastrophe ! Et c'est en direct.
+🥶 {name} redescend en **{new}**. On n'a rien pu faire.
+💀 {name} chute en **{new}**. C'est une catastrophe !
 📉 {name} retrouve **{new}**. La maison de famille.
-💀 {name} perd son tier : **{new}**. La bordure de profil a pleuré.
-💀 {name} retourne en **{new}**. Les promos, c'était trop beau pour être vrai.
+💀 {name} perd son tier : **{new}**.
+💀 {name} retourne en **{new}**. C'était trop beau.
 🪦 RIP {old}, parti trop tôt. {name} descend en **{new}**.
-🥶 {name} redescend en **{new}**. Le jungle diff, c'était ta soirée entière.
-💀 {name} perd {old}. **{new}** l'accueille avec un sourire carnassier.
-🪦 {old} n'est plus. {name} survit en **{new}**. Pour combien de temps ?
-💀 {name} glisse en **{new}**. Le ladder est cruel, mais là il est juste.
-🥶 {old} ➔ **{new}**. {name}, ce n'était pas un tier, c'était une location.
-🥶 {name} dégringole en **{new}**. Avec tout le respect qu'on te doit : aïe.
-💀 {old} ➔ **{new}**. Le tier, {name} l'a eu en location courte durée.
+🥶 {name} redescend en **{new}**. Jungle diff.
+💀 {name} perd {old}. **{new}** l'attendait.
+🪦 {old} n'est plus. {name} survit en **{new}**.
+💀 {name} glisse en **{new}**. Le ladder est cruel.
+🥶 {old} ➔ **{new}**. {name}, le bail est terminé.
+🥶 {name} dégringole en **{new}**. Aïe.
+💀 {old} ➔ **{new}**. {name} n'a pas gardé le tier longtemps.
 💀 {name} tombe en **{new}**. Le smurf adverse envoie un bisou.
-💀 {name} chute en **{new}**. La remontada ? On en reparle dans six mois.
-🥶 {name} est en **{new}**. Le KDA a été retrouvé, il demande l'asile.
+💀 {name} chute en **{new}**. À quand la remontada ?
+🥶 {name} est en **{new}**. Le KDA s'est enfui.
 💀 {old} ➔ **{new}**. {name} a confondu « climb » et « dive ».
-📉 {name} chute en **{new}**. Le vrai boss de fin, c'était la file classée.
-💀 {name} retombe en **{new}**. Le gap était énorme. Et pas en ta faveur.
+📉 {name} chute en **{new}**. La file classée a gagné.
+💀 {name} retombe en **{new}**. Le gap était énorme.
 🪦 {old}, c'est terminé. {name} reprend ses quartiers en **{new}**.
 💀 {name} est en **{new}**. Prochaine étape : dire que le jeu est cassé.
 🥶 {name} rétrograde en **{new}**. Même les sbires ont eu de la peine.
-💀 {old} ➔ **{new}**. {name}, tu étais si près de rester. Si près.
-📉 {name} tombe en **{new}**. C'est pas faux, c'est même tout à fait vrai.
-💀 {name} redescend en **{new}**. Quand on n'a plus de LP, on n'a plus de LP.
-🪦 Adieu {old}. {name} s'installe en **{new}**, avec vue sur la honte.
-🥶 {name} chute en **{new}**. Le salon n'avait même pas fini de féliciter.
+💀 {old} ➔ **{new}**. {name} était si près.
+📉 {name} tombe en **{new}**. Ça arrive.
+💀 {name} redescend en **{new}**. Plus de LP.
+🪦 Adieu {old}. {name} s'installe en **{new}**.
+🥶 {name} chute en **{new}**. On venait de féliciter.
 💀 {name} est en **{new}**. On espère que les skins consolent.
-💀 {name} retombe en **{new}**. On ne demandera pas comment. On a vu.
-💀 {name} perd son tier. **{new}**, c'est plus calme. Trop calme.
-💀 {old} ➔ **{new}**. {name} a gagné le droit de recommencer. Quelle chance.
-🥶 {name} dégringole en **{new}**. Va boire un verre d'eau. Beaucoup d'eau.
-💀 {name} redescend en **{new}**. Le tier est parti. La dignité suit de près.
-💀 {name} tombe en **{new}**. On se le dit franchement : c'était prévisible.
+💀 {name} retombe en **{new}**. On a tout vu.
+💀 {name} perd son tier. **{new}**, c'est plus calme.
+💀 {old} ➔ **{new}**. {name} peut recommencer.
+🥶 {name} dégringole en **{new}**. Va boire un verre d'eau.
+💀 {name} redescend en **{new}**. Le tier est parti.
+💀 {name} tombe en **{new}**. C'était prévisible.
 🪦 {old} : venu, vu, perdu. {name} est maintenant **{new}**.
-💀 {name} retombe en **{new}**. Les copains, prévoyez un câlin. Et un screen.
-🥶 {name} est en **{new}**. Rien ne va plus. Les jeux sont faits. Mal faits.
-💀 {name} redescend en **{new}**. Le salon a un message : « gg ez ».
-💀 {name} chute en **{new}**. La prochaine fois, une seule game. UNE.
-💀 {name} est en **{new}**. Faker a regardé le replay et a fermé l'onglet.
+💀 {name} retombe en **{new}**. Prévoyez un câlin.
+🥶 {name} est en **{new}**. Rien ne va plus.
+💀 {name} redescend en **{new}**. gg ez.
+💀 {name} chute en **{new}**. C'était la game de trop.
+💀 {name} est en **{new}**. Faker a fermé l'onglet.
 🧊 {name} gèle en **{new}**. {old} n'était qu'un mirage.
 💀 {name} redescend en **{new}**. Les mates réclament un remboursement.
-⚰️ {old} ➔ **{new}**. {name} a creusé, creusé, et trouvé un nouveau tier.
-💀 {name} perd son tier : **{new}**. Le ladder garde toujours le dernier mot.
+⚰️ {old} ➔ **{new}**. {name} a creusé.
+💀 {name} perd son tier : **{new}**. Le ladder a gagné.

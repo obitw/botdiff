@@ -7,44 +7,44 @@
 📈 Enfin ! {name} passe en **{new}**. On commençait à s'inquiéter.
 📈 {name} monte en **{new}**. Profitez-en, ça ne va pas durer.
 📈 {old} ➔ **{new}** pour {name}. Qui a prêté son compte ?
-📈 {name} grimpe en **{new}**. Le boost est arrivé par la Poste ?
+📈 {name} grimpe en **{new}**. Merci le boost ?
 📈 {name} gagne une division : **{new}**. Les mates ont dû bien jouer.
-📈 {name} est en **{new}**. Ne vous habituez pas, on parle de {name}.
-📈 {name} débloque **{new}**. Prochain objectif : y rester plus d'une soirée.
-📈 {old} ➔ **{new}** pour {name}. C'est beau, on dirait une vraie progression.
-📈 {name} passe en **{new}**. Vous avez vu ? Moi non plus, je n'y croyais pas.
-📈 {name} accède à **{new}**. Les LP ne sont qu'un prêt, ne l'oubliez pas.
+📈 {name} est en **{new}**. Ne vous habituez pas.
+📈 {name} débloque **{new}**. Reste à y rester.
+📈 {old} ➔ **{new}** pour {name}. C'est beau.
+📈 {name} passe en **{new}**. Je n'y croyais pas.
+📈 {name} accède à **{new}**. Les LP ne sont qu'un prêt.
 🫡 {name} gagne une division : **{new}**. Respect. Pour l'instant.
 📈 {name} est en **{new}**. Dites-le vite avant que ça redescende.
-📈 {name} monte en **{new}**. Le matchmaking présente ses excuses à {name}.
-📈 {name} quitte {old} pour **{new}**. Une ascension digne d'un escalator.
+📈 {name} monte en **{new}**. Le matchmaking s'excuse.
+📈 {name} quitte {old} pour **{new}**.
 📈 **{new}** ! {name} a enfin compris à quoi servent les wards ?
 📈 {name} est maintenant **{new}**. Ça ne change rien, mais ça fait plaisir.
 📈 {old} ➔ **{new}** pour {name}. C'est pas Worlds, mais on prend.
 📈 {name} monte en **{new}**. Les mates de {name} réclament leur part.
-📈 {name} grimpe en **{new}**. Faker a été prévenu. Il n'a pas répondu.
-📈 {name} est en **{new}**. Le salon applaudit, poliment, sans trop forcer.
-📈 {name} débarque en **{new}**. Les habitants locaux sont inquiets.
-📈 {old} ➔ **{new}**. {name} va le mettre dans son statut Discord, c'est sûr.
+📈 {name} grimpe en **{new}**. Faker a été prévenu.
+📈 {name} est en **{new}**. Le salon applaudit.
+📈 {name} débarque en **{new}**. Les locaux s'inquiètent.
+📈 {old} ➔ **{new}**. {name} va le mettre en statut.
 📈 {name} gagne sa promo : **{new}**. Le pic de forme de l'année ?
-📈 {name} grimpe en **{new}** ! Une division, c'est le début de l'empire.
+📈 {name} grimpe en **{new}** ! Un bon début.
 📈 {name} passe en **{new}**. Le coach invisible a bien bossé.
 📈 {name} grimpe en **{new}**. Même les stats ont été surprises.
 📈 {name} passe en **{new}**. Les LP sont arrivés, l'ego aussi.
-📈 {name} monte en **{new}**. Respect, ou suspicion ? Un peu des deux.
+📈 {name} monte en **{new}**. Respect ou suspicion ?
 📈 Félicitations à {name}, désormais **{new}** ! Et à ses mates, surtout.
-📈 {name} gagne sa promo : **{new}** ! L'émission a commencé, on dirait.
-📈 {name} monte en **{new}**. Vous êtes témoins : ça arrive, parfois.
-📈 {name} rejoint **{new}**. La hype est réelle. Fragile, mais réelle.
-📈 {old} ➔ **{new}** : {name} enchaîne. Enfin, une division. Mais quand même.
-📈 {name} grimpe en **{new}**. Personne ne l'a vu venir. Surtout pas {name}.
-📈 {name} prend **{new}**. Félicitations, la file classée a eu pitié de toi.
-📈 {name} débloque le rang **{new}**. Succès rare, à capturer en screenshot.
-📈 {name} monte en **{new}**. La méritocratie existe, on l'a vue ce soir.
-📈 {name} est désormais **{new}**. Prochain arrêt : on n'ose pas le dire.
-📈 {name} grimpe en **{new}** ! Ça mérite un tweet. Un petit.
-📈 {name} prend **{new}**. On dit bravo, et on surveille de près.
-🤨 {name} passe en **{new}**. Le compte a-t-il changé de propriétaire ?
+📈 {name} gagne sa promo : **{new}** !
+📈 {name} monte en **{new}**. Vous êtes témoins.
+📈 {name} rejoint **{new}**. La hype est réelle.
+📈 {old} ➔ **{new}** : {name} avance.
+📈 {name} grimpe en **{new}**. Personne ne l'a vu venir.
+📈 {name} prend **{new}**. Félicitations.
+📈 {name} débloque **{new}**. Succès rare.
+📈 {name} monte en **{new}**. C'est mérité.
+📈 {name} est désormais **{new}**. Et après ?
+📈 {name} grimpe en **{new}** ! Ça mérite un tweet.
+📈 {name} prend **{new}**. Bravo, on te surveille.
+🤨 {name} passe en **{new}**. C'est le même joueur ?
 📈 {name} monte en **{new}**. Le ladder fait un geste commercial.
-📈 {name} est en **{new}**. Une division en plus, une excuse en moins.
-📈 Alerte progrès : {name} passe en **{new}**. Ce n'est pas un exercice.
+📈 {name} est en **{new}**. Une excuse en moins.
+📈 Alerte progrès : {name} passe en **{new}**.

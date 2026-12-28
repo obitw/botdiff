@@ -66,7 +66,7 @@ async def test_comparaison(bot, cmds, ahri_games, fake_lola) -> None:
     assert embed.title == "Ahri · Alice#EUW"
     # 3 parties d'Ahri : 13/11/18 → 4.33 / 3.67 / 6.00 de moyenne, KDA (4.33 + 6) / 3.67 = 2.82.
     assert embed.description == (
-        "3 parties · moyenne **Gold** en mid\n"
+        "3 parties · moyenne **Or** en mid\n"
         "🔴 **KDA** 2.82 (moyenne 3.00)\n"
         "🔴 **Kills** 4.3 (moyenne 5.0)\n"
         "🟢 **Morts** 3.7 (moyenne 4.0)\n"
@@ -116,7 +116,7 @@ async def test_rang_choisi(bot, cmds, ahri_games, fake_lola) -> None:
     diamond = app_commands.Choice(name="Diamond", value="DIAMOND")
     await invoke(cmds, cmds.champion, it, "Ahri", "Alice", "EUW", diamond)
     assert fake_lola.calls == [("Ahri", "DIAMOND", "MIDDLE")]
-    assert embeds_of(it.sent[0])[0].description.startswith("3 parties · moyenne **Diamond** en mid")
+    assert embeds_of(it.sent[0])[0].description.startswith("3 parties · moyenne **Diamant** en mid")
 
 
 def test_morts_plus_bas_c_est_mieux() -> None:

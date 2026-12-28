@@ -34,6 +34,7 @@ from .conftest import (
     FakeInteraction,
     embeds_of,
     invoke,
+    variants_of,
 )
 
 OTHER_GUILD = GUILD_2
@@ -61,7 +62,7 @@ def make_goal(**overrides) -> Goal:
 
 def one_of(key: str, lang: str = "fr", **params) -> set[str]:
     """Toutes les formulations possibles d'un message (elles tournent d'un jour à l'autre)."""
-    return {text.format(**params) for text in MESSAGE_VARIANTS[key][lang]}
+    return variants_of(key, lang, **params)
 
 
 def action(value: str) -> app_commands.Choice[str]:
@@ -79,8 +80,8 @@ def test_lp_cumules_et_libelles() -> None:
     assert total_lp(Rank("MASTER", "I", 120)) == 7 * 400 + 120
     assert total_lp(None) is None
     assert make_goal().target_lp == PLAT_IV
-    assert target_label("MASTER", "I") == "Master"
-    assert target_label("PLATINUM", "IV") == "Platinum IV"
+    assert target_label("MASTER", "I", "fr") == "Maître"
+    assert target_label("PLATINUM", "IV", "fr") == "Platine IV"
 
 
 @pytest.mark.parametrize(
@@ -200,10 +201,10 @@ async def test_goal_set(tracked_bot, cmds, db) -> None:
     )
 
     first, comment = it.sent[0]["content"].split("\n")
-    assert first == "🎯 **Alice#EUW** vise **Platinum III** avant le 31 décembre."
+    assert first == "🎯 **Alice#EUW** vise **Platine III** avant le 31 décembre."
     # 150 LP à faire : objectif raisonnable.
     assert comment in one_of(
-        "goal_set_reasonable", target="Platinum III", wins="8 victoires", current="Gold I 50 LP", days=1
+        "goal_set_reasonable", target="Platine III", wins="8 victoires", current="Or I 50 LP", days=1
     )
     goal = Goal.from_row(db.get_goal(PA, GUILD_ID))
     assert (goal.target_tier, goal.target_division) == ("PLATINUM", "III")
@@ -223,7 +224,7 @@ async def test_goal_set_master_sans_division(tracked_bot, cmds, db) -> None:
     db.link_discord(PA, GUILD_ID, USER_ID)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("set"), choice("MASTER"), choice("III"), None, None, None)
-    assert "**Master**" in it.sent[0]["content"]
+    assert "**Maître**" in it.sent[0]["content"]
     assert Goal.from_row(db.get_goal(PA, GUILD_ID)).target_division == "I"
 
 
@@ -231,9 +232,7 @@ async def test_goal_set_deja_atteint(tracked_bot, cmds, db) -> None:
     db.link_discord(PA, GUILD_ID, USER_ID)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("set"), choice("SILVER"), None, None, None, None)
-    assert (
-        it.sent[0]["content"] == "❌ **Alice#EUW** est déjà **Gold I 50 LP** : vise plus haut que Silver IV."
-    )
+    assert it.sent[0]["content"] == "❌ **Alice#EUW** est déjà **Or I 50 LP** : vise plus haut qu'Argent IV."
     assert db.get_goal(PA, GUILD_ID) is None
 
 
@@ -254,15 +253,15 @@ async def test_goal_set_non_classe(tracked_bot, cmds, db, riot, monkeypatch) -> 
     db.link_discord(PA, GUILD_ID, USER_ID)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("set"), choice("GOLD"), None, None, None, None)
-    assert it.sent[0]["content"].startswith("🎯 **Alice#EUW** vise **Gold IV**.\n")
+    assert it.sent[0]["content"].startswith("🎯 **Alice#EUW** vise **Or IV**.\n")
     assert it.sent[0]["content"].split("\n")[-1] in one_of(
-        "goal_set_unranked", target="Gold IV", current="Non classé", wins="60 victoires", days=1
+        "goal_set_unranked", target="Or IV", current="Non classé", wins="60 victoires", days=1
     )
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("set"), choice("MASTER"), None, None, None, None)
     assert it.sent[0]["content"].split("\n")[-1] in one_of(
-        "goal_set_unranked_crazy", target="Master", current="Non classé", wins="140 victoires", days=1
+        "goal_set_unranked_crazy", target="Maître", current="Non classé", wins="140 victoires", days=1
     )
     assert Goal.from_row(db.get_goal(PA, GUILD_ID)).start_lp is None
 
@@ -295,7 +294,7 @@ async def test_goal_show_et_goals(tracked_bot, cmds, db) -> None:
     await invoke(cmds, cmds.goal, it, action("show"), None, None, None, None, None)
     (embed,) = embeds_of(it.sent[0])
     header, bar = embed.description.split("\n")
-    assert (header, bar) == ("**Alice#EUW** · Gold II 40 LP → **Platinum IV**", "`▓▓▓▓▓▓░░░░` 60%")
+    assert (header, bar) == ("**Alice#EUW** · Or II 40 LP → **Platine IV**", "`▓▓▓▓▓▓░░░░` 60%")
     # La phrase reste dans le message, au-dessus de l'image.
     assert it.sent[0]["content"] in one_of("goal_state_on_track", wins="8 victoires")
 
@@ -322,7 +321,7 @@ async def test_goal_remove(tracked_bot, cmds, db) -> None:
     db.set_goal(PA, GUILD_ID, "PLATINUM", "IV", GOLD_II_40, None, 0)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("remove"), None, None, None, None, None)
-    assert it.sent[0]["content"].startswith("🏳️ **Alice#EUW** abandonne son objectif **Platinum IV**")
+    assert it.sent[0]["content"].startswith("🏳️ **Alice#EUW** abandonne son objectif **Platine IV**")
     assert db.get_goal(PA, GUILD_ID) is None
 
 
@@ -338,7 +337,7 @@ async def test_objectif_atteint_apres_une_classee(tracked_bot, tracking, riot, d
 
     goal_alert = channel.sent[-1]
     assert goal_alert["content"] in one_of(
-        "goal_reached_alert", who="<@42>", player="Alice#EUW", target="Platinum IV"
+        "goal_reached_alert", who="<@42>", player="Alice#EUW", target="Platine IV"
     )
     assert goal_alert["allowed_mentions"].users is True
     goal = Goal.from_row(db.get_goal(PA, GUILD_ID))
@@ -353,7 +352,7 @@ async def test_alerte_tout_proche_une_seule_fois(tracked_bot, tracking, riot, db
 
     await tracking.run_cycle()
     close_alerts = one_of(
-        "goal_close_alert", who="<@42>", player="Alice#EUW", remaining=50, target="Platinum IV"
+        "goal_close_alert", who="<@42>", player="Alice#EUW", remaining=50, target="Platine IV"
     )
     assert channel.sent[-1]["content"] in close_alerts
 
@@ -396,16 +395,16 @@ async def test_point_quotidien(tracked_bot, tracking, db, channel) -> None:
     alice, bob = embed.description.split("\n\n")
     header, details = alice.split("\n")
     alice_says, bob_says = message["content"].split("\n")  # une seule phrase chacun
-    assert header == "**Alice#EUW** · Gold I 85 LP → **Platinum IV**"
+    assert header == "**Alice#EUW** · Or I 85 LP → **Platine IV**"
     assert details == "`▓▓▓▓▓▓▓▓▓░` 91% · +45 LP depuis hier · J-5"
     assert alice_says.removeprefix("**Alice#EUW** · ") in one_of(
         "goal_state_close", remaining=15, wins="1 victoire"
     )
     header, details = bob.split("\n")
-    assert header == "**Bob#EUW** · Bronze I 20 LP → **Gold IV**"
+    assert header == "**Bob#EUW** · Bronze I 20 LP → **Or IV**"
     assert details == "`░░░░░░░░░░` -140% · −280 LP depuis hier"
     # Inactif et retombé sous son départ : une seule phrase quand même.
-    assert bob_says.removeprefix("**Bob#EUW** · ") in one_of("goal_inactive", days=5, target="Gold IV")
+    assert bob_says.removeprefix("**Bob#EUW** · ") in one_of("goal_inactive", days=5, target="Or IV")
     # Les LP du jour servent de référence pour demain.
     assert Goal.from_row(db.get_goal(PA, GUILD_ID)).last_lp == 1585
     assert Goal.from_row(db.get_goal(PB, GUILD_ID)).last_lp == 720
@@ -418,7 +417,7 @@ async def test_point_quotidien_date_depassee(tracked_bot, tracking, db, channel)
     await tracking.post_goal_reminders(now=NOW)
 
     (embed,) = embeds_of(channel.sent[0])
-    assert embed.description.split("\n")[-1] in one_of("goal_state_failed", target="Platinum IV")
+    assert embed.description.split("\n")[-1] in one_of("goal_state_failed", target="Platine IV")
     assert Goal.from_row(db.get_goal(PA, GUILD_ID)).status == GoalStatus.FAILED
 
     await tracking.post_goal_reminders(now=NOW)  # plus d'objectif en cours : rien
@@ -470,9 +469,9 @@ async def test_deux_objectifs_fixes_a_la_suite_ont_des_commentaires_differents(t
     alice, bob = comments
     params = {"current": "", "days": 1}
     alice_n = _variant_number(
-        alice, "goal_set_reasonable", target="Platinum III", wins="8 victoires", **params
+        alice, "goal_set_reasonable", target="Platine III", wins="8 victoires", **params
     )
-    bob_n = _variant_number(bob, "goal_set_reasonable", target="Gold III", wins="13 victoires", **params)
+    bob_n = _variant_number(bob, "goal_set_reasonable", target="Or III", wins="13 victoires", **params)
     # Même niveau, mais pas la même formulation : le bot ne reprend pas la phrase qu'il vient d'utiliser.
     assert alice_n != bob_n
 

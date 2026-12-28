@@ -57,11 +57,11 @@ async def test_premade_un_seul_message_et_changements_de_rang(tracked_bot, track
     assert files_of(alert) == ["match_0.png", "match_1.png"]
     assert button_labels(alert) == ["Alice", "Bob", "Détails"]
     # Changement de tier → bannière image.
-    assert tier_up["content"] in variants_of("tier_up", name="**Alice#EUW**", old="Gold I", new="Platinum IV")
+    assert tier_up["content"] in variants_of("tier_up", name="**Alice#EUW**", old="Or I", new="Platine IV")
     assert files_of(tier_up) == ["rank_change.png"]
     # Changement de division → simple texte.
     assert division_up["content"] in variants_of(
-        "rank_up", name="**Bob#EUW**", old="Silver II", new="Silver I"
+        "rank_up", name="**Bob#EUW**", old="Argent II", new="Argent I"
     )
 
     players = players_by_puuid(tracked_bot)
@@ -80,7 +80,7 @@ async def test_carte_de_partie(tracked_bot, tracking, riot, channel) -> None:
 
     embed = embeds_of(channel.sent[0])[0]
     assert embed.description == (
-        "### Ahri · Victoire\n**5 / 2 / 7**\n**+22 LP** · Gold I, 72 LP\n"
+        "### Ahri · Victoire\n**5 / 2 / 7**\n**+22 LP** · Or I, 72 LP\n"
         "-# 5.3 CS/min · 20,000 dégâts · 20 vision"
     )
     assert players_by_puuid(tracked_bot)[PA].solo_lp == 72
@@ -102,7 +102,7 @@ async def test_remake_ignore(tracked_bot, tracking, riot, channel) -> None:
     ]
     assert players_by_puuid(tracked_bot)[PB].streak == -2
     assert channel.sent[-1]["content"] in variants_of(
-        "tier_down", name="**Bob#EUW**", old="Silver II", new="Bronze I"
+        "tier_down", name="**Bob#EUW**", old="Argent II", new="Bronze I"
     )
 
 
@@ -226,7 +226,7 @@ async def test_lp_perdus_meme_en_changeant_de_division(tracked_bot, tracking, ri
 
     await tracking.run_cycle()
 
-    assert "**−75 LP** · Silver III, 75 LP" in embeds_of(channel.sent[0])[0].description
+    assert "**−75 LP** · Argent III, 75 LP" in embeds_of(channel.sent[0])[0].description
 
 
 async def test_lp_seulement_sur_la_derniere_classee_du_cycle(tracked_bot, tracking, riot, channel) -> None:
@@ -263,9 +263,9 @@ async def test_classee_flex_lp_et_rang_flex(tracked_bot, tracking, riot, db, cha
 
     alert, tier_up = channel.sent
     assert alert["content"] in variants_of("game_won_ranked", names="**Alice#EUW**")
-    assert "**+25 LP** · Gold IV, 5 LP" in embeds_of(alert)[0].description
+    assert "**+25 LP** · Or IV, 5 LP" in embeds_of(alert)[0].description
     assert tier_up["content"] in variants_of(
-        "tier_up", name="**Alice#EUW**", old="Silver I (Flex)", new="Gold IV (Flex)"
+        "tier_up", name="**Alice#EUW**", old="Argent I (Flex)", new="Or IV (Flex)"
     )
     alice = players_by_puuid(tracked_bot)[PA]
     assert (alice.flex_tier, alice.flex_rank, alice.flex_lp) == ("GOLD", "IV", 5)

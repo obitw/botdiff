@@ -32,12 +32,12 @@ def progress_bar(percent: float) -> str:
     return f"`{'▓' * filled}{'░' * (BAR_LENGTH - filled)}`"
 
 
-def _target(progress: Progress) -> str:
-    return target_label(progress.goal.target_tier, progress.goal.target_division)
+def _target(progress: Progress, lang: str) -> str:
+    return target_label(progress.goal.target_tier, progress.goal.target_division, lang)
 
 
 def _state_message(progress: Progress, lang: str, picker: VariantPicker) -> str:
-    goal, target = progress.goal, _target(progress)
+    goal, target = progress.goal, _target(progress, lang)
     if goal.status == GoalStatus.FAILED:
         key = "goal_state_failed"
         return picker.pick(progress.goal.guild_id, lang, key, target=target)
@@ -54,7 +54,7 @@ def _state_message(progress: Progress, lang: str, picker: VariantPicker) -> str:
         assert progress.current is not None
         key = "goal_state_below_start"
         return picker.pick(
-            progress.goal.guild_id, lang, key, target=target, current=rank_label(progress.current)
+            progress.goal.guild_id, lang, key, target=target, current=rank_label(progress.current, lang)
         )
     wins = plural(lang, progress.wins_needed, "goal_win")
     if progress.state is State.CLOSE:
@@ -98,8 +98,8 @@ def goal_entry(
     comment: bool = True,
 ) -> str:
     picker = picker or VariantPicker()
-    current = rank_label(progress.current) if progress.current else t(lang, "unranked")
-    lines = [f"**{player.ref.display}** · {current} → **{_target(progress)}**"]
+    current = rank_label(progress.current, lang) if progress.current else t(lang, "unranked")
+    lines = [f"**{player.ref.display}** · {current} → **{_target(progress, lang)}**"]
     details = _details(progress, lang, daily)
     if progress.percent is not None:
         details.insert(0, f"{progress_bar(progress.percent)} {progress.percent:.0%}")
@@ -114,7 +114,7 @@ def _phrase(progress: Progress, lang: str, picker: VariantPicker, comment: bool)
     """Une phrase au plus. Dans la liste du serveur (comment=False), seulement pour un objectif terminé."""
     active = progress.goal.status == GoalStatus.ACTIVE and progress.state is not State.REACHED
     if active and comment and progress.inactive_days >= INACTIVE_DAYS:
-        days, target = progress.inactive_days, _target(progress)
+        days, target = progress.inactive_days, _target(progress, lang)
         return picker.pick(progress.goal.guild_id, lang, "goal_inactive", days=days, target=target)
     return _state_message(progress, lang, picker) if comment or not active else None
 
@@ -171,8 +171,8 @@ async def build_goals_card(
         rows.append(
             GoalRow(
                 name=player.riot_id,
-                current=rank_label(current) if current else t(lang, "unranked"),
-                target=_target(progress),
+                current=rank_label(current, lang) if current else t(lang, "unranked"),
+                target=_target(progress, lang),
                 current_emblem=images.rank_emblem(current.tier) if current else None,
                 target_emblem=images.rank_emblem(tier),
                 color=draw.TIER_COLORS.get(tier, draw.WHITE),
