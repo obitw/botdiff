@@ -599,6 +599,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contributing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -643,176 +654,106 @@
 <h1 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h1>
 <h2 id="run-locally">Run locally<a class="headerlink" href="#run-locally" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
-<span class="nv">BOTDIFF_DATA_DIR</span><span class="o">=</span>./data<span class="w"> </span>python<span class="w"> </span>main.py<span class="w">   </span><span class="c1"># with a filled-in .env (ideally a test Discord bot)</span>
+<span class="nv">BOTDIFF_DATA_DIR</span><span class="o">=</span>./data<span class="w"> </span>python<span class="w"> </span>main.py<span class="w">   </span><span class="c1"># with a filled-in .env</span>
 </code></pre></div>
-<p>To try a branch without touching the production bot, create a second bot on the Discord portal, invite it to a test server and put its token in your <code>.env</code>.</p>
+<p>Use a test Discord bot, on a test server, rather than the production bot.</p>
 <h2 id="tests-and-lint">Tests and lint<a class="headerlink" href="#tests-and-lint" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>pytest<span class="w">                                </span><span class="c1"># all tests, offline</span>
+<div class="highlight"><pre><span></span><code>pytest<span class="w">                                </span><span class="c1"># offline: Riot, Discord and Data Dragon are mocked</span>
 ruff<span class="w"> </span>check<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ruff<span class="w"> </span>format<span class="w"> </span>--check<span class="w"> </span>.
 </code></pre></div>
-<p>No test touches the network: the Riot API, Discord and Data Dragon are mocked (<code>tests/conftest.py</code>). CI runs <code>ruff check .</code>, <code>ruff format --check .</code> and <code>pytest</code> on every PR.</p>
+<p>CI runs the same commands on every PR.</p>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>main.py               entry point: reads the .env, starts the bot
-bot.py                BotDiff class: loads the cogs, persistent buttons, command translation
-command_sync.py       slash commands sent to Discord only when they change (fingerprint in data/commands.sha256)
-i18n.py               bot texts (fr / en), variant picking, slash command translation
-messages/             variant messages: dozens of phrasings per situation and language
-cogs/commands.py      slash commands
-cogs/goals.py         /goal command (part of CommandsCog)
-cogs/accounts.py      account a command is about: name and tag, tracked player, linked account
-cogs/mention.py       reply to a bare mention of the bot (@BotDiff): points to /help
-cogs/backup.py        database backup to a Discord channel (4:00 and on startup)
-cogs/tracking.py      tracking loop (every 2 min), alerts, ranks, tilt, Monday recap, 19:00 goal check, midnight LP recap, session recaps
-services.py           profile / history loading, errors shown to the user
-riot_api.py           Riot API client: rate limiter, game cache
-disk_cache.py         disk cache (cache.db): games, Riot ID → PUUID, lolalytics averages
-key_change.py         new Riot API key: replaces the saved PUUIDs at startup
-lolalytics.py         per champion, rank and role averages read from lolalytics.com (/champion)
-models.py             game data (Match, Participant, PlayerRef, LiveGame)
-ranks.py              rank comparison, LP, rank up / down messages
-lp_history.py         LP over time: changes, peak (/profile)
-daily_lp.py           daily LP recap: day boundaries, LP per player
-leaderboard.py        weekly leaderboard: week boundaries, sorting
-goals.py              rank goals: distance, progress, state, deadlines
-sessions.py           play sessions: splitting, verdict ("should have stopped"…)
-database.py           SQLite storage and migrations
-version.py            bot version, read from the VERSION file written by the deployment
-embeds/               Discord rendering
-  cards.py            card of one game (alert)
-  message.py          sending cards: frameless images (Components V2)
-  match.py            full alert, "Details" table
-  history.py          /history
-  profile.py          /profile
-  lp.py               LP in /profile: changes, peak
-  lp_chart.py         LP graph (PIL)
-  champion.py         /champion: stats on a champion against lolalytics
-  live.py             game started alert
-  example.py          made-up alerts of /test_alert
-  help.py             /help: getting started, commands by group
-  compare.py          /compare: two players face to face
-  daily_lp.py         daily LP recap
-  versus.py           /compare card: both champions, score and stats
-  leaderboard.py      /leaderboard and Monday recap
-  goals.py            goals (/goal, daily check)
-  session.py          session recap
-  views.py            Profile / Details / DPM.LOL buttons
-  images.py           image download and cache (items, champions, emblems)
-  draw.py             drawing tools: font, colors, bars; illustrate() (image + text version)
-  pictures.py         card drawing (PIL), no network or database
-  rank_banner.py      tier change banner
-assets/fonts/         card font: Barlow Condensed (OFL license, included)
-  utils.py            colors, queue names, HTTP session, Data Dragon version and champions
-.github/workflows/    CI and deployment
-.github/scripts/      version computation and update announcements in #github
-tools/apercus.py      screenshots of the messages for the docs (docs/images/)
-tests/                pytest tests
+<div class="highlight"><pre><span></span><code>main.py, bot.py       bot startup
+cogs/                 slash commands, tracking loop (tracking.py), backups
+services.py           profile and history loading, errors shown to the user
+riot_api.py           Riot API client: rate limits, cache
+disk_cache.py         disk cache (cache.db)
+lolalytics.py         averages per champion
+key_change.py         Riot API key change
+models.py             game data
+ranks.py, goals.py, sessions.py, leaderboard.py, daily_lp.py, lp_history.py
+                      calculations, without Discord or network
+database.py           SQLite database and migrations
+i18n.py, messages/    texts in French and English
+embeds/               messages and cards: one file per message
+  draw.py             drawing tools
+  pictures.py         card drawing
+  images.py           image download
+tools/apercus.py      docs screenshots
+.github/              CI, deployment, versions
 </code></pre></div>
 <h2 id="illustrated-cards">Illustrated cards<a class="headerlink" href="#illustrated-cards" title="Permanent link">&para;</a></h2>
-<p>A card is a drawing function in <code>embeds/pictures.py</code> (plain data in, a PIL image out) and a text version, the original embed. <code>draw.illustrate(embed, name, draw, sentence)</code> draws in a thread and returns <code>(embed, files)</code>: the image instead of the text. If drawing fails, the text embed is sent as is.</p>
-<p><code>card_message(embeds, files, view, sentence)</code> (<code>embeds/message.py</code>) turns them into <code>send()</code> arguments. The message uses Components V2, because in an embed Discord puts a grey margin around the image. So the color bar is drawn in the image, on the left.</p>
-<ul>
-<li>Width: 1000 units, 2 px each (<code>SCALE</code>). Keep text at size 30 or so, to stay readable on a phone, and the height under 750.</li>
-<li>Characters missing from Barlow Condensed (Korean, Chinese, Cyrillic…) are drawn with a system font (<code>FALLBACK_FONTS</code>), installed by the <code>Dockerfile</code>.</li>
-<li>In tests, <code>embeds_of(message)</code> gives the text version of the cards, <code>texts_of(message)</code> the texts shown around the images.</li>
-</ul>
+<p>Each card has a drawing function (<code>embeds/pictures.py</code>) and a text version, sent if drawing fails. <code>draw.illustrate()</code> makes the image, <code>card_message()</code> prepares the message.</p>
+<p>A card is 1000 units wide (2 px per unit). To stay readable on a phone: text at size 30 or so, and less than 750 high.</p>
+<p>In tests, <code>embeds_of(message)</code> gives the text version of the cards, <code>texts_of(message)</code> the texts around them.</p>
 <h2 id="docs-screenshots">Docs screenshots<a class="headerlink" href="#docs-screenshots" title="Permanent link">&para;</a></h2>
-<p>The images in <code>docs/images/</code> are generated by the bot's real rendering code, with fictional players, then captured with headless Firefox:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>tools.apercus<span class="w">   </span><span class="c1"># from the repository root; requires Firefox and network access (Data Dragon icons)</span>
+<p>Run again when the look of a message changes (requires Firefox and network access):</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>tools.apercus
 </code></pre></div>
-<p>Each screenshot is made in English (<code>images/x.png</code>, used by the English pages and the README) and in French (<code>images/x.fr.png</code>, picked automatically for the French pages by mkdocs-static-i18n). Pages always reference <code>images/x.png</code>. Run it again when the look of a message changes, and commit the images.</p>
+<p>Each screenshot is made in English (<code>x.png</code>) and in French (<code>x.fr.png</code>). Pages always reference <code>x.png</code>.</p>
 <h2 id="add-a-command">Add a command<a class="headerlink" href="#add-a-command" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Write it in <code>cogs/commands.py</code> with <code>@app_commands.command</code> (for several actions, prefer a choice parameter like <code>/goal</code>'s <code>action</code> over an <code>app_commands.Group</code>: each subcommand would show up as one more entry in Discord's list).</li>
-<li>Description and parameters <strong>in English</strong>, wrapped in <code>_()</code> (<code>from discord.app_commands import locale_str as _</code>), and their French translation in <code>COMMAND_TEXTS_FR</code> (<code>i18n.py</code>). A test fails if one is missing.</li>
-<li>Messages sent go through <code>t(lang, "key")</code> (see below), with <code>lang = self.lang(interaction)</code>.</li>
-<li>For a restricted command: <code>@app_commands.default_permissions(manage_guild=True)</code>.</li>
-<li>Add its name in <code>COMMAND_GROUPS</code> (<code>embeds/help.py</code>, for <code>/help</code>) and in <code>tests/test_startup.py</code>, tests in <code>tests/</code>, and a line in <a href="../commands/">Commands</a> (English and French pages).</li>
-<li>Nothing to do for Discord: at startup, the bot sees that the commands changed (new command, option, description or translation) and sends them. Otherwise it doesn't resend them.</li>
+<li>Write it in <code>cogs/commands.py</code>, with <code>@app_commands.default_permissions(manage_guild=True)</code> if it's restricted. For several actions, prefer a choice parameter (like <code>/goal</code>) to a group of subcommands.</li>
+<li>Write its description and parameters in English in <code>_()</code>, and their translation in <code>COMMAND_TEXTS_FR</code> (<code>i18n.py</code>).</li>
+<li>Add its name in <code>COMMAND_GROUPS</code> (<code>embeds/help.py</code>) and in <code>tests/test_startup.py</code>.</li>
+<li>Add tests, and a line in <a href="../commands/">Commands</a>, in French and English.</li>
 </ol>
+<p>The bot sends new commands to Discord at startup.</p>
 <h2 id="texts-and-translations">Texts and translations<a class="headerlink" href="#texts-and-translations" title="Permanent link">&para;</a></h2>
-<p>No user-facing text is hard-coded: everything is in <code>MESSAGES</code>, in <code>i18n.py</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># i18n.py</span>
-<span class="s2">"added"</span><span class="p">:</span> <span class="p">{</span>
-    <span class="s2">"fr"</span><span class="p">:</span> <span class="s2">"✅ **</span><span class="si">{player}</span><span class="s2">** est maintenant surveillé !"</span><span class="p">,</span>
-    <span class="s2">"en"</span><span class="p">:</span> <span class="s2">"✅ **</span><span class="si">{player}</span><span class="s2">** is now being tracked!"</span><span class="p">,</span>
-<span class="p">},</span>
-
-<span class="c1"># in the code</span>
-<span class="k">await</span> <span class="n">interaction</span><span class="o">.</span><span class="n">followup</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">t</span><span class="p">(</span><span class="n">lang</span><span class="p">,</span> <span class="s2">"added"</span><span class="p">,</span> <span class="n">player</span><span class="o">=</span><span class="n">player</span><span class="o">.</span><span class="n">display</span><span class="p">))</span>
+<p>No user-facing text is hard-coded: everything is in <code>MESSAGES</code> (<code>i18n.py</code>), in <code>fr</code> and <code>en</code>, with the same <code>{parameters}</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">await</span> <span class="n">interaction</span><span class="o">.</span><span class="n">followup</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">t</span><span class="p">(</span><span class="n">lang</span><span class="p">,</span> <span class="s2">"added"</span><span class="p">,</span> <span class="n">player</span><span class="o">=</span><span class="n">player</span><span class="o">.</span><span class="n">display</span><span class="p">))</span>
+<span class="k">raise</span> <span class="n">UserFacingError</span><span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="n">param</span><span class="o">=...</span><span class="p">)</span>  <span class="c1"># error shown to the user</span>
 </code></pre></div>
-<ul>
-<li>every key must exist in <code>fr</code> <strong>and</strong> <code>en</code>, with the <strong>same</strong> <code>{parameters}</code> (checked by <code>tests/test_i18n.py</code>);</li>
-<li>errors shown to the user: <code>raise UserFacingError("key", param=...)</code>;</li>
-<li>logs (<code>logger.info</code>…) stay in French, untranslated.</li>
-</ul>
+<p>Logs stay in French.</p>
 <h3 id="variant-messages">Variant messages<a class="headerlink" href="#variant-messages" title="Permanent link">&para;</a></h3>
-<p>Messages that come back often (alerts, goals, session recaps) have dozens of phrasings, in <code>messages/&lt;language&gt;/&lt;key&gt;.txt</code>: one per line, the first one contains all the parameters. The bot picks one at random, without reusing the last ones used on the server:</p>
-<div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bot</span><span class="o">.</span><span class="n">variants</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">guild_id</span><span class="p">,</span> <span class="n">lang</span><span class="p">,</span> <span class="s2">"tilt"</span><span class="p">,</span> <span class="n">player</span><span class="o">=...</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-</code></pre></div>
-<p>For a new situation, create both files (<code>fr</code> and <code>en</code>). The format, the tone and the list of situations are in <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>, and <code>tests/test_messages.py</code> checks the files (at least 50 phrasings of 120 characters at most, one emoji at most, no duplicates, known parameters).</p>
-<p>Phrasings that only make sense in one game mode go in <code>&lt;key&gt;_&lt;mode&gt;.txt</code>: <code>_ranked</code> (LP, climb, ladder…), <code>_aram</code>, <code>_arena</code>. In that mode the bot draws from both files (<code>variant_key(key, match.mode)</code>, modes in <code>models.game_mode_of</code>), otherwise from <code>&lt;key&gt;.txt</code> only.</p>
-<p>For a very good or very bad game (<code>Match.performance</code>, thresholds in <code>models.py</code>), the end-of-game alert draws <strong>only</strong> from <code>game_won_carry</code> / <code>game_won_carried</code> or <code>game_lost_unlucky</code> / <code>game_lost_feed</code> (and their <code>game_won_many_…</code>, <code>game_lost_many_…</code> versions).</p>
+<p>Frequent messages have dozens of phrasings, one per line in <code>messages/&lt;language&gt;/&lt;key&gt;.txt</code>. The bot picks one at random, avoiding the most recent ones. To add one, add a line: the rules are in <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>.</p>
 <h2 id="database-and-migrations">Database and migrations<a class="headerlink" href="#database-and-migrations" title="Permanent link">&para;</a></h2>
-<p>The SQLite database is versioned with <code>PRAGMA user_version</code>. To change the schema:</p>
+<p>To change the schema:</p>
 <ol>
-<li>add a <code>_migration_N_…</code> function in <code>database.py</code>, at the <strong>end</strong> of the <code>MIGRATIONS</code> list;</li>
+<li>add a <code>_migration_N_…</code> function at the <strong>end</strong> of <code>MIGRATIONS</code> (<code>database.py</code>);</li>
 <li>update <code>schema_version</code> in <code>tests/test_database.py</code>.</li>
 </ol>
-<p>Migrations apply on their own at startup. <strong>Watch out for conflicts</strong>: if two PRs each add migration number N, the second one to be merged must renumber its own to N+1.</p>
+<p>Migrations apply at startup. If two PRs add migration number N, the second one to be merged takes N+1.</p>
+<h2 id="logs">Logs<a class="headerlink" href="#logs" title="Permanent link">&para;</a></h2>
+<p>On top of the usual logs, the bot writes JSON lines for monitoring:</p>
 <table>
 <thead>
 <tr>
-<th>Table</th>
+<th>Line</th>
 <th>Content</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>tracked_players</code></td>
-<td>tracked players per server: Riot ID, PUUID, last game, streak, rank, LP, linked Discord member, last announced live game</td>
+<td><code>CMD</code></td>
+<td>each command: author, options, result, duration</td>
 </tr>
 <tr>
-<td><code>config</code></td>
-<td>alert channel of each server</td>
+<td><code>EVT</code></td>
+<td>each automatic message: alert, recap, leaderboard…</td>
 </tr>
 <tr>
-<td><code>match_results</code></td>
-<td>result of each detected game (leaderboard)</td>
+<td><code>RIOT</code></td>
+<td>Riot API usage, every minute</td>
 </tr>
 <tr>
-<td><code>guild_settings</code></td>
-<td>language of each server</td>
-</tr>
-<tr>
-<td><code>guild_options</code></td>
-<td>on/off settings of each server (<code>/settings</code>), only the ones that were changed; defaults in <code>GUILD_OPTIONS</code></td>
-</tr>
-<tr>
-<td><code>goals</code></td>
-<td>rank goal of each account (target rank, starting LP, deadline)</td>
-</tr>
-<tr>
-<td><code>lp_history</code></td>
-<td>LP of each account after its Solo/Duo ranked games (<code>/profile</code> graph)</td>
+<td><code>STORAGE</code></td>
+<td>disk space used, every 10 minutes</td>
 </tr>
 </tbody>
 </table>
 <h2 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Create a branch from <code>main</code>: <code>git switch -c feat/my-feature</code>.</li>
-<li>Open a PR. Its <strong>title</strong> will appear in the #github announcement and the release notes: give it a prefix (<code>feat:</code>, <code>fix:</code>, <code>perf:</code>…) and a clear description, for example <code>feat: weekly awards</code>. The prefix also decides the next version number (<a href="../installation/#versions">Versions</a>).</li>
-<li>When the <code>tests</code> check is green, merge it yourself (no approval required). The bot is deployed automatically.</li>
-<li>If <code>main</code> moved in the meantime (conflict), run <code>git merge origin/main</code> in your branch and resolve the conflicts; mind the migration numbers and the new texts to put in <code>i18n.py</code>.</li>
+<li>Open a PR with a clear title and a prefix, for example <code>feat: weekly awards</code>. It decides the <a href="../installation/#versions">version number</a> and appears in the announcement.</li>
+<li>When the <code>tests</code> check is green, merge it yourself: the bot is deployed automatically.</li>
 </ol>
 <h2 id="online-documentation">Online documentation<a class="headerlink" href="#online-documentation" title="Permanent link">&para;</a></h2>
-<p>The site https://obitw.github.io/botdiff/ is built by <a href="https://squidfunk.github.io/mkdocs-material/">MkDocs Material</a> from the <code>docs/</code> folder and <code>mkdocs.yml</code>. The <code>.github/workflows/docs.yml</code> workflow checks it on every PR (<code>mkdocs build --strict</code>) and publishes it to the <code>gh-pages</code> branch on every merge to <code>main</code>.</p>
-<p>The site is bilingual with <a href="https://ultrabug.github.io/mkdocs-static-i18n/">mkdocs-static-i18n</a>: English by default (<code>page.md</code>), French under <code>/fr/</code> (<code>page.fr.md</code>). Every page exists in both languages; keep them in sync.</p>
-<p>To view it locally:</p>
+<p>The <a href="https://obitw.github.io/botdiff/">site</a> is built from <code>docs/</code> and published on every merge. Every page exists in English (<code>page.md</code>) and French (<code>page.fr.md</code>). A new page also goes in <code>nav</code> and <code>nav_translations</code> (<code>mkdocs.yml</code>).</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-docs.txt
 mkdocs<span class="w"> </span>serve<span class="w">   </span><span class="c1"># http://127.0.0.1:8000</span>
 </code></pre></div>
-<p>The homepage has its own layout: <code>overrides/home.html</code> and <code>docs/stylesheets/home.css</code>. Its texts are in the header of <code>docs/index.md</code> and <code>docs/index.fr.md</code> (<code>home:</code>); the Markdown below it (steps, FAQ) is written like any other page.</p>
-<p>A new page goes in <code>docs/</code> (both <code>page.md</code> and <code>page.fr.md</code>), then in the <code>nav</code> section of <code>mkdocs.yml</code>, with its French title in <code>nav_translations</code>.</p>
+<p>The homepage texts are in the header of <code>docs/index.md</code> and <code>docs/index.fr.md</code>, its layout in <code>overrides/home.html</code>.</p>
 
 
 

@@ -573,30 +573,8 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#announcements-in-github" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Announcements in #github
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#protected-main-branch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Protected main branch
-      
-    </span>
-  </a>
   
 </li>
       
@@ -805,30 +783,8 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#announcements-in-github" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Announcements in #github
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#protected-main-branch" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Protected main branch
-      
-    </span>
-  </a>
   
 </li>
       
@@ -863,7 +819,7 @@
 <li>a Discord bot, created on the <a href="https://discord.com/developers/applications">developer portal</a>:</li>
 <li>scopes <code>bot</code> and <code>applications.commands</code>;</li>
 <li>permissions <code>Send Messages</code>, <code>Embed Links</code>, <code>Attach Files</code>, <code>Use Application Commands</code>;</li>
-<li>a Riot API key (<a href="https://developer.riotgames.com/">Riot developer portal</a>).</li>
+<li>a Riot API key (<a href="https://developer.riotgames.com/">Riot developer portal</a>). A development key expires every 24 h: for permanent use, you need a personal or production key.</li>
 </ul>
 <h2 id="run-the-bot">Run the bot<a class="headerlink" href="#run-the-bot" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:obitw/botdiff.git
@@ -895,42 +851,42 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <tr>
 <td><code>RIOT_PLATFORM</code></td>
 <td><code>euw1</code></td>
-<td>Default game server (<code>euw1</code>, <code>eun1</code>, <code>na1</code>, <code>kr</code>…). Each player's server is detected automatically; this one is only used when Riot doesn't give it</td>
+<td>Game server to use when a player's own isn't detected</td>
 </tr>
 <tr>
 <td><code>RIOT_REGION</code></td>
 <td>derived</td>
-<td>Routing region for account lookups, derived from the server (<code>euw1</code> → <code>europe</code>)</td>
+<td>Region for account lookups, derived from the server (<code>euw1</code> → <code>europe</code>)</td>
 </tr>
 <tr>
 <td><code>RIOT_RATE_LIMITS</code></td>
 <td><code>20:1,100:120</code></td>
-<td>Key rate limits (<code>requests:seconds</code>, comma-separated)</td>
+<td>Key rate limits (<code>requests:seconds</code>)</td>
 </tr>
 <tr>
 <td><code>MAX_PLAYERS_PER_GUILD</code></td>
 <td><code>25</code></td>
-<td>Maximum number of tracked players on each Discord server (<code>0</code>: no limit). Servers already above it keep their players but can't add more</td>
+<td>Maximum tracked players per Discord server (<code>0</code>: no limit)</td>
 </tr>
 <tr>
 <td><code>BOTDIFF_DATA_DIR</code></td>
 <td><code>/app/data</code></td>
-<td>Folder of the SQLite database and the cache (<code>cache.db</code>, <code>cache/images/</code>)</td>
+<td>Folder of the database and the cache</td>
 </tr>
 <tr>
 <td><code>BOTDIFF_TIMEZONE</code></td>
 <td><code>Europe/Paris</code></td>
-<td>Time zone for the leaderboard weeks and the Monday recap time</td>
+<td>Time zone of the leaderboard and the daily messages</td>
 </tr>
 <tr>
 <td><code>BOTDIFF_FORCE_SYNC</code></td>
 <td></td>
-<td><code>1</code> to send the slash commands to Discord at startup even if they haven't changed (normally only done when they change)</td>
+<td><code>1</code> to send the slash commands to Discord again at startup</td>
 </tr>
 <tr>
 <td><code>BACKUP_WEBHOOK</code></td>
 <td></td>
-<td>URL of a Discord webhook for database backups (optional, see below)</td>
+<td>Discord webhook for <a href="#database-backups">backups</a> (optional)</td>
 </tr>
 </tbody>
 </table>
@@ -939,50 +895,29 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 docker<span class="w"> </span>compose<span class="w"> </span>restart<span class="w">                     </span><span class="c1"># restart</span>
 git<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build<span class="w">   </span><span class="c1"># update by hand</span>
 </code></pre></div>
-<p>The SQLite database lives in the <code>botdiff_data</code> volume. The bot runs as a non-root user and restarts on its own if it crashes (<code>restart: unless-stopped</code>).</p>
+<p>The data is in the <code>botdiff_data</code> volume.</p>
 <h2 id="database-backups">Database backups<a class="headerlink" href="#database-backups" title="Permanent link">&para;</a></h2>
-<p>All of the bot's memory is in one SQLite file (<code>botdiff.db</code>, <code>botdiff_data</code> volume): tracked players, Discord links, channels, language, leaderboard history, goals. The cache (<code>cache.db</code> and <code>cache/images/</code>, in the same volume) is not backed up: it can be deleted at any time, the bot rebuilds it. So as not to lose it (deleted volume, VPS failure, failed migration), the bot sends it to a <strong>private Discord channel</strong> (#saves on the dev server):</p>
-<ul>
-<li><strong>every night at 4:00</strong>, and <strong>on every start</strong> (so after every deployment);</li>
-<li>consistent copy (SQLite backup API, even while the bot is writing), compressed: <code>botdiff-YYYY-MM-DD-HHMM.db.gz</code>;</li>
-<li>with a summary: tracked players, servers, goals in progress, recorded games.</li>
-</ul>
-<p>To enable it, add the channel's webhook URL to the <code>.env</code> <strong>on the VPS</strong>, then restart (<code>docker compose up -d</code>):</p>
+<p>The bot can send a copy of its database to a <strong>private</strong> Discord channel, every night at 4:00 and on every start. To enable it, add the channel's webhook URL to the <code>.env</code>, then run <code>docker compose up -d</code> again:</p>
 <div class="highlight"><pre><span></span><code>BACKUP_WEBHOOK=https://discord.com/api/webhooks/...
 </code></pre></div>
-<p>⚠️ This URL lets anyone post in the channel: never put it in the repository (it's public). The channel must stay private, because the database contains members' Discord IDs and the tracked Riot accounts.</p>
+<p>⚠️ Never put this URL in the repository, and keep the channel private: the database contains members' Discord IDs and the tracked accounts.</p>
 <h3 id="restore-a-backup">Restore a backup<a class="headerlink" href="#restore-a-backup" title="Permanent link">&para;</a></h3>
-<p>On the VPS, in the bot's folder, after downloading the file you want from the channel:</p>
-<div class="highlight"><pre><span></span><code>gunzip<span class="w"> </span>botdiff-2026-12-03-0400.db.gz<span class="w">                            </span><span class="c1"># → botdiff-2026-12-03-0400.db</span>
+<p>Download the file from the channel, then, in the bot's folder:</p>
+<div class="highlight"><pre><span></span><code>gunzip<span class="w"> </span>botdiff-2026-12-03-0400.db.gz
 docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>botdiff
+docker<span class="w"> </span>cp<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>docker<span class="w"> </span>compose<span class="w"> </span>ps<span class="w"> </span>-aq<span class="w"> </span>botdiff<span class="k">)</span><span class="s2">"</span>:/app/data/botdiff.db<span class="w"> </span>./before-restore.db<span class="w">   </span><span class="c1"># copy of the current database</span>
 docker<span class="w"> </span>cp<span class="w"> </span>botdiff-2026-12-03-0400.db<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>docker<span class="w"> </span>compose<span class="w"> </span>ps<span class="w"> </span>-aq<span class="w"> </span>botdiff<span class="k">)</span><span class="s2">"</span>:/app/data/botdiff.db
 docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w"> </span>botdiff
 </code></pre></div>
-<p>File permissions are restored at startup. If the backup comes from an older version of the bot, the missing migrations apply on their own. Before restoring, keep a copy of the current database: <code>docker cp "$(docker compose ps -aq botdiff)":/app/data/botdiff.db ./botdiff-before-restore.db</code>.</p>
+<p>A backup from an older version of the bot works too.</p>
 <h2 id="changing-the-riot-api-key">Changing the Riot API key<a class="headerlink" href="#changing-the-riot-api-key" title="Permanent link">&para;</a></h2>
-<p>Riot encrypts the accounts' identifiers (PUUIDs) for each key: with another one, those in the database can be refused. Nothing to do by hand: put the new key in the <code>.env</code>, then restart (<code>docker compose up -d</code>). Before connecting to Discord, the bot checks one saved PUUID with the current key. If it isn't recognized:</p>
-<ol>
-<li>it backs up the database to <code>/app/data/backups/</code> (<code>botdiff_data</code> volume), and to the backup channel if there is one. If the backup can't be written, nothing is changed;</li>
-<li>it empties the Riot part of its cache, which is downloaded again as needed;</li>
-<li>it looks up each player by Riot ID and replaces their PUUID everywhere. LP, streaks, goals, leaderboard and Discord links are kept.</li>
-</ol>
-<p>This takes about two requests per account: the bot is offline in the meantime (a few seconds, or several minutes with many players and a development key).</p>
-<ul>
-<li><strong>Player not found</strong>: name changed just before the key, or taken over by another account (the bot compares with the last known game). Their data is kept, but their alerts are paused: they are named in the logs and the backup channel, and marked ⚠️ in <code>/list</code>. The bot tries again at every start.</li>
-<li><strong>Stopped halfway</strong>: the next start picks up where it left off. If Riot is down, the bot starts and tries again every 10 minutes.</li>
-<li><strong>PUUIDs still recognized</strong> (same key, for example): nothing changes.</li>
-</ul>
-<p>The file in <code>/app/data/backups/</code> is never deleted automatically. To go back, put the old key back: the bot does the same operation the other way round.</p>
+<p>Put the new key in the <code>.env</code>, then run <code>docker compose up -d</code> again. Riot gives accounts different identifiers for each key: the bot backs up the database to <code>/app/data/backups/</code>, then replaces them on its own. It may stay offline for a few minutes.</p>
+<p>A player who can't be found keeps their data, but their alerts are paused: they are marked ⚠️ in <code>/list</code>, and the bot tries again at every start.</p>
 <h2 id="automatic-deployment-github-actions">Automatic deployment (GitHub Actions)<a class="headerlink" href="#automatic-deployment-github-actions" title="Permanent link">&para;</a></h2>
-<p>The <code>.github/workflows/deploy.yml</code> workflow:</p>
-<ol>
-<li>on every <strong>pull request</strong>: runs <code>ruff</code> and <code>pytest</code>;</li>
-<li>on every <strong>push to <code>main</code></strong> (so every merge): runs the tests, then, if they pass, computes the new version (see below), connects to the VPS over SSH to run <code>git pull</code> and <code>docker compose up -d --build</code>;</li>
-<li>after a successful deployment: publishes the GitHub release of the new version, and announces the changes in the <strong>#github</strong> channel (see below).</li>
-</ol>
-<p>You can also re-run a deployment by hand: <em>Actions</em> tab → <em>CI / Déploiement</em> → <em>Run workflow</em>, or <code>gh workflow run deploy.yml</code>. It restarts the bot (useful after changing a setting on the Discord portal), without a new announcement.</p>
+<p>On every pull request, <code>.github/workflows/deploy.yml</code> runs <code>ruff</code> and <code>pytest</code>. On every merge to <code>main</code>, it also deploys the bot to the VPS over SSH, publishes the release and announces the changes in #github.</p>
+<p>To redeploy by hand: <code>gh workflow run deploy.yml</code>.</p>
 <h3 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h3>
-<p>To create in the GitHub <code>production</code> environment (<em>Settings → Environments</em>), or with <code>gh secret set &lt;NAME&gt; --env production</code>:</p>
+<p>To create in the GitHub <code>production</code> environment, or with <code>gh secret set &lt;NAME&gt; --env production</code>:</p>
 <table>
 <thead>
 <tr>
@@ -1017,16 +952,16 @@ docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w
 </tr>
 <tr>
 <td><code>DISCORD_NEWS_WEBHOOK</code></td>
-<td>URL of the #github channel webhook (optional)</td>
+<td>webhook of the #github channel, for announcements (optional)</td>
 </tr>
 </tbody>
 </table>
 <h3 id="versions">Versions<a class="headerlink" href="#versions" title="Permanent link">&para;</a></h3>
-<p>Versions are git tags <code>vX.Y.Z</code>, each with a <a href="https://github.com/obitw/botdiff/releases">GitHub release</a> listing its changes. Nothing to do by hand: at each deployment, <code>.github/scripts/release.py</code> reads the titles merged since the last tag and picks the next number from their prefix:</p>
+<p>Each deployment picks the version number from the titles of the PRs merged since the last one:</p>
 <table>
 <thead>
 <tr>
-<th>Titles since the last version</th>
+<th>Titles since version <code>1.4.2</code></th>
 <th>New version</th>
 </tr>
 </thead>
@@ -1045,31 +980,11 @@ docker<span class="w"> </span>compose<span class="w"> </span>start<span class="w
 </tr>
 <tr>
 <td>only <code>docs:</code>, <code>test:</code>, <code>ci:</code>, <code>chore:</code></td>
-<td>none, the bot keeps <code>1.4.2</code></td>
+<td>none</td>
 </tr>
 </tbody>
 </table>
-<p>The deployment writes the version to a <code>VERSION</code> file on the VPS (ignored by git), copied into the image. The bot shows it as its Discord status (<code>v1.4.2</code>) and in its startup log; without this file (locally), it's <code>dev</code>. The #github announcement shows it in its footer.</p>
-<p>To see the version the next deployment will publish: <code>python3 .github/scripts/release.py</code>.</p>
-<h3 id="announcements-in-github">Announcements in #github<a class="headerlink" href="#announcements-in-github" title="Permanent link">&para;</a></h3>
-<p>After each deployment, <code>.github/scripts/announce.py</code> posts the list of deployed changes in #github:</p>
-<ul>
-<li>the <strong>title of each merged pull request</strong>, with its link;</li>
-<li>or the commit message, for a direct push to <code>main</code>.</li>
-</ul>
-<p>The title prefix becomes an emoji: <code>feat:</code> ✨, <code>fix:</code> 🐛, <code>perf:</code> ⚡, <code>refactor:</code> ♻️, <code>docs:</code> 📝, <code>test:</code> 🧪, <code>ci:</code> ⚙️, <code>chore:</code> 🔧. Hence the point of clear PR titles.</p>
-<p>To create the webhook: channel settings → <em>Integrations</em> → <em>Webhooks</em> → <em>New Webhook</em> → <em>Copy Webhook URL</em>, then <code>gh secret set DISCORD_NEWS_WEBHOOK --env production</code>. Without this secret, the step does nothing. If sending fails, the deployment is still successful.</p>
-<p>To test the message without sending anything:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">ANNOUNCE_DRY_RUN</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">GITHUB_REPOSITORY</span><span class="o">=</span>obitw/botdiff<span class="w"> </span>python3<span class="w"> </span>.github/scripts/announce.py<span class="w"> </span>&lt;sha<span class="w"> </span>before&gt;<span class="w"> </span>&lt;sha<span class="w"> </span>after&gt;
-</code></pre></div>
-<h2 id="protected-main-branch">Protected <code>main</code> branch<a class="headerlink" href="#protected-main-branch" title="Permanent link">&para;</a></h2>
-<p>On <code>main</code>:</p>
-<ul>
-<li>changes go <strong>through a pull request</strong> (no direct push, except for the repository admin);</li>
-<li>the <strong><code>tests</code></strong> check must pass before merging;</li>
-<li><strong>no approval</strong> is required: each collaborator can merge their own PR;</li>
-<li>force-push and deletion of <code>main</code> are forbidden.</li>
-</ul>
+<p>These titles are used in the <a href="https://github.com/obitw/botdiff/releases">GitHub release</a> and the #github announcement. The bot shows its version in its Discord status.</p>
 
 
 

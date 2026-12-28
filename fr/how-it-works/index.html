@@ -441,17 +441,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cartes-illustrees" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cartes illustrées
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#alerte-en-game" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -518,17 +507,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#des-messages-qui-changent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Des messages qui changent
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#classement-de-la-semaine" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -566,28 +544,6 @@
     <span class="md-ellipsis">
       
         Langue
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limites-de-lapi-riot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limites de l'API Riot
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#journal-des-commandes-et-des-evenements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Journal des commandes et des événements
       
     </span>
   </a>
@@ -721,17 +677,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cartes-illustrees" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cartes illustrées
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#alerte-en-game" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -798,17 +743,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#des-messages-qui-changent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Des messages qui changent
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#classement-de-la-semaine" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -852,28 +786,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#limites-de-lapi-riot" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limites de l'API Riot
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#journal-des-commandes-et-des-evenements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Journal des commandes et des événements
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -895,177 +807,50 @@
 
 
 <h1 id="fonctionnement">Fonctionnement<a class="headerlink" href="#fonctionnement" title="Permanent link">&para;</a></h1>
-<p>Ce que fait le bot tout seul, sans qu'on lui demande rien.</p>
+<p>Ce que fait le bot tout seul, une fois le salon des alertes choisi avec <code>/setup_channel</code>.</p>
 <h2 id="suivi-des-parties">Suivi des parties<a class="headerlink" href="#suivi-des-parties" title="Permanent link">&para;</a></h2>
-<p>Toutes les <strong>2 minutes</strong>, le bot regarde les 5 dernières parties de chaque joueur suivi (API Riot Match-V5) et repère celles qu'il n'a pas encore traitées.</p>
-<ul>
-<li><strong>Premier passage</strong> après l'ajout d'un joueur : il enregistre l'état actuel (dernière partie, rang) <strong>sans alerter</strong>.</li>
-<li>Si le bot a été arrêté longtemps, seules les 5 dernières parties de chaque joueur sont rattrapées.</li>
-<li>Un serveur sans salon d'alerte (<code>/setup_channel</code>) n'est pas suivi : aucune requête n'est faite pour lui.</li>
-<li>Une erreur sur un joueur (compte introuvable, API indisponible) n'empêche pas le traitement des autres.</li>
-<li>Un joueur est suivi par son PUUID, pas par son pseudo : s'il change de pseudo ou de tag, le suivi continue. Le nouveau Riot ID est repris dès sa prochaine partie, et au plus tard le lendemain (relu une fois par jour). Ensuite, <code>/remove</code>, <code>/link</code>, <code>/list</code> et les alertes utilisent le nouveau nom.</li>
-</ul>
-<h2 id="cartes-illustrees">Cartes illustrées<a class="headerlink" href="#cartes-illustrees" title="Permanent link">&para;</a></h2>
-<p>Les alertes et la plupart des réponses du bot sont des images : illustrations des champions, emblèmes de rang, barres et couleurs. Si une image ne peut pas être dessinée, le bot envoie la même carte en texte.</p>
-<p><code>/list</code> et <code>/help</code> restent en texte, pour garder les mentions et les commandes cliquables.</p>
+<p>Toutes les <strong>2 minutes</strong>, le bot regarde si les joueurs suivis ont lancé ou terminé une partie. Les parties jouées avant l'ajout d'un joueur ne donnent pas d'alerte.</p>
+<p>Si un joueur change de pseudo, le suivi continue : le nouveau nom est repris au plus tard le lendemain.</p>
 <h2 id="alerte-en-game">Alerte en game<a class="headerlink" href="#alerte-en-game" title="Permanent link">&para;</a></h2>
-<p>Quand un joueur suivi lance une partie, le bot le signale dans le salon d'alerte (API Riot Spectator-V5, au même rythme que le suivi : toutes les 2 minutes). Une phrase, puis une carte illustrée avec une ligne par joueur suivi dans la partie : champion, rang de la file (Solo/Duo ou Flex, en classée seulement) et série en cours à partir de 3 parties (dans les files qui la comptent, pas en ARAM ni en Arène). La file de jeu est indiquée aussi.</p>
-<ul>
-<li>Si plusieurs joueurs suivis sont dans <strong>la même partie</strong>, il n'y a qu'une alerte. S'ils sont dans des équipes opposées, elle le précise (bord bleu ou rouge selon l'équipe).</li>
-<li>Chaque partie n'est annoncée qu'une fois, même si le bot redémarre pendant qu'elle se joue.</li>
-<li>Pas d'alerte pour les parties personnalisées, l'outil d'entraînement et les tutoriels.</li>
-<li>Le poste n'est pas affiché : Riot ne le donne qu'une fois la partie terminée.</li>
-<li>Une partie déjà commencée quand on ajoute le joueur (ou quand le bot démarre) est annoncée aussi.</li>
-<li>Un serveur peut couper cette alerte avec <code>/settings</code> (<a href="../commands/#settings">détails</a>). Quand elle est réactivée, les parties déjà en cours ne sont pas annoncées.</li>
-</ul>
+<p>Quand un joueur suivi lance une partie, le bot l'annonce avec son champion, son rang et sa série en cours. Si plusieurs joueurs suivis sont dans la même partie, il n'y a qu'une alerte.</p>
+<p>Pas d'alerte pour les parties personnalisées, l'entraînement et les tutoriels. <a href="../commands/#settings"><code>/settings</code></a> permet de la couper.</p>
 <p><img alt="Alerte en game" src="../images/live.png" width="560" /></p>
 <h2 id="alerte-de-fin-de-partie">Alerte de fin de partie<a class="headerlink" href="#alerte-de-fin-de-partie" title="Permanent link">&para;</a></h2>
-<p>Pour chaque partie terminée, une alerte est postée dans le salon d'alerte. La phrase au-dessus des cartes dépend du résultat : « 🏆 GG <strong>Faker#T1</strong>, une de plus dans la poche ! » après une victoire, « 💀 <strong>Faker#T1</strong> a perdu. C'est la faute de la jungle, évidemment. » après une défaite. Elle tient aussi compte de la performance (note sur 10, KDA, part des kills et des dégâts de l'équipe) : un carry est félicité, même dans la défaite, et une partie à 1/11 se fait chambrer. Si des joueurs suivis étaient dans des équipes opposées, la phrase reste neutre. Certaines phrases ne sortent que dans leur mode : LP et climb en classée, pont et reroll en ARAM, top 4 en Arène. Les remakes ne donnent pas d'alerte.</p>
-<p>Si plusieurs joueurs suivis étaient dans <strong>la même partie</strong>, il n'y a qu'un message, avec une carte par joueur. Dès que la partie est trouvée pour l'un, le bot relit l'historique des autres, même si Riot ne les a pas signalés en partie.</p>
-<p>Chaque carte est une image, avec l'illustration du champion joué :</p>
-<ul>
-<li>l'icône du poste joué (Top, Jungle, Mid, ADC ou Support) ; rien dans les modes sans poste, comme l'ARAM et l'Arène ;</li>
-<li>le champion et le résultat (Ahri · Victoire), avec la couleur assortie ; en <strong>Arène</strong>, la place finale (Ahri · 2ᵉ place), un top 4 comptant comme une victoire ;</li>
-<li>en <strong>classée</strong> (Solo/Duo ou Flex) : les LP gagnés ou perdus et le rang actuel dans cette file (<strong>+21 LP</strong> · Gold II, 54 LP) ;</li>
-<li>une série en cours à partir de 3 parties (4 victoires d'affilée) ;</li>
-<li>les kills, morts et assists, avec une <strong>note sur 10</strong> ;</li>
-<li>les CS par minute, les dégâts et le score de vision ;</li>
-<li>les objets et les sorts d'invocateur ;</li>
-<li>la file de jeu et la durée.</li>
-</ul>
+<p>À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus.</p>
 <p><img alt="Alerte de fin de partie" src="../images/alerte.png" width="560" /></p>
-<p><strong>La note</strong> compare le joueur à son équipe : KDA (35 %), dégâts (25 %, ou la vision pour un support si elle lui rapporte plus), participation aux kills (20 %) et part des morts (20 %), avec un demi-point en plus pour une victoire et en moins pour une défaite. Un joueur moyen est autour de 5. C'est un calcul du bot, pas une note de Riot.</p>
-<p>Si le <strong>pire joueur de la partie</strong> (la note la plus basse des deux équipes) est suivi sur le serveur, le bot le chambre en petit au-dessus des cartes. Si c'est un inconnu, il ne dit rien.</p>
-<p>Pas de note ni de pire joueur en Arène et dans les modes coopératifs.</p>
-<p>Sous l'alerte, des boutons :</p>
-<ul>
-<li><strong>Profil</strong> : affiche le profil du joueur (comme <code>/profile</code>) ; à plusieurs, un bouton au nom de chacun ;</li>
-<li><strong>Détails</strong> : tableau des 10 joueurs de la partie (KDA, dégâts), joueurs suivis en gras ;</li>
-<li><strong>DPM.LOL</strong> : lien vers la page du joueur ; à plusieurs, il est sous le profil de chacun.</li>
-</ul>
-<p>Les boutons marchent encore après un redémarrage du bot.</p>
+<p><strong>La note sur 10</strong> compare le joueur à son équipe : KDA, dégâts (ou vision pour un support), participation aux kills et morts. Un joueur moyen est autour de 5. C'est un calcul du bot, pas une note de Riot. Si le pire joueur de la partie est suivi sur le serveur, le bot le chambre.</p>
+<p>Pas de note en Arène ni dans les modes coopératifs. Les remakes sont ignorés partout.</p>
+<p>Sous l'alerte, des boutons ouvrent le <strong>profil</strong> du joueur, les <strong>détails</strong> des 10 joueurs et sa page <strong>DPM.LOL</strong>.</p>
 <p><img alt="Bouton Détails" src="../images/details.png" width="520" /></p>
 <h2 id="rangs">Rangs<a class="headerlink" href="#rangs" title="Permanent link">&para;</a></h2>
-<p>Les rangs Solo/Duo et Flex sont suivis séparément, et chacun n'est vérifié qu'après une partie dans sa file. Quand l'un change, un message suit l'alerte (le rang Flex est précisé : Gold II (Flex)) :</p>
-<ul>
-<li>📈 rank up dans le même tier (Gold II → Gold I) ;</li>
-<li>🏆 changement de tier vers le haut (Gold I → Platinum IV), avec une bannière image ;</li>
-<li>📉 rank down, 💀 descente de tier, avec un petit mot de soutien.</li>
-</ul>
+<p>Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. Un changement de tier a droit à une bannière.</p>
 <p><img alt="Changement de tier" src="../images/rang.png" width="520" /></p>
-<p>Les LP sont comparés en cumulé, donc une montée de division compte bien comme un gain (Gold II 90 LP → Gold I 10 LP = +20 LP). Les LP gardés pour le récap de session et le classement de la semaine sont ceux du Solo/Duo ; les objectifs de rang portent aussi sur le rang Solo/Duo.</p>
 <h2 id="alerte-tilt">Alerte tilt<a class="headerlink" href="#alerte-tilt" title="Permanent link">&para;</a></h2>
-<p>À la <strong>4ᵉ défaite d'affilée</strong>, le bot poste une alerte tilt (« quelqu'un lui prend son clavier », « pose la souris, va boire un verre d'eau »…). Une seule fois par série : pas de nouvelle alerte à la 5ᵉ, 6ᵉ…</p>
-<p><img alt="Alerte tilt" src="../images/tilt.png" width="560" /> Les remakes (moins de 4 minutes) sont ignorés : pas d'alerte, et ils ne comptent ni dans les séries ni dans le tilt.</p>
-<p>Les séries et le tilt ne comptent que les parties classées et normales, comme le classement. L'ARAM, l'Arène et les modes spéciaux gardent leurs alertes, mais ne touchent pas aux séries.</p>
+<p>À la <strong>4ᵉ défaite d'affilée</strong>, le bot poste une alerte tilt, une seule fois par série. Seules les parties classées et normales comptent dans les séries.</p>
+<p><img alt="Alerte tilt" src="../images/tilt.png" width="560" /></p>
 <h2 id="recap-de-session">Récap de session<a class="headerlink" href="#recap-de-session" title="Permanent link">&para;</a></h2>
-<p>Quand un joueur arrête de jouer, le bot raconte sa soirée. Une <strong>session</strong>, ce sont des parties enchaînées avec moins de <strong>2 h</strong> de pause entre la fin de l'une et le début de la suivante. Deux heures après la dernière partie, le bot poste un récap, <strong>même pour une seule partie</strong> :</p>
-<ul>
-<li>un verdict en une phrase, qui dépend de l'<strong>ordre</strong> des victoires et des défaites, pas seulement du bilan :</li>
-<li>une seule partie gagnée (« une game, une victoire, au lit »), une seule partie perdue ;</li>
-<li>que des victoires, que des défaites ;</li>
-<li><strong>il fallait s'arrêter</strong> : le bilan victoires − défaites, positif à un moment, est retombé d'au moins 3 (2 V puis 4 D : « après 2 parties, il fallait s'arrêter là ») ;</li>
-<li><strong>remontada</strong> : le bilan est remonté d'au moins 3 depuis son pire moment, pour finir positif (3 D puis 4 V) ;</li>
-<li>bilan positif, à égalité (« tout ça pour ça »), négatif ;</li>
-<li>à partir de 8 parties, une phrase sur l'endurance à la place ;</li>
-<li>la suite des parties : champion joué, souligné en vert pour une victoire, en rouge pour une défaite ;</li>
-<li>les LP gagnés ou perdus en classée Solo/Duo, le temps passé en partie, le champion le plus joué.</li>
-</ul>
-<p>Le verdict ne parle de LP ou de ladder que si toute la session était en classée.</p>
+<p>Deux heures après sa dernière partie classée ou normale, le bot résume la session du joueur : ses parties, ses LP, son temps de jeu et un verdict (« il fallait s'arrêter », remontada…).</p>
 <p><img alt="Récap de session" src="../images/session.png" width="520" /></p>
-<p>Comme le classement, le récap ne compte que les classées et les normales : une ARAM ne prolonge pas une session. Une session terminée depuis plus de 12 h (bot arrêté pendant la nuit, par exemple) n'a pas de récap, et les parties jouées avant la mise en place de la fonctionnalité non plus.</p>
 <h2 id="bilan-lp-du-jour">Bilan LP du jour<a class="headerlink" href="#bilan-lp-du-jour" title="Permanent link">&para;</a></h2>
-<p>Chaque nuit à <strong>0 h 15</strong>, le bot poste les LP gagnés ou perdus dans la journée (de minuit à minuit, fuseau <code>BOTDIFF_TIMEZONE</code>) : une ligne par joueur, du plus gros gain à la plus grosse perte, avec ses victoires et défaites. La phrase du haut donne le total du serveur.</p>
-<ul>
-<li>Seule la classée <strong>Solo/Duo</strong> compte. Rien n'est posté si personne n'y a joué.</li>
-<li>Seules les parties détectées par le bot comptent. Un joueur en placements, dont les LP ne sont pas connus, n'apparaît pas.</li>
-<li><code>/settings</code> coupe ce bilan (<a href="../commands/#settings">détails</a>).</li>
-</ul>
+<p>Chaque nuit à <strong>0 h 15</strong>, le bot poste les LP gagnés ou perdus par chacun dans la journée, en <strong>Solo/Duo</strong>. <a href="../commands/#settings"><code>/settings</code></a> permet de le couper.</p>
 <p><img alt="Bilan LP du jour" src="../images/daily_lp.png" width="520" /></p>
-<h2 id="des-messages-qui-changent">Des messages qui changent<a class="headerlink" href="#des-messages-qui-changent" title="Permanent link">&para;</a></h2>
-<p>Les messages qui reviennent souvent ont des dizaines de formulations chacun, en français et en anglais, pour ne pas lire deux fois la même phrase de la semaine. Le ton est moqueur, avec des memes et des répliques cultes glissées dans les messages :</p>
-<ul>
-<li>l'annonce de fin de partie (un joueur ou plusieurs dans la même partie) ;</li>
-<li>les montées et descentes de division et de tier ;</li>
-<li>l'alerte tilt ;</li>
-<li>les messages des objectifs de rang ;</li>
-<li>les verdicts du récap de session ;</li>
-<li>le commentaire du bilan LP du jour (une quinzaine).</li>
-</ul>
-<p>La formulation est <strong>tirée au hasard</strong> à chaque message, en excluant les plus récentes sur le serveur (la moitié de la liste) : deux messages de suite ne sont jamais identiques, même pour deux joueurs différents. Par exemple, deux personnes qui fixent leur objectif l'une après l'autre ont deux commentaires différents, et dans le point quotidien, deux joueurs dans la même situation n'ont pas la même phrase. Les formulations qui parlent de LP ou de climb ne sortent qu'après une classée (Solo/Duo ou Flex), jamais en ARAM ni en Swiftplay ; l'ARAM et l'Arène ont leurs propres formulations en plus. Les textes sont dans <code>messages/&lt;langue&gt;/&lt;situation&gt;.txt</code>, une formulation par ligne : pour en ajouter, il suffit d'ajouter une ligne (règles et liste des situations dans <a href="https://github.com/obitw/botdiff/blob/main/messages/README.md">messages/README.md</a>). Le tirage est fait par <code>VariantPicker</code> (<code>i18n.py</code>).</p>
 <h2 id="classement-de-la-semaine">Classement de la semaine<a class="headerlink" href="#classement-de-la-semaine" title="Permanent link">&para;</a></h2>
-<p>Le bot enregistre le résultat de chaque partie détectée qui compte pour le classement :</p>
-<ul>
-<li><strong>comptent</strong> : classée Solo/Duo et Flex, normales (Draft, Blind, Quickplay, Swiftplay) ;</li>
-<li><strong>ne comptent pas</strong> : ARAM, Arena, modes spéciaux, remakes, <code>/test_alert</code>.</li>
-</ul>
-<p><code>/leaderboard</code> montre deux classements (top 3) : le plus de parties jouées, et le plus de victoires (à égalité, le meilleur winrate).</p>
-<p>Une semaine va du <strong>lundi 0 h au dimanche 23 h 59</strong>, dans le fuseau <code>BOTDIFF_TIMEZONE</code> (Paris par défaut). Chaque <strong>lundi à 10 h</strong>, le bot poste le classement de la semaine écoulée dans le salon d'alerte, sur les serveurs où quelqu'un a joué.</p>
-<p>Seules les parties détectées par le bot comptent. Retirer un joueur efface ses résultats.</p>
+<p>Chaque <strong>lundi à 10 h</strong>, le bot poste le classement de la semaine écoulée : le plus de parties jouées et le plus de victoires. <code>/leaderboard</code> l'affiche à tout moment.</p>
+<p>Seules les classées et les normales comptent, à partir du moment où le joueur est suivi.</p>
 <h2 id="objectifs-de-rang">Objectifs de rang<a class="headerlink" href="#objectifs-de-rang" title="Permanent link">&para;</a></h2>
-<p>Chacun peut se fixer un rang Solo/Duo à atteindre (<code>/goal</code>, action « Fixer mon objectif »), jusqu'à Master, avec une date limite facultative. Il faut d'abord avoir lié son compte avec <code>/link</code>.</p>
-<ul>
-<li><strong>Distance</strong> : calculée en LP cumulés (une division = 100 LP). Le nombre de victoires restantes est estimé à environ <strong>20 LP par victoire</strong>.</li>
-<li><strong>Progression</strong> : part du rang au moment où l'objectif est fixé ; pour un joueur non classé, de sa première classée.</li>
-<li><strong>Point quotidien à 19 h</strong> dans le salon d'alerte, sans mentionner personne : progression, LP gagnés ou perdus depuis la veille, compte à rebours si la date limite approche, et une phrase. Le ton change selon la situation : tout proche (moins d'une division), en bonne voie, encore loin, non classé, retombé sous son rang de départ, aucune classée depuis 3 jours.</li>
-<li><strong>Après une classée</strong> : le membre lié est mentionné quand il atteint son objectif, et une seule fois quand il passe à moins d'une division.</li>
-<li><strong>Date limite dépassée</strong> : l'objectif est annoncé comme raté au point suivant, puis clos.</li>
-</ul>
+<p>Avec <code>/goal</code>, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Master, avec ou sans date limite. Il faut d'abord lier son compte avec <code>/link</code>.</p>
+<p>Chaque jour à <strong>19 h</strong>, le bot fait le point sur la progression de tout le monde. Il mentionne le joueur quand il est tout près de son objectif et quand il l'atteint.</p>
 <h2 id="comptes-lies-aux-membres-discord">Comptes liés aux membres Discord<a class="headerlink" href="#comptes-lies-aux-membres-discord" title="Permanent link">&para;</a></h2>
-<p>Un compte peut être lié à un membre Discord (<code>/link</code>, qui l'ajoute au suivi si besoin, ou <code>/add … member</code>). Ça sert à :</p>
+<p>Lier un compte à un membre avec <code>/link</code> permet de :</p>
 <ul>
-<li>lancer <code>/history</code>, <code>/profile</code> ou <code>/goal</code> sans rien taper : le bot prend ton compte ;</li>
-<li>se fixer un objectif de rang (obligatoire) ;</li>
-<li>afficher qui est qui dans <code>/list</code>.</li>
+<li>lancer <code>/history</code>, <code>/profile</code> ou <code>/champion</code> sans taper son pseudo ;</li>
+<li>se fixer un objectif de rang ;</li>
+<li>voir qui est qui dans <code>/list</code>.</li>
 </ul>
-<p>Les messages du bot citent les membres sans leur envoyer de notification, sauf l'alerte « objectif atteint » ou « tout proche ».</p>
+<p>À part pour les objectifs, le bot ne notifie personne.</p>
 <h2 id="langue">Langue<a class="headerlink" href="#langue" title="Permanent link">&para;</a></h2>
-<p>Tous les messages du bot (réponses, erreurs, alertes, classement, boutons) sont en <strong>français</strong> ou en <strong>anglais</strong>. La langue est réglée pour tout le serveur :</p>
-<ul>
-<li><strong>Avant la configuration du serveur</strong>, les réponses aux commandes slash suivent la langue du Discord de la personne qui les utilise : français pour un Discord en français, anglais sinon.</li>
-<li><strong>Le premier <code>/setup_channel</code></strong> enregistre cette langue pour le serveur : les alertes automatiques l'utilisent, et toutes les réponses aussi à partir de là.</li>
-<li><strong><code>/language</code></strong> la change à tout moment.</li>
-</ul>
-<p>Un message n'indique pas la langue de son auteur : tant qu'aucune langue n'est enregistrée, une mention du bot (<code>@BotDiff</code>) reçoit une réponse dans les deux langues.</p>
-<p>Les <strong>descriptions des commandes slash</strong> suivent la langue du Discord de chaque membre : français pour un Discord en français, anglais sinon. Discord ne permet pas de les régler par serveur.</p>
-<p>Les noms des commandes (<code>/add</code>, <code>/history</code>…) restent les mêmes dans les deux langues.</p>
-<h2 id="limites-de-lapi-riot">Limites de l'API Riot<a class="headerlink" href="#limites-de-lapi-riot" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Les requêtes respectent les limites de débit de la clé (<code>RIOT_RATE_LIMITS</code>). Si Riot renvoie quand même une erreur 429, le bot attend le délai demandé (<code>Retry-After</code>).</li>
-<li>Un joueur suivi sur plusieurs serveurs Discord n'est interrogé qu'une fois par cycle.</li>
-<li>Le nombre de joueurs suivis par serveur est limité (<code>MAX_PLAYERS_PER_GUILD</code>, 25 par défaut), pour qu'un seul serveur n'utilise pas tout le quota de la clé.</li>
-<li>Les parties terminées ne changent plus : elles sont gardées <strong>sur disque</strong> (<code>cache.db</code>, à côté de la base) et ne sont jamais redemandées, même après un redémarrage. <code>/champion</code>, <code>/profile</code> et <code>/history</code> ne demandent à Riot que les parties encore inconnues. Les Riot ID (gardés un jour), les moyennes lolalytics (6 h) et les icônes Data Dragon sont aussi gardés sur disque ; les icônes de tous les champions, objets et sorts d'invocateur sont téléchargées en tâche de fond au démarrage (une seule fois par patch, ~11 Mo).</li>
-<li>Chaque cycle demande si chaque joueur suivi est <strong>en partie</strong> (1 requête). Ses dernières parties ne sont redemandées que s'il est en début de partie (Riot met quelques minutes à publier la précédente), s'il vient de jouer (jusqu'à ce que la partie soit publiée, 15 min au plus), ou au plus toutes les <strong>10 minutes</strong> sinon. Un joueur qui ne joue pas coûte donc 1 requête par cycle au lieu de 2. Une partie qui aurait échappé à la détection (Spectator en panne, partie très courte) est annoncée au plus 10 minutes plus tard.</li>
-<li>Avec une clé de développement (100 requêtes par 2 minutes), au-delà de 70 à 80 joueurs qui ne jouent pas, le limiteur étale les requêtes et les alertes arrivent un peu plus tard.</li>
-<li>Les détails des parties terminées sont demandés en même temps, pas l'un après l'autre.</li>
-<li>Les joueurs suivis peuvent être sur des serveurs de jeu différents (EUW, NA, KR…), même sur un seul serveur Discord. Le serveur de chaque compte est demandé à Riot (1 requête par compte et par jour, gardée sur disque) ; un compte qui change de serveur est suivi sur le nouveau le lendemain au plus tard. Si Riot ne le donne pas, le bot prend <code>RIOT_PLATFORM</code> et redemande 10 minutes plus tard.</li>
-<li>Une clé API <strong>de développement</strong> expire toutes les 24 h. Pour un usage permanent, il faut une clé personnelle ou de production.</li>
-</ul>
-<h2 id="journal-des-commandes-et-des-evenements">Journal des commandes et des événements<a class="headerlink" href="#journal-des-commandes-et-des-evenements" title="Permanent link">&para;</a></h2>
-<p>En plus des logs classiques, le bot écrit une ligne structurée par commande exécutée et par événement notable,
-sur le logger <code>botdiff.audit</code> :</p>
-<div class="highlight"><pre><span></span><code>CMD {"cmd":"goal set","src":"slash","status":"ok","ms":412,"guild_id":1,"guild":"Mon serveur","user_id":42,"user":"Alice","options":{"rank":"GOLD"}}
-EVT {"type":"match_alert","match_id":"EUW1_123","guild_id":1,"players":"['Bob#EUW']"}
-</code></pre></div>
-<ul>
-<li><code>src</code> : toujours <code>slash</code> (<code>prefix</code> dans les logs antérieurs à la version 2.0.0).</li>
-<li>Durées : <code>ms</code> est la durée totale vue par l'utilisateur (du clic à la réponse), <code>bot_ms</code> le traitement par le bot (réponse comprise), <code>discord_ms</code> le délai entre le clic et la réception par le bot.</li>
-<li><code>status</code> : <code>ok</code>, <code>user_error</code> (erreur expliquée à l'utilisateur, compte introuvable compris ; <code>error</code> contient la clé du message) ou <code>error</code> (bug, le détail est aussi dans les logs <code>ERROR</code>).</li>
-<li>Événements : <code>match_alert</code> (alerte de partie envoyée), <code>live_alert</code> (alerte en game envoyée), <code>weekly_recap</code> (classement hebdo), <code>goal_reminder</code> (point objectifs), <code>daily_lp</code> (bilan LP du jour), <code>session_recap</code> (récap de session), <code>riot_id_changed</code> (pseudo ou tag d'un joueur suivi changé).</li>
-</ul>
-<p>Toutes les minutes, une ligne <code>RIOT {json}</code> résume l'utilisation de l'API Riot depuis la précédente :</p>
-<div class="highlight"><pre><span></span><code>RIOT {"window_s":60,"requests":42,"status":{"200":40,"404":2},"endpoints":{"match-v5 match":{"n":12,"errors":0,"avg_ms":180}},"app_limit":"20:1,100:120","app_count":"3:1,45:120","method":{},"limiter_wait_s":0.0,"retry_after_s":0,"rate_limited":{},"local_limits":"20:1,100:120"}
-</code></pre></div>
-<ul>
-<li><code>app_limit</code> / <code>app_count</code> : quotas de la clé et consommation renvoyés par Riot (en-têtes <code>X-App-Rate-Limit*</code>), par fenêtre « requêtes:secondes ».</li>
-<li><code>status</code> : codes de réponse (<code>429</code> : quota dépassé, <code>401</code>/<code>403</code> : clé invalide ou expirée, <code>0</code> : erreur réseau).</li>
-<li><code>limiter_wait_s</code> : temps passé à attendre le limiteur local, <code>rate_limited</code> : 429 par type (<code>application</code>, <code>method</code>, <code>service</code>).</li>
-<li><code>cache_saved</code> : requêtes Riot évitées grâce aux caches ; <code>cache_by</code> les détaille : <code>match_memory</code> / <code>match_disk</code> (partie déjà connue, en mémoire ou sur disque), <code>match_shared</code> (même partie demandée en même temps), <code>account</code> (Riot ID déjà cherché), <code>recent</code> (liste de parties, rang ou profil réutilisés par une commande).</li>
-</ul>
-<p>Toutes les 10 minutes (et une minute après le démarrage), une ligne <code>STORAGE {json}</code> donne la place occupée par le bot sur le disque, en octets : chaque base SQLite avec ses fichiers WAL, chaque dossier du répertoire de données, et l'espace du disque qui le contient.</p>
-<div class="highlight"><pre><span></span><code>STORAGE {"files":{"botdiff.db":1048576,"cache.db":52428800,"cache/":5242880},"disk_total":42949672960,"disk_free":21474836480}
-</code></pre></div>
-<p>Ces lignes servent à suivre l'activité du bot (historique des commandes, erreurs, temps de réponse) depuis un outil de supervision.</p>
+<p>Le bot parle <strong>français</strong> ou <strong>anglais</strong>. Au premier <code>/setup_channel</code>, il prend la langue Discord de la personne qui lance la commande ; <code>/language</code> la change ensuite pour tout le serveur.</p>
+<p>Les descriptions des commandes suivent la langue Discord de chaque membre.</p>
 
 
 

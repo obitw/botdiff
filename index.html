@@ -770,11 +770,9 @@
 <p>That's it: the next game finished by a tracked player will show up in the channel. To see right away what an alert looks like, type <strong><code>/test_alert</code></strong>. Lost? Type <strong><code>/help</code></strong>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Private channel: add the BotDiff role</p>
-<p>If the alert channel is private (padlock next to its name), add the <strong>BotDiff</strong> role to its members:
-<em>Edit Channel → Permissions → Add members or roles → BotDiff</em>, with "View Channel",
+<p>In <em>Edit Channel → Permissions</em>, add the <strong>BotDiff</strong> role, with "View Channel",
 "Send Messages", "Embed Links" and "Attach Files".
-Without it, <code>/</code> commands still reply (Discord shows them without checking the bot's access),
-but alerts never arrive. To check: run <code>/setup_channel</code> again in the channel, the bot says if a permission is missing.</p>
+Without it, commands reply but alerts never arrive.</p>
 </div>
 <h2 id="frequently-asked-questions">Frequently asked questions<a class="headerlink" href="#frequently-asked-questions" title="Permanent link">&para;</a></h2>
 <details class="question">
