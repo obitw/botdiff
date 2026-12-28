@@ -197,6 +197,33 @@ def _missing_companions(
     ]
 
 
+def _last_ranked_matches(
+    matches: list[Match], new_matches: dict[str, list[TrackedPlayer]]
+) -> dict[tuple[str, int], str]:
+    """Dernière classée de chaque joueur, par (PUUID, file).
+
+    Les LP de Riot sont ceux d'après la dernière classée de chaque file (Solo/Duo, Flex) : on ne les
+    affiche que sur celle-là.
+    """
+    last: dict[tuple[str, int], str] = {}
+    for match in matches:
+        for player in new_matches[match.match_id]:
+            participant = match.participant(player.puuid)
+            if match.is_ranked and participant and not match.is_remake(participant):
+                last[(player.puuid, match.queue_id)] = match.match_id
+    return last
+
+
+async def _send(channel: Any, what: str, **message: Any) -> bool:
+    """Envoie un message ; en cas de refus de Discord, l'erreur est journalisée (« Impossible d'envoyer … »)."""
+    try:
+        await channel.send(**message)
+    except discord.HTTPException as exc:
+        logger.error("Impossible d'envoyer %s : %s", what, exc)
+        return False
+    return True
+
+
 class TrackingCog(commands.Cog):
     def __init__(self, bot: BotDiff) -> None:
         self.bot = bot
@@ -247,11 +274,8 @@ class TrackingCog(commands.Cog):
             lang = self.bot.db.get_language(guild_id)
             games = self.bot.db.games_between(guild_id, week.start, week.end)
             embeds = build_week_embeds(results, games, week, t(lang, "leaderboard_last"), lang)
-            try:
-                await channel.send(embeds=embeds)
+            if await _send(channel, f"le classement (serveur {guild_id})", embeds=embeds):
                 log_event("weekly_recap", guild_id=guild_id, players=len(results))
-            except discord.HTTPException as exc:
-                logger.error("Impossible d'envoyer le classement (serveur %s) : %s", guild_id, exc)
 
     @tasks.loop(time=GOAL_REMINDER_TIME)
     async def goal_reminder(self) -> None:
@@ -295,12 +319,9 @@ class TrackingCog(commands.Cog):
             embed = build_goals_embed(
                 entries, t(lang, "goal_reminder_title"), lang, daily=True, picker=self.bot.variants
             )
-            try:
-                await channel.send(embed=embed)
-                log_event("goal_reminder", guild_id=guild_id, players=len(entries))
-            except discord.HTTPException as exc:
-                logger.error("Impossible d'envoyer le point objectifs (serveur %s) : %s", guild_id, exc)
+            if not await _send(channel, f"le point objectifs (serveur {guild_id})", embed=embed):
                 continue
+            log_event("goal_reminder", guild_id=guild_id, players=len(entries))
             for puuid, fields in updates.items():
                 db.update_goal(puuid, guild_id, **fields)
 
@@ -357,8 +378,45 @@ class TrackingCog(commands.Cog):
         self, guild_id: int, players: list[TrackedPlayer], channel: Any, cache: CycleCache
     ) -> None:
         lang = self.bot.db.get_language(guild_id)
-        # 1. Nouveaux matchs de chaque joueur (un même match peut concerner plusieurs joueurs).
+        new_matches, matches = await self._detect_matches(players, cache)
+        for match in matches:
+            for player in new_matches[match.match_id]:
+                participant = match.participant(player.puuid)
+                if participant and participant.tag:
+                    self._rename(players, player.puuid, participant.name, participant.tag, cache.now)
+        played_ranked = await self._send_match_alerts(matches, new_matches, channel, cache, lang)
+        await self._check_ranks_and_goals(played_ranked, channel, cache, lang)
+
+    async def _detect_matches(
+        self, players: list[TrackedPlayer], cache: CycleCache
+    ) -> tuple[dict[str, list[TrackedPlayer]], list[Match]]:
+        """Joueurs suivis de chaque nouvelle partie (par ID), et ces parties de la plus ancienne à la plus récente."""
         new_matches: dict[str, list[TrackedPlayer]] = defaultdict(list)
+        await self._collect_new_matches(players, cache, new_matches)
+        matches = await self._fetch_matches(new_matches, cache)
+
+        # Joueurs suivis de ces mêmes parties pas encore détectés : leur historique est relu tout de suite,
+        # pour une seule alerte par partie.
+        fetched = set(new_matches)
+        refreshed: set[str] = set()
+        pending = matches
+        while companions := _missing_companions(pending, players, new_matches, refreshed):
+            refreshed.update(p.puuid for p in companions)
+            await asyncio.gather(
+                *(cache.refresh_match_ids(p.puuid) for p in companions), return_exceptions=True
+            )
+            await self._collect_new_matches(companions, cache, new_matches)
+            # Ces joueurs ont pu finir d'autres parties, avec d'autres joueurs suivis.
+            pending = await self._fetch_matches(set(new_matches) - fetched, cache)
+            fetched = set(new_matches)
+            matches += pending
+        matches.sort(key=lambda m: match_sort_key(m.match_id))
+        return new_matches, matches
+
+    async def _collect_new_matches(
+        self, players: list[TrackedPlayer], cache: CycleCache, new_matches: dict[str, list[TrackedPlayer]]
+    ) -> None:
+        """Ajoute à `new_matches` les parties de ces joueurs ; un joueur en erreur n'arrête pas les autres."""
         for player in players:
             try:
                 for match_id in await self._new_match_ids(player, cache):
@@ -368,53 +426,26 @@ class TrackingCog(commands.Cog):
             except Exception:
                 logger.exception("Erreur inattendue pour %s", player.ref.display)
 
-        # 2. Détail des matchs, puis joueurs suivis de ces mêmes parties pas encore détectés : leur
-        # historique est relu tout de suite, pour une seule alerte par partie.
-        matches = await self._fetch_matches(new_matches, cache)
-        fetched = set(new_matches)
-        refreshed: set[str] = set()
-        pending = matches
-        while companions := _missing_companions(pending, players, new_matches, refreshed):
-            refreshed.update(p.puuid for p in companions)
-            await asyncio.gather(
-                *(cache.refresh_match_ids(p.puuid) for p in companions), return_exceptions=True
-            )
-            for player in companions:
-                try:
-                    for match_id in await self._new_match_ids(player, cache):
-                        new_matches[match_id].append(player)
-                except RiotAPIError as exc:
-                    logger.error("Erreur API pour %s : %s", player.ref.display, exc)
-                except Exception:
-                    logger.exception("Erreur inattendue pour %s", player.ref.display)
-            # Ces joueurs ont pu finir d'autres parties, avec d'autres joueurs suivis.
-            pending = await self._fetch_matches(set(new_matches) - fetched, cache)
-            fetched = set(new_matches)
-            matches += pending
-        matches.sort(key=lambda m: match_sort_key(m.match_id))
-
-        # Les LP de Riot sont ceux d'après la dernière classée de chaque file (Solo/Duo, Flex) :
-        # on ne les affiche que sur celle-là.
-        last_ranked: dict[tuple[str, int], str] = {}
-        for match in matches:
-            for player in new_matches[match.match_id]:
-                participant = match.participant(player.puuid)
-                if participant and participant.tag:
-                    self._rename(players, player.puuid, participant.name, participant.tag, cache.now)
-                if match.is_ranked and participant and not match.is_remake(participant):
-                    last_ranked[(player.puuid, match.queue_id)] = match.match_id
-
+    async def _send_match_alerts(
+        self,
+        matches: list[Match],
+        new_matches: dict[str, list[TrackedPlayer]],
+        channel: Any,
+        cache: CycleCache,
+        lang: str,
+    ) -> dict[tuple[str, int], TrackedPlayer]:
+        """Une alerte par match. Renvoie les joueurs qui ont joué une classée, par (PUUID, file)."""
+        last_ranked = _last_ranked_matches(matches, new_matches)
         # Rangs nécessaires aux LP, demandés en même temps (gardés par le cache du cycle, erreurs comprises).
         puuids = {puuid for puuid, _ in last_ranked}
         await asyncio.gather(*(cache.ranks(puuid) for puuid in puuids), return_exceptions=True)
 
-        # 3. Une alerte par match.
         played_ranked: dict[tuple[str, int], TrackedPlayer] = {}
         for match in matches:
-            match_players = new_matches[match.match_id]
+            players = new_matches[match.match_id]
             lp_lines: dict[str, str] = {}
             lp_deltas: dict[str, int | None] = {}
-            for player in match_players:
+            for player in players:
                 if last_ranked.get((player.puuid, match.queue_id)) == match.match_id:
                     line, delta = await self._lp_change(player, cache, match.queue_id)
                     lp_lines[player.puuid] = line
@@ -422,14 +453,18 @@ class TrackingCog(commands.Cog):
                     if match.is_ranked_solo:
                         lp_deltas[player.puuid] = delta
             try:
-                await self._send_match_alert(match, match_players, channel, lp_lines, lp_deltas, lang)
+                await self._send_match_alert(match, players, channel, lp_lines, lp_deltas, lang)
             except Exception:
                 logger.exception("Erreur inattendue pour le match %s", match.match_id)
                 continue
             if match.is_ranked:
-                played_ranked.update({(p.puuid, match.queue_id): p for p in match_players})
+                played_ranked.update({(p.puuid, match.queue_id): p for p in players})
+        return played_ranked
 
-        # 4. Un rang ne peut changer qu'après une partie classée dans sa file (Solo/Duo ou Flex).
+    async def _check_ranks_and_goals(
+        self, played_ranked: dict[tuple[str, int], TrackedPlayer], channel: Any, cache: CycleCache, lang: str
+    ) -> None:
+        """Un rang ne peut changer qu'après une partie classée dans sa file (Solo/Duo ou Flex)."""
         for (_, queue_id), player in played_ranked.items():
             try:
                 await self._check_rank(player, channel, cache, lang, queue_id)
@@ -546,36 +581,8 @@ class TrackingCog(commands.Cog):
         # ARAM, Arène et modes spéciaux : alerte seule, sans toucher aux stats ni aux séries.
         counted = counts_for_leaderboard(match)
         tilted: list[TrackedPlayer] = []
-        for player in players:
-            participant = match.participant(player.puuid)
-            assert participant is not None
-            if not counted:
-                continue
-            self.bot.db.record_match_result(
-                player.puuid,
-                player.guild_id,
-                match.match_id,
-                participant.win,
-                match.ended_at or int(time.time()),
-                stats=GameStats(
-                    kills=participant.kills,
-                    deaths=participant.deaths,
-                    assists=participant.assists,
-                    vision=participant.vision,
-                    champion=participant.champion,
-                    team_id=participant.team_id,
-                ),
-                lp_delta=lp_deltas.get(player.puuid),
-                duration=match.duration,
-                queue_id=match.queue_id,
-            )
-            if participant.win:
-                player.streak = player.streak + 1 if player.streak > 0 else 1
-            else:
-                player.streak = player.streak - 1 if player.streak < 0 else -1
-                if player.streak == -TILT_STREAK:
-                    tilted.append(player)
-            self.bot.db.update_streak(player.puuid, player.guild_id, player.streak)
+        if counted:
+            tilted = [p for p in players if self._record_result(match, p, lp_deltas.get(p.puuid))]
 
         refs = [p.ref for p in players]
         embeds, files, view = await build_match_embed(
@@ -588,31 +595,49 @@ class TrackingCog(commands.Cog):
         names = ", ".join(f"**{r.display}**" for r in refs)
         key = intro_key(match, [p.puuid for p in players])
         intro = self.bot.variants.pick(players[0].guild_id, lang, key, names=names)
-        try:
-            await channel.send(
-                content=intro,
-                embeds=embeds,
-                files=files,
-                view=view,
-            )
-            logger.info("Alerte envoyée pour le match %s (serveur %s).", match.match_id, players[0].guild_id)
-            log_event(
-                "match_alert",
-                match_id=match.match_id,
-                guild_id=players[0].guild_id,
-                players=[p.ref.display for p in players],
-            )
-        except discord.HTTPException as exc:
-            logger.error("Impossible d'envoyer l'alerte du match %s : %s", match.match_id, exc)
+        what = f"l'alerte du match {match.match_id}"
+        if not await _send(channel, what, content=intro, embeds=embeds, files=files, view=view):
             return
-
+        logger.info("Alerte envoyée pour le match %s (serveur %s).", match.match_id, players[0].guild_id)
+        log_event(
+            "match_alert",
+            match_id=match.match_id,
+            guild_id=players[0].guild_id,
+            players=[p.ref.display for p in players],
+        )
         for player in tilted:
-            try:
-                key = variant_key("tilt", match.mode)
-                index = self.bot.variants.index(player.guild_id, lang, key)
-                await channel.send(tilt_message(player, lang, index, key))
-            except discord.HTTPException as exc:
-                logger.error("Impossible d'envoyer l'alerte tilt : %s", exc)
+            key = variant_key("tilt", match.mode)
+            index = self.bot.variants.index(player.guild_id, lang, key)
+            await _send(channel, "l'alerte tilt", content=tilt_message(player, lang, index, key))
+
+    def _record_result(self, match: Match, player: TrackedPlayer, lp_change: int | None) -> bool:
+        """Enregistre la partie et la série du joueur. True s'il vient d'atteindre la série de l'alerte tilt."""
+        participant = match.participant(player.puuid)
+        assert participant is not None
+        self.bot.db.record_match_result(
+            player.puuid,
+            player.guild_id,
+            match.match_id,
+            participant.win,
+            match.ended_at or int(time.time()),
+            stats=GameStats(
+                kills=participant.kills,
+                deaths=participant.deaths,
+                assists=participant.assists,
+                vision=participant.vision,
+                champion=participant.champion,
+                team_id=participant.team_id,
+            ),
+            lp_delta=lp_change,
+            duration=match.duration,
+            queue_id=match.queue_id,
+        )
+        if participant.win:
+            player.streak = max(player.streak, 0) + 1
+        else:
+            player.streak = min(player.streak, 0) - 1
+        self.bot.db.update_streak(player.puuid, player.guild_id, player.streak)
+        return player.streak == -TILT_STREAK
 
     async def _post_live_alerts(
         self, guild_id: int, players: list[TrackedPlayer], channel: Any, cache: CycleCache
@@ -650,16 +675,13 @@ class TrackingCog(commands.Cog):
             key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed = await build_live_embed(game, game_players, lang)
-            try:
-                await channel.send(content=intro, embed=embed)
+            if await _send(channel, f"l'alerte en game (partie {game_id})", content=intro, embed=embed):
                 log_event(
                     "live_alert",
                     game_id=game_id,
                     guild_id=guild_id,
                     players=[p.ref.display for p in game_players],
                 )
-            except discord.HTTPException as exc:
-                logger.error("Impossible d'envoyer l'alerte en game (partie %s) : %s", game_id, exc)
 
     async def _post_session_recaps(
         self, guild_id: int, players: list[TrackedPlayer], channel: Any, now: float
@@ -678,14 +700,10 @@ class TrackingCog(commands.Cog):
                 if not worth_a_recap(session, now):
                     continue
                 embed = build_session_embed(player, session, lang, self.bot.variants)
-                try:
-                    await channel.send(embed=embed, allowed_mentions=discord.AllowedMentions.none())
+                what = f"le récap de session de {player.ref.display}"
+                if await _send(channel, what, embed=embed, allowed_mentions=discord.AllowedMentions.none()):
                     log_event(
                         "session_recap", guild_id=guild_id, player=player.ref.display, games=session.count
-                    )
-                except discord.HTTPException as exc:
-                    logger.error(
-                        "Impossible d'envoyer le récap de session de %s : %s", player.ref.display, exc
                     )
             if sessions:
                 db.set_session_recap_at(player.puuid, guild_id, sessions[-1].ended_at)
@@ -748,26 +766,23 @@ class TrackingCog(commands.Cog):
             target=target_label(goal.target_tier, goal.target_division),
             remaining=progress.remaining_lp,
         )
-        try:
-            await channel.send(
-                message.replace("  ", " "), allowed_mentions=discord.AllowedMentions(users=True)
-            )
-        except discord.HTTPException as exc:
-            logger.error("Impossible d'envoyer l'alerte d'objectif : %s", exc)
+        await _send(
+            channel,
+            "l'alerte d'objectif",
+            content=message.replace("  ", " "),
+            allowed_mentions=discord.AllowedMentions(users=True),
+        )
 
     async def _send_rank_change(
         self, change: RankChange, channel: Any, lang: str = DEFAULT_LANGUAGE, index: int = 0
     ) -> None:
-        banner = change.banner()
-        try:
-            if banner is None:
-                await channel.send(change.message(lang, index))
-            else:
-                embed = discord.Embed(description=change.message(lang, index), color=RANK_BANNER_COLOR)
-                embed.set_image(url="attachment://rank_change.png")
-                await channel.send(embed=embed, file=discord.File(banner, filename="rank_change.png"))
-        except discord.HTTPException as exc:
-            logger.error("Impossible d'envoyer le changement de rang : %s", exc)
+        what, text, banner = "le changement de rang", change.message(lang, index), change.banner()
+        if banner is None:
+            await _send(channel, what, content=text)
+            return
+        embed = discord.Embed(description=text, color=RANK_BANNER_COLOR)
+        embed.set_image(url="attachment://rank_change.png")
+        await _send(channel, what, embed=embed, file=discord.File(banner, filename="rank_change.png"))
 
 
 def _stored_rank(player: TrackedPlayer, queue_id: int = QUEUE_RANKED_SOLO) -> Rank | None:

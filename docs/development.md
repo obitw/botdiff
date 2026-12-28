@@ -27,6 +27,8 @@ command_sync.py       slash commands sent to Discord only when they change (fing
 i18n.py               bot texts (fr / en), variant picking, slash command translation
 messages/             variant messages: about a hundred phrasings per situation and language
 cogs/commands.py      slash commands
+cogs/goals.py         /goal command (part of CommandsCog)
+cogs/accounts.py      account a command is about: name and tag, tracked player, linked account
 cogs/mention.py       reply to a bare mention of the bot (@BotDiff): points to /help
 cogs/backup.py        database backup to a Discord channel (4:00 and on startup)
 cogs/tracking.py      tracking loop (every 2 min), alerts, ranks, tilt, Monday recap, 19:00 goal check, session recaps
