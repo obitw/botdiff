@@ -73,8 +73,23 @@ def test_role_sur_la_carte_de_partie() -> None:
     ranked = _game(
         position=role, emblem=Image.new("RGBA", (60, 60), (0, 0, 255, 255)), rank="Or I", opponent=rival
     )
-    assert red(pictures.draw_game(ranked), pictures.RIGHT - 40, 436)  # à droite de l'adversaire, sous le rang
+    assert red(pictures.draw_game(ranked), draw.MARGIN + 38, 436)  # avant « VS »
     assert red(pictures.draw_game(_game(position=role)), pictures.RIGHT - 34, 351)  # sans adversaire
+
+
+def test_rang_jamais_sur_l_adversaire() -> None:
+    emblem = Image.new("RGBA", (60, 60), (0, 0, 255, 255))
+
+    def emblem_right(rival: Opponent) -> int:
+        img = pictures.draw_game(_game(rank="Platine IV", lp="35 LP", emblem=emblem, opponent=rival))
+        return max(x for x in range(pictures.WIDTH) if img.getpixel((x * draw.SCALE, 702)) == (0, 0, 255))
+
+    # Texte sous l'emblème ; à côté si l'adversaire prend toute la ligne.
+    assert emblem_right(Opponent("Zed", None, "8 / 7 / 4", [])) < pictures.RIGHT - 30
+    long = Opponent(
+        "Nunu et Willump", None, "28 / 12 / 34", [Badge("10e", draw.LOSS), Badge("DOUBLÉ", draw.SILVER)]
+    )
+    assert emblem_right(long) > pictures.RIGHT
 
 
 def test_badges_dans_le_coin() -> None:

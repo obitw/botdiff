@@ -102,9 +102,11 @@ def _badges_width(badges: list[Badge], size: int, gap: int) -> float:
     return sum(draw.pill_width(b.text, size) + gap for b in badges)
 
 
-def _opponent(img: Image.Image, opponent: Opponent, top: int, height: int = 72) -> None:
-    """« VS Zed 8 / 7 / 4 », dans un cadre à la largeur de son contenu."""
-    text_left, space, size, gap = MARGIN + 150, 24, 30, 9
+def _opponent(
+    img: Image.Image, opponent: Opponent, position: Image.Image | None, top: int, height: int = 72
+) -> float:
+    """Le poste, puis « VS Zed 8 / 7 / 4 », dans un cadre à la largeur de son contenu. Renvoie son bord droit."""
+    text_left, space, size, gap = MARGIN + 206, 24, 30, 9
     name, name_size = draw.fit(opponent.champion, 40, BOLD, 260)
     kda_left = text_left + draw.text_width(name, name_size, BOLD) + space
     badges_left = kda_left + draw.text_width(opponent.kda, 38, BOLD) + space
@@ -114,11 +116,13 @@ def _opponent(img: Image.Image, opponent: Opponent, top: int, height: int = 72) 
     draw.box(img, area, draw.INK, 0.55, 18)
     draw.box(img, area, draw.PANEL, 0.06, 18)
     base = top + 50
-    write(img, (MARGIN + 18, base - 1), "VS", 36, MUTED, TITLE)
-    draw.paste_icon(img, opponent.icon, (MARGIN + 72, top + 6), 60)
+    draw.paste_emblem(img, position, (MARGIN + 38, top + height / 2), 42)
+    write(img, (MARGIN + 74, base - 1), "VS", 36, MUTED, TITLE)
+    draw.paste_icon(img, opponent.icon, (MARGIN + 128, top + 6), 60)
     write(img, (text_left, base), name, name_size, WHITE, BOLD)
     write(img, (kda_left, base), opponent.kda, 38, MUTED, BOLD)
     _badges(img, (badges_left, base - 3), opponent.badges, size, gap)
+    return right
 
 
 @dataclass(frozen=True)
@@ -171,14 +175,22 @@ def draw_game(game: GamePicture) -> Image.Image:
             draw.paste_icon(img, icons[i] if i < len(icons) else None, (x, top + (size - small) / 2), small)
             x += small + 7
         x += 14
-    if game.emblem is not None:
-        draw.paste_emblem(img, game.emblem, (RIGHT - 40, top + size / 2), 96)
-        write(img, (RIGHT - 96, top + 31), game.rank, 42, WHITE, BOLD, "r", max_width=RIGHT - 96 - x)
-        write(img, (RIGHT - 96, top + 66), game.lp, 35, MUTED, align="r")
+    free = MARGIN  # bord gauche de la place libre sous le rang
     if game.opponent is not None:
-        _opponent(img, game.opponent, 400)
-        draw.paste_emblem(img, game.position, (RIGHT - 40, 436), 60)
-    elif game.emblem is None:
+        free = _opponent(img, game.opponent, game.position, 400) + 16
+    if game.emblem is not None:
+        half = max(draw.text_width(game.rank, 42, BOLD), draw.text_width(game.lp, 35)) / 2
+        center = min(RIGHT - 80, RIGHT - half)
+        if game.opponent is not None and center - half >= free:
+            # Le rang sous l'emblème, à droite de l'adversaire.
+            draw.paste_emblem(img, game.emblem, (center, top + size / 2), 96)
+            write(img, (center, 434), game.rank, 42, WHITE, BOLD, "m")
+            write(img, (center, 469), game.lp, 35, MUTED, align="m")
+        else:
+            draw.paste_emblem(img, game.emblem, (RIGHT - 40, top + size / 2), 96)
+            write(img, (RIGHT - 96, top + 31), game.rank, 42, WHITE, BOLD, "r", max_width=RIGHT - 96 - x)
+            write(img, (RIGHT - 96, top + 66), game.lp, 35, MUTED, align="r")
+    elif game.position is not None and game.opponent is None:
         draw.paste_emblem(img, game.position, (RIGHT - 34, top + size / 2), 60)
     return img
 
