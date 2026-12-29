@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import discord
 import pytest
-from PIL import Image
+from PIL import Image, ImageChops
 
 from embeds import draw, pictures
 from embeds.pictures import Badge, GamePicture, GoalRow, LivePlayer, LpRow, Opponent, Stat
@@ -56,20 +56,49 @@ def test_carte_de_partie_sans_aucune_image() -> None:
 
 def test_carte_de_partie_avec_badges_et_adversaire() -> None:
     badges = [Badge("10e", draw.LOSS), Badge("DOUBLÉ", draw.SILVER)]
-    stats = [
-        Stat("KDA", "28 / 12 / 34"),
-        Stat("Note", "10,0"),
-        Stat("CS/min", "10.4"),
-        Stat("Dégâts", "131,840"),
-    ]
-    rival = Opponent("Nunu et Willump", None, stats, badges)
+    rival = Opponent("Nunu et Willump", None, "28 / 12 / 34", badges)
     img = pictures.draw_game(_game(badges=badges, opponent=rival))
-    assert img.size == (2000, 1032)
+    assert img.size == (2000, 984)
     # Même avec le nom le plus long, rien ne sort du cadre.
     for x in range((pictures.RIGHT + 4) * draw.SCALE, img.width):
-        column = [img.getpixel((x, y)) for y in range(404 * draw.SCALE, 490 * draw.SCALE)]
+        column = [img.getpixel((x, y)) for y in range(404 * draw.SCALE, 470 * draw.SCALE)]
         assert max(max(pixel) for pixel in column) < 60
-    assert pictures.draw_game(_game(opponent=Opponent("Vi", None, stats[:1], []))).height == 1032
+    assert pictures.draw_game(_game(opponent=Opponent("Vi", None, "0 / 0 / 0", []))).height == 984
+
+
+def test_role_sur_la_carte_de_partie() -> None:
+    role = Image.new("RGBA", (60, 60), (255, 0, 0, 255))
+    red = lambda img, x, y: img.getpixel((x * draw.SCALE, y * draw.SCALE)) == (255, 0, 0)  # noqa: E731
+    rival = Opponent("Vi", None, "0 / 0 / 0", [])
+    ranked = _game(
+        position=role, emblem=Image.new("RGBA", (60, 60), (0, 0, 255, 255)), rank="Or I", opponent=rival
+    )
+    assert red(pictures.draw_game(ranked), draw.MARGIN + 38, 436)  # avant « VS »
+    assert red(pictures.draw_game(_game(position=role)), pictures.RIGHT - 34, 351)  # sans adversaire
+
+
+def test_rang_jamais_sur_l_adversaire() -> None:
+    emblem = Image.new("RGBA", (60, 60), (0, 0, 255, 255))
+
+    def emblem_right(rival: Opponent) -> int:
+        img = pictures.draw_game(_game(rank="Platine IV", lp="35 LP", emblem=emblem, opponent=rival))
+        return max(x for x in range(pictures.WIDTH) if img.getpixel((x * draw.SCALE, 702)) == (0, 0, 255))
+
+    # Texte sous l'emblème ; à côté si l'adversaire prend toute la ligne.
+    assert emblem_right(Opponent("Zed", None, "8 / 7 / 4", [])) < pictures.RIGHT - 30
+    long = Opponent(
+        "Nunu et Willump", None, "28 / 12 / 34", [Badge("10e", draw.LOSS), Badge("DOUBLÉ", draw.SILVER)]
+    )
+    assert emblem_right(long) > pictures.RIGHT
+
+
+def test_badges_dans_le_coin() -> None:
+    plain, badged = (
+        pictures.draw_game(_game(streak=None)),
+        pictures.draw_game(_game(streak=None, badges=[Badge("1er", draw.GOLD)])),
+    )
+    changed = ImageChops.difference(plain, badged).crop((0, 80 * draw.SCALE, *plain.size)).getbbox()
+    assert changed is None or changed[0] > 800 * draw.SCALE  # rien à côté du nom du champion
 
 
 @pytest.mark.parametrize("count", [1, 2, 5])

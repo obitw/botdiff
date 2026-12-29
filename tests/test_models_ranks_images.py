@@ -387,7 +387,7 @@ async def test_carte_avec_adversaire_et_place(monkeypatch) -> None:
     embed, picture = await cards.build_game_card(match, match.participants[0], "x", lang="fr")
     assert " · 1er" in embed.description
     assert [b.text for b in picture.badges] == ["1er"]
-    assert [s.value for s in picture.opponent.stats] == ["0 / 15 / 0", "0,0", "5.3", "2,000"]
+    assert picture.opponent.kda == "0 / 15 / 0"
     assert [b.text for b in picture.opponent.badges] == ["10e"]
 
 
