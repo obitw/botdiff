@@ -1,50 +1,25 @@
-De {current} à {target} ? ~{wins}. Le délire est total, on adore.
-{current} → {target}. ~{wins}. Même les aliens n'y croient pas.
-{target} depuis {current}… le cirque est en ville et t'es la tête d'affiche.
-{current} → {target}, c'est l'Everest en tongs. Bonne chance (sincèrement).
-{current} qui vise {target}. Le cerveau a quitté le serveur.
-De {current} à {target} ? Qu'est-ce qu'une saison blanche, de toute façon ?
-{current} → {target}, ~{wins}. Même la NASA a refusé le projet.
-{target} depuis {current}. On a dû s'asseoir. Puis s'allonger.
-{current} → {target}. Les dinosaures avaient un meilleur plan.
-~{wins}. De {current}. À {target}. Pardon, on reprend notre souffle.
-{current} → {target}. Cette ambition. Cette confiance. Ce rang actuel.
-~{wins}. Juste ~{wins}. Pour {target}. Depuis {current}. Oui.
-{current} → {target}. À ce rythme, rendez-vous aux Worlds 2087.
-De {current} à {target}. Le seul manège où on descend en montant.
-{current} → {target}. Un château en Espagne, sur la Lune, en carton.
-De {current} à {target}. Ça va faire du bruit. Surtout dans le salon.
-~{wins} pour {target} depuis {current}. Et là, c'est le drame.
-{current} → {target}. Mamma mia. Non. Juste non.
-De {current} à {target}. Même le service des réclamations a raccroché.
-{current} → {target}. La tortue a abandonné. Le lièvre aussi.
-{current} → {target}. Un plan tellement froid qu'il a gelé le salon.
-~{wins} pour {target}. Depuis {current}. Quelqu'un a pris la température ?
-{current} → {target}. Gagner le Grand Prix sur un cheval à bascule.
-De {current} à {target}. Les violons sont prêts, la tragédie aussi.
-De {current} à {target} ! Annonce faite. Rires lancés.
-{current} → {target}. Des années-lumière entre les deux. En LP.
-~{wins} pour {target} depuis {current}. On a fondu en lisant.
-{current} → {target}. Erreur système : délire détecté.
-{current} → {target}. Colis expédié depuis la Lune, livraison par escargot.
-De {current} à {target}. Même la chance a des limites.
-{current} → {target}. C'est pas un trajet, c'est un exode.
-{current} → {target}. Viser une étoile au Michelin avec des pâtes à l'eau.
-De {current} à {target}. Il te manque toutes les pièces. Et la boîte.
-{current} → {target}. Personne ne veut regarder. Tout le monde va regarder.
-De {current} à {target}. Répète, pour voir ? Non, c'est pire à l'oral.
-{current} → {target}. Mignon. Complètement délirant, mais mignon.
-{current} → {target}. Il faut faire 6. Mille fois de suite.
-~{wins} pour {target}. Depuis {current}. Le salon est muet de stupeur.
-{current} → {target}. On a arrêté d'espérer. On rit.
-De {current} à {target}. Route inexistante, carte inventée, GPS en PLS.
-{current} → {target}. Un poussin qui veut devenir aigle. En une saison.
-{current} → {target}. Au bout de l'arc-en-ciel, il y a toujours {current}.
-{current} → {target}. Le feu d'artifice est prévu. Pour 2045.
-~{wins} pour {target}. Depuis {current}. Roulement de tambour… pour rien.
-{current} → {target}. Tu aimantes les défaites, pas les LP.
-{current} → {target}. Décollage d'une fusée en papier mâché.
-De {current} à {target}. Pas la même planète. Pas la même galaxie.
-{current} → {target}. Surfer un tsunami sur une frite en mousse.
-{current} → {target}. Sauter dix étages avec un trampoline en papier.
-{current} → {target}. La boussole tourne en rond, comme ton jungler.
+{current} → {target}, ~{wins}. Bro est en plein délire.
+{current} → {target}. ~{wins}. Mdr non.
+De {current} à {target} ? ~{wins}. No shot.
+{current} → {target}. ~{wins}. Copium niveau max.
+~{wins} de {current} à {target}. Ferme le jeu.
+{current} → {target}. ~{wins}. C'est un troll, hein ?
+De {current} à {target}. ~{wins}. Achète un compte, ça ira plus vite.
+{current} → {target}. ~{wins}. Tu finis en 2040.
+~{wins} pour {target}. T'es {current}. Relis.
+{current} → {target}. ~{wins}. On a tous rigolé.
+De {current} à {target} ? ~{wins}. Le mytho de l'année.
+{current} → {target}. ~{wins}. Même les scripteurs y arrivent pas.
+~{wins} de {current} à {target}. À jamais, du coup.
+{current} → {target}. ~{wins}. La confiance d'un 0/12 qui ping.
+De {current} à {target}. ~{wins}. On appelle un médecin ?
+{current} → {target}. ~{wins}. Screen encadré.
+~{wins} pour {target}. {current}, on rappelle. {current}.
+{current} → {target}. ~{wins}. Les maths sont pas d'accord.
+De {current} à {target} ? ~{wins}. Dans quel multivers ?
+{current} → {target}. ~{wins}. Arrête YouTube.
+~{wins} de {current} à {target}. Préviens tes proches.
+{current} → {target}. ~{wins}. Infini aura ou infinie honte.
+De {current} à {target}. ~{wins}. Commence par ward.
+{current} → {target}. ~{wins}. C'est non, mais go.
+~{wins} pour {target}, depuis {current}. Chokbar.

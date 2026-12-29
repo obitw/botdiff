@@ -1,50 +1,26 @@
-🚨 **{player}** enchaîne {count} défaites. Quelqu'un lui prend son clavier ?
-🚨 **{player}** : {count} défaites d'affilée. Pose la souris, va boire un verre d'eau
-🚨 **{player}** vient d'en perdre {count} de suite. Ce n'est pas toi, c'est tes mates (non).
-🚨 **{player}** : {count} défaites d'affilée. « Une dernière », qu'ils disaient.
-🚨 {count} défaites consécutives pour **{player}**. Mais c'est une catastrophe !
-🧯 **{player}** : {count} défaites d'affilée. Quelqu'un a un extincteur ?
-🚨 **{player}** a perdu {count} games d'affilée. Mais c'est la faute du jungler, évidemment.
-🚨 {count} défaites de suite. **{player}**, le jeu essaie de te dire quelque chose.
-🚨 **{player}** enchaîne {count} défaites. Le vrai 1v9, c'est toi contre ta propre équipe.
-🚨 **{player}**, {count} défaites. Le vocal est devenu très silencieux.
-🚨 {count} défaites d'affilée pour **{player}**. Il est l'heure. L'heure d'arrêter.
-🚨 **{player}** perd sa {count}ᵉ d'affilée. Prochaine étape : accuser le patch.
-🚨 {count} défaites pour **{player}**. La relance est possible, mais pas ce soir.
-🚨 {count} défaites d'affilée pour **{player}**. Et si on essayait l'ARAM, pour changer ?
-🚨 **{player}** enchaîne {count} défaites. Ça s'appelle un « streak », mais pas le bon.
-💀 **{player}** : {count} défaites consécutives. Le compte demande un arrêt maladie.
-🚨 **{player}** a perdu {count} parties de suite. Le ff15 est devenu un réflexe.
-🚨 {count} défaites de suite pour **{player}**. Faker, lui, aurait arrêté après une.
-🚨 **{player}** : {count} défaites d'affilée. On propose un truc : demain.
-🚨 **{player}** enchaîne {count} défaites. La « dernière game » est devenue une saga.
-🚨 **{player}** en est à {count} défaites. Il y a des soirées comme ça. Beaucoup, en fait.
-😵 **{player}** : {count} défaites consécutives. On voit la fumée d'ici.
-🚨 {count} défaites de suite. **{player}**, tu joues contre des smurfs ou contre toi-même ?
-🚨 **{player}** enchaîne {count} défaites. Le mental est en mode avion.
-🚨 **{player}** en est à {count} défaites. Les mains ont posé un congé sans prévenir.
-🚨 **{player}** a perdu {count} games de suite. Promis, c'est pas le ping.
-🚨 {count} défaites pour **{player}**. Même les sbires ont pitié.
-🚨 {count} défaites de suite. **{player}**, on t'aime bien, mais lâche la souris.
-🚨 **{player}** à {count} défaites. Inting ou malchance ? On a notre avis.
-🚨 **{player}**, {count} défaites. Rappel : le bouton « Quitter » existe.
-🚨 {count} défaites de suite pour **{player}**. Les adversaires ont créé un fan-club.
-🧨 **{player}** : {count} défaites d'affilée. La prochaine game peut tout faire exploser.
-🚨 **{player}** enchaîne {count} défaites. Quelqu'un débranche la box, c'est pour son bien.
-🚨 **{player}** à {count} défaites. « C'est les mates » : fausse réponse.
-🚨 **{player}** a perdu {count} games de suite. Le KDA demande la protection des témoins.
-🚨 {count} défaites pour **{player}**. Le jungle diff a frappé {count} fois.
-🚨 {count} défaites d'affilée pour **{player}**. À ce stade, c'est de l'art.
-🚨 **{player}** : {count} défaites d'affilée. Ce n'est pas un tilt, c'est un mode de vie.
-🎢 **{player}** enchaîne {count} défaites. Le grand huit ne fait que descendre.
-🚨 **{player}** : {count} défaites de suite. Le bouton « Rejouer » n'est pas obligatoire.
-🚨 {count} défaites d'affilée pour **{player}**. Une pause s'impose, et vite.
-🚨 **{player}** a perdu {count} games de suite. La définition même de l'acharnement.
-📉 **{player}** : {count} défaites. La courbe ne remonte pas toute seule.
-🚨 {count} défaites pour **{player}**. Les adversaires commencent à avoir pitié.
-🚨 **{player}** : {count} défaites d'affilée. Le jeu essaie de te dire quelque chose.
-🚨 **{player}** enchaîne {count} défaites. Même le nexus est fatigué.
-🚨 {count} défaites de suite pour **{player}**. On appelle ça une soirée à oublier.
-🚨 **{player}** : {count} défaites. Le prochain écran de fin, on le connaît déjà.
-🚨 {count} défaites d'affilée pour **{player}**. Il est encore temps d'aller dormir.
-🚨 **{player}** : {count} défaites d'affilée. Plus personne ne veut te prendre en duo.
+🚨 {count} loses d'affilée. **{player}** est en plein mental boom.
+🚨 {count} loses d'affilée pour **{player}**. Lâche la queue, c'est cuit.
+🚨 **{player}**, {count} loses. Va toucher de l'herbe.
+🚨 **{player}**, {count} loses de suite. Skill issue confirmé.
+🚨 {count} loses de suite. Que quelqu'un cache la souris de **{player}**.
+🚨 **{player}**, {count} loses. C'est toujours les mates ?
+🚨 {count} loses d'affilée. **{player}** speedrun le tilt.
+🚨 **{player}**, {count} loses de suite. Mental : 0 HP.
+🚨 {count} loses pour **{player}**. Alt+F4, c'est maintenant.
+🚨 **{player}**, {count} loses. La cinquième arrive, on la sent.
+🚨 {count} loses de suite. **{player}** est officiellement en loser queue.
+🚨 **{player}**, {count} loses. -4000 aura.
+🚨 {count} loses d'affilée pour **{player}**. Go dodo.
+🚨 **{player}**, {count} loses. Change de perso, de rôle, de jeu.
+🚨 {count} loses de suite. **{player}** joue avec les pieds ?
+🚨 **{player}** en est à {count} loses. Personne ose lui parler.
+🚨 {count} loses d'affilée. **{player}** va dire que c'est le patch.
+🚨 **{player}**, {count} loses. Interdiction de requeue.
+🚨 {count} loses pour **{player}**. Même les bots s'inquiètent.
+🚨 **{player}**, {count} loses. Pose. La. Souris.
+🚨 {count} loses de suite. **{player}** tilt en 4K.
+🚨 **{player}**, {count} loses. Un petit Solitaire, sinon ?
+🚨 {count} loses d'affilée. **{player}** a perdu le mode d'emploi.
+🚨 **{player}**, {count} loses. L'uninstall te tend les bras.
+🚨 {count} loses pour **{player}**. On coupe le wifi ?
+🚨 **{player}**, {count} loses. C'est plus un tilt, c'est un lifestyle.

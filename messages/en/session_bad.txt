@@ -1,71 +1,25 @@
-Ended at {wins}W-{losses}L. Tomorrow is another day (probably worse).
-Session in the red: {wins}W-{losses}L. The jungler's fault, obviously.
-{wins}W-{losses}L. Wrong night, wrong week, maybe wrong game.
-Rough night: {wins}W-{losses}L. We'll pretend we didn't see it.
-{wins}W-{losses}L. A few wins for hope, a lot of losses for reality.
-In the red, {wins}W-{losses}L. Maybe not starting was the play.
-{wins}W-{losses}L. There was a gap, and it was on the wrong side.
-{wins}W-{losses}L. Not a total disaster. Just a partial one.
-{wins}W-{losses}L. Skill issue, documented and archived.
-{wins}W-{losses}L. File under "do not reopen".
-{wins}W-{losses}L. All the opponents had a lovely evening, at least.
-{wins}W-{losses}L. The Play button needs a break. So does the account.
-{wins}W-{losses}L. Looking for the positives. Still looking. Gave up.
-{wins}W-{losses}L. Should've surrendered the whole session at 15.
-Negative night: {wins}W-{losses}L. Even the enemy minions felt strong.
-{wins}W-{losses}L. Played like someone who should have gone to bed.
-{wins}W-{losses}L. The house always wins.
-{wins}W-{losses}L. The comeback was scheduled. It got cancelled.
-{wins}W-{losses}L. There was a plan. The plan didn't survive game one.
-{wins}W-{losses}L. The throw was subtle, but consistent.
-{wins}W-{losses}L. Loser's queue found, explored, fully mapped.
-{wins}W-{losses}L. The account believed. The odds didn't.
-{wins}W-{losses}L. Tonight's teammates will be named in the lawsuit.
-{wins}W-{losses}L. All that to go downhill. Skiing without the fun.
-{wins}W-{losses}L. The night had potential. It got inted.
-{wins}W-{losses}L. A score that stings like a level 1 tower dive.
-{wins}W-{losses}L. Hope was alive. It died around the third loss.
-{wins}W-{losses}L. Brought the best excuses, not the best games.
-{wins}W-{losses}L. A "character-building" night, as they say.
-{wins}W-{losses}L. Worst part: there were moments of hope.
-{wins}W-{losses}L. Played on hard mode, with teammates on easy mode.
-{wins}W-{losses}L. Did their best. Their best was not enough.
-In the red: {wins}W-{losses}L. The Play Again button is a liar.
-{wins}W-{losses}L. Sweep it under the rug. The rug is already full.
-{wins}W-{losses}L. The night ended the way it was played: badly.
-{wins}W-{losses}L. Next one will be the one. Surely. Any day now.
-{wins}W-{losses}L. Some nights it's better to just spectate.
-{wins}W-{losses}L. Negative, but not winless. Take what you can get.
-{wins}W-{losses}L. Not stonks.
-{wins}W-{losses}L. Diff. Just diff. You know which one.
-{wins}W-{losses}L. GG go next, until there was no next left.
-{wins}W-{losses}L. Built different. Downhill, specifically.
-{wins}W-{losses}L. The enemy team's MVP was on our side.
-{wins}W-{losses}L. Copium reserves running low.
-{wins}W-{losses}L. Every loss was "winnable". That's the sad part.
-{wins}W-{losses}L. Ah shit, here we go again, tomorrow.
-{wins}W-{losses}L. Achievement unlocked: net negative.
-{wins}W-{losses}L. "I'm not tilted." Narrator: they were tilted.
-{wins}W-{losses}L. Report: team. Real report: mirror.
-{wins}W-{losses}L. The NPC enemies had main character energy tonight.
-{wins}W-{losses}L. Missed every skillshot and also most of the games.
-{wins}W-{losses}L. Not the worst night. Not far off either.
-{wins}W-{losses}L. A night for the 'let's never speak of this' folder.
-{wins}W-{losses}L. The allied nexus took a beating tonight.
-{wins}W-{losses}L. Let's focus on the wins. There were some, promise.
-{wins}W-{losses}L. A night that felt like playing with an AFK jungler.
-{wins}W-{losses}L. The next session can't be worse. Right?
-{wins}W-{losses}L. The Play Again button got overworked tonight.
-{wins}W-{losses}L. Losses, excuses, and a healthy dose of denial.
-{wins}W-{losses}L. Started with hope, ended with a sigh.
-{wins}W-{losses}L. Has anyone seen the motivation? It left early.
-{wins}W-{losses}L. The game won this evening, not the player.
-{wins}W-{losses}L. The tilt was visible from game three.
-{wins}W-{losses}L. The defeat screen knows this account by heart now.
-{wins}W-{losses}L. Not a disaster, but it's knocking on that door.
-{wins}W-{losses}L. Wrong night, and it showed.
-{wins}W-{losses}L. The mental tried its best. It wasn't enough.
-{wins}W-{losses}L. Wins on one hand, losses on more hands than that.
-{wins}W-{losses}L. Tomorrow, new champion. Or new game.
-{wins}W-{losses}L. The vibes were off from the first loading screen.
-{wins}W-{losses}L. Touch grass, then come back stronger.
+{wins}W-{losses}L. In the red, go next.
+{wins}W-{losses}L. Massive flop.
+{wins}W-{losses}L. Skill issue.
+{wins}W-{losses}L. -300 aura.
+{wins}W-{losses}L. That's an L.
+{wins}W-{losses}L. We forget this evening.
+{wins}W-{losses}L. "My team", right?
+{wins}W-{losses}L. Should've watched a show.
+{wins}W-{losses}L. Mental in shambles.
+{wins}W-{losses}L. Ouch.
+{wins}W-{losses}L. "Loser queue."
+{wins}W-{losses}L. Go to sleep.
+{wins}W-{losses}L. Grass was right there.
+{wins}W-{losses}L. Not the night.
+{wins}W-{losses}L. Blame the patch.
+{wins}W-{losses}L. Nobody cooked.
+{wins}W-{losses}L. Lock in tomorrow.
+{wins}W-{losses}L. Too much int.
+{wins}W-{losses}L. Should've muted all.
+{wins}W-{losses}L. Brutal.
+{wins}W-{losses}L. One "go next" too many.
+{wins}W-{losses}L. Delete the history?
+{wins}W-{losses}L. Diffed.
+{wins}W-{losses}L. It's so over.
+{wins}W-{losses}L. Alt+F4, bed.

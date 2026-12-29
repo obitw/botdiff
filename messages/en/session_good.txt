@@ -1,57 +1,25 @@
-Good night: {wins}W-{losses}L. Approved.
-Finished in the green, {wins}W-{losses}L. Not perfect, but clean.
-{wins}W-{losses}L. Not Worlds, but not nothing.
-{wins}W-{losses}L. The jungler didn't get blamed tonight. A first.
-{wins}W-{losses}L. Clean. Not pretty, but clean.
-{wins}W-{losses}L. The inner smurf woke up for a few games.
-Not gonna lie: {wins}W-{losses}L is good. The bot is almost proud.
-{wins}W-{losses}L. Faker isn't worried, but he glanced over.
-{wins}W-{losses}L. Tilt dropped by to say hi and left empty-handed.
-{wins}W-{losses}L. Not a 1v9, but an honest 1v4 every game.
-Clean night: {wins}W-{losses}L. Opponents are kindly asked to go home.
-Nice, clean, {wins}W-{losses}L. Now go to bed before you ruin it.
-{wins}W-{losses}L. A few losses, but the night held its head high.
-{wins}W-{losses}L. This one won't make the rage compilation.
-{wins}W-{losses}L. Not a masterpiece, but a solid Sunday-night movie.
-{wins}W-{losses}L. Did the job. No overtime, just the job.
-Wins > losses. {wins}W-{losses}L. The math checks out.
-{wins}W-{losses}L. A quiet, profitable evening. Index fund energy.
-{wins}W-{losses}L. A few losses for humility, more wins for the ego.
-{wins}W-{losses}L. Win some, lose some, win some more. Classic.
-{wins}W-{losses}L. Enough wins to flex, enough losses to stay humble.
-{wins}W-{losses}L. The PC worked hard, it deserves a break.
-{wins}W-{losses}L. Tonight's forecast: sunny with scattered losses.
-Positive: {wins}W-{losses}L. Opponents filed reports. For jealousy.
-{wins}W-{losses}L. A few scary moments, but landed on its feet.
-{wins}W-{losses}L. The enemy minions are still talking about it.
-Mostly wins: {wins}W-{losses}L. Starting to look like actual skill.
-{wins}W-{losses}L. Not perfect, but perfect is for smurfs.
-{wins}W-{losses}L. The server claps politely.
-{wins}W-{losses}L. A normal night that ends well. Rare here.
-{wins}W-{losses}L. The game was nice tonight. Don't get used to it.
-{wins}W-{losses}L. Nice to read, which is really inconvenient for us.
-Positive night. {wins}W-{losses}L. The bot tips its hat. Slightly.
-{wins}W-{losses}L. Stonks, moderately.
-{wins}W-{losses}L. GG WP, and for once it was meant sincerely.
-{wins}W-{losses}L. Big if true. It is true. Ugh.
-{wins}W-{losses}L. Positive, and nobody had to carry anybody. Weird.
-{wins}W-{losses}L. A night that feels good.
-{wins}W-{losses}L. More smiles than sighs tonight.
-{wins}W-{losses}L. The enemy nexus fell more often than yours.
-Positive night: {wins}W-{losses}L. Leaving happy.
-{wins}W-{losses}L. Not perfect, but a good night.
-{wins}W-{losses}L. Teammates actually showed up, for once.
-{wins}W-{losses}L. In form. Ride the wave.
-{wins}W-{losses}L. Enough to flex in the server.
-{wins}W-{losses}L. Green record, green mood.
-{wins}W-{losses}L. A solid session, no frills.
-{wins}W-{losses}L. A few losses, but the wins got the last word.
-{wins}W-{losses}L. A night you'll retell tomorrow, rounding up.
-{wins}W-{losses}L. The game was kind tonight. Doesn't happen often.
-{wins}W-{losses}L. Good night, good record, good night.
-{wins}W-{losses}L. The enemies took more than they dished out.
-{wins}W-{losses}L. W night. Not a huge W, but a W.
-{wins}W-{losses}L. Positive vibes, positive record.
-{wins}W-{losses}L. Quietly cooking.
-{wins}W-{losses}L. That's what we call a decent evening.
-{wins}W-{losses}L. Clean enough to post the scoreboard.
+{wins}W-{losses}L. In the green, we take those.
+{wins}W-{losses}L. They cooked.
+{wins}W-{losses}L. Clean.
+{wins}W-{losses}L. Good evening, GG.
+{wins}W-{losses}L. A W is a W.
+{wins}W-{losses}L. Mental still standing.
+{wins}W-{losses}L. +300 aura.
+{wins}W-{losses}L. Stop there, please.
+{wins}W-{losses}L. Positive. Wild.
+{wins}W-{losses}L. Solid.
+{wins}W-{losses}L. Human teammates tonight.
+{wins}W-{losses}L. Lock in successful.
+{wins}W-{losses}L. Approved.
+{wins}W-{losses}L. We'd sign for that every night.
+{wins}W-{losses}L. Light work.
+{wins}W-{losses}L. Diff, most of the time.
+{wins}W-{losses}L. Requeue tomorrow, not tonight.
+{wins}W-{losses}L. Not a masterclass, but it pays.
+{wins}W-{losses}L. We're so back.
+{wins}W-{losses}L. The losses were the team, sure.
+{wins}W-{losses}L. Go to bed proud.
+{wins}W-{losses}L. Go next, the good way.
+{wins}W-{losses}L. Chill.
+{wins}W-{losses}L. Seen worse. Often.
+{wins}W-{losses}L. Free evening.

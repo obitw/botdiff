@@ -1,50 +1,25 @@
-📈 {name} a rank up ! ({old} ➔ **{new}**)
-📈 {name} grimpe : {old} ➔ **{new}**
-📈 Une division de plus pour {name} : **{new}** !
-📈 {name} monte d'un cran : **{new}** ({old}, oublié)
-📈 {old} ➔ **{new}**, {name} est en forme !
-📈 {name} gravit les échelons : **{new}** !
-📈 Enfin ! {name} passe en **{new}**. On commençait à s'inquiéter.
-📈 {name} monte en **{new}**. Profitez-en, ça ne va pas durer.
-📈 {old} ➔ **{new}** pour {name}. Qui a prêté son compte ?
-📈 {name} grimpe en **{new}**. Merci le boost ?
-📈 {name} gagne une division : **{new}**. Les mates ont dû bien jouer.
-📈 {name} est en **{new}**. Ne vous habituez pas.
-📈 {name} débloque **{new}**. Reste à y rester.
-📈 {old} ➔ **{new}** pour {name}. C'est beau.
-📈 {name} passe en **{new}**. Je n'y croyais pas.
-📈 {name} accède à **{new}**. Les LP ne sont qu'un prêt.
-🫡 {name} gagne une division : **{new}**. Respect. Pour l'instant.
-📈 {name} est en **{new}**. Dites-le vite avant que ça redescende.
-📈 {name} monte en **{new}**. Le matchmaking s'excuse.
-📈 {name} quitte {old} pour **{new}**.
-📈 **{new}** ! {name} a enfin compris à quoi servent les wards ?
-📈 {name} est maintenant **{new}**. Ça ne change rien, mais ça fait plaisir.
-📈 {old} ➔ **{new}** pour {name}. C'est pas Worlds, mais on prend.
-📈 {name} monte en **{new}**. Les mates de {name} réclament leur part.
-📈 {name} grimpe en **{new}**. Faker a été prévenu.
-📈 {name} est en **{new}**. Le salon applaudit.
-📈 {name} débarque en **{new}**. Les locaux s'inquiètent.
-📈 {old} ➔ **{new}**. {name} va le mettre en statut.
-📈 {name} gagne sa promo : **{new}**. Le pic de forme de l'année ?
-📈 {name} grimpe en **{new}** ! Un bon début.
-📈 {name} passe en **{new}**. Le coach invisible a bien bossé.
-📈 {name} grimpe en **{new}**. Même les stats ont été surprises.
-📈 {name} passe en **{new}**. Les LP sont arrivés, l'ego aussi.
-📈 {name} monte en **{new}**. Respect ou suspicion ?
-📈 Félicitations à {name}, désormais **{new}** ! Et à ses mates, surtout.
-📈 {name} gagne sa promo : **{new}** !
-📈 {name} monte en **{new}**. Vous êtes témoins.
-📈 {name} rejoint **{new}**. La hype est réelle.
-📈 {old} ➔ **{new}** : {name} avance.
-📈 {name} grimpe en **{new}**. Personne ne l'a vu venir.
-📈 {name} prend **{new}**. Félicitations.
-📈 {name} débloque **{new}**. Succès rare.
-📈 {name} monte en **{new}**. C'est mérité.
-📈 {name} est désormais **{new}**. Et après ?
-📈 {name} grimpe en **{new}** ! Ça mérite un tweet.
-📈 {name} prend **{new}**. Bravo, on te surveille.
-🤨 {name} passe en **{new}**. C'est le même joueur ?
-📈 {name} monte en **{new}**. Le ladder fait un geste commercial.
-📈 {name} est en **{new}**. Une excuse en moins.
-📈 Alerte progrès : {name} passe en **{new}**.
+📈 {name} passe de {old} à **{new}**. GG.
+📈 {name} passe **{new}**. L'elo hell, c'était un mythe.
+📈 {name} monte **{new}**. +500 aura.
+📈 {name} est **{new}**. On respecte.
+📈 {name} passe **{new}**. Free elo.
+📈 {name} rank up **{new}**. Ça grind.
+📈 {name} est **{new}**. Pas boosted, on a vérifié.
+📈 {old} ➔ **{new}** pour {name}. Clean.
+📈 {name} grimpe **{new}**. Le lock in a marché.
+📈 {name} passe **{new}**. Next.
+📈 {name} est **{new}**. Challenger en approche. Non.
+📈 {old} ➔ **{new}**. {name} cuisine.
+📈 {name} monte **{new}**. Screen avant de redescendre.
+📈 {name} passe **{new}**. C'est mérité, un peu.
+📈 {name} est **{new}**. Faites place.
+📈 {name} rank up. Bye {old}, bonjour **{new}**.
+📈 {name} passe **{new}**. Le grind paie.
+📈 {name} est **{new}**. Personne redescend, ok ?
+📈 {old} ➔ **{new}**. {name} est en feu.
+📈 {name} monte **{new}**. Les haters en PLS.
+📈 {name} passe **{new}**. W.
+📈 {name} est **{new}**. Maintenant, faut tenir.
+📈 {name} grimpe **{new}**. Ça va prendre le melon.
+📈 {old} ➔ **{new}**. {name} a débloqué ses mains.
+📈 {name} passe **{new}**. Stop là ou requeue ?

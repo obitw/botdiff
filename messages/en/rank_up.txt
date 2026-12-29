@@ -1,65 +1,25 @@
-📈 {name} ranked up! ({old} ➔ **{new}**)
-📈 {name} climbs: {old} ➔ **{new}**
-📈 One more division for {name}: **{new}**!
-📈 {name} goes up a notch: **{new}** ({old}, forgotten)
-📈 {old} ➔ **{new}**, {name} is on fire!
-📈 {name} climbs the ladder: **{new}**!
-📈 Finally! {name} reaches **{new}**. We were starting to worry.
-📈 {name} climbs to **{new}**. Enjoy it, it won't last.
-📈 {old} ➔ **{new}** for {name}. Who did you pay?
-📈 {name} hits **{new}**. Account sharing? Just asking questions.
-📈 {name} is **{new}** now. The teammates would like their cut.
-🍀 {name} reaches **{new}**. Luck is a skill.
-📈 {name} is now **{new}**. Screenshot it before it disappears.
-📈 Huge news: {name} is **{new}**.
-📈 {name} hits **{new}**. Bragging rights unlocked.
-📈 {name} climbs to **{new}**. Is this the comeback arc?
-📈 {name} is **{new}** now. I'm surprised too.
-📈 {name} gets to **{new}**. LP is only borrowed.
-🫡 {name} ranks up to **{new}**. Respect. For now.
-📈 {name} leaves {old} for **{new}**.
-📈 **{new}**! Did {name} finally learn what wards are for?
-📈 {name} is now **{new}**. Changes nothing, feels great.
-📈 {old} ➔ **{new}** for {name}. It's not Worlds, but we'll take it.
-📈 {name} climbs to **{new}**. Faker has been notified.
-📈 {name} reaches **{new}**. Amazing what happens when you stop inting.
-📈 {name} is **{new}**. Chat claps.
-📈 {name} reaches **{new}**. That's a statement.
-📈 {name} moves into **{new}**. The locals are concerned.
-📈 {name} climbs to **{new}**! Good start.
-📈 {name} hits **{new}**. The invisible coach did great work.
-📈 {name} reaches **{new}**. So did the ego.
-📈 PSA: {name} is **{new}**.
-📈 {name} climbs to **{new}**. Respect or suspicion?
-📈 Congrats to {name}, now **{new}**!
-📈 {name} goes from {old} to **{new}**. Nice.
-📈 {name} reaches **{new}**. Stonks.
-📈 {name} is **{new}**. Guide when?
-📈 {name} unlocks **{new}**. Rare achievement.
-📈 {name} is now **{new}**. What's next?
-📈 {name} reaches **{new}**! Worth a tweet.
-📈 {name} hits **{new}**. Congrats, we're watching.
-📈 {name} climbs to **{new}**. Gamers rise up.
-📈 {name} reaches **{new}**. Clearly the enemy jungler was AFK.
-📈 {name} ranks up to **{new}**. Main character energy detected.
-📈 {name} is now **{new}**. Stay humble.
-📈 {name} hits **{new}**. Hard stuck? Never heard of her.
-📈 Achievement unlocked: {name} reaches **{new}**.
-📈 {name} goes {old} ➔ **{new}**. This is the way.
-📈 {name} reaches **{new}**. Big brain plays, or big luck plays?
-📈 {name} climbs to **{new}**. We're so back. (For now.)
-📈 {name} hits **{new}**. {name} got buffed.
-📈 {name} is **{new}**. Let them cook.
-📈 {name} hits **{new}**. We see you.
-📈 {name} reaches **{new}**. Certified climber moment.
-📈 {name} ranks up to **{new}**. Enjoy the view.
-📈 {name} is now **{new}**. Calm down, it's not a tier.
-📈 {name} climbs to **{new}**. Thanks to the enemy tilt.
-📈 {name} reaches **{new}**. Somewhere, an enemy laner is uninstalling.
-📈 {name} is **{new}**. Big if true.
-📈 Breaking: {name} climbs to **{new}**.
-🤨 {name} reaches **{new}**. Has this account changed owners?
-📈 {name} hits **{new}**. One more division, one less excuse.
-📈 {name} is **{new}**. The ladder is being nice.
-📈 {name} is **{new}** now. Well played.
-🚨 Progress alert: {name} reaches **{new}**.
+📈 {name} went from {old} to **{new}**. GG.
+📈 {name} hit **{new}**. Elo hell was a myth.
+📈 {name} is **{new}**. +500 aura.
+📈 {name} is **{new}**. Respect.
+📈 {name} hit **{new}**. Free elo.
+📈 {name} ranked up: **{new}**. The grind is real.
+📈 {name} is **{new}**. Not boosted, we checked.
+📈 {old} ➔ **{new}** for {name}. Clean.
+📈 {name} hit **{new}**. Locking in worked.
+📈 {name} is **{new}**. Next.
+📈 {name} hit **{new}**. Challenger soon. Nah.
+📈 {old} ➔ **{new}**. {name} is cooking.
+📈 {name} is **{new}**. Screenshot it before it's gone.
+📈 {name} hit **{new}**. Kinda deserved.
+📈 {name} is **{new}**. Make way.
+📈 {name} ranked up. Bye {old}, hi **{new}**.
+📈 {name} hit **{new}**. The grind pays.
+📈 {name} is **{new}**. Nobody touch anything.
+📈 {old} ➔ **{new}**. {name} is on fire.
+📈 {name} hit **{new}**. Haters in shambles.
+📈 {name} is **{new}**. W.
+📈 {name} hit **{new}**. Now keep it.
+📈 {name} is **{new}**. The ego is coming.
+📈 {old} ➔ **{new}**. {name} unlocked hands.
+📈 {name} hit **{new}**. Stop here or requeue?

@@ -1,99 +1,26 @@
-💀 {names} just lost a game…
-💀 Defeat for {names}.
-💀 {names} walks out without the W. Let's see the damage:
-💀 Ouch. {names} lost.
-💀 {names} lost. Jungle's fault, obviously.
-💀 And it's a loss for {names}.
-💀 Defeat for {names}. The nexus fell, and so did the mental.
-💀 {names} lost. Let's find out who fed:
-💀 An L for {names}. Deep breaths.
-💀 {names} lost. It happens. A lot, but it happens.
-💀 {names} just lost. The enemy support says thanks.
-💀 It's a defeat for {names}. Matchmaking strikes again.
-💀 Defeat! {names} couldn't do anything. Allegedly.
-💀 {names} lost the game. The stats are about to talk, sadly:
-💀 GG EZ… for the other team. Defeat for {names}.
-💀 {names} lost. /mute all wasn't enough.
-💀 {names} takes an L. No judgment. Well, a little.
-💀 {names} just lost. Did anyone think to ward?
-💀 Defeat for {names}. The enemy had a smurf, obviously.
-💀 {names} lost, and the team probably voted FF at 15.
-💀 L for {names}. One more to make up for it?
-💀 {names} just lost. Time to touch grass.
-💀 Defeat for {names}. Let's call it a learning experience.
-💀 {names} lost. They say it builds character.
-💀 {names} is out of the game, and it doesn't look good.
-💀 Game lost for {names}. Excuses ready?
-💀 {names} lost. The lane was unplayable, we're told.
-💀 Defeat! {names} definitely typed "jgl diff" in chat.
-💀 {names} lost. The nexus didn't make it.
-💀 {names} just lost. Sending emotional support.
-💀 {names} lost. Must have been the ping.
-💀 {names} lost, but it's the taking part that counts. Right?
-💀 Defeat for {names}. The enemies typed GG, and they meant it.
-💀 {names} lost. Skill issue? Skill issue.
-💀 {names} just lost. The game is clearly rigged.
-💀 {names} lost a game. Long night ahead.
-💀 Defeat! {names} gave it everything. Mostly kills.
-💀 {names} lost. Shouldn't have queued up.
-💀 {names} is coming off a loss. Mental holding up?
-💀 Defeat for {names}. Tilt incoming.
-💀 {names} lost. Riot must have decided it was their turn.
-💀 {names} just lost. The team? A disaster, obviously.
-💀 Defeat for {names}. Hope it was at least funny.
-💀 {names} lost. Maybe take a little break?
-💀 {names} lost. You can all pretend you didn't see this.
-💀 Defeat! {names} was playing for the other team, apparently.
-💀 {names} lost. There was definitely a diff. But where?
-💀 {names} just lost. Let's call it a warm-up.
-💀 Lost. {names} will blame the draft.
-💀 {names} lost. Not the right day. Or the right week.
-💀 Defeat for {names}. The "Play Again" button is waiting.
-💀 {names} lost. There were five of them, that's not fair.
-💀 {names} is coming off a loss. Time to uninstall. Or not.
-💀 {names} just lost. The server sends its condolences.
-💀 It's an L for {names}. Press F to pay respects.
-💀 {names} lost. What a beautiful 0/10, presumably.
-💀 Defeat! {names} surely had the best KDA on the team. Or not:
-💀 {names} lost. Who are we blaming this time?
-💀 {names} lost. Ganked at 3 minutes, never recovered.
-💀 {names} just lost. Baron got stolen, obviously.
-💀 Defeat for {names}. It came down to nothing. A nothing of 20 kills.
-💀 {names} lost. This is fine.
-💀 {names} lost the game. Next one: same script?
-💀 Defeat for {names}. There was a plan. It didn't work.
-💀 {names} lost. Blame the patch.
-💀 Defeat! {names} did their best. We assume.
-💀 {names} lost, but with style. Maybe.
-💀 {names} takes a loss. That stings.
-💀 Defeat for {names}. We've seen better days.
-💀 {names} lost. The teammates were bots, apparently.
-💀 {names} just lost. Can't win them all.
-💀 Defeat for {names}. The enemy nexus is still standing, at least.
-💀 {names} lost. But what a game, huh? No?
-💀 {names} lost. The report on the support is already in.
-💀 Defeat for {names}. Tomorrow will be better.
-💀 {names} lost. Breathe, don't break the keyboard.
-💀 Defeat! {names} should have trusted their gut and gone to bed.
-💀 {names} lost. The comeback will have to wait.
-💀 {names} lost. The enemy team had a good laugh.
-💀 {names} takes an L. L for "lesson", of course.
-💀 Defeat for {names}. The game doesn't love everyone.
-💀 {names} lost. Great start to the evening.
-💀 {names} just lost. Chat must have been lively.
-💀 Defeat for {names}. Everyone's allowed to lose. Even often.
-💀 {names} lost. The Elder Dragon picked a side.
-💀 Defeat! The team betrayed {names}. Official version.
-💀 {names} lost. Third time's the charm?
-💀 {names} just lost. We won't be watching the replay.
-💀 {names} lost. Come on, get back up.
-💀 {names} lost a game. Time to rethink the build.
-💀 Defeat for {names}. The stats don't lie:
-💀 {names} lost. That's life, that's League.
-💀 {names} just lost. Is anyone surprised? Nobody.
-💀 {names} lost. Emotional damage.
-💀 {names} lost. We won't be watching the replay.
-💀 Defeat for {names}. Next one's the one. Maybe.
-💀 {names} lost. The nexus fell, and so did morale.
-💀 {names} just lost. Anyone got a tissue?
-💀 {names} lost. At least it was quick. Or not.
+💀 {names} lost. Go next.
+💀 {names} lost. "Team diff." Sure.
+💀 {names} lost. Skill issue.
+💀 {names} lost. Excuse incoming in 3, 2, 1.
+💀 {names} lost. Should've ff'd at 15.
+💀 {names} lost. The enemy team says thanks.
+💀 {names} lost. -100 aura.
+💀 {names} lost. The report is already in.
+💀 {names} lost. Over at champ select.
+💀 {names} lost. Massive flop.
+💀 {names} got gapped.
+💀 {names} lost. It's giving bronze.
+💀 {names} lost. "My team." Yeah, yeah.
+💀 {names} lost. It's not the ping.
+💀 {names} lost. Delete the match history.
+💀 {names} took an L.
+💀 {names} lost. And they're queuing again.
+💀 {names} lost. The enemy typed "ez".
+💀 {names} lost. Nobody cooked.
+💀 {names} lost. Grass is outside, btw.
+💀 {names} got diffed.
+💀 {names} lost. Mental at 10 HP.
+💀 {names} lost. It's so over.
+💀 {names} lost. Thirty minutes for that.
+💀 {names} lost. We saw nothing.
+💀 {names} lost. Alt+F4.

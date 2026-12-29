@@ -1,50 +1,25 @@
-🔥 {who} **{player}** is only **{remaining} LP** away from **{target}**, keep going!
-🔥 {who} **{target}** in sight: only **{remaining} LP** left for **{player}**!
-🔥 {who} **{player}**, only **{remaining} LP** before **{target}**. No dodge, no tilt!
-🔥 {who} **{remaining} LP**. That's all that separates **{player}** from **{target}**.
-🔥 {who} **{player}** can already smell **{target}**: **{remaining} LP** left!
-🫣 {who} **{player}** is **{remaining} LP** from **{target}**. The enemy jungler already knows.
-🎯 {who} **{target}** is **{remaining} LP** away for **{player}**. No "for fun" picks, please.
-🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. /mute all, focus, hydrate.
-🍀 {who} **{player}** is **{remaining} LP** from **{target}**. Fingers crossed. Toes too.
-⚽ {who} **{player}** is in the box! **{remaining} LP** to **{target}**! Just finish it!
-🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Don't. You. Dare. Throw.
-🤞 {who} **{remaining} LP** before **{target}** for **{player}**. Fingers crossed. All of them.
-🧊 {who} Ice in the veins, **{player}**: **{remaining} LP** before **{target}**. No all chat.
-🔥 {who} **{player}**, **{remaining} LP** to **{target}**. Popcorn's out. Give us a good show.
-🏁 {who} Checkered flag in sight for **{player}**: **{target}** in **{remaining} LP**!
-🔥 {who} **{target}** within flash range: just **{remaining} LP** for **{player}**!
-🥁 {who} Drumroll: **{player}**, **{remaining} LP**, **{target}**.
-🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. Sweaty palms? Normal.
-🧨 {who} **{player}** is **{remaining} LP** from **{target}**. Clutch or choke.
-🤞 {who} **{player}**, **{target}** in **{remaining} LP**. Don't check who your jungler is.
-🔥 {who} The channel holds its breath: **{player}** is **{remaining} LP** from **{target}**.
-😤 {who} **{player}** is **{remaining} LP** from **{target}**. Tryhard ON, toxic OFF.
-🔥 {who} **{target}** incoming for **{player}**: **{remaining} LP**. Seatbelts on.
-🙃 {who} **{player}** is **{remaining} LP** from **{target}**. Easy. Too easy. Suspicious.
-🏟️ {who} The crowd is on its feet! **{player}** is **{remaining} LP** from **{target}**!
-😌 {who} Breathe, **{player}**. **{remaining} LP** before **{target}**. Breathe again.
-🫵 {who} **{player}**, you're the carry: **{remaining} LP** for **{target}**.
-🌪️ {who} **{player}** is **{remaining} LP** from **{target}**. Calm before the storm?
-🚦 {who} Yellow light for **{player}**: **{remaining} LP** before **{target}**. Floor it?
-🍿 {who} **{remaining} LP** for **{player}** before **{target}**. The channel wins either way.
-🔥 {who} **{player}**, **{remaining} LP** for **{target}**. The last-chance 1v9.
-🏆 {who} The **{target}** trophy is polished, **{player}**: **{remaining} LP** to lift it.
-📣 {who} Let's go **{player}**! **{remaining} LP** and it's **{target}**!
-🌙 {who} **{player}** is **{remaining} LP** from **{target}**. One good night and it's done.
-🧱 {who} Final wall for **{player}**: **{remaining} LP** before **{target}**.
-🔔 {who} Final round for **{player}**: **{remaining} LP**, **{target}** on the line.
-🧭 {who} **{player}**, heading for **{target}**: **{remaining} LP**. No detour through ARAM.
-🥶 {who} **{player}** is **{remaining} LP** from **{target}**. Hands shaking yet?
-⚠️ {who} **{player}** has entered the throw zone: **{remaining} LP** from **{target}**.
-🔥 {who} **{player}**, **{remaining} LP** to **{target}**. Don't let your dreams be dreams.
-🫨 {who} **{player}** is **{remaining} LP** from **{target}**. It's giving "about to choke".
-🐐 {who} **{player}** is **{remaining} LP** from **{target}**. GOAT arc or goat-simulator arc?
-🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Lock in. Like, actually.
-🧃 {who} **{player}**, **{remaining} LP** before **{target}**. Hydrate. Focus. No all chat.
-🔥 {who} **{player}**, **{remaining} LP** for **{target}**. "I'm built different" – prove it.
-🏃 {who} Final sprint for **{player}**: **{remaining} LP** and **{target}** falls!
-🔥 {who} **{player}**, **{remaining} LP**. Stop reading this and queue up for **{target}**.
-🚨 {who} Throw alert level: maximum. **{player}** is **{remaining} LP** from **{target}**.
-🔥 {who} **{player}**, **{target}** is **{remaining} LP** away. Do it for the plot.
-🌊 {who} **{player}** is riding the wave: **{remaining} LP** to **{target}**. Don't wipe out.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Lock in!
+🔥 {who} **{remaining} LP** to **{target}**. **{player}**, don't choke.
+🔥 {who} **{player}**, **{target}** in **{remaining} LP**. No first timing.
+🔥 {who} Only **{remaining} LP** to **{target}**. **{player}** is cooking.
+🔥 {who} **{player}** is **{remaining} LP** off **{target}**. No flopping.
+🔥 {who} **{target}** in **{remaining} LP**. **{player}**, it's time.
+🔥 {who} **{player}**, **{remaining} LP** and it's **{target}**. Go.
+🔥 {who} **{remaining} LP** to **{target}**. **{player}**, /mute all.
+🔥 {who} **{player}** can almost touch **{target}**: **{remaining} LP**.
+🔥 {who} **{target}** in **{remaining} LP**. **{player}**, zero trolling.
+🔥 {who} **{player}**, **{remaining} LP**. Mains only, please.
+🔥 {who} **{remaining} LP** between **{player}** and **{target}**. Tension.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. We're watching.
+🔥 {who} **{target}** is coming: **{remaining} LP**. **{player}**, breathe.
+🔥 {who} **{player}**, **{remaining} LP** to **{target}**. Tryhard time.
+🔥 {who} One or two wins and **{player}** is **{target}** (**{remaining} LP**).
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Choke incoming?
+🔥 {who} **{remaining} LP** to **{target}**. Dodge the trolls, **{player}**.
+🔥 {who} **{player}**, **{target}** is right there: **{remaining} LP**. Finish it.
+🔥 {who} **{target}** in **{remaining} LP**. **{player}**'s aura is on the line.
+🔥 {who} **{player}**, **{remaining} LP** and it's done. **{target}**!
+🔥 {who} **{player}** can smell **{target}**: **{remaining} LP**.
+🔥 {who} **{remaining} LP**. **{player}**, **{target}** or eternal shame.
+🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Last push.
+🔥 {who} **{target}** in **{remaining} LP**. **{player}**, don't queue at 3 am.

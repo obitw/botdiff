@@ -1,92 +1,28 @@
-💀 {names} viennent de perdre une partie ensemble…
-💀 Défaite pour {names}.
-💀 {names} rentrent de game sans la win. Voyons les dégâts :
-💀 Aïe. {names} ont perdu.
-💀 {names} ont perdu. Chacun va accuser l'autre, c'est sûr.
-💀 Et c'est perdu pour {names}.
-💀 Défaite de {names}. Le nexus est tombé, le moral aussi.
-💀 {names} ont perdu. On regarde qui a feed :
-💀 Une loss pour {names}. Le vocal doit être silencieux.
-💀 {names} ont perdu. Ça arrive. Souvent, mais ça arrive.
-💀 {names} viennent de perdre. Le support ennemi dit merci.
-💀 C'est une défaite pour {names}. Le matchmaking a encore frappé.
-💀 Défaite ! {names} n'ont rien pu faire. Paraît-il.
-💀 {names} ont perdu la partie. Les stats vont désigner un coupable :
-💀 GG EZ… pour l'équipe d'en face. Défaite de {names}.
-💀 {names} ont perdu. La duo queue, c'était pas une bonne idée.
-💀 Défaite pour {names}. L'ennemi avait un smurf, forcément.
-💀 {names} ont perdu. L'amitié survivra. Peut-être.
-💀 Loss pour {names}. Une dernière pour se refaire ?
-💀 Défaite de {names}. On appelle ça une partie d'apprentissage.
-💀 {names} ont perdu. Il paraît que ça soude un groupe.
-💀 {names} sortent de game et ça ne sent pas bon.
-💀 Partie perdue pour {names}. Les excuses sont prêtes ?
-💀 {names} ont perdu. Les lanes étaient injouables, on vous dit.
-💀 Défaite ! {names} ont écrit « jgl diff » dans le chat, c'est sûr.
-💀 {names} ont perdu. Le nexus n'a pas survécu.
-💀 {names} viennent de perdre. On envoie une cellule psychologique.
-💀 {names} ont perdu. À plusieurs, on perd plus vite.
-💀 {names} ont perdu, mais l'important c'est de participer. Non ?
-💀 Défaite de {names}. Les ennemis ont dit GG, c'était sincère.
-💀 {names} viennent de perdre. Le jeu est clairement truqué.
-💀 {names} ont perdu une partie. La fin de soirée s'annonce longue.
-💀 Défaite ! {names} ont tout donné. Surtout des kills.
-💀 {names} ont perdu. Fallait pas lancer la game.
-💀 {names} sortent d'une défaite. Le mental tient ?
-💀 Défaite de {names}. Le tilt collectif n'est pas loin.
-💀 {names} ont perdu. Riot a dû décider que c'était leur tour.
-💀 Défaite pour {names}. On espère que c'était au moins drôle.
-💀 {names} ont perdu. Allez, une petite pause ?
-💀 {names} ont perdu. Vous pouvez faire comme si vous n'aviez rien vu.
-💀 Défaite ! {names} ont joué pour l'équipe adverse, apparemment.
-💀 {names} ont perdu. Le diff était bien présent. Mais où ?
-💀 {names} viennent de perdre. On va dire que c'était un warm-up.
-💀 Perdu. {names} vont dire que c'était le draft.
-💀 {names} ont perdu. Ce n'était pas le bon jour. Ni la bonne semaine.
-💀 Défaite pour {names}. Le bouton « Rejouer » attend.
-💀 {names} ont perdu. La synergie était en option.
-💀 Défaite de {names}. L'élo hell existe, la preuve.
-💀 {names} viennent de perdre. Le salon présente ses condoléances.
-💀 C'est une loss pour {names}. Respectez la minute de silence.
-💀 {names} ont perdu. Qui a fait le plus beau 0/10 ? On regarde :
-💀 Défaite ! {names} ont sûrement porté l'équipe. Ou pas :
-💀 {names} ont perdu. On blâme qui cette fois ?
-💀 {names} ont perdu. La stack n'a pas fonctionné.
-💀 {names} viennent de perdre. Le baron a été volé, forcément.
-💀 Défaite pour {names}. Ça s'est joué à un rien. Un rien de 20 kills.
-💀 {names} ont perdu. C'est le jeu, ma pauvre Lucette.
-💀 {names} ont perdu la partie. Prochaine game : même scénario ?
-💀 Défaite de {names}. Il y avait un plan. Il n'a pas marché.
-💀 {names} ont perdu. C'est la faute du patch.
-💀 Défaite ! {names} ont fait de leur mieux. On suppose.
-💀 {names} ont perdu, mais avec style. Peut-être.
-💀 {names} sortent de game avec une défaite. Ça pique.
-💀 Défaite pour {names}. On a connu des jours meilleurs.
-💀 {names} ont perdu. Les mates étaient des bots, visiblement.
-💀 Défaite de {names}. Le nexus ennemi est toujours debout, lui.
-💀 {names} ont perdu. Mais quelle game, hein ? Non ?
-💀 {names} ont perdu. Les reports volent déjà.
-💀 Défaite pour {names}. Ça ira mieux demain.
-💀 {names} ont perdu. On respire, on ne casse pas le clavier.
-💀 Défaite ! {names} auraient dû aller dormir.
-💀 {names} ont perdu. La remontada, c'est pour une autre fois.
-💀 {names} ont perdu. Les ennemis ont bien rigolé.
-💀 {names} sortent de game avec un L. Le L de « leçon », bien sûr.
-💀 Défaite de {names}. Le jeu n'aime pas tout le monde.
-💀 {names} ont perdu. Encore une soirée qui commence bien.
-💀 {names} viennent de perdre. Le vocal devait être animé.
-💀 {names} ont perdu. Le dragon ancestral avait choisi son camp.
-💀 Défaite ! Le reste de l'équipe a trahi {names}. Version officielle.
-💀 {names} ont perdu. Jamais deux sans trois ?
-💀 {names} viennent de perdre. On ne regardera pas le replay.
-💀 Défaite de {names}. Il y a des jours avec, et celui-là.
-💀 {names} ont perdu. Allez, on se relève.
-💀 {names} ont perdu une game. Le duo est à revoir.
-💀 Défaite pour {names}. Les stats ne mentent pas :
-💀 {names} ont perdu. C'est la vie, c'est LoL.
-💀 {names} viennent de perdre. Personne n'est surpris ? Personne.
-💀 {names} ont perdu. On ne regardera pas le replay.
-💀 Défaite pour {names}. La prochaine sera la bonne. Peut-être.
-💀 {names} ont perdu. Le nexus est tombé, le moral aussi.
-💀 {names} viennent de perdre. Quelqu'un a des mouchoirs ?
-💀 {names} ont perdu ensemble. C'est déjà ça.
+💀 {names} ont perdu. Go next.
+💀 {names} lose. Team diff, il paraît.
+💀 {names} ont perdu. Skill issue.
+💀 {names} lose. Ça va trouver une excuse dans 3, 2, 1.
+💀 {names} ont perdu. Fallait ff15.
+💀 {names} lose. L'équipe d'en face dit merci.
+💀 {names} ont perdu. -100 aura.
+💀 {names} lose. Le report est déjà parti.
+💀 {names} ont perdu. C'était cuit au draft.
+💀 {names} lose. Gros flop.
+💀 {names} ont perdu. Gap, mais dans le mauvais sens.
+💀 {names} lose. Ça ragequit en silence.
+💀 {names} ont perdu. « C'est les mates. » Mais oui.
+💀 {names} lose. Le ping n'y est pour rien.
+💀 {names} ont perdu. Bon, on supprime l'historique.
+💀 {names} lose. C'est un L.
+💀 {names} ont perdu. Et ça va requeue direct, évidemment.
+💀 {names} lose. En face, ça a mis « ez ».
+💀 {names} ont perdu. Personne n'a cuisiné.
+💀 {names} lose. L'herbe, c'est dehors.
+💀 {names} ont perdu. Diff.
+💀 {names} lose. Mental à 10 HP.
+💀 {names} ont perdu. Next time. Ou pas.
+💀 {names} lose. Trente minutes pour ça.
+💀 {names} ont perdu. On n'a rien vu, promis.
+💀 {names} lose. Alt+F4 et on en parle plus.
+💀 {names} ont perdu ensemble. Le duo est à revoir.
+💀 {names} lose. Qui a int ? Balancez.

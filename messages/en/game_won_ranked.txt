@@ -1,10 +1,8 @@
-🏆 {names} wins, and the LP finally goes the right way.
-🏆 {names} brings home LP. That's new.
-🏆 One more win for {names}. Only 400 more to escape elo hell.
-🏆 Victory! {names} climbs, slowly but surely.
-🏆 One more win for {names}. The road to Challenger is long.
-🏆 {names} won. The climb starts now.
-🏆 {names} won, the LP is on its way.
-🏆 {names} wins and leaves with the LP. Thanks, bye.
-🏆 {names} won. Victory tastes like LP.
-🏆 {names} won. The enemy went back to bronze, mentally.
+🏆 {names} won. Jungle diff, in the right direction for once.
+🏆 {names} won. Free LP.
+🏆 {names} won. The LP is secured.
+🏆 {names} won. Escaping elo hell, slowly.
+🏆 {names} won. The climb is on, touch nothing.
+🏆 {names} won. 200 more of those and it's Challenger.
+🏆 {names} won. Bot gap.
+🏆 {names} won. Thanks for the LP, go next.

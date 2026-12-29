@@ -1,2 +1,6 @@
-🎮 {names} sont en game. Il paraît que c'est la game du climb.
-🎮 {names} sont en partie. Les LP sont nerveux.
+🎮 {names} sont en ranked. Go chercher les LP.
+🎮 {names} sont en ranked. +20 ou grosse déprime.
+🎮 {names} lancent une ranked. Les LP sont en danger.
+🎮 {names} sont en ranked. Pas de first time, hein ?
+🎮 {names} sont en ranked. Free LP, mais pour qui ?
+🎮 {names} retournent en elo hell.

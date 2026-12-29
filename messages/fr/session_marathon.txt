@@ -1,54 +1,25 @@
-{games}, {time} de jeu. Pense à boire de l'eau.
-{games} d'affilée ({time}). La chaise porte maintenant ta forme.
-{time} de jeu non-stop. Ta famille a lancé un avis de recherche.
-{time} devant LoL. Le soleil s'est levé, couché, et s'inquiète.
-{games} en {time}. Ce n'est plus une session, c'est une garde de nuit.
-{games} enchaînées. Le bouton « Jouer » a demandé un arrêt maladie.
-{time} de jeu non-stop. Le PC réclame des congés payés.
-{time} de LoL. L'émission a commencé il y a longtemps. Très longtemps.
-{time} sans décrocher. Le frigo se sent abandonné.
-{games} de suite. Les doigts ont demandé à se syndiquer.
-{time} de jeu. Même les streamers font des pauses, parfois.
-{games}, {time}. On a vu des tournois entiers plus courts que ça.
-{time} de LoL. Le bot a fait trois pauses café pendant ce temps-là.
-{time} de jeu non-stop. Les sbires commencent à reconnaître le compte.
-{games}. Mais on n'est pas là pour souffrir, OK ? Apparemment si.
-{games} en {time}. C'est pas une soirée, c'est une saison entière.
-{time} de jeu. Le mode veille de l'écran n'a jamais eu sa chance.
-{time} d'affilée. Les notifications du téléphone ont abandonné.
-{games}. Le compteur de parties a dû rajouter un chiffre.
-{games} en {time}. Faker s'entraîne moins longtemps. Probablement.
-{time} non-stop. Les adversaires du début de soirée sont déjà couchés.
-{time} d'affilée. Le café a été remplacé par du café.
-{games}, {time}. On ne laissera pas faire, dit le lit. Le lit a perdu.
-{time} de session. Le calendrier indique que c'est déjà demain.
-{time} sans pause. Le micro-ondes s'est senti seul.
-{games} en {time}. On est loin de la petite partie après le dîner.
-{time} de jeu. La lumière du jour a été mise en mute.
-{time} de session. On en a gros, mais on relance quand même.
-{games} d'affilée. La touche Espace a demandé une pause syndicale.
-{games} enchaînées. Les adversaires changent, la fatigue reste.
-{games} en {time}. Même la file d'attente a besoin de dormir.
-{time} de session. Le PC tourne plus chaud qu'un four à pizza.
-{games}, {time}. Un marathon, et pas de ligne d'arrivée en vue.
-{time} non-stop. Le dîner a été servi, refroidi, et oublié.
-{games} en une session. Le bot a dû agrandir le tableau du récap.
-{games} en {time}. Ça s'appelle grind, et le grind a gagné.
-{games} de suite. Même les bots de l'IA réclament une pause.
-{time} d'affilée. Une nuit blanche, mais sans le côté festif.
-{time} de jeu. Va voir la lumière du jour, elle existe encore, promis.
-{games}. Il est l'heure. Il était l'heure depuis longtemps.
-{time} de jeu. Va te coucher. Sérieusement. Le bot insiste.
-{games} en {time}. Le speedrun de la nuit blanche, catégorie « any% ».
-{games} en {time}. La chaise demande une augmentation.
-{time} devant l'écran. Les yeux réclament une pause.
-{games} d'affilée. Le frigo n'a pas été ouvert depuis {time}.
-{time} de jeu. Le monde extérieur existe toujours, paraît-il.
-{games} en {time}. Une endurance digne d'un Tour de France.
-{time} sans lever la tête. Le chat de la maison se sent abandonné.
-{games}, {time}. À ce stade, c'est un deuxième emploi.
-{time} d'affilée. Une douche serait la prochaine bonne décision.
-{games} en {time}. Même les serveurs de Riot ont besoin de souffler.
-{time} de jeu. La soirée a été consommée jusqu'à la dernière miette.
-{games} enchaînées. Le clavier mérite des vacances.
-{time} de LoL. Le sommeil attendra, visiblement.
+{games}, {time}. Va toucher de l'herbe.
+{games} en {time}. C'est plus un jeu, c'est un CDI.
+{time} de jeu. T'as mangé, au moins ?
+{games}. L'addiction est réelle.
+{games} en {time}. No life validé.
+{time} non-stop. Le lit te cherche.
+{games} d'affilée. Faut qu'on parle.
+{games}, {time}. Même les pros font des pauses.
+{time} de game. La douche, c'est quand ?
+{games}. « La dernière », il paraît.
+{games} en {time}. Grind ou détresse ?
+{time} de jeu. Ouvre une fenêtre.
+{games}. Le PC demande pitié.
+{games}, {time}. +0 aura, -10 vitamine D.
+{time} d'affilée. Bois de l'eau.
+{games}. On appelle quelqu'un ?
+{games} en {time}. Mode bot farm.
+{time} de jeu. Dehors, c'était sympa.
+{games}. Y a plus de cerveau, là.
+{games}, {time}. Déco, stp.
+{time} de session. Le dos est mort.
+{games} en {time}. Speedrun de l'uninstall.
+{games}. Demain, y a école ?
+{time} de jeu. Respect, mais dodo.
+{games}, {time}. Lock in, mais trop.

@@ -1,4 +1,4 @@
-From rock bottom to {wins}W-{losses}L. Someone found a ladder. The other kind of ladder.
-The ladder won the first half. The second half, not so much. {wins}W-{losses}L.
-The comeback is real. The ladder demands a recount. {wins}W-{losses}L.
-The ladder wanted a winless night. It got a comeback to the face. {wins}W-{losses}L.
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. All the LP is back.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Elo hell lost.
+{wins}W-{losses}L. The LP came home.
+{wins_then}W-{losses_then}L, then {wins}W-{losses}L. The climb is saved.

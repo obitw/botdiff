@@ -1,28 +1,21 @@
-🏆 {names} a porté toute l'équipe. Le dos, ça va ?
-🏆 Victoire, et c'est signé {names}.
-🏆 {names} a carry. Les mates peuvent dire merci.
-🏆 Masterclass de {names}. On encadre la feuille de match.
-🏆 {names} a gagné la game, les quatre autres étaient là aussi.
-🏆 {names} a mis l'équipe dans son sac et a couru jusqu'au nexus.
-🏆 Un contre cinq ? {names} a gagné quand même.
-🏆 {names} a fait le ménage. Il ne reste plus personne en face.
-🏆 Quelqu'un arrête {names} ? Trop tard, le nexus est tombé.
-🏆 {names} n'a pas gagné cette game, {names} l'a confisquée.
-🏆 L'équipe d'en face va rêver de {names} cette nuit. Mal.
-🏆 {names} était en mode smurf. Les stats confirment :
-🏆 Ce n'est plus une victoire, c'est une démonstration de {names}.
-🏆 {names} a tout cassé. Et pour une fois, c'était chez l'ennemi.
-🏆 Faker a appelé, il veut récupérer son compte. {names} ne répond pas.
-🏆 Les mates de {names} ont pris le bus. Le trajet était gratuit.
-🏆 {names} a gagné avec quatre spectateurs aux premières loges.
-🏆 Inspectez ce compte : {names} vient de marcher sur toute la game.
-🏆 {names} a choisi la violence, et ça a payé.
-🏆 MVP : {names}. Le vote a duré deux secondes.
-🏆 {names} a fait le travail de cinq personnes. Payé comme une seule.
-🏆 L'équipe adverse demande si {names} a une vie. Nous, on applaudit.
-🏆 Carry validé pour {names}. Regardez-moi ces stats :
-🏆 {names} était au-dessus. Bien au-dessus.
-🏆 On cherche une vanne sur {names}, mais les stats ne nous aident pas.
-🏆 {names} a allumé la lumière et tout le monde est rentré chez soi.
-🏆 Diff d'équipe ? Non, juste {names}.
-🏆 Victoire de {names}, en grand format. Respect total.
+🏆 {names} a hard carry. +1000 aura.
+🏆 {names} a smurf, c'était illégal.
+🏆 {names} a gap tout le monde.
+🏆 {names} était en mode main character.
+🏆 Masterclass de {names}. Vraiment.
+🏆 {names} a mis tout le monde dans le sac.
+🏆 {names} a roulé sur la game.
+🏆 {names} win. C'était une exécution.
+🏆 {names} a cuisiné. Cinq étoiles.
+🏆 Compte smurf détecté : {names}.
+🏆 {names} a carry. Les mates, dites merci.
+🏆 {names} win. En face, ça tape « uninstall » sur Google.
+🏆 {names} a diff toute la map.
+🏆 Vérifiez l'elo de {names}, y a un souci.
+🏆 {names} win. Performance chokbar.
+🏆 {names} a humilié l'équipe d'en face. Win.
+🏆 {names} a tout éteint. GG.
+🏆 {names} a 1v9. +1000 aura.
+🏆 {names} win. Quatre mates en vacances, zéro problème.
+🏆 MVP, ACE, tout pour {names}.
+🏆 {names} avait quatre touristes et a gagné quand même.

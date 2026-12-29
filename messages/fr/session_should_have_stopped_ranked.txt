@@ -1,4 +1,4 @@
-Des LP gagnés, puis rendus avec les intérêts. {wins_then}V-{losses_then}D, puis {wins}V-{losses}D. La banque dit merci.
-Il fallait s'arrêter là. Le bot le dit, le salon le dit, les LP le disent. {wins}V-{losses}D.
-Les LP de la soirée ont été prêtés, pas donnés. Le ladder les a repris. {wins}V-{losses}D.
-« Je suis en feu, je continue. » Le feu a tout brûlé, LP compris. {wins}V-{losses}D.
+{wins_then}V-{losses_then}D → {wins}V-{losses}D. Les LP gagnés ? Repartis.
+{wins}V-{losses}D. Tous les LP rendus. Généreux.
+De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Climb annulé.
+{wins_then}V-{losses_then}D, puis l'elo hell. {wins}V-{losses}D.

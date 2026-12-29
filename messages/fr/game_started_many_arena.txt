@@ -1,8 +1,6 @@
-⚔️ {names} entrent dans l'Arène. Duo ou rivaux ? On verra au classement final.
-⚔️ {names} lancent une Arène. Les augments vont faire des jaloux.
-⚔️ {names} entrent dans l'Arène ensemble. Round 1, fight.
-⚔️ {names} sont dans l'Arène. Le cercle va se refermer sur quelqu'un.
-⚔️ {names} entrent dans l'Arène. Le public est chaud.
-⚔️ {names} lancent une Arène. Qui aura le prismatique ?
-⚔️ {names} sont dans l'Arène. Pas de farm, que du combat.
-⚔️ {names} entrent dans l'Arène. Le podium attend ses occupants.
+⚔️ {names} sont en Arène. Top 1 ou rien.
+⚔️ {names} sont en Arène. Go chercher un prismatique pété.
+⚔️ {names} lancent une Arène. Build cheaté ou top 8.
+⚔️ {names} sont en Arène. Pas de mates à flame, ou presque.
+⚔️ {names} sont en Arène. Ça va perdre sur un augment claqué.
+⚔️ {names} lancent une Arène. On veut du broken.

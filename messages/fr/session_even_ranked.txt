@@ -1,16 +1,5 @@
-Bilan nul. Le ladder n'a même pas remarqué le passage.
-{games} et un bilan parfaitement nul. Le ladder n'a rien senti.
-{games} jouées, zéro LP de gagné. Le tapis roulant de la ranked.
-{games} à faire du sur-place. Le moonwalk de la ranked.
-{games}, pile à l'équilibre. Le ladder a mis la soirée en mode pause.
-{games} et pas un LP de bougé. On appelle ça brasser de l'air.
-Soirée à l'équilibre. Les LP ont fait l'aller-retour pour rien.
-Une soirée parfaitement neutre. La Suisse de la ranked.
-{games} pour un résultat neutre. Le ladder hausse les épaules.
-{games} en équilibre parfait. Le funambule de la ranked.
-{games} jouées. Le classement : « Ah, tu étais là ? »
-Égalité parfaite. Le ladder a regardé ailleurs toute la soirée.
-Bilan à l'équilibre. Les LP sont partis faire un tour et sont revenus.
-{games} et pas un LP de différence. Le sur-place olympique.
-{games}, zéro LP. Le jeu offre le temps perdu, gratuitement.
-{games} pour zéro LP. On appelle ça s'entraîner, pour se consoler.
+{games}, zéro LP de gagné. Hardstuck.
+Égalité. Le climb fait du surplace.
+{games} en ranked pour rien. Bienvenue en elo hell.
+50 %. Les LP sont venus, les LP sont repartis.
+{games}, même rang. GG.

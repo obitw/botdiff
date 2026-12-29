@@ -1,3 +1,6 @@
-🎮 {names} are in game. Rumor says it's the climbing game.
-🎮 {names} are in game. Their LP is nervous.
-🎮 {names} are in game. One step closer to Challenger. Or to Iron.
+🎮 {names} are in ranked. Go get that LP.
+🎮 {names} are in ranked. +20 or tears.
+🎮 {names} queued ranked. The LP is in danger.
+🎮 {names} are in ranked. No first timing, right?
+🎮 {names} are in ranked. Free LP, but for who?
+🎮 {names} are back in elo hell.

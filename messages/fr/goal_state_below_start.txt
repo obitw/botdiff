@@ -1,57 +1,25 @@
-Objectif {target}… et le voilà en {current}. Le goal, c'est vers le haut
-{current} ? L'objectif c'était {target}, pas l'inverse
-Plus bas qu'au départ : {target} s'éloigne, {current} s'installe.
-Marche arrière enclenchée : {current}, alors qu'on visait {target}
-On visait {target}, on visite {current}. Joli détour.
-{current}… quelqu'un a confondu objectif et point de chute ?
-{current}. Plus bas qu'au départ. Il fallait creuser pour y arriver.
-Retour vers le futur, version {current}. {target} reste dans le futur.
-Les montagnes russes, sans la montée : {current}.
-{current}. Le chemin vers {target} passe visiblement par le sous-sol.
-Comme un crabe : on vise {target}, on avance en {current}.
-{target} en objectif, {current} en réalité. Le jungle diff a frappé.
-{current}. On ne laissera pas faire… ah si, c'est déjà fait.
-Viser {target}, toucher {current}. Il faut régler la mire.
-Lesté comme une ancre : {current}, alors que {target} flotte là-haut.
-{current}. Même le point de départ semble loin maintenant.
-On voulait nager vers {target}, on a coulé en {current}. Glouglou.
-{current} : le moonwalk du ladder. Joli style, mauvaise direction.
-{target} s'éloigne, {current} s'installe et pose ses valises.
-L'objectif était {target}. Le ladder a lu « dégradation ».
-Plus bas qu'au jour du `/goal set`. Fallait pas le dire à voix haute.
-{current}. Le ladder a mal compris, on voulait le chiffre du haut.
-Travaux sur la route de {target} : déviation par {current}.
-Les LP partent, {target} aussi. Seul {current} reste fidèle.
-Même la tortue avance. Là, c'est {current} et en arrière.
-Le plan pour {target} a été rangé. On fait du camping en {current}.
-{current}. Le silence du salon est assourdissant.
-{target} ? Pas ce soir. Ni hier. Ni avant-hier. Résultat : {current}.
-L'échelle est à l'envers : chaque barreau mène à {current}.
-On recule pour mieux sauter vers {target}. Le saut, c'est quand ?
-Descente en {current}. {target}, c'est le duplex du dessus.
-La pente vers {target} est glissante. Très glissante. {current}.
-{current}. Le ladder a mis la marche arrière et cassé la poignée.
-Mission {target}, rapport : {current}. Le QG est inquiet.
-Petite musique triste pour l'objectif {target}. On joue en {current}.
-C'est moins grave que si c'était pire. Mais c'est {current}.
-Objectif {target} : mis en veille. Mode survie {current} : activé.
-{current}. Même le point de départ dit « reviens ».
-À ce rythme, l'objectif {target} va devoir passer en {current} aussi.
-Course vers {target}… en marche arrière. Arrivée en {current}.
-{current}. Le smurf s'est fait smurfer.
-Ctrl+Z en boucle sur le ladder : {current}.
-{current}. Le goal a les mains sur la tête comme au foot.
-Tu ne passeras pas… en {target}. Pas depuis {current}.
-Le plan visait {target}, la gravité a choisi {current}.
-On a parié sur {target}, la machine a sorti {current}.
-{current}. C'est pas faux, c'est juste… vers le bas.
-À contre-courant vers {target}, emporté jusqu'en {current}.
-{current}. On appelle le jungler ? Ah non, c'est lui le problème.
-C'est un gap, mais pas dans le bon sens : {current}.
-Mur atteint en {current}. {target} est de l'autre côté. Bonne chance.
-{target} ou rien. Pour l'instant, c'est {current}.
-Ici repose la montée vers {target}. Cause : {current}.
-{current}. Le ladder a mis un coup de pied dans la fourmilière.
-Pause jus de fruit en {current}. Il va falloir du sucre pour {target}.
-{current}. Le ladder a ff15 sur l'objectif {target}.
-On aurait dû rester sur le rang de départ. Mais non : {current}.
+Objectif {target}, maintenant {current}. À l'envers.
+{current}. Pour {target}, c'est de l'autre côté.
+Ça visait {target}, c'est {current}. Skill issue.
+{current}, et ça descend. {target}, laisse tomber.
+Objectif {target}. Résultat {current}. Gros L.
+{current}. {target} s'éloigne, l'aura aussi.
+{target} demandé, {current} livré.
+Maintenant {current}. Le climb vers {target} se fait en tombant.
+Objectif {target}, rang {current}. Mental boom.
+{current}. Pour {target}, faut arrêter d'int.
+Ça voulait {target}. C'est {current}. Gênant.
+{current}. {target}, c'était du copium.
+Objectif {target}. Là, c'est {current}. On respire.
+{current}, plus bas qu'au départ. {target} attendra.
+{target} ? Déjà, sors de {current}.
+Rang {current}. Objectif {target}. Loser queue.
+Objectif {target}, {current} en vrai. Aïe.
+{current}. Pour {target}, change de main.
+Ça fait {current} au lieu de {target}. Flop.
+{target} en objectif, {current} en réalité.
+{current}. Demote deserved. {target}, plus tard.
+Objectif {target}. {current}, c'était pas dans le plan.
+{current}. T'étais mieux avant. {target}, on oublie ?
+{target} visé, {current} touché. Bien joué.
+Rang {current}. Avant {target}, déjà récupérer les LP perdus.

@@ -1,7 +1,6 @@
-💀 {names} perdent leur ARAM ensemble. Le pont ne pardonne pas.
-💀 ARAM perdue pour {names}. Le hasard a mal distribué les champions.
-💀 {names} perdent sur le pont. Le teamfight final était… un teamfight.
-💀 {names} ont perdu en ARAM. L'échange de champions était une erreur.
-💀 Défaite en ARAM pour {names}. Les boules de neige ont visé à côté.
-💀 {names} perdent l'ARAM. Le soin a été volé, et pas par l'adversaire.
-💀 ARAM perdue par {names}. Champions imposés, défaite assumée.
+💀 {names} ont perdu l'ARAM. Reroll claqué.
+💀 {names} lose en ARAM. Comp full mêlée, on savait.
+💀 {names} ont perdu l'ARAM. Personne voulait tank.
+💀 {names} lose en ARAM. Ça compte pas, il paraît.
+💀 {names} ont perdu l'ARAM. Poke diff.
+💀 {names} lose en ARAM. Même pour chill, ça flop.

@@ -1,67 +1,25 @@
-~{wins} in {days} days for {target}? When are you planning to sleep?
-{days} days for ~{wins}. Stock up on coffee.
-~{wins} in {days} days: that's not a goal, that's a marathon.
-~{wins} in {days} days. Did your keyboard sign up for this?
-~{wins} in {days} days. Sleep has been officially cancelled.
-{target} in {days} days? Your bed filed a missing person report.
-~{wins} in {days} days. Better get a pizza subscription.
-~{wins} in {days} days. The calendar just fainted.
-{days} days for ~{wins}. We did the math, and the calculator cried.
-{target} in {days} days. Turbo mode on, brain mode off.
-{target} in {days} days. All-nighters start tonight.
-{days} days for {target}. A multi-day sprint with no breaks.
-~{wins} in {days} days. Your PC will melt before you hit the goal.
-~{wins} in {days} days. The clock is laughing. So is the deadline.
-~{wins} in {days} days. RIP your sleep schedule.
-~{wins} in {days} days. Remember to hydrate between games. And blink.
-{days} days for {target}. Your keyboard is going to sweat.
-{target} in {days} days. Your calendar resigned.
-{target} in {days} days. Mental battery already at 3%.
-~{wins} in {days} days. At your usual pace, multiply that by ten.
-{target} in {days} days. 24/7 livestream incoming.
-{days} days for ~{wins}. Deadline alert: this is not a drill.
-{target} in {days} days. We laughed. We reread it. We laughed again.
-{target} in {days} days. Even with a time machine, it's tight.
-{days} days for ~{wins}. Breathe. Oh wait, no time.
-{target} in {days} days. A bullet train on cardboard tracks.
-{days} days for {target}. That's tight. Very tight.
-~{wins} in {days} days. Eat during loading screens.
-{target} in {days} days. Keep a cool head. Your PC won't.
-~{wins} in {days} days. The line needs to go straight up.
-~{wins} in {days} days. Naps are for people with reasonable goals.
-{days} days for ~{wins}. Full tank, zero range.
-{target} in {days} days. You'll hit the exhaustion wall on day 2.
-~{wins} in {days} days. No emotion. Just fear.
-{target} in {days} days. You'll need sugar. Lots of sugar.
-{target} in {days} days. Your keys are going to be worn smooth.
-~{wins} in {days} days. You'll see more sunrises than wins.
-{target} in {days} days. Survival kit: coffee, charger, /mute all.
-~{wins} in {days} days. The bill, paid in sleep hours, will be steep.
-{days} days for {target}. Sleep is just a social construct anyway.
-{days} days for ~{wins}. Twelve rounds a day, no stool.
-~{wins} in {days} days. Get a headlamp for the night sessions.
-~{wins} in {days} days. The stats looked at this and quit.
-~{wins} in {days} days. Sleep? We'll talk after the deadline.
-{target} in {days} days. Afraid to look at the LP graph.
-~{wins} in {days} days. You need a legendary win streak.
-~{wins} in {days} days. Around the world in a few days, but in elo.
-{target} in {days} days. Your pillow will wait. For a long time.
-{days} days for ~{wins}. A roller coaster at 2x speed.
-~{wins} in {days} days? That's insane. But insane with a deadline.
-~{wins} in {days} days. Long race, run on one leg.
-~{wins} in {days} days. Melting just thinking about it.
-{target} in {days} days. The sloth inside you just fainted.
-{days} days for {target}. Stress is going to freeze your fingers.
-~{wins} in {days} days. Gallop. Never fall.
-~{wins} in {days} days. Immediate takeoff, rough landing.
-{target} in {days} days. Even a daily 1v9 won't cut it.
-~{wins} in {days} days. And then reality remembered losses exist.
-~{wins} in {days} days. Clown nose shipped express too.
-~{wins} in {days} days. The violins are playing at double speed.
-{target} in {days} days. You'd need eight arms. Please don't try.
-{days} days for ~{wins}. We set hourly alarms to check your progress.
-~{wins} in {days} days. Even with a shortcut, the road's too long.
-~{wins} in {days} days. Someone thinks deadlines are suggestions.
-{days} days for {target}. "Just one more game" times a few hundred.
-{days} days for {target}. Commando mission, no resupply.
-{target} in {days} days? Respectfully, that's not how calendars work.
+~{wins} in {days} days for {target}. Don't sleep.
+{target} in {days} days? ~{wins}. No shot.
+~{wins} in {days} days for {target}. Had a life? Not anymore.
+{target}, {days} days, ~{wins}. It's over, but go.
+~{wins} in {days} days. For {target}, queue in your sleep.
+{target} in {days} days? Did you count the games?
+~{wins} in {days} days for {target}. Speedrun any%.
+{target} in {days} days. ~{wins}. Call in sick.
+~{wins} in {days} days for {target}. Zero losses allowed.
+{target}, {days} days. ~{wins}. Mental boom scheduled.
+~{wins} in {days} days. {target} is already cooked.
+{target} in {days} days? ~{wins}. Copium.
+~{wins} in {days} days for {target}. Not even a bot could.
+{target} in {days} days. ~{wins}. Buy energy drinks.
+~{wins} in {days} days for {target}. No life mode.
+{target}, {days} days, ~{wins}. The math isn't mathing.
+~{wins} in {days} days. {target} or burnout.
+{target} in {days} days? ~{wins}. Move the date, quick.
+~{wins} in {days} days for {target}. At least stream it.
+{target} in {days} days. ~{wins}. Bye school, bye job.
+~{wins} in {days} days for {target}. We'll watch the crash out.
+{target}, {days} days. ~{wins}. The tilt will be legendary.
+~{wins} in {days} days. {target} needs cheats at this point.
+{target} in {days} days? ~{wins}. Very bold.
+~{wins} in {days} days for {target}. Queue up. Now.

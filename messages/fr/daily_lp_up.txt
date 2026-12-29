@@ -1,15 +1,15 @@
-{lp} LP de gagnés aujourd'hui. Le serveur grimpe, personne ne sait comment.
-+{lp} LP pour le serveur. Profitez, demain ça repart dans l'autre sens.
-{lp} LP au-dessus de zéro. Quelqu'un a dû jouer sérieusement.
-Le serveur prend {lp} LP. Vérifiez que ce n'est pas un bug d'affichage.
-{lp} LP dans la poche. C'était presque une équipe.
-Le serveur a gagné {lp} LP. Merci à ceux qui n'ont pas joué.
-+{lp} LP. C'est qui le patron ?
-Une journée à +{lp} LP. Les mates étaient bons, pour une fois.
-{lp} LP gagnés. Stonks.
-+{lp} LP au compteur. Ça valait bien une journée sans voir le soleil.
-{lp} LP de plus. Arrêtez-vous là. Vraiment. Vous n'allez pas le faire.
-Journée rentable : {lp} LP. Au taux horaire, c'est du bénévolat.
-+{lp} LP. Le climb est lancé, la chute est en préparation.
-Le serveur encaisse {lp} LP. Même les chiffres ont l'air surpris.
-Bilan du jour : +{lp} LP. Pas mal, non ? C'est français.
++{lp} LP aujourd'hui. Le serveur cuisine.
++{lp} LP. C'est un W collectif.
++{lp} LP pour le serveur. Free elo.
++{lp} LP. On lâche rien.
++{lp} LP. Le grind paie.
++{lp} LP aujourd'hui. Qui a carry ?
++{lp} LP. Personne n'a int, incroyable.
++{lp} LP. L'aura du serveur monte.
++{lp} LP. Masterclass collective.
++{lp} LP. L'elo hell recule.
++{lp} LP. Screen, ça durera pas.
++{lp} LP. C'est propre.
++{lp} LP. Tout le monde a lock in.
++{lp} LP. On prend, go next.
++{lp} LP. Même les hardstuck ont grimpé.

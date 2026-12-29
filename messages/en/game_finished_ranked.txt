@@ -1,3 +1,1 @@
-🎮 And {names} just closed another chapter of the ranked saga.
-🎮 {names} finished a game. The LP moved. Which way? Drumroll please.
-🎰 {names} spun the ranked slot machine again. Let's see what came out.
+🎮 {names} finished a ranked game. LP check.

@@ -1,26 +1,19 @@
-💀 {names} a perdu, et les stats ont demandé à rester anonymes.
-💀 Défaite de {names}. Pour une fois, ce n'est pas la faute des mates.
-💀 {names} a nourri toute l'équipe d'en face. Service compris.
-💀 Le KDA de {names} est juste en dessous. Éloignez les enfants.
-💀 {names} a joué pour l'équipe adverse. Avec beaucoup d'engagement.
-💀 L'équipe d'en face a élu {names} MVP. À l'unanimité.
-💀 {names} a perdu. L'écran gris a fait plus de temps de jeu.
-💀 Buffet à volonté chez {names}. L'ennemi s'est resservi.
-💀 {names} a tout donné. Surtout des golds.
-💀 Défaite. {names} accusera le lag, le patch ou le clavier.
-💀 {names} a vu la fontaine sous tous les angles.
-💀 Les morts de {names} vont avoir besoin de leur propre statistique.
-💀 L'ennemi remercie {names} pour sa générosité.
-💀 {names} a fait des allers-retours. Surtout des retours.
-💀 Défaite de {names}. Le clavier était branché ?
-💀 {names} a perdu. On blâme qui cette fois ? Ah. D'accord.
-💀 {names} peut écrire « team diff » dans le chat. Personne n'y croira.
-💀 Le carry d'en face a une dette envers {names}.
-💀 {names} a perdu, et de loin. De très loin.
-💀 On ne regardera pas le replay de {names}. Par respect.
-💀 {names} a testé les dégâts de tous les ennemis. Ils fonctionnent.
-💀 Défaite de {names}. Le bouton « désinstaller » est à gauche.
-💀 Les mates de {names} ont muté tout le monde. Enfin, surtout {names}.
-💀 Game difficile pour {names}. Pour les quatre autres aussi, du coup.
-💀 {names} a pris cher. L'ennemi, lui, a pris les golds.
-💀 Les stats de {names} ne mentent pas. On aurait préféré :
+💀 {names} a int toute la game. -1000 aura.
+💀 {names} a run it down. Report 9x.
+💀 {names} lose. Là, on peut pas dire team diff.
+💀 {names} a feed comme jamais.
+💀 {names} lose. C'était un int ou un art ?
+💀 {names} a nourri toute l'équipe d'en face.
+💀 {names} lose. Le tutoriel est toujours dispo.
+💀 {names} a offert la game. Avec le ruban.
+💀 {names} lose. Écran gris any%.
+💀 {names} a perdu. Le diff est tout trouvé.
+💀 {names} lose. Honteux, on screen.
+💀 {names} a tellement feed que c'est suspect.
+💀 {names} lose. Les mates en ont bavé.
+💀 {names} a flop violemment.
+💀 {names} lose. Désinstalle, on dira rien.
+💀 {names} a donné plus de golds que les sbires.
+💀 {names} a perdu, et c'est que sa faute.
+💀 {names} lose. Le sixième joueur d'en face.
+💀 {names} a fait 1v9. Contre ses mates.

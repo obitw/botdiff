@@ -1,15 +1,5 @@
-{wins}W-{losses}L. Those LP went to fund the enemy team's holidays.
-Gave away more LP than taken ({wins}W-{losses}L). Very generous.
-{wins}W-{losses}L. Rank going down, mood going down, server going "lmao".
-{wins}W-{losses}L. The rank took the stairs. Down.
-{wins}W-{losses}L. This account donated LP to the entire queue.
-{wins}W-{losses}L. A few wins to save face, not enough to save the LP.
-{wins}W-{losses}L. Tonight's LP found a better home.
-{wins}W-{losses}L. The rank floating down like a dead leaf.
-{wins}W-{losses}L. Mental held. Rank didn't.
-{wins}W-{losses}L. The LP left single file through the back door.
-{wins}W-{losses}L. LP gone, tilt stayed.
-{wins}W-{losses}L. Elo hell sends its regards.
-{wins}W-{losses}L. The MMR is reviewing its life choices.
-{wins}W-{losses}L. Ranked asked for a tribute and got a generous one.
-{wins}W-{losses}L. Somewhere, a smurf thanks you for the free LP.
+{wins}W-{losses}L. The LP is gone.
+{wins}W-{losses}L. Elo hell says thanks.
+{wins}W-{losses}L. Free LP for everyone else.
+{wins}W-{losses}L. The climb goes backwards.
+{wins}W-{losses}L. Hardstuck.

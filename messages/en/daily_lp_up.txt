@@ -1,19 +1,15 @@
-{lp} LP gained today. The server is climbing, nobody knows how.
-+{lp} LP for the server. Enjoy it, tomorrow it goes the other way.
-{lp} LP above zero. Someone must have been trying.
-The server takes {lp} LP. Please check it isn't a display bug.
-{lp} LP in the bag. That almost looked like a team.
-In the green: {lp} LP. Take a screenshot, it won't happen again soon.
-The server gained {lp} LP. Thanks to everyone who didn't play.
-+{lp} LP. Stonks.
-{lp} LP better than yesterday. Bragging rights expire at noon.
-A +{lp} LP day. The teammates were good, for once.
-{lp} LP gained. They were actually cooking.
-The server goes up {lp} LP. The elevator works, don't touch anything.
-+{lp} LP on the clock. Totally worth missing the sun.
-{lp} LP more. Stop right there. Seriously. You won't.
-A profitable day: {lp} LP. Per hour, that's volunteering.
-+{lp} LP. The climb is on, the fall is in the works.
-The server cashes in {lp} LP. Even the numbers look surprised.
-{lp} LP gained. Only a thousand more days until Challenger.
-Today's result: +{lp} LP. Not bad, kid.
++{lp} LP today. The server is cooking.
++{lp} LP. Group W.
++{lp} LP for the server. Free elo.
++{lp} LP. We're so back.
++{lp} LP. The grind pays.
++{lp} LP today. Who carried?
++{lp} LP. Nobody inted. Wild.
++{lp} LP. Server aura is up.
++{lp} LP. Collective masterclass.
++{lp} LP. Elo hell is losing.
++{lp} LP. Screenshot it, won't last.
++{lp} LP. Clean.
++{lp} LP. Everybody locked in.
++{lp} LP. We take those.
++{lp} LP. Even the hardstucks climbed.

@@ -1,77 +1,25 @@
-Not even ranked and already dreaming of {target}? Placements first, champ.
-{target} with no starting rank: let's roll the dice.
-{target} from nowhere. We'll talk again after placements.
-Unranked → {target}. Waiting for placements to know whether to laugh.
-{target} noted. Now we just need to know where you start…
-{target} with zero reference point. It's a bet, and we love bets.
-No rank, but a goal: {target}. That's something.
-{target} from nowhere. The compass is still looking for north.
-Unranked → {target}. A package with no return address.
-No rank yet, already a {target} goal. We love the enthusiasm.
-{target}? Placements will tell if it's a formality or a joke.
-Unranked → {target}. The cards haven't even been dealt.
-{target}. Reasonable or delusional? Placements will decide.
-{target} logged. See you after placements for the verdict.
-{target}, noted. Now go play your placements before the season ends.
-{target} on the board. "Current rank" field: empty.
-Unranked → {target}. You've got the ticket, just missing the train.
-No rank, {target} goal. A seed planted in an empty pot.
-{target} from… we don't know. Nobody knows. Not even you.
-{target} goal. Missing the first puzzle piece: your rank.
-{target} in sight, but you haven't walked through the ranked door yet.
-{target} without placements. Dessert before the appetizer?
-Unranked → {target}. Order placed, payment in placement games.
-{target} locked in. Starting rank: loading…
-Unranked, aiming for {target}. Waiting for the placement signal.
-{target} goal, bags packed, no ticket yet.
-Unranked → {target}. Total fog on the starting line.
-{target}: the pan's on the stove, the eggs aren't cracked yet.
-{target}… We'll measure the distance once we know where you start.
-No rank, {target} goal. Battery charged, device not turned on.
-{target} goal, but you're not even on the starting grid.
-Unranked, aiming for {target}. Wake us up after placements.
-{target}. Doable? No idea. Nobody has any idea. Go play, we'll see.
-{target} noted. Step one: get a rank. Revolutionary.
-No rank, {target} goal. Counting fish before casting the line.
-Unranked → {target}. The balloon isn't even inflated.
-{target} in sight. The telescope isn't even assembled.
-{target} goal set before placements. Strategy or impatience?
-Unranked → {target}. Destination picked, departure airport unknown.
-{target} goal. Chapter 1: placements. We're not even there.
-No rank, {target} goal. The orchestra is still tuning.
-Unranked → {target}. Drumroll… pending placements.
-{target} from the unknown. Total mystery.
-Unranked → {target}. Let's hope the placements are kind.
-{target} goal. Current rank: Schrödinger's. Maybe Iron, maybe Gold.
-{target} without a rank. Staying cool until placements.
-Unranked → {target}. Countdown started, rocket still in the hangar.
-{target}. The owl says: "Play your placements, then we'll talk."
-Unranked → {target}. Reservation made. Check-in after placements.
-{target} goal. The canvas is still blank.
-No rank, {target} goal. Building the roof before the foundation.
-Unranked → {target}. We'll be watching those placements very closely.
-{target}. First step: taking the first step.
-{target} goal. Pins are set, ball not rolled yet.
-Unranked → {target}. Placement results coming soon to this channel.
-{target} pinned. We'll bring it up at the right moment.
-Unranked → {target}. New season, no rank, pure potential. Or not.
-{target} noted. Ding: placement time.
-Unranked → {target}. Maybe queue up a game, though?
-{target}? Ambitious or modest, impossible to tell. Total suspense.
-Unranked → {target}. Medal ordered, race not started.
-{target} at the end of the tracks. Just need to find the station.
-Unranked, aiming for {target}. Could be a formality. Could be an epic.
-{target}: arrow nocked. Still looking for the bow.
-Unranked → {target}. No judgment. Not yet.
-Unranked → {target}. "Trust me bro, I'm {target} material." Prove it.
-{target} goal on an unranked account. Big "Hello world" energy.
-No rank, {target} goal. Gotta crawl before you climb.
-Unranked → {target}. The coin is still in the air.
-{target} with no rank. Press Start to continue.
-Unranked → {target}. We wait. Calmly. Popcorn in hand.
-{target} from zero. Fingers crossed the placements aren't a bloodbath.
-{target} with no rank. Fireworks ready, still need a match.
-{target} from nowhere. The show starts after placements.
-Unranked → {target}. Let's see if placements attract LP or losses.
-{target} with no rank. The Ferris wheel hasn't started turning.
-Unranked → {target}. Vibes-based goal setting. We respect the vibes.
+Unranked and aiming for {target}. Play your placements first.
+{target}? Get a rank first.
+Goal {target}, zero ranked games. Ok.
+{target}. Placements will decide, good luck.
+Unranked → {target}. Go queue.
+{target} with no rank. We judge after placements.
+Goal {target}. Start with one ranked game.
+Unranked → {target}. Scared of the queue?
+{target}? Leave normals, then.
+Goal {target}. Placements, now.
+Unranked → {target}. Hands check pending.
+{target}. Ok, show the gameplay.
+Goal {target}. Current aura: zero.
+Unranked → {target}. Smurf or cap?
+{target}? Five placements, then we talk.
+Goal {target}. Total mystery.
+Unranked → {target}. Don't go 0-5.
+{target} from nothing. Place your bets.
+Goal {target}. Stick to your mains and go.
+Unranked → {target}. The real elo is about to drop.
+{target}? Maybe. Nobody knows.
+Goal {target}. Get one LP first.
+Unranked → {target}. No first timing in placements.
+{target}. Noted, screenshotted, waiting.
+Goal {target}. Lock in from game one.

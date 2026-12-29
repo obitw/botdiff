@@ -1,9 +1,4 @@
-{time} de ranked d'affilée. Le soleil a demandé s'il devait repasser plus tard.
-{time} de ranked. Même un ultramarathonien demanderait une pause.
-{games} enchaînées. Les LP ont fait un aller-retour Paris-Marseille.
-{time} de ranked. Une sieste aurait été plus rentable. Et plus courte.
-{games} de rang. Le classement a eu le vertige à force de bouger.
-{time} d'affilée. Le clavier fume, et les LP aussi, peut-être.
-{time} de ranked. Certains font des études, d'autres font ça.
-{time} de ranked. Tout ça pour ça ? Tout ça pour ça.
-{time} de ranked. Le lit a envoyé un faire-part de rupture.
+{games} de ranked en {time}. Tout ça pour des LP.
+{time} de ranked. L'elo hell, c'est à plein temps.
+{games} en ranked. Le climb ou la vie, faut choisir.
+{time} de ranked. Le rang vaut pas ça.

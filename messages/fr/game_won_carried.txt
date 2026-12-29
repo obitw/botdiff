@@ -1,24 +1,18 @@
-🏆 {names} a gagné. Enfin, l'équipe a gagné, et {names} était dans l'équipe.
-🏆 {names} a la win. Le KDA, lui, préfère ne pas commenter.
-🏆 Le bus est arrivé à destination. {names} peut descendre.
-🏆 {names} a gagné malgré {names}. Ça demande du talent.
-🏆 Win pour {names}. Pensez à remercier le chauffeur.
-🏆 {names} a gagné. Les mates ont mal au dos.
-🏆 Une victoire, c'est une victoire. Même pour {names}, même comme ça.
-🏆 {names} gagne. Le sac à dos était confortable ?
-🏆 Victoire de {names}, à titre honorifique.
-🏆 Projet de groupe réussi. {names} a mis son nom sur la couverture.
-🏆 {names} a gagné. Qui a payé le boost ?
-🏆 L'équipe a tout fait pour gagner. {names} a tout fait, aussi.
-🏆 {names} repart avec la win et sans questions, s'il vous plaît.
-🏆 Les stats de {names} sont juste en dessous. Soyez gentils.
-🏆 {names} a gagné. L'écran gris, au moins, était reposant.
-🏆 Victoire ! {names} a soutenu l'équipe. Moralement.
-🏆 {names} était dans la game. On a vérifié, c'est écrit.
-🏆 Les mates de {names} ont mérité un jour de congé.
-🏆 {names} gagne par procuration. Ça compte quand même.
-🏆 Win pour {names}. L'important c'est de participer, il paraît.
-🏆 {names} a gagné. Aucun rapport de cause à effet n'a été établi.
-🏆 Victoire de {names}. Le GG, c'est surtout pour les quatre autres.
-🏆 {names} s'est fait porter jusqu'au bout. Et sans ceinture.
-🏆 Bravo à l'équipe de {names}. Et à {names}, pour la présence.
+🏆 {names} win. Carried de fou.
+🏆 {names} a pris le bus. Terminus : victoire.
+🏆 {names} win. Boosted.
+🏆 {names} a gagné sans rien faire. Respect.
+🏆 {names} win. Dites merci aux mates, vite.
+🏆 {names} a gagné en spectateur.
+🏆 {names} win. Sac à dos légendaire.
+🏆 {names} a gagné. Personne sait comment.
+🏆 {names} win. -200 aura quand même.
+🏆 {names} a gagné. Surtout les autres, en fait.
+🏆 {names} win. Pas de GG EZ ce coup-ci.
+🏆 {names} a int et gagné. Talent.
+🏆 {names} win. Les mates ont mal au dos.
+🏆 {names} a tout fait pour perdre. Raté.
+🏆 {names} win. Le KDA, on en parle pas.
+🏆 Free win pour {names}. Littéralement free.
+🏆 {names} win. C'était un 4v5 et c'est passé.
+🏆 {names} win. NPC de la victoire.

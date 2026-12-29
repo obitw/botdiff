@@ -1,7 +1,6 @@
-⚔️ {names} entre dans l'Arène. Huit duos, une seule couronne.
-⚔️ {names} lance une Arène. Les augments vont décider de la soirée.
-⚔️ {names} est dans l'Arène. Le duo a intérêt à être à la hauteur.
-⚔️ {names} est dans l'Arène. Round 1, fight.
-⚔️ {names} est dans l'Arène. Le prismatique, c'est pour quand ?
-⚔️ {names} lance une Arène. Le cercle va se refermer, et vite.
-⚔️ {names} est dans l'Arène. On espère un bon duo, sinon bon courage.
+⚔️ {names} est en Arène. Top 1 ou rien.
+⚔️ {names} est en Arène. Go chercher un prismatique pété.
+⚔️ {names} lance une Arène. Build cheaté ou top 8.
+⚔️ {names} est en Arène. Pas de mates à flame, ou presque.
+⚔️ {names} est en Arène. Ça va perdre sur un augment claqué.
+⚔️ {names} lance une Arène. On veut du broken.

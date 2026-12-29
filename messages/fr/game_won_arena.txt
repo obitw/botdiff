@@ -1,9 +1,6 @@
-⚔️ {names} finit dans le top 4 de l'Arène. Le public applaudit.
-⚔️ {names} survit à l'Arène. Les augments étaient bien choisis.
-⚔️ Top 4 pour {names}. Le duo a tenu bon.
-⚔️ {names} finit dans le top 4. Le cercle ne l'a pas eu.
-⚔️ {names} s'en sort dans l'Arène. Le prismatique a fait le travail.
-⚔️ Top 4 dans l'Arène pour {names}. Le duo mérite un câlin.
-⚔️ {names} a tenu dans l'Arène. Quatre équipes sont reparties avant.
-⚔️ {names} finit dans la bonne moitié de l'Arène. On prend.
-⚔️ L'Arène a parlé : {names} dans le top 4. Respect.
+⚔️ {names} top 4 en Arène. On prend.
+⚔️ {names} passe le top 4 en Arène. Build cheaté.
+⚔️ {names} top 4 en Arène. Augment diff.
+⚔️ {names} a cuisiné en Arène. Top 4.
+⚔️ {names} top 4 en Arène. Le prismatique a fait le café.
+⚔️ {names} sort dans le top 4 en Arène. Pas de honte.

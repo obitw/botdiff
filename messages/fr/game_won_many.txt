@@ -1,97 +1,29 @@
-🏆 {names} viennent de gagner une partie ensemble !
-🏆 Victoire pour {names} !
-🏆 {names} rentrent de game avec la win. La duo queue paie.
-🏆 GG {names}, la win est collective !
-🏆 {names} ont gagné. Qui a carry, qui a été porté ?
-🏆 Et c'est gagné pour {names} !
-🏆 {names} ramènent la victoire à la maison.
-🏆 Win pour {names}. La synergie, ça existe.
-🏆 {names} ont gagné ensemble. Les stats vont dire qui mérite le plus :
-🏆 {names} ont gagné. L'amitié, c'est beau.
-🏆 Une win pour {names} ! L'équipe de rêve a frappé.
-🏆 {names} gagnent une game. Le salon peut applaudir.
-🏆 C'est validé : {names} ont gagné.
-🏆 {names} sortent vainqueurs de la Faille.
-🏆 Victoire ! {names} ont fait le travail, ensemble.
-🏆 {names} ont gagné. Champagne pour tout le monde.
-🏆 Bien joué {names}, la win est là !
-🏆 {names} viennent de gagner. L'équipe adverse demande un audit.
-🏆 Victoire pour {names}. Le nexus adverse n'a rien vu venir.
-🏆 {names} ont cassé un nexus. Le bon, pour une fois.
-🏆 Win ! {names} ont joué comme une vraie équipe. Choquant.
-🏆 {names} ont gagné. On ne va pas s'habituer, promis.
-🏆 Encore une victoire pour {names} ? Le duo est chaud.
-🏆 GG WP {names} !
-🏆 {names} viennent de gagner et vont en parler pendant trois jours.
-🏆 {names} ont remporté la partie. Respect.
-🏆 La victoire pour {names}. Qui a fait quoi ? On regarde :
-🏆 {names} ont gagné. Le pacte d'amitié tient toujours.
-🏆 Victoire ! {names} peuvent relever la tête.
-🏆 {names} gagnent. L'équipe adverse cherche encore ce qui s'est passé.
-🏆 C'est une win pour {names}. Le mental collectif est réparé.
-🏆 {names} ont gagné. Le travail d'équipe fait le rêve.
-🏆 Victoire de {names}. Les ennemis ont ff à 15.
-🏆 {names} ont gagné. Allez, dodo. Ah non ? Une dernière ?
-🏆 Victoire pour {names} ! Personne n'a vu venir.
-🏆 {names} gagnent et sauvent la soirée. Pour l'instant.
-🏆 Ça c'est du jeu ! {names} remportent la partie.
-🏆 {names} ont gagné. Le diff était de quel côté, déjà ?
-🏆 Partie gagnée pour {names}. On regarde qui a vraiment fait le taf :
-🏆 {names} ont gagné. Tout était réuni, même la coordination.
-🏆 Victoire de {names} ! Le jungler adverse est parti pleurer.
-🏆 {names} ont gagné. Le matchmaking a eu pitié.
-🏆 Win sécurisée pour {names}.
-🏆 {names} tiennent la victoire. On le dit vite, avant la prochaine.
-🏆 {names} viennent de gagner, enfin une bonne nouvelle.
-🏆 Victoire ! {names} ont trouvé le bouton « gagner ».
-🏆 {names} ont gagné. Ça mérite un screen de groupe.
-🏆 {names} sortent de game avec le sourire.
-🏆 Une game de gagnée pour {names}. La stack est rentable.
-🏆 {names} ont gagné. C'est donc possible.
-🏆 Victoire pour {names}. Tout s'est passé comme prévu.
-🏆 Bravo {names}, c'est gagné !
-🏆 {names} ont gagné. Le skill finit toujours par payer. Ou la chance.
-🏆 {names} viennent de gagner. Qu'on leur apporte des couronnes.
-🏆 Victoire de {names}. Le nexus ennemi : rasé.
-🏆 {names} ont la win. Les haters vont devoir attendre.
-🏆 {names} ont gagné une partie. Mettez ça dans les livres d'histoire.
-🏆 {names} gagnent. T1 n'a qu'à bien se tenir.
-🏆 {names} ont gagné. On reste humbles, hein.
-🏆 {names} remportent la game. Le duo de choc est en marche.
-🏆 GG à {names}, une victoire bien méritée. Peut-être.
-🏆 {names} viennent de gagner. Même le support ennemi a dit GG.
-🏆 {names} ont gagné et l'équipe adverse a /all mute tout le monde.
-🏆 Victoire pour {names} ! On veut voir les KDA :
-🏆 {names} ont gagné. Un pour tous, tous pour la win.
-🏆 {names} sortent de game en vainqueurs. C'est rare, profitez.
-🏆 Victoire ! {names} n'ont pas tout lâché à 20 minutes.
-🏆 {names} ont gagné, et sans ff. Respect.
-🏆 {names} gagnent la partie. Le plan s'est déroulé sans accroc.
-🏆 {names} viennent de gagner. Il faut savoir s'arrêter sur une win…
-🏆 Victoire pour {names}. Le vocal doit être en fête.
-🏆 {names} ont pris la win. L'ennemi a pris des notes.
-🏆 {names} gagnent. Comme on dit : c'est la win.
-🏆 Victoire ! {names} ont montré qui commande.
-🏆 {names} ont gagné. Ça méritait bien un petit message.
-🏆 C'est gagné ! {names} peuvent aller se vanter.
-🏆 {names} ont gagné. Les stats disent si c'était mérité :
-🏆 Victoire de {names}. Rien à redire. Enfin, on va voir.
-🏆 {names} ont gagné. Quelle époque.
-🏆 Victoire pour {names} ! L'amitié l'emporte.
-🏆 {names} ont gagné, et ça fait du bien à tout le monde.
-🏆 Win ! {names} ne seront pas dans le tilt aujourd'hui.
-🏆 {names} viennent de gagner. Une autre ? Allez, une dernière.
-🏆 Victoire pour {names}. Le score parle de lui-même :
-🏆 {names} ont gagné. C'est ça, l'esprit d'équipe.
-🏆 {names} gagnent leur game. Le monde est en paix.
-🏆 GG {names}, la Faille est à vous.
-🏆 Victoire ! {names} gèrent.
-🏆 {names} ont gagné sans trembler. Ou presque.
-🏆 {names} viennent de gagner. Voilà qui calme les critiques.
-🏆 C'est la victoire pour {names}. Le grind en équipe paie.
-🏆 {names} ont gagné ensemble. On encadre la feuille de match.
-🏆 Victoire de {names}. L'équipe adverse demande un replay.
-🏆 {names} gagnent. Le duo fonctionne, ne touchez à rien.
-🏆 {names} remportent la game. Le nexus d'en face n'a rien vu venir.
-🏆 Win pour {names}. Le chat peut applaudir.
-🏆 {names} ont gagné. L'amitié, ça porte.
+🏆 {names} win. GG go next.
+🏆 {names} ont gagné. Ez.
+🏆 {names} win. Diff.
+🏆 {names} ont gagné. Même l'équipe d'en face a dit GG.
+🏆 {names} win. C'est propre.
+🏆 {names} ont gagné. On prend.
+🏆 {names} win. Free win.
+🏆 {names} ont gagné. +100 aura.
+🏆 {names} win. C'était plié au draft.
+🏆 {names} ont gagné. Rien à dire, c'est validé.
+🏆 {names} win. En face, ça flame déjà.
+🏆 {names} ont gagné. Le GG EZ est autorisé.
+🏆 {names} win. Let him cook.
+🏆 {names} ont gagné. En face, c'était des bots.
+🏆 {names} win. Gap.
+🏆 {names} ont gagné. Win deserved.
+🏆 {names} win. Quelqu'un a clip ?
+🏆 {names} ont gagné. Et sans ff15, incroyable.
+🏆 {names} win. Requeue direct.
+🏆 {names} ont gagné. Le mental remonte.
+🏆 {names} win. No diff.
+🏆 {names} ont gagné. Ça a cuisiné.
+🏆 {names} win. Calculé.
+🏆 {names} ont gagné. La preuve en dessous.
+🏆 {names} win. En face, ils font leurs excuses en /all.
+🏆 {names} ont gagné. Ça, c'est du W.
+🏆 {names} win. Report l'équipe d'en face, ils ont rien fait.
+🏆 {names} win. Le duo est validé.
+🏆 {names} ont gagné. La synergie existe.

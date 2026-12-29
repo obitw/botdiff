@@ -1,4 +1,6 @@
-🎮 {names} started a game. LP doesn't farm itself.
-🎮 {names} started a game. Rumor says it's the climbing game.
-🎮 {names} just loaded in. Their LP is nervous.
-🎮 {names} is in game. One step closer to Challenger. Or to Iron.
+🎮 {names} is in ranked. Go get that LP.
+🎮 {names} is in ranked. +20 or tears.
+🎮 {names} queued ranked. The LP is in danger.
+🎮 {names} is in ranked. No first timing, right?
+🎮 {names} is in ranked. Free LP, but for who?
+🎮 {names} is back in elo hell.

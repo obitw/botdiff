@@ -1,60 +1,25 @@
-{target}… ~{wins}. L'espoir fait vivre.
-~{wins} pour {target}. On a le droit de rêver.
-{target}. On croise les doigts et on y croit.
-{target} ? Courage. Et bonne chance avec tes mates.
-~{wins} pour {target}. Il va falloir de la chance. Beaucoup, même.
-{target}… Il te faudra un trèfle à quatre feuilles. Par game.
-{target} en ~{wins}. Le loto, mais avec plus de défaites.
-~{wins} pour {target}. La visibilité est mauvaise. Très mauvaise.
-{target}. L'espoir fait vivre. La soloQ, elle, fait autre chose.
-~{wins} pour {target}. Croise les doigts. Les orteils aussi.
-{target}. Faudra un coup de chance. Ou douze. On a compté.
-~{wins} pour {target}. Faisable avant la fin du monde. Peut-être.
-{target}… C'est beau de rêver. Vas-y, c'est gratuit.
-~{wins} pour {target}. On y croit. Enfin, on fait semblant très fort.
-~{wins} pour {target}. Il te reste deux jokers, utilise-les bien.
-{target}. Mets-le sur ta liste de courses, ça ira plus vite.
-~{wins} pour {target}. On ne regarde pas, on espère.
-{target} en ~{wins}. On te soutient. Moralement. De loin.
-{target}. Le cap est fixé. La boussole a juste un peu ri.
-{target} en ~{wins}. On voit le sommet. Aux jumelles. Par temps clair.
-~{wins} pour {target}. C'est mignon. Vraiment, c'est mignon.
-{target}. La patience est une vertu. Il va t'en falloir beaucoup.
-{target} en ~{wins}. Fusée en carton, mais l'intention est là.
-~{wins} pour {target}. Allez, on y croit ! (Non.) (Si ?) (On verra.)
-{target}. C'est loin. Genre, des années-lumière en LP.
-{target} en ~{wins}. Joli rêve. On lance les violons.
-{target}. Ticket de loterie validé. Résultats à la fin du split.
-{target}. Après tout, pourquoi pas. On a vu plus étrange. Pas souvent.
-{target} en ~{wins}. La pêche au gros, avec une canne en plastique.
-{target}. Optimisme détecté. Niveau : dangereux.
-{target} en ~{wins} ? Ah. Oui. D'accord. Bon courage, vraiment.
-{target}. On te lance une bouée, au cas où.
-{target} en ~{wins}. Sous les étoiles, tout semble possible. Même ça.
-{target} en ~{wins}. On rit, mais c'est nerveux.
-~{wins} pour {target}. Abracadabra. Non, ça ne marche pas comme ça.
-{target} en ~{wins}. Le tour du monde en 80 défaites.
-~{wins} pour {target}. La chouette de la sagesse a détourné le regard.
-{target}. Il y a une lumière au bout du tunnel. Tout au bout.
-{target} en ~{wins}. On sera là pour te consoler à mi-chemin.
-{target}. On sonne le cor : la grande quête commence.
-~{wins} pour {target}. Bande-annonce prometteuse. Le film… on verra.
-{target} en ~{wins}. Bon vent ! Vraiment, il t'en faudra.
-~{wins} pour {target}. Des rêves et de l'espoir. Surtout des rêves.
-~{wins} pour {target}. Pour une fois, il faudrait que la courbe monte.
-{target}. Respect pour l'audace. Courage pour la suite.
-~{wins} pour {target}. Prends des provisions, tu pars loin.
-{target} en ~{wins}. Pas une cible, un mirage. Mais un joli mirage.
-{target}. Une vague à la fois. Il y en a beaucoup.
-{target} en ~{wins}. Long trajet. Pense aux sandwichs.
-~{wins} pour {target}. On va lancer les dés. Beaucoup de fois.
-{target}. Lâche le ballon, il montera peut-être jusque là-haut.
-~{wins} pour {target}. Viser loin, c'est bien. Toucher, c'est mieux.
-{target} en ~{wins}. Ça pique un peu, ce chiffre.
-~{wins} pour {target}. Le chemin est long, et parfois il descend.
-{target}. Pas sur une autre planète. Juste très loin de la tienne.
-{target} en ~{wins}. Jolie bulle. Essaie de ne pas la faire éclater.
-{target} en ~{wins}. Joli projet. Projet, hein.
-~{wins} pour {target}. Petit oiseau, grand vol.
-{target} en ~{wins}. Un jour, peut-être. Un jour lointain.
-{target}. Dose d'espoir : inhalée. Réalité : en attente.
+{target} ? ~{wins}. Copium.
+~{wins} pour {target}. T'es loin, là.
+{target} en ~{wins}. On va dire que c'est possible.
+~{wins} pour {target}. Gros copium.
+{target} ? ~{wins}. Faut pas avoir de vie.
+~{wins} pour {target}. On se revoit dans trois mois.
+{target} en ~{wins}. Avec quelles mains ?
+~{wins} pour {target}. L'elo hell est pas d'accord.
+{target} ? ~{wins}. C'est beau, la confiance.
+~{wins} pour {target}. Pose ta semaine. Ou ton année.
+{target} en ~{wins}. Peut-être en duo avec un smurf.
+~{wins} pour {target}. Ok, si tu le dis.
+{target} ? ~{wins}. T'as regardé l'historique ?
+~{wins} pour {target}. Même en rêve, c'est long.
+{target} en ~{wins}. On rigole pas. Si, un peu.
+~{wins} pour {target}. Il va falloir apprendre à farm.
+{target} ? ~{wins}. Le hardstuck a parlé.
+~{wins} pour {target}. Riot, buff les LP.
+{target} en ~{wins}. Chaud chaud chaud.
+~{wins} pour {target}. Adieu la vie sociale.
+{target} ? ~{wins}. Tu veux du coaching ?
+~{wins} pour {target}. On garde le screen précieusement.
+{target} en ~{wins}. Cette saison ? Laquelle ?
+~{wins} pour {target}. Audacieux de fou.
+{target} ? ~{wins}. Allez, go, étonne-nous.

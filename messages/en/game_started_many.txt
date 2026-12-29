@@ -1,98 +1,30 @@
 # Live alert: several tracked players in the same game. {names}: names in bold, comma-separated.
-🎮 {names} just started a game together!
-🎮 {names} are on the Rift together. What could possibly go wrong?
-🎮 Group game for {names}. The chat holds its breath.
+🎮 {names} are in game. Lock in.
+🎮 {names} queued again. Touching grass can wait.
 🎮 {names} are in game. Place your bets.
-🎮 {names} started a game. Strength in numbers, apparently.
-🎮 {names} are in game. We'll soon find out who carries whom.
-🎮 {names} are in game. The voice chat must be lively.
-🎮 {names} queued up together again. Of course.
-🎮 Breaking news: {names} are in the same game.
-🎮 {names} are in game. The enemy team isn't ready.
-🎮 {names} are in game. Grab the popcorn.
-🎮 {names} started a game. Duo of the year? We'll see.
-🎮 {names} are in game. We'll count the deaths later.
-🎮 {names} are back on the grind, together.
-🎮 {names} are in game. See you at the end-of-game alert.
-🎮 {names} started a game. Place your bets, no more bets.
-🎮 {names} are on the Rift. Quiet in the chat, please.
-🎮 {names} are in game. Who's the weak link? Find out in 30 minutes.
-🎮 {names} started a game together. Friendship is about to be tested.
-🎮 {names} are in game. The enemy jungler has been warned.
-🎮 {names} are in game. Together, anything is possible. Even losing.
-🎮 {names} are in game. All for one, one for all.
-🎮 {names} started a game. The chat switches to spectator mode.
-🎮 {names} are in game. The matchmaking has spoken.
-🎮 {names} are in game. No spoilers, please.
-🎮 {names} queued together again. Persistence, personified.
-🎮 {names} are in game. Get the tissues ready.
-🎮 {names} started a game. The minions are shaking.
-🎮 {names} are in game. Cross everything you can cross.
-🎮 {names} are in game. The rest of the server can relax.
-🎮 {names} are in game. The die is cast.
-🎮 {names} started a game. History will be the judge.
-🎮 {names} are in game. Hoping for a good draft.
-🎮 {names} are in game together. The suspense is unbearable.
-🎮 {names} are in game. Betting on the win or the argument?
-🎮 {names} started a game. No pressure. Well, some.
-🎮 {names} are in game. That's what friends are for.
-🎮 {names} are in game. See you on the other side.
-🎮 {names} are in game. Respect to whoever got them as teammates.
-🎮 {names} started a game. The more the merrier, the more the feeding.
-🎮 {names} are in game. The clock is ticking.
-🎮 {names} are in game. Sending good vibes.
-🎮 {names} are in game. Anything can happen.
-🎮 {names} started a game. We'll see who carries whom.
-🎮 {names} are in game. The enemy has no idea what's coming.
-🎮 {names} are in game. Tonight we make history. Or not.
-🎮 {names} are in game. Come what may.
-🎮 {names} started a game. The chat is listening.
-🎮 {names} are in game. It's just a game, remember.
-🎮 {names} are in game. No "ff 15" tonight, please.
-🎮 {names} started a game. The grind never stops.
-🎮 {names} are in game. Nobody move.
-🎮 {names} are in game. Someone tell their families.
-🎮 {names} started a game. No turning back now.
-🎮 {names} are in game. Feels like a long night.
-🎮 {names} are in game. A moment of silence for their ping.
-🎮 {names} are in game. The walls of the Rift have ears.
-🎮 {names} started a game. Fresh cards, fresh hopes.
-🎮 {names} are in game. Remember this moment.
-🎮 {names} are in game. To be continued.
-🎮 {names} are in game. It's now or never.
-🎮 {names} started a game. Let's believe.
-🎮 {names} are in game. Red alert in the chat.
-🎮 {names} are in game. The stats don't lie, we'll see.
-🎮 {names} are in game. Mental ready? Not sure.
-🎮 {names} started a game. We're live.
-🎮 {names} are in game. Nothing will ever be the same.
-🎮 {names} are in game. Never change a losing team.
-🎮 {names} are in game. Who's flaming whom? Stay tuned.
-🎮 {names} are in game. The voice chat is about to explode.
-🎮 {names} are in game. Try not to argue, okay?
-🎮 {names} are in game. Dream team. Or nightmare team.
-🎮 {names} started a game. Coordination: to be confirmed.
-🎮 {names} are in game. Meanwhile, the chat waits.
-🎮 {names} are in game. Good luck to everyone, genuinely.
-🎮 {names} started a game. Strong start.
-🎮 {names} are in game. Spare a thought for their monitors.
-🎮 {names} are in game. A new adventure begins.
-🎮 {names} started a game together. The chat can't wait.
-🎮 {names} are in game. The countdown begins.
-🎮 {names} are in game. No blaming each other afterwards.
-🎮 {names} started a game. There's no turning back now.
-🎮 {names} are in game. Fearless as ever.
-🎮 {names} are in game. Don't panic.
-🎮 {names} are in game. Breathe, it'll be fine. Probably.
-🎮 {names} started a game. Somebody has to.
-🎮 {names} are in game. Don't talk to them, they're locked in.
-🎮 {names} are in game. The enemy is already worried.
-🎮 {names} are in game. The chat holds its breath, again.
-🎮 {names} started yet another game. Another one.
-🎮 {names} are in game together. Meet at the end to settle the score.
-🎮 {names} are in game. We'll talk again in half an hour.
-🎮 {names} are in game. The dynamic duo is out tonight.
-🎮 {names} queued as a squad. Bold strategy.
-🎮 {names} queued up together. Place your bets.
-🎮 {names} are in game. Who's carrying who?
-🎮 {names} hit Accept at the same time. Beautiful.
+🎮 {names} are in game. Hard carry or hard int, no in between.
+🎮 {names} are in game. Good luck to the mates.
+🎮 {names} said "last one". Cap.
+🎮 {names} are in game. No warm-up, obviously.
+🎮 {names} are in game. /mute all.
+🎮 {names} are in game. Mental still intact, for now.
+🎮 {names} queued up. Who let this happen?
+🎮 {names} are in game. ff15 or masterclass.
+🎮 {names} are in game. Prediction: int.
+🎮 {names} are in game. Prediction: gap.
+🎮 {names} are in game. Tryhard mode on.
+🎮 {names} queued up. Aura is on the line.
+🎮 {names} are in game. Don't flop.
+🎮 {names} queued again. This is a full-time job now.
+🎮 {names} are in game. Clip everything.
+🎮 {names} are in game. Main character energy.
+🎮 {names} queued up. Someone's getting flamed.
+🎮 {names} are in game. Let them cook.
+🎮 {names} are in game. Trust. Or don't.
+🎮 {names} are in game. No trolling this time.
+🎮 {names} queued up. The "go next" is loading.
+🎮 {names} are in game. We're so back. Or so over.
+🎮 {names} are in game. Chat, is this a win?
+🎮 {names} are in game together. Who's carrying, who's inting?
+🎮 {names} are in game. The voice chat is about to get toxic.
+🎮 {names} queued as a premade. One of them is getting carried.

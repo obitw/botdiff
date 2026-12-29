@@ -1,8 +1,6 @@
-💀 {names} perd son ARAM. Le champion au hasard n'était pas le bon.
-💀 Défaite sur l'Abîme hurlant pour {names}. Le pont ne pardonne pas.
-💀 {names} a perdu l'ARAM. Les poros détournent le regard.
-💀 {names} perd en ARAM. Le reroll aurait dû être utilisé.
-💀 {names} a perdu sur le pont. Mauvais tirage, mauvaise soirée.
-💀 {names} perd son ARAM. La boule de neige est partie dans le décor.
-💀 Défaite en ARAM pour {names}. Pas de lane, pas d'excuse.
-💀 {names} perd sur l'Abîme hurlant. Il faisait froid, et ça s'est vu.
+💀 {names} a perdu l'ARAM. Reroll claqué.
+💀 {names} lose en ARAM. Comp full mêlée, on savait.
+💀 {names} a perdu l'ARAM. Personne voulait tank.
+💀 {names} lose en ARAM. Ça compte pas, il paraît.
+💀 {names} a perdu l'ARAM. Poke diff.
+💀 {names} lose en ARAM. Même pour chill, ça flop.

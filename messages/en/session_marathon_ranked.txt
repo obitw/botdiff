@@ -1,10 +1,4 @@
-{time} of ranked in a row. The sun asked if it should come back later.
-{time} of ranked. Even an ultramarathoner would ask for a break.
-{time} of ranked. A nap would've been more profitable. And shorter.
-{games} and still going. Endurance that deserves a better rank.
-{time} of ranked. The evening became a night, then nearly a morning.
-{time} of ranked. Do Not Disturb has been switched on for life itself.
-{time} of ranked. Some people get degrees, others do this.
-{time} of ranked. No-lifing is a strong word. Accurate, though.
-{time} of ranked. Respect the grind. Fear the grind.
-{time} of ranked. The bed just sent a breakup text.
+{games} of ranked in {time}. All that for LP.
+{time} of ranked. Elo hell is full-time.
+{games} of ranked. The climb or a life, pick one.
+{time} of ranked. No rank is worth that.
