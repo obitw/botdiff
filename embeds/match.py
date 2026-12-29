@@ -11,7 +11,7 @@ from models import PERF_BAD, PERF_GOOD, Match, PlayerRef
 from ranks import LpChange
 
 from . import draw, images, utils
-from .cards import build_game_card, format_score
+from .cards import build_game_card
 from .pictures import Team, TeamRow, draw_teams
 from .utils import COLOR_NEUTRAL, TEAM_CONFIG
 
@@ -54,19 +54,14 @@ def alert_text(
     names = ", ".join(f"**{p.display}**" for p in players)
     text = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
     worst = match.worst_player()
-    score = match.score(worst) if worst else None
     # On ne chambre que les joueurs suivis : un inconnu n'intéresse personne sur le serveur.
     tracked = next((p for p in players if worst and p.puuid == worst.puuid), None)
-    if worst is None or score is None or tracked is None:
+    if tracked is None:
         return text
-    line = picker.pick(
-        guild_id,
-        lang,
-        "worst_player",
-        name=f"**{tracked.display}** ({worst.champion})",
-        kda=f"{worst.kills}/{worst.deaths}/{worst.assists}",
-        score=format_score(score, lang),
-    )
+    line = picker.pick(guild_id, lang, "worst_player")
+    # Seul, son pseudo est déjà dans la phrase du dessus ; le KDA et la note sont sur la carte.
+    if len(players) > 1:
+        line = t(lang, "worst_player_name", name=tracked.riot_id, line=line)
     return f"{text}\n-# {line}"
 
 

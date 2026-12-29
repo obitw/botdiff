@@ -8,7 +8,6 @@ import pytest
 from PIL import Image
 
 import embeds.images as images
-from embeds.cards import format_score
 from embeds.match import alert_text, intro_key
 from i18n import VariantPicker
 from models import Match, PlayerRef, match_sort_key
@@ -345,9 +344,10 @@ def test_pire_joueur_jamais_un_bot() -> None:
 
 def test_pire_joueur_cite_seulement_s_il_est_suivi() -> None:
     match = _full_match(CARRY, FEEDER)
-    worst = match.worst_player()
-    kda, score = "1/11/4", format_score(match.score(worst))
     carry, feeder = PlayerRef("Alice", "EUW", "p0"), PlayerRef("Bob", "EUW", "p1")
     assert "\n" not in alert_text(match, [carry], VariantPicker(), 1)  # un inconnu : rien
+    lines = variants_of("worst_player")
+    assert alert_text(match, [feeder], VariantPicker(), 1).split("\n-# ")[1] in lines
+    # À plusieurs, il faut dire de qui on parle.
     line = alert_text(match, [carry, feeder], VariantPicker(), 1).split("\n-# ")[1]
-    assert line in variants_of("worst_player", name="**Bob#EUW** (Ahri)", kda=kda, score=score)
+    assert line.removeprefix("**Bob** : ") in lines and line.startswith("**Bob** : ")
