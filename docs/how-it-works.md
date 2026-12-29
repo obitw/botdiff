@@ -80,7 +80,8 @@ Linking an account to a member with `/link` lets you:
 
 - run `/history`, `/profile` or `/champion` without typing your name;
 - set a rank goal;
-- see who is who in `/list`.
+- see who is who in `/list`;
+- be named by your Discord @, instead of your LoL name, in game started and end-of-game alerts.
 
 Except for goals, the bot doesn't notify anyone.
 

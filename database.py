@@ -65,7 +65,7 @@ class TrackedPlayer:
 
     @property
     def ref(self) -> PlayerRef:
-        return PlayerRef(self.riot_id, self.tag, self.puuid)
+        return PlayerRef(self.riot_id, self.tag, self.puuid, self.discord_id)
 
 
 @dataclass(frozen=True)

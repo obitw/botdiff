@@ -80,7 +80,8 @@ Lier un compte à un membre avec `/link` permet de :
 
 - lancer `/history`, `/profile` ou `/champion` sans taper son pseudo ;
 - se fixer un objectif de rang ;
-- voir qui est qui dans `/list`.
+- voir qui est qui dans `/list` ;
+- être cité par son @ Discord, à la place du pseudo LoL, dans les alertes de début et de fin de partie.
 
 À part pour les objectifs, le bot ne notifie personne.
 

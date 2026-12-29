@@ -733,7 +733,7 @@ class TrackingCog(commands.Cog):
         lang = self.bot.db.get_language(guild_id)
         for game_id, game in games.items():
             game_players = new_players[game_id]
-            names = ", ".join(f"**{p.ref.display}**" for p in game_players)
+            names = ", ".join(p.ref.mention for p in game_players)
             key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed, files = await build_live_card(game, game_players, lang)

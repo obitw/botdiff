@@ -407,7 +407,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     "lp_since": {"fr": "Depuis le {date} : {delta}", "en": "Since {date}: {delta}"},
     "lp_peak": {"fr": "pic {rank} ({date})", "en": "peak {rank} ({date})"},
     "lp_peak_label": {"fr": "Pic", "en": "Peak"},
-    "worst_player_name": {"fr": "**{name}** : {line}", "en": "**{name}**: {line}"},
+    "worst_player_name": {"fr": "{name} : {line}", "en": "{name}: {line}"},
     "lp_estimated": {"fr": "pointillés : estimation", "en": "dotted: estimate"},
     "champ_title": {"fr": "{champion} · {player}", "en": "{champion} · {player}"},
     "champ_reference": {

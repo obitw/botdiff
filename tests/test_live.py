@@ -42,6 +42,25 @@ async def test_alerte_quand_un_joueur_lance_une_partie(tracked_bot, tracking, ri
     assert files_of(alert) == ["live.png"]
 
 
+async def test_membre_lie_cite_sans_etre_notifie(tracked_bot, tracking, riot, channel, db) -> None:
+    db.link_discord(PA, GUILD_ID, 42)
+    await tracking.run_cycle()
+    game = make_live_game(200, [(PA, AHRI, 100), (PB, WUKONG, 100)])
+    riot.live_games = {PA: game, PB: game}
+    await tracking.run_cycle()
+    riot.live_games.clear()
+    riot.match_ids = {PA: ["EUW1_200", "EUW1_100"], PB: ["EUW1_200", "EUW1_100"]}
+    await tracking.run_cycle()
+
+    start, end = channel.sent[:2]
+    names = "<@42>, **Bob#EUW**"  # Bob n'est lié à personne
+    assert start["content"].split("\n")[0] in variants_of("game_started_many_ranked", names=names)
+    assert end["content"].split("\n")[0] in variants_of("game_won_many_ranked", names=names)
+    for alert in (start, end):
+        mentions = alert["allowed_mentions"]
+        assert not (mentions.users or mentions.roles or mentions.everyone or mentions.replied_user)
+
+
 async def test_une_seule_alerte_par_partie(tracked_bot, tracking, riot, channel) -> None:
     riot.live_games[PA] = make_live_game(1, [(PA, AHRI, 100)])
     await tracking.run_cycle()

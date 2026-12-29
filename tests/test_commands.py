@@ -204,6 +204,14 @@ async def test_test_alert(bot, cmds, riot) -> None:
     assert button_labels(msg) == ["Profil", "Détails", "DPM.LOL"]
 
 
+async def test_test_alert_cite_le_membre_lie(tracked_bot, cmds, riot, db) -> None:
+    db.link_discord(PA, GUILD_ID, 42)
+    riot.match_ids[PA] = ["EUW1_200"]
+    it = FakeInteraction(tracked_bot)
+    await invoke(cmds, cmds.test_alert, it, "Alice", "EUW")
+    assert it.sent[0]["content"] in variants_of("game_won_ranked", names="<@42>")
+
+
 async def test_test_alert_recap_de_session(bot, cmds, riot, monkeypatch) -> None:
     """Dernière session d'après les parties Riot : l'ARAM et la vieille partie n'en font pas partie."""
     import tests.conftest as conftest
