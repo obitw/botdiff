@@ -1,96 +1,55 @@
-Pire joueur de la partie : {name}, {kda}, note {score}.
-Le boulet de la game : {name}. {kda}, {score}, aucun commentaire.
-Bonnet d'âne pour {name} : {score}. Le coin est par là.
-{name} termine à {score}. Même le Nexus a eu plus d'impact.
-{score} pour {name}. Les sbires demandent une revalorisation.
-La palme du pire revient à {name}. {kda}, un travail d'orfèvre.
-{name}, {kda}. On a vérifié deux fois, c'est bien le vrai score.
-Bulletin de {name} : {score}. Convocation des parents.
-{name} à {score}. Le clavier était-il branché ?
-Trophée du poids mort : {name}, {kda}.
-{name} a fait {kda}. C'est non.
-{score}. C'est la note de {name}, et on a arrondi au-dessus.
-Mais c'est une catastrophe ! {name}, {kda}.
-{name} : {kda}. J'ai vu des bots débutants plus inspirés.
-On a retrouvé le maillon faible : {name}, {score}. Au revoir.
-{name}, {score}. Peut mieux faire. Peut difficilement faire pire.
-Et le pire joueur est… {name} ! {kda}, la salle est debout.
-{name} à {score} : une prestation à revoir, mais sans le son.
-{kda} pour {name}. C'est un score, ou un numéro de rue ?
-Élection du boulet : {name} passe au premier tour avec {score}.
-{name} a joué avec les pieds. {score}, et encore, de beaux pieds.
-{name}, {kda}. Allô, quoi.
-{score} pour {name}. L'écran était allumé ?
-{name} ferme la marche avec {score}. Et la porte, s'il te plaît.
-{name} : {kda}. On appelle ça une performance d'art contemporain.
-Lanterne rouge : {name}, {score}. Elle éclaire bien, au moins.
-{name} a fini à {kda}. Le tutoriel est toujours disponible.
-Prix du figurant : {name}, {score}.
-{name}, {score}. Même Yuumi AFK sur un mate fait mieux.
-{kda}. {name} n'a pas joué, {name} a visité.
-{name} à {score}. C'était un 4 contre 5, avec un témoin.
-Le sac de sable de la partie : {name}, {kda}.
-{name}, {kda}. Quelqu'un a prêté son compte à son chat ?
-Note de {name} : {score}. Le correcteur a pleuré.
-{score}. {name} a touché le fond, puis a sorti la pelle.
-{name} : {kda}. C'est pas faux, c'est juste très mauvais.
-Pire note du lobby : {name}, {score}. Et il y avait du niveau.
-{name}, {kda}. Un KDA à enterrer discrètement.
-{name} à {score}. Le bouton « Jouer » a des regrets.
-Prix du mois, mais à l'envers : {name}, {kda}.
-{name}, {score}. On va dire que c'était le ping.
-{kda} pour {name}. Les stats ont demandé un avocat.
-{name} finit à {score}. C'est la moyenne… sur 100.
-{name} a distribué des golds comme des tracts. {kda}.
-Carton rouge pour {name} : {score}. La VAR a confirmé.
-{name}, {score}. Zéro pointé, avec un petit supplément.
-Mention « a essayé » pour {name}. {kda}, {score}.
-{name} : {kda}. Ça, c'est ce qu'on appelle disparaître.
-{name} à {score}. On a mis la note au dos, par pudeur.
-Le wagon de queue : {name}, {score}.
-{name}, {kda}. La fontaine lui a donné une carte de fidélité.
-{score} pour {name}. Même le héraut avait un meilleur plan de jeu.
-{name} à {score}. Tu ne passeras pas ! Surtout pas la moyenne.
-{name}, {kda}. Rembobine, on veut revoir ça au ralenti.
-On cherchait un fautif : {name}, {score}. Dossier clos.
-{name} a joué à cache-cache avec l'impact. {score}, l'impact a gagné.
-{name} : {kda}. Replay déconseillé aux âmes sensibles.
-{score}. Félicitations à {name}, il fallait oser.
-{name}, {kda}. C'était une stratégie. Personne ne sait laquelle.
-Le point faible avait un nom : {name}, {score}.
-{name} à {score}. L'entraînement paiera. Pas aujourd'hui.
-{name} finit la partie avec {kda} et zéro témoin à décharge.
-Classement inversé : {name} en tête avec {score}. Bravo.
-{name}, {kda}. On ne tire pas sur l'ambulance. Enfin, un peu.
-{score} pour {name}. Même la météo avait mieux prévu.
-{name} : {score}. Un fusible aurait tenu plus longtemps.
-{name}, {kda}. Désinstaller prend deux minutes.
-Service après-vente demandé pour {name} : {kda}, {score}.
-{name} à {score}. C'est la pire note, et elle est méritée.
-{kda}. {name} a confondu League of Legends et un simulateur de marche.
-{name}, {score}. Le PNJ de la partie.
-Et pendant que tout le monde jouait, {name} faisait {kda}.
-{name}, {kda}. Un KDA à montrer dans les écoles, en prévention.
-{score}. {name} vient d'inventer une nouvelle catégorie.
-{name} : {kda}. Personne n'a rien vu, mais tout le monde sait.
-{name} à {score}. L'équipe avait un remplaçant ? Dommage.
-Minute de silence pour les stats de {name} : {kda}.
-{name}, {score}. On dirait un mot de passe, c'est pourtant une note.
-{name} : {kda}. Du grand spectacle, côté victimes.
-{score} pour {name}. Le canapé aussi, c'est une carrière.
-{name}, {kda}. Le hors-jeu était permanent.
-{name} décroche la pire note : {score}. Un discours ?
-{name} à {score}. La souris fonctionne, on a vérifié.
-{score}. {name} a rendu copie blanche, avec des ratures.
-{name} : {kda}. Chaque apparition était un cadeau.
-Maillon faible, version collector : {name}, {score}.
-{name}, {kda}. On archive, ça resservira.
-{name} à {score}. Quelqu'un doit être dernier, mais pas à ce point.
-{name}, {kda}. C'est du sabotage, ou alors c'est du talent.
-Pire joueur de la partie : {name}. Le {score} parle de lui-même.
-{score} pour {name}. Le jury s'est levé et il est parti.
-{name}, {kda}. Les dégâts étaient surtout psychologiques.
-{name} à {score}. On recherche activement ses réflexes.
-{name} : {kda}. La prochaine fois, avec l'écran.
-{name}, {score}. On n'est pas en colère, juste très déçus.
-{name} a posé un {kda} sur la table. Personne n'a voulu y toucher.
+Pire joueur de la game. Et de loin.
+Pire joueur de la game. Désinstalle.
+Pire joueur de la game. Alt+F4, c'est gratuit.
+Pire joueur de la game. Rends le compte à son propriétaire.
+Pire joueur de la game. Un bot débutant aurait fait mieux.
+Pire joueur de la game. Un AFK aurait été plus utile.
+Pire joueur de la game. Ses mates ont joué à quatre.
+Pire joueur de la game. Ses mates méritent des excuses.
+Pire joueur de la game. Quatre mates, quatre victimes.
+Pire joueur de la game. L'équipe d'en face dit merci.
+Pire joueur de la game. L'équipe d'en face veut l'ajouter en ami.
+Pire joueur de la game. L'équipe d'en face avait un sixième joueur.
+Pire joueur de la game. Même les sbires ont eu honte.
+Pire joueur de la game. Un sbire canon a plus d'impact.
+Pire joueur de la game. Une ward aurait servi à quelque chose, elle.
+Pire joueur de la game. Même Yuumi AFK carry plus.
+Pire joueur de la game. Même l'écran gris en avait marre.
+Pire joueur de la game. Son meilleur sort, c'était la mort.
+Pire joueur de la game. Son meilleur moment, c'était l'écran de chargement.
+Pire joueur de la game. Sa meilleure action : avoir accepté la partie. Et encore.
+Pire joueur de la game. Zéro impact, zéro excuse.
+Pire joueur de la game. Zéro cerveau allumé pendant la partie.
+Pire joueur de la game. Aucun plan, aucune mécanique, aucune honte.
+Pire joueur de la game. Ni macro, ni micro, ni rien.
+Pire joueur de la game. Tout était raté, même les autos.
+Pire joueur de la game. Chaque décision était la mauvaise.
+Pire joueur de la game. Chaque fight, une humiliation.
+Pire joueur de la game. Chaque mort était évitable. Toutes.
+Pire joueur de la game. Un distributeur de golds, sans le code.
+Pire joueur de la game. Un buffet à volonté, ouvert toute la partie.
+Pire joueur de la game. Un sac à golds avec un pseudo.
+Pire joueur de la game. Un handicap de départ pour ses mates.
+Pire joueur de la game. Le report est mérité.
+Pire joueur de la game. Dix joueurs, et personne n'a fait pire.
+Pire joueur de la game. Le neuvième est loin devant.
+Pire joueur de la game. La note est basse, le niveau encore plus.
+Pire joueur de la game. C'est honteux, et c'est affiché devant tout le monde.
+Pire joueur de la game. Arrêtez le massacre.
+Pire joueur de la game. Il y a des jeux de cartes, sinon.
+Pire joueur de la game. Le Solitaire, c'est bien aussi.
+Pire joueur de la game. Le tutoriel, c'est par là.
+Pire joueur de la game. Retour au tutoriel, et sans passer la vidéo.
+Pire joueur de la game. Toutes ces heures de jeu pour ça.
+Pire joueur de la game. Des années de jeu, et toujours rien.
+Pire joueur de la game. Ce n'est pas le ping, c'est le niveau.
+Pire joueur de la game. Ce n'est pas le jungler, cette fois.
+Pire joueur de la game. Ce n'est pas la malchance, c'est l'habitude.
+Pire joueur de la game. Rien à sauver, on jette tout.
+Pire joueur de la game. Même le replay refuse de s'ouvrir.
+Pire joueur de la game. À montrer dans les écoles, en prévention.
+Pire joueur de la game. Le clavier porte plainte.
+Pire joueur de la game. La souris demande un autre propriétaire.
+Pire joueur de la game. Gap. Énorme gap.
+Pire joueur de la game. Diff sur toute la ligne.
+Pire joueur de la game. Faut lâcher la file, là.

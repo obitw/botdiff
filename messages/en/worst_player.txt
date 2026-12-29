@@ -1,101 +1,55 @@
-Worst player of the game: {name}, {kda}, rated {score}.
-Anchor of the game: {name}. {kda}, {score}, no further questions.
-{name} ends on {score}. The Nexus had more impact.
-{score} for {name}. The minions are asking for a raise.
-{name}, {kda}. We checked twice, that's the real score.
-{name} with {score}. Was the keyboard plugged in?
-Dead weight trophy: {name}, {kda}.
-{name} went {kda}. That's a no from me, dawg.
-{score}. That's {name}'s rating, and we rounded up.
-{name}: {kda}. I've seen beginner bots with more ideas.
-We found the weakest link: {name}, {score}. Goodbye.
-{name}, {score}. Could do better. Could hardly do worse.
-And the worst player is… {name}! {kda}, standing ovation.
-{kda} for {name}. Is that a score or a house number?
-{name} was playing with their feet. {score}, and that's generous.
-Worst rating of the game: {name}, {score}. There was competition, too.
-{score} for {name}. Was the monitor on?
-{name}: {kda}. We call that performance art.
-{name} finished {kda}. The tutorial is still available.
-Best background extra: {name}, {score}.
-{name}, {score}. An AFK Yuumi does more than that.
-{kda}. {name} didn't play, {name} went sightseeing.
-{name} with {score}. It was a 4v5 with a witness.
-Punching bag of the game: {name}, {kda}.
-{name}, {kda}. Who let the cat play?
-{name}'s rating: {score}. The examiner cried.
-{score}. {name} hit rock bottom, then pulled out a shovel.
-Worst of the ten: {name}, {score}. And the bar was low.
-Missing: {name}'s impact. Last known rating: {score}.
-{name} with {score}. The Play button has regrets.
-Employee of the month, but backwards: {name}, {kda}.
-{name}, {score}. Let's say it was the ping.
-{kda} for {name}. The stats have asked for a lawyer.
-{name} ends on {score}. A decent grade… out of 1.
-{name} handed out gold like flyers. {kda}.
-Red card for {name}: {score}. VAR agrees.
-Participation award for {name}. {kda}, {score}.
-{name}: {kda}. Emotional damage.
-{name} with {score}. We wrote it on the back, out of respect.
-{name}, {kda}. The fountain gave them a loyalty card.
-{score} for {name}. The Rift Herald had a better game plan.
-Worst player: {name}, {kda}. The others say thanks for the cover.
-{name}, {kda}. Rewind, we need that in slow motion.
-We were looking for someone to blame: {name}, {score}. Case closed.
-{name} played hide and seek with impact. {score}, impact won.
-{name}: {kda}. Viewer discretion is advised.
-{score}. Congrats to {name}, that took courage.
-{name}, {kda}. It was a strategy. Nobody knows which one.
-The weak side had a name: {name}, {score}.
-{name} with {score}. Practice pays off. Not today.
-Upside-down leaderboard: {name} on top with {score}. Well done.
-{score} for {name}. Even the weather forecast did better.
-{name}, {kda}. Uninstalling takes two minutes.
-Customer support needed for {name}: {kda}, {score}.
-{name} with {score}. Worst rating, fully earned.
-{kda}. {name} thought this was a walking simulator.
-{name}, {score}. The NPC of the game.
-While everyone else was playing, {name} was going {kda}.
-{name} with {score}. The bar was on the floor, and they went under it.
-{name}, {kda}. A KDA to show in schools, as a warning.
-{score}. {name} just invented a new category.
-{name}: {kda}. Nobody saw anything, but everybody knows.
-{name} with {score}. Was there a substitute? Pity.
-{name}, {score}. Looks like a typo, it's a rating.
-{name}: {kda}. A great show, from the victim's side.
-{score} for {name}. The couch is a career too.
-{name} takes the worst rating: {score}. Speech?
-{name} with {score}. The mouse works, we checked.
-{name}, {kda}. They say taking part is what counts. Debatable.
-{score}. {name} handed in a blank page, with typos.
-{name}: {kda}. Every appearance was a gift.
-Weakest link, collector's edition: {name}, {score}.
-{name}, {kda}. Saved to the archive, this will be useful.
-{name} with {score}. Someone has to be last, just not this last.
-{name}, {kda}. Either sabotage or talent.
-Worst player of the game: {name}. The {score} speaks for itself.
-{score} for {name}. The jury stood up and left.
-{name}, {kda}. The damage was mostly psychological.
-{name}: {kda}. Next time, try it with the screen on.
-{name}, {score}. We're not mad, just disappointed.
-{name} put a {kda} on the table. Nobody wanted to touch it.
-{name}, {kda}. Sir, this is a Wendy's.
-{score} for {name}. Task failed successfully.
-{name} with {score}. Press F.
-{name}: {kda}. This is fine.
-{name}, {score}. Skill issue.
-{kda}. {name}, you had one job.
-{name} with {score}. Certified bruh moment.
-{name}, {kda}. Mission failed, we'll get 'em next time.
-{score} for {name}. Not great, not terrible. No wait, terrible.
-{name}: {kda}. Wasted.
-{name}, {score}. Have you tried turning it off and leaving it off?
-{kda} for {name}. It's giving loading screen.
-{name} with {score}. Main character energy, side quest results.
-{name}, {kda}. The enemy team sends its regards. And a thank-you card.
-{name}: {score}. They were the plot twist nobody wanted.
-{name}, {kda}. Thoughts? None, apparently.
-{score}. {name} got diffed by the gray screen.
-{name} with {score}. Somewhere, a ward is embarrassed.
-{name}, {kda}. I'm in this picture and I don't like it.
-{name}: {score}. The honor screen skipped a beat.
+Worst player of the game. By a mile.
+Worst player of the game. Uninstall.
+Worst player of the game. Alt+F4 is free.
+Worst player of the game. Give the account back to its owner.
+Worst player of the game. A beginner bot would have done better.
+Worst player of the game. An AFK would have been more useful.
+Worst player of the game. Their team played a 4v5.
+Worst player of the game. Their teammates deserve an apology.
+Worst player of the game. Four teammates, four victims.
+Worst player of the game. The enemy team says thanks.
+Worst player of the game. The enemy team sent a friend request.
+Worst player of the game. The enemy team had a sixth player.
+Worst player of the game. Even the minions were embarrassed.
+Worst player of the game. A cannon minion has more impact.
+Worst player of the game. A ward would have done something, at least.
+Worst player of the game. An AFK Yuumi carries harder.
+Worst player of the game. Even the gray screen got tired of it.
+Worst player of the game. Their best ability was dying.
+Worst player of the game. Their best moment was the loading screen.
+Worst player of the game. Their best play was hitting Accept. Barely.
+Worst player of the game. Zero impact, zero excuses.
+Worst player of the game. Zero brain cells used during this game.
+Worst player of the game. No plan, no mechanics, no shame.
+Worst player of the game. No macro, no micro, no nothing.
+Worst player of the game. Missed everything, even the autos.
+Worst player of the game. Every decision was the wrong one.
+Worst player of the game. Every fight was a humiliation.
+Worst player of the game. Every death was avoidable. All of them.
+Worst player of the game. A gold dispenser, no PIN required.
+Worst player of the game. An all-you-can-eat buffet, open all game.
+Worst player of the game. A bag of gold with a username.
+Worst player of the game. A handicap for their own team.
+Worst player of the game. The report is deserved.
+Worst player of the game. Ten players, and nobody did worse.
+Worst player of the game. Ninth place is miles ahead.
+Worst player of the game. The rating is low, the level is lower.
+Worst player of the game. It's shameful, and now everyone can see it.
+Worst player of the game. Someone stop the massacre.
+Worst player of the game. There are card games, you know.
+Worst player of the game. Solitaire is nice too.
+Worst player of the game. The tutorial is that way.
+Worst player of the game. Back to the tutorial, and no skipping this time.
+Worst player of the game. All those hours played, for this.
+Worst player of the game. Years of playing, still nothing.
+Worst player of the game. It's not the ping, it's the skill.
+Worst player of the game. It's not the jungler, this time.
+Worst player of the game. It's not bad luck, it's a habit.
+Worst player of the game. Nothing to save, throw it all away.
+Worst player of the game. Even the replay refuses to open.
+Worst player of the game. To be shown in schools, as a warning.
+Worst player of the game. The keyboard is pressing charges.
+Worst player of the game. The mouse wants a new owner.
+Worst player of the game. Massive skill issue.
+Worst player of the game. Diffed by literally everyone.
+Worst player of the game. Step away from the queue.

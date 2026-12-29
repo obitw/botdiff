@@ -45,7 +45,7 @@ Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte
 | `game_lost_unlucky` / `game_lost_feed` | Défaite malgré une très bonne partie / avec beaucoup de morts et peu d'apport (versions `game_lost_many_…`) | `{names}` |
 | `game_finished_many` | Plusieurs joueurs suivis dans des équipes opposées : phrase neutre | `{names}` |
 | `game_finished` | Phrase neutre pour un joueur : `/test_alert` sur un remake | `{names}` |
-| `worst_player` | Deuxième ligne de l'alerte de fin de partie, si un joueur suivi a la pire note de la partie, gagnée ou perdue (tous les modes : ni LP, ni lane, ni résultat) | `{name}` (pseudo en gras et champion), `{kda}` (« 1/11/2 »), `{score}` (« 1,2/10 ») |
+| `worst_player` | Deuxième ligne de l'alerte de fin de partie, si un joueur suivi a la pire note de la partie, gagnée ou perdue (tous les modes : ni LP, ni lane, ni résultat). Commence toujours par « Pire joueur de la game. », puis une pique courte et méchante sur son jeu. Ni pseudo, ni KDA, ni note : ils sont déjà affichés | aucun (à plusieurs joueurs suivis, le bot ajoute le pseudo devant) |
 | `rank_up` / `rank_down` | Montée / descente de division dans le même tier (Gold II → Gold I) | `{name}` (en gras), `{old}`, `{new}` (« Gold I ») |
 | `rank_down_last` | Descente en division IV : le tier d'en dessous approche (Emerald III → Emerald IV ; au moins 15 formulations) | `{name}` (en gras), `{old}`, `{new}`, `{below}` (« le Platine », « l'Or » : article compris, donc jamais en début de phrase ni après « de ») |
 | `tier_up` / `tier_down` | Changement de tier (Gold I → Platinum IV) | `{name}` (en gras), `{old}`, `{new}` |

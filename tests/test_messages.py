@@ -103,3 +103,8 @@ def test_pas_de_classee_hors_fichiers_ranked(key: str) -> None:
             assert not re.search(r"\bLP\b|ranked|class[ée]e|ladder|elo hell|\bclimb\b", text, re.I), (
                 f"messages/{lang}/{key}.txt : « {text} » → {key.split('_')[0]}…_ranked.txt"
             )
+
+
+def test_pire_joueur_toujours_explicite() -> None:
+    for lang, start in (("fr", "Pire joueur de la game."), ("en", "Worst player of the game.")):
+        assert all(text.startswith(start) for text in MESSAGE_VARIANTS["worst_player"][lang])
