@@ -4,7 +4,7 @@ description: What BotDiff stores, why, for how long, and how to have it deleted.
 
 # Privacy Policy
 
-*Last updated: December 28, 2026*
+*Last updated: December 29, 2026*
 
 This page covers the public BotDiff bot and this website. BotDiff is run by its contributors ("we"). Its [source code](https://github.com/obitw/botdiff) is public, so everything below can be checked. If someone else hosts their own copy of the bot, they are responsible for it, not us.
 
@@ -18,7 +18,7 @@ This page covers the public BotDiff bot and this website. BotDiff is run by its 
 - what the alerts need: current streak, last game seen, game in progress, last session recap;
 - the rank goal, if there is one: target, deadline, progress.
 
-**About Discord members**: the Discord ID of a member linked to a tracked account (`/link`, or `/add` with a member). Nothing is stored in the database for other members.
+**About Discord members**: the Discord ID of a member linked to a tracked account (`/link`, or `/add` with a member), and of a member who votes on a game: their choice, the date and the result. Nothing is stored in the database for other members.
 
 **About each Discord server**: its ID, the alert channel's ID, the language and the settings.
 
@@ -59,6 +59,7 @@ The bot's database is on the server that runs it.
 | Tracked account, games, rank, goal | until the account is removed with `/remove` |
 | LP history | until no server tracks the account anymore |
 | Link with a Discord member | until `/unlink`, or the account's removal |
+| Votes on games | no automatic deletion |
 | Server settings | no automatic deletion |
 | Details of finished games (cache) | no automatic deletion |
 | Riot ID and region (cache) | used for 24 hours, then refreshed on the next request; the old entry isn't always erased right away |
@@ -73,6 +74,7 @@ The bot's database is on the server that runs it.
 
 - **Stop an account from being tracked**: `/remove` on each server that tracks it. Its games, its rank and its goal on that server are deleted from the database immediately. If the server restricts `/remove`, ask one of its managers.
 - **Remove the link with your Discord account**: `/unlink`. You can always do it for yourself.
+- **Delete your votes on games**: there is no command, [contact us](#contact).
 - **Remove only a goal**: `/goal`, action *Give up my goal*.
 - **Everything else** (backups, cache, logs, settings of a server the bot has left, or an account tracked on a server you aren't in): there is no command for it, [contact us](#contact).
 

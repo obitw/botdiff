@@ -8,6 +8,7 @@ Tables :
   • guild_options    – réglages oui/non de chaque serveur (/settings), seulement ceux qui ont été changés
   • goals            – objectif de rang de chaque compte suivi (voir goals.py)
   • live_alerts      – alertes de début de partie, auxquelles l'alerte de fin répond
+  • predictions      – pronos des membres sur les parties en cours (voir predictions.py)
   • lp_history       – LP de chaque compte après ses classées Solo/Duo (courbe de /profile, voir lp_history.py)
 
 tracked_players.session_recap_at : fin de la dernière partie prise en compte par les récaps
@@ -29,6 +30,7 @@ from pathlib import Path
 from i18n import DEFAULT_LANGUAGE
 from lp_history import LpPoint
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, PlayerRef, riot_key
+from predictions import SettledVote, settle
 from ranks import Rank
 from sessions import SessionGame
 
@@ -40,6 +42,7 @@ GUILD_OPTIONS: dict[str, bool] = {
     "managers_only": False,  # /add et /remove réservés à « Gérer le serveur »
     "daily_lp": True,  # bilan LP du jour, posté après minuit
     "live_alerts": True,  # alerte quand un joueur suivi lance une partie
+    "predictions": True,  # boutons de prono sous cette alerte
 }
 
 
@@ -359,6 +362,26 @@ def _migration_17_live_alerts(conn: sqlite3.Connection) -> None:
     )
 
 
+def _migration_18_predictions(conn: sqlite3.Connection) -> None:
+    # `is_right` vide : partie pas encore finie. `ended` : plus de vote possible.
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS predictions (
+            guild_id INTEGER NOT NULL,
+            game_id  INTEGER NOT NULL,
+            user_id  INTEGER NOT NULL,
+            team_id  INTEGER NOT NULL,
+            voted_at INTEGER NOT NULL,
+            is_right INTEGER,
+            points   INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY (guild_id, game_id, user_id)
+        )
+        """
+    )
+    if "ended" not in _columns(conn, "live_alerts"):
+        conn.execute("ALTER TABLE live_alerts ADD COLUMN ended INTEGER NOT NULL DEFAULT 0")
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -378,6 +401,7 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_15_key_change,
     _migration_16_unused,
     _migration_17_live_alerts,
+    _migration_18_predictions,
 ]
 
 LIVE_ALERT_KEPT_S = 24 * 3600  # une partie est finie bien avant
@@ -591,8 +615,9 @@ class Database:
         with self.conn:
             self.conn.execute("DELETE FROM live_alerts WHERE sent_at < ?", (now - LIVE_ALERT_KEPT_S,))
             self.conn.execute(
-                "INSERT OR REPLACE INTO live_alerts (guild_id, game_id, channel_id, message_id, sent_at)"
-                " VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO live_alerts (guild_id, game_id, channel_id, message_id, sent_at)"
+                " VALUES (?, ?, ?, ?, ?) ON CONFLICT(guild_id, game_id) DO UPDATE SET"
+                " channel_id=excluded.channel_id, message_id=excluded.message_id, sent_at=excluded.sent_at",
                 (guild_id, game_id, channel_id, message_id, now),
             )
 
@@ -603,6 +628,70 @@ class Database:
             (guild_id, game_id, channel_id),
         ).fetchone()
         return row["message_id"] if row else None
+
+    # ── Pronos ──────────────────────────────────────────────
+    def predictions_open(self, guild_id: int, game_id: int) -> bool:
+        """La partie a été annoncée sur ce serveur et le bot n'en a pas encore vu la fin."""
+        row = self.conn.execute(
+            "SELECT ended FROM live_alerts WHERE guild_id=? AND game_id=?", (guild_id, game_id)
+        ).fetchone()
+        return row is not None and not row["ended"]
+
+    def add_prediction(self, guild_id: int, game_id: int, user_id: int, team_id: int) -> bool:
+        """Enregistre un vote. False si ce membre a déjà voté."""
+        with self.conn:
+            cursor = self.conn.execute(
+                "INSERT OR IGNORE INTO predictions (guild_id, game_id, user_id, team_id, voted_at)"
+                " VALUES (?, ?, ?, ?, ?)",
+                (guild_id, game_id, user_id, team_id, int(time.time())),
+            )
+        return cursor.rowcount > 0
+
+    def prediction_counts(self, guild_id: int, game_id: int) -> dict[int, int]:
+        """Nombre de votes par équipe."""
+        rows = self.conn.execute(
+            "SELECT team_id, COUNT(*) AS votes FROM predictions WHERE guild_id=? AND game_id=? GROUP BY team_id",
+            (guild_id, game_id),
+        )
+        return {row["team_id"]: row["votes"] for row in rows}
+
+    def settle_predictions(
+        self, guild_id: int, game_id: int, winner: int | None, ended_at: int | None
+    ) -> list[SettledVote]:
+        """Fin de partie : ferme les votes et attribue les points. Sans vainqueur (remake), rien ne compte.
+
+        Les votes faits après la fin (le bot la voit avec quelques minutes de retard) sont effacés.
+        """
+        game = (guild_id, game_id)
+        with self.conn:
+            self.conn.execute("UPDATE live_alerts SET ended=1 WHERE guild_id=? AND game_id=?", game)
+            if winner is None or ended_at is not None:
+                self.conn.execute(
+                    "DELETE FROM predictions WHERE guild_id=? AND game_id=? AND is_right IS NULL AND voted_at>=?",
+                    (*game, 0 if winner is None else ended_at),
+                )
+            rows = self.conn.execute(
+                "SELECT user_id, team_id FROM predictions WHERE guild_id=? AND game_id=? AND is_right IS NULL"
+                " ORDER BY voted_at, user_id",
+                game,
+            ).fetchall()
+            if winner is None or not rows:
+                return []
+            votes = settle({row["user_id"]: row["team_id"] for row in rows}, winner)
+            self.conn.executemany(
+                "UPDATE predictions SET is_right=?, points=? WHERE guild_id=? AND game_id=? AND user_id=?",
+                [(vote.right, vote.points, *game, vote.user_id) for vote in votes],
+            )
+        return votes
+
+    def settled_predictions(self, guild_id: int) -> list[SettledVote]:
+        """Pronos terminés du serveur, du plus ancien au plus récent."""
+        rows = self.conn.execute(
+            "SELECT user_id, is_right, points FROM predictions WHERE guild_id=? AND is_right IS NOT NULL"
+            " ORDER BY voted_at, game_id",
+            (guild_id,),
+        )
+        return [SettledVote(row["user_id"], bool(row["is_right"]), row["points"]) for row in rows]
 
     def update_streak(self, puuid: str, guild_id: int, streak: int) -> None:
         with self.conn:

@@ -25,11 +25,13 @@ from embeds.leaderboard import build_week_cards
 from embeds.live import build_live_card
 from embeds.match import alert_text, build_match_embed
 from embeds.message import card_message
+from embeds.predictions import prediction_result_text, prediction_view
 from embeds.session import build_session_card
 from goals import Goal, GoalStatus, State, evaluate, player_rank, target_label, total_lp
 from i18n import DEFAULT_LANGUAGE, t, variant, variant_key
 from leaderboard import TIMEZONE, Week, counts_for_leaderboard
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, LiveGame, Match, match_sort_key
+from predictions import predictable_teams, winning_team
 from ranks import LpChange, Rank, RankChange, detect_rank_change, ranks_from_entries
 from riot_api import RiotAPIError
 from sessions import finished_sessions, worth_a_recap
@@ -217,6 +219,12 @@ def _last_ranked_matches(
             if match.is_ranked and participant and not match.is_remake(participant):
                 last[(player.puuid, match.queue_id)] = match.match_id
     return last
+
+
+def _game_id(match: Match) -> int | None:
+    """« EUW1_123 » → 123, le numéro donné par Spectator-V5."""
+    number = match.match_id.rpartition("_")[2]
+    return int(number) if number.isdigit() else None
 
 
 async def _send(channel: Any, what: str, **message: Any) -> discord.Message | None:
@@ -603,13 +611,17 @@ class TrackingCog(commands.Cog):
         lang: str = DEFAULT_LANGUAGE,
     ) -> None:
         lp_deltas = lp_deltas or {}
+        guild_id = players[0].guild_id
         # Pas d'alerte pour un remake : il ne compte nulle part.
         players = [
             p
             for p in players
             if (part := match.participant(p.puuid)) is not None and not match.is_remake(part)
         ]
+        game_id = _game_id(match)
         if not players:
+            if game_id is not None:
+                self.bot.db.settle_predictions(guild_id, game_id, None, None)
             return
         # ARAM, Arène et modes spéciaux : alerte seule, sans toucher aux stats ni aux séries.
         counted = counts_for_leaderboard(match)
@@ -625,7 +637,11 @@ class TrackingCog(commands.Cog):
             lp=lp,
             lang=lang,
         )
-        intro = alert_text(match, refs, self.bot.variants, players[0].guild_id, lang)
+        intro = alert_text(match, refs, self.bot.variants, guild_id, lang)
+        if game_id is not None:
+            votes = self.bot.db.settle_predictions(guild_id, game_id, winning_team(match), match.ended_at)
+            if votes:
+                intro = f"{intro}\n{prediction_result_text(votes, lang)}"
         what = f"l'alerte du match {match.match_id}"
         message = card_message(embeds, files, view, intro)
         if (reference := self._live_alert_reference(match, players[0].guild_id, channel)) is not None:
@@ -648,8 +664,8 @@ class TrackingCog(commands.Cog):
         self, match: Match, guild_id: int, channel: Any
     ) -> discord.MessageReference | None:
         """L'alerte de début de cette partie, pour y répondre. Supprimée entre-temps : Discord l'ignore."""
-        game_id = match.match_id.rpartition("_")[2]  # « EUW1_123 » → 123, le numéro donné par Spectator-V5
-        message_id = self.bot.db.live_alert(guild_id, int(game_id), channel.id) if game_id.isdigit() else None
+        game_id = _game_id(match)
+        message_id = self.bot.db.live_alert(guild_id, game_id, channel.id) if game_id is not None else None
         if message_id is None:
             return None
         return discord.MessageReference(
@@ -721,7 +737,12 @@ class TrackingCog(commands.Cog):
             key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed, files = await build_live_card(game, game_players, lang)
-            message = card_message([embed], files, content=intro)
+            view = None
+            if self.bot.db.get_option(guild_id, "predictions"):
+                view = prediction_view(
+                    game_id, predictable_teams(game, [p.puuid for p in game_players]), lang
+                )
+            message = card_message([embed], files, view, intro)
             if sent := await _send(channel, f"l'alerte en game (partie {game_id})", **message):
                 self.bot.db.save_live_alert(guild_id, game_id, channel.id, sent.id)
                 log_event(

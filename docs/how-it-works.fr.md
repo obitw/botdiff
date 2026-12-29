@@ -16,6 +16,14 @@ Pas d'alerte pour les parties personnalisées, l'entraînement et les tutoriels.
 
 ![Alerte en game](images/live.png){ width="560" }
 
+## Pronos
+
+Sous l'alerte en game, deux boutons permettent de voter : **Win** ou **Lose** (**Bleus** ou **Rouges** si les joueurs suivis s'affrontent). Un seul vote par personne et par partie, jusqu'à la fin de la partie. L'alerte de fin dit qui avait raison.
+
+Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n'y a pas de mise : une erreur ne coûte rien. Les remakes et l'Arène ne comptent pas, et un joueur lié avec `/link` ne peut pas voter sur sa propre partie.
+
+`/pronos` affiche le classement du serveur. [`/settings`](commands.md#settings) permet de couper les pronos.
+
 ## Alerte de fin de partie
 
 À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. Le message répond à l'alerte en game de la même partie.

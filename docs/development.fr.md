@@ -27,6 +27,7 @@ services.py           chargement des profils et historiques, erreurs montrées �
 riot_api.py           client de l'API Riot : limites de débit, cache
 disk_cache.py         cache sur disque (cache.db)
 lolalytics.py         moyennes par champion
+predictions.py        pronos : points et classement
 key_change.py         changement de clé Riot
 models.py             données d'une partie
 ranks.py, goals.py, sessions.py, leaderboard.py, daily_lp.py, lp_history.py

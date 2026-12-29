@@ -255,6 +255,8 @@ class FakeInteraction:
         self.namespace = types.SimpleNamespace(**namespace)
         self.deferred = False
         self.sent: list[dict[str, Any]] = []
+        self.edited: list[Any] = []
+        self.edit_error: Exception | None = None
         it = self
 
         class _Response:
@@ -266,6 +268,13 @@ class FakeInteraction:
 
             async def send_message(self, content: str | None = None, **kwargs: Any) -> None:
                 it.sent.append(_received(content, kwargs))
+
+            async def edit_message(self, view: Any) -> None:
+                if it.edit_error is not None:
+                    raise it.edit_error
+                assert view.to_components()
+                it.edited.append(view)
+                it.deferred = True
 
         class _Followup:
             async def send(self, content: str | None = None, **kwargs: Any) -> None:
