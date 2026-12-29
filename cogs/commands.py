@@ -22,11 +22,13 @@ from embeds.leaderboard import build_week_cards
 from embeds.match import alert_text, build_match_embed
 from embeds.message import card_message
 from embeds.players import build_list_embed
+from embeds.predictions import build_predictions_embed
 from embeds.session import build_session_card
 from embeds.utils import Champion, champion_choices, find_champion
 from i18n import LANGUAGES, t
 from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
 from models import PlayerRef, name_key, split_riot_id
+from predictions import ranking
 from ranks import TIER_ORDER
 from riot_api import RiotAPIError
 from services import (
@@ -62,6 +64,7 @@ SETTING_NAMES = {
     "managers_only": _("Only managers can add and remove players"),
     "daily_lp": _("Daily LP recap"),
     "live_alerts": _("Game started alerts"),
+    "predictions": _("Win or lose predictions"),
 }
 
 # Les messages citent des membres sans les notifier.
@@ -276,6 +279,16 @@ class CommandsCog(GoalCommands, commands.Cog):
         await interaction.response.defer(thinking=True)
         embeds, files = await build_week_cards(results, games, week, title, lang)
         await interaction.followup.send(**card_message(embeds, files))
+
+    @app_commands.guild_only()
+    @app_commands.command(
+        name="pronos", description=_("Prediction ranking: who sees wins and losses coming.")
+    )
+    async def pronos(self, interaction: discord.Interaction) -> None:
+        assert interaction.guild_id is not None
+        predictors = ranking(self.bot.db.settled_predictions(interaction.guild_id))
+        embed = build_predictions_embed(predictors, self.lang(interaction))
+        await interaction.response.send_message(embed=embed, allowed_mentions=NO_PING)
 
     # ── Administration ──────────────────────────────────────
     @app_commands.guild_only()

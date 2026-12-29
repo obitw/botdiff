@@ -4,7 +4,7 @@ description: Ce que BotDiff enregistre, pourquoi, combien de temps, et comment l
 
 # Politique de confidentialité
 
-*Dernière mise à jour : 28 décembre 2026*
+*Dernière mise à jour : 29 décembre 2026*
 
 Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses contributeurs (« nous »). Son [code source](https://github.com/obitw/botdiff) est public : tout ce qui suit peut être vérifié. Si quelqu'un héberge sa propre copie du bot, c'est cette personne qui en est responsable, pas nous.
 
@@ -18,7 +18,7 @@ Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses
 - ce qu'il faut pour les alertes : série en cours, dernière partie vue, partie en cours, dernier récap de session ;
 - l'objectif de rang, s'il y en a un : rang visé, date limite, progression.
 
-**Sur les membres Discord** : l'ID Discord d'un membre lié à un compte suivi (`/link`, ou `/add` avec un membre). Rien n'est enregistré dans la base pour les autres membres.
+**Sur les membres Discord** : l'ID Discord d'un membre lié à un compte suivi (`/link`, ou `/add` avec un membre), et celui d'un membre qui vote sur une partie : son choix, la date et le résultat. Rien n'est enregistré dans la base pour les autres membres.
 
 **Sur chaque serveur Discord** : son ID, l'ID du salon des alertes, la langue et les réglages.
 
@@ -59,6 +59,7 @@ La base de données du bot se trouve sur le serveur qui le fait tourner.
 | Compte suivi, parties, rang, objectif | jusqu'au retrait du compte avec `/remove` |
 | Historique des LP | jusqu'à ce que plus aucun serveur ne suive le compte |
 | Lien avec un membre Discord | jusqu'à `/unlink`, ou au retrait du compte |
+| Votes sur les parties | pas de suppression automatique |
 | Réglages du serveur | pas de suppression automatique |
 | Détail des parties terminées (cache) | pas de suppression automatique |
 | Riot ID et région (cache) | utilisés 24 heures, puis actualisés à la demande suivante ; l'ancienne entrée n'est pas toujours effacée tout de suite |
@@ -73,6 +74,7 @@ La base de données du bot se trouve sur le serveur qui le fait tourner.
 
 - **Ne plus faire suivre un compte** : `/remove` sur chaque serveur qui le suit. Ses parties, son rang et son objectif sur ce serveur sont effacés de la base immédiatement. Si le serveur restreint `/remove`, demandez à l'un de ses gérants.
 - **Retirer le lien avec votre compte Discord** : `/unlink`. Vous pouvez toujours le faire pour vous-même.
+- **Effacer ses votes sur les parties** : il n'y a pas de commande, [contactez-nous](#contact).
 - **Retirer seulement un objectif** : `/goal`, action *Abandonner mon objectif*.
 - **Tout le reste** (sauvegardes, cache, logs, réglages d'un serveur que le bot a quitté, ou compte suivi sur un serveur où vous n'êtes pas) : il n'y a pas de commande, [contactez-nous](#contact).
 

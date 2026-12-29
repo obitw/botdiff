@@ -16,6 +16,14 @@ No alert for custom games, the practice tool and tutorials. [`/settings`](comman
 
 ![Game started alert](images/live.png){ width="560" }
 
+## Predictions
+
+Two buttons under the game started alert let you vote: **Win** or **Lose** (**Blue** or **Red** if the tracked players face each other). One vote per person and per game, until the game ends. The end-of-game alert says who was right.
+
+A right call earns **1 point**, or **2** if the majority was wrong. Nothing is staked: a wrong call costs nothing. Remakes and Arena don't count, and a player linked with `/link` can't vote on their own game.
+
+`/pronos` shows the server's ranking. [`/settings`](commands.md#settings) turns predictions off.
+
 ## End-of-game alert
 
 At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. The message replies to the game started alert of the same game.

@@ -20,6 +20,7 @@ Un Riot ID, c'est un pseudo et un tag : `Faker#T1`. Pour un joueur **déjà suiv
 | `/compare` | Deux joueurs face à face | tout le monde |
 | `/leaderboard` | Classement de la semaine | tout le monde |
 | `/goal` | Objectifs de rang | voir [Objectifs de rang](#objectifs-de-rang) |
+| `/pronos` | Classement des pronos | tout le monde |
 | `/setup_channel` | Choisir le salon des alertes | gestionnaires |
 | `/language` | Langue du bot sur le serveur | gestionnaires |
 | `/settings` | Voir ou changer les réglages du serveur | gestionnaires |
@@ -112,6 +113,10 @@ Voir [ce qui compte](how-it-works.md#classement-de-la-semaine).
 
 ![/leaderboard](images/leaderboard.png){ width="520" }
 
+### `/pronos` — classement des pronos
+
+Les dix meilleurs du serveur : points, taux de réussite et meilleure série. Voir [les pronos](how-it-works.md#pronos).
+
 ## Objectifs de rang
 
 ```
@@ -159,6 +164,7 @@ Sans paramètre, affiche les réglages.
 | Ajout et retrait réservés aux gestionnaires | désactivé | Seuls les gestionnaires peuvent ajouter ou retirer des joueurs |
 | Bilan LP du jour | activé | Poste le [bilan LP](how-it-works.md#bilan-lp-du-jour) chaque nuit |
 | Alertes de début de partie | activé | Annonce les parties qui commencent |
+| Pronos win ou lose | activé | Ajoute les boutons de vote sous ces alertes |
 
 ### `/test_alert` — tester une alerte
 

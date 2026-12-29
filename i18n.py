@@ -157,6 +157,34 @@ MESSAGES: dict[str, dict[str, str]] = {
     },
     "setting_daily_lp": {"fr": "Bilan LP du jour", "en": "Daily LP recap"},
     "setting_live_alerts": {"fr": "Alertes de début de partie", "en": "Game started alerts"},
+    "setting_predictions": {"fr": "Pronos win ou lose", "en": "Win or lose predictions"},
+    # ── Pronos (embeds/predictions.py) ─────────────────────
+    "prediction_win": {"fr": "Win", "en": "Win"},
+    "prediction_lose": {"fr": "Lose", "en": "Lose"},
+    "prediction_blue": {"fr": "Bleus", "en": "Blue"},
+    "prediction_red": {"fr": "Rouges", "en": "Red"},
+    "prediction_saved": {"fr": "🔮 C'est noté : **{choice}**.", "en": "🔮 Locked in: **{choice}**."},
+    "prediction_already": {"fr": "T'as déjà voté. Assume.", "en": "You already voted. Own it."},
+    "prediction_closed": {"fr": "Trop tard, les votes sont fermés.", "en": "Too late, voting is closed."},
+    "prediction_own_game": {
+        "fr": "C'est ta game. Joue au lieu de voter.",
+        "en": "This is your game. Play it instead of voting.",
+    },
+    "prediction_right": {"fr": "🔮 Bien vu : {names} (+{points})", "en": "🔮 Called it: {names} (+{points})"},
+    "prediction_upset": {
+        "fr": "🔮 Contre tout le monde : {names} (+{points})",
+        "en": "🔮 Against the crowd: {names} (+{points})",
+    },
+    "prediction_wrong": {"fr": "🤡 À côté : {names}", "en": "🤡 Way off: {names}"},
+    "predictions_title": {"fr": "Classement des pronos", "en": "Prediction ranking"},
+    "predictions_line": {
+        "fr": "**{place}.** {member} · **{points}** pts · {right}/{total} ({rate} %) · meilleure série : {streak}",
+        "en": "**{place}.** {member} · **{points}** pts · {right}/{total} ({rate}%) · best streak: {streak}",
+    },
+    "predictions_empty": {
+        "fr": "Aucun prono terminé. Vote sous la prochaine alerte de début de partie.",
+        "en": "No finished predictions yet. Vote under the next game started alert.",
+    },
     "tracking_restricted": {
         "fr": "Sur ce serveur, il faut la permission « Gérer le serveur » pour ajouter ou retirer un joueur.",
         "en": 'On this server, adding or removing a player requires the "Manage Server" permission.',
@@ -598,6 +626,10 @@ COMMAND_TEXTS_FR = {
     "Only managers can add and remove players": "Ajout et retrait réservés aux gestionnaires",
     "Game started alerts": "Alertes de début de partie",
     "Daily LP recap": "Bilan LP du jour",
+    "Win or lose predictions": "Pronos win ou lose",
+    "Prediction ranking: who sees wins and losses coming.": (
+        "Classement des pronos : qui voit venir les wins et les loses."
+    ),
     "On": "Activé",
     "Off": "Désactivé",
     "How the bot works: getting started and list of commands.": (

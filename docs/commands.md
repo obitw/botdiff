@@ -20,6 +20,7 @@ A Riot ID is a name and a tag: `Faker#T1`. For a player who is **already tracked
 | `/compare` | Two players face to face | everyone |
 | `/leaderboard` | This week's leaderboard | everyone |
 | `/goal` | Rank goals | see [Rank goals](#rank-goals) |
+| `/pronos` | Prediction ranking | everyone |
 | `/setup_channel` | Choose the alert channel | managers |
 | `/language` | Bot language on the server | managers |
 | `/settings` | See or change the server's settings | managers |
@@ -112,6 +113,10 @@ See [what counts](how-it-works.md#weekly-leaderboard).
 
 ![/leaderboard](images/leaderboard.png){ width="520" }
 
+### `/pronos` — prediction ranking
+
+The server's top ten: points, success rate and best streak. See [predictions](how-it-works.md#predictions).
+
 ## Rank goals
 
 ```
@@ -159,6 +164,7 @@ Without parameters, shows the settings.
 | Only managers can add and remove players | off | Only managers can add or remove players |
 | Daily LP recap | on | Posts the [LP recap](how-it-works.md#daily-lp-recap) every night |
 | Game started alerts | on | Announces games as they start |
+| Win or lose predictions | on | Adds the vote buttons under these alerts |
 
 ### `/test_alert` — preview an alert
 

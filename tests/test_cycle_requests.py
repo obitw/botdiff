@@ -18,6 +18,14 @@ def in_game(riot, puuid: str, start_ms: int = START_S * 1000) -> None:
     riot.live_games[puuid] = {**make_live_game(1, [(puuid, 103, 100)]), "gameStartTime": start_ms}
 
 
+def is_end_alert(message) -> bool:
+    """Alerte de fin de partie : la seule avec un bouton Détails (celle de début a les pronos)."""
+    return any(
+        (getattr(button, "item", button).custom_id or "").startswith("details:")
+        for button in buttons_of(message)
+    )
+
+
 async def ids_requested(tracking, riot, now: float) -> int:
     riot.calls.clear()
     await tracking.run_cycle(now=now)
@@ -52,11 +60,11 @@ async def test_fin_de_partie_detectee_des_qu_elle_est_finie(tracked_bot, trackin
     in_game(riot, PA)
     riot.match_ids[PA] = ["EUW1_200", "EUW1_100"]  # ne devrait pas être lu en pleine partie
     await tracking.run_cycle(now=START_S + MID_GAME_SKIP_SECONDS)
-    assert not any(buttons_of(m) for m in channel.sent)  # pas d'alerte de fin : historique pas lu
+    assert not any(is_end_alert(m) for m in channel.sent)  # pas d'alerte de fin : historique pas lu
 
     del riot.live_games[PA]
     await tracking.run_cycle(now=START_S + 1800)
-    assert any(buttons_of(m) for m in channel.sent)  # alerte de fin de partie
+    assert any(is_end_alert(m) for m in channel.sent)  # alerte de fin de partie
 
 
 async def test_details_des_parties_demandes_en_meme_temps(tracked_bot, tracking, riot, channel) -> None:
@@ -78,7 +86,7 @@ async def test_details_des_parties_demandes_en_meme_temps(tracked_bot, tracking,
 
     assert peak == 3
     # Alertes toujours dans l'ordre chronologique des parties.
-    alerts = [m for m in channel.sent if buttons_of(m)]
+    alerts = [m for m in channel.sent if is_end_alert(m)]
     assert [_match_id(m) for m in alerts] == ["EUW1_300", "EUW1_301", "EUW1_400"]
 
 
@@ -121,7 +129,7 @@ async def test_guet_arrete_quand_la_partie_est_publiee(
     del riot.live_games[PA]
     riot.match_ids[PA] = ["EUW1_400", *riot.match_ids[PA]]  # partie sans Bob
     assert await ids_requested(tracking, riot, START_S + 240) == 1
-    assert any(buttons_of(m) for m in channel.sent)  # partie annoncée
+    assert any(is_end_alert(m) for m in channel.sent)  # partie annoncée
     assert await ids_requested(tracking, riot, START_S + 360) == 0  # plus besoin de guetter
 
 
@@ -145,12 +153,12 @@ async def test_meme_partie_une_seule_alerte_si_spectator_rate_un_joueur(
     riot.match_ids = {PA: ["EUW1_200", "EUW1_100"], PB: ["EUW1_300", "EUW1_200", "EUW1_100"]}
     assert await ids_requested(tracking, riot, START_S + 240) == 2
 
-    alerts = [m for m in channel.sent if buttons_of(m)]
+    alerts = [m for m in channel.sent if is_end_alert(m)]
     assert [_match_id(m) for m in alerts] == ["EUW1_200", "EUW1_300"]
     assert alerts[0]["content"] in variants_of("game_won_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
 
     await tracking.run_cycle(now=START_S + 240 + IDLE_RECHECK_SECONDS)
-    assert len([m for m in channel.sent if buttons_of(m)]) == 2  # pas de doublon ensuite
+    assert len([m for m in channel.sent if is_end_alert(m)]) == 2  # pas de doublon ensuite
 
 
 async def test_historique_du_coequipier_en_retard_relu_au_cycle_suivant(
@@ -165,7 +173,7 @@ async def test_historique_du_coequipier_en_retard_relu_au_cycle_suivant(
     riot.match_ids[PB] = ["EUW1_200", "EUW1_100"]
     assert await ids_requested(tracking, riot, START_S + 360) == 1
 
-    alerts = [m for m in channel.sent if buttons_of(m)]
+    alerts = [m for m in channel.sent if is_end_alert(m)]
     assert [_match_id(m) for m in alerts] == ["EUW1_200", "EUW1_200"]
 
 
@@ -183,6 +191,6 @@ async def test_coequipier_relu_une_seule_fois_pour_deux_serveurs(
     assert await ids_requested(tracking, riot, START_S + 240) == 2
 
     for salon in (channel, channel_2):
-        alerts = [m for m in salon.sent if buttons_of(m)]
+        alerts = [m for m in salon.sent if is_end_alert(m)]
         assert len(alerts) == 1
         assert len(alerts[0]["files"]) == 2

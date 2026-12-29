@@ -27,6 +27,7 @@ services.py           profile and history loading, errors shown to the user
 riot_api.py           Riot API client: rate limits, cache
 disk_cache.py         disk cache (cache.db)
 lolalytics.py         averages per champion
+predictions.py        predictions: points and ranking
 key_change.py         Riot API key change
 models.py             game data
 ranks.py, goals.py, sessions.py, leaderboard.py, daily_lp.py, lp_history.py
