@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from dataclasses import replace
 from datetime import datetime
 from typing import TYPE_CHECKING
 
@@ -407,6 +408,10 @@ class CommandsCog(GoalCommands, commands.Cog):
             await self._send_example(interaction, notice, False, lang)
             return
         match = await self.bot.riot.get_match(match_ids[0])
+        if interaction.guild_id is not None:
+            # Lié à un membre : il est cité comme dans une vraie alerte.
+            tracked = self.bot.db.player_by_puuid(player.puuid, interaction.guild_id)
+            player = replace(player, discord_id=tracked.discord_id if tracked else None)
         embeds, files, view = await build_match_embed(match, [player], lang=lang)
         intro = alert_text(match, [player], self.bot.variants, interaction.guild_id, lang)
         await interaction.followup.send(**card_message(embeds, files, view, intro))

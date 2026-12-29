@@ -51,7 +51,7 @@ def alert_text(
     match: Match, players: list[PlayerRef], picker: VariantPicker, guild_id: int, lang: str = DEFAULT_LANGUAGE
 ) -> str:
     """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie s'il est suivi."""
-    names = ", ".join(f"**{p.display}**" for p in players)
+    names = ", ".join(p.mention for p in players)
     text = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
     worst = match.worst_player()
     # On ne chambre que les joueurs suivis : un inconnu n'intéresse personne sur le serveur.
@@ -61,7 +61,8 @@ def alert_text(
     line = picker.pick(guild_id, lang, "worst_player")
     # Seul, son pseudo est déjà dans la phrase du dessus ; le KDA et la note sont sur la carte.
     if len(players) > 1:
-        line = t(lang, "worst_player_name", name=tracked.riot_id, line=line)
+        name = tracked.mention if tracked.discord_id else f"**{tracked.riot_id}**"
+        line = t(lang, "worst_player_name", name=name, line=line)
     return f"{text}\n-# {line}"
 
 

@@ -80,10 +80,19 @@ class PlayerRef:
     riot_id: str
     tag: str
     puuid: str
+    discord_id: int | None = field(default=None, compare=False)  # membre Discord lié au compte
 
     @property
     def display(self) -> str:
         return f"{self.riot_id}#{self.tag}"
+
+    @property
+    def mention(self) -> str:
+        """Pour les alertes de partie : le membre lié au compte, sinon le Riot ID en gras.
+
+        À envoyer sans notifier (allowed_mentions), comme le fait card_message.
+        """
+        return f"<@{self.discord_id}>" if self.discord_id else f"**{self.display}**"
 
     def same_name(self, other: PlayerRef) -> bool:
         """Même Riot ID à la casse et aux espaces près (voir name_key)."""

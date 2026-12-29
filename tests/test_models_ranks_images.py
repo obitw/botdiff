@@ -400,3 +400,6 @@ def test_pire_joueur_cite_seulement_s_il_est_suivi() -> None:
     # À plusieurs, il faut dire de qui on parle.
     line = alert_text(match, [carry, feeder], VariantPicker(), 1).split("\n-# ")[1]
     assert line.removeprefix("**Bob** : ") in lines and line.startswith("**Bob** : ")
+    linked = replace(feeder, discord_id=42)
+    line = alert_text(match, [carry, linked], VariantPicker(), 1).split("\n-# ")[1]
+    assert line.removeprefix("<@42> : ") in lines and line.startswith("<@42> : ")
