@@ -30,6 +30,14 @@ Sous l'alerte, des boutons ouvrent le **profil** du joueur, les **détails** des
 
 ![Bouton Détails](images/details.png){ width="520" }
 
+## Clips
+
+Quand un joueur suivi fait un **triple, un quadra ou un penta** sur la Faille, le bot répond à l'alerte avec une vidéo de l'action, quelques minutes après. Un seul clip par partie : le plus gros multi-kill.
+
+Ce n'est pas un enregistrement mais une **reconstitution en 3D**. Les morts, leur moment, leur position et les dégâts viennent de Riot ; les déplacements entre deux kills sont imaginés.
+
+[`/settings`](commands.md#settings) permet de les couper. Sur votre propre instance, ils sont [à activer](installation.md#clips).
+
 ## Rangs
 
 Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. Un changement de tier a droit à une bannière.

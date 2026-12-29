@@ -118,6 +118,7 @@ class Participant:
     plates: int = 0
     cs_10: int = 0  # sbires à 10 minutes
     cs_lead: float = 0  # plus grande avance en CS sur l'adversaire direct
+    largest_multi_kill: int = 0  # 3 = triple, 5 = penta
 
     @property
     def kda(self) -> float:
@@ -154,6 +155,7 @@ class Participant:
             plates=challenges.get("turretPlatesTaken", 0),
             cs_10=challenges.get("laneMinionsFirst10Minutes", 0),
             cs_lead=challenges.get("maxCsAdvantageOnLaneOpponent", 0),
+            largest_multi_kill=p.get("largestMultiKill", 0),
         )
 
 

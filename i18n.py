@@ -157,6 +157,26 @@ MESSAGES: dict[str, dict[str, str]] = {
     },
     "setting_daily_lp": {"fr": "Bilan LP du jour", "en": "Daily LP recap"},
     "setting_live_alerts": {"fr": "Alertes de début de partie", "en": "Game started alerts"},
+    "setting_clips": {
+        "fr": "Clips des triples, quadras et pentas",
+        "en": "Clips of triple, quadra and penta kills",
+    },
+    # ── Clips (clips.py) ───────────────────────────────────
+    "clip_3": {
+        "fr": "🎬 Triple de **{player}**. Action reconstituée.",
+        "en": "🎬 Triple kill by **{player}**. Reconstructed play.",
+    },
+    "clip_4": {
+        "fr": "🎬 QUADRA de **{player}**. Action reconstituée.",
+        "en": "🎬 QUADRA kill by **{player}**. Reconstructed play.",
+    },
+    "clip_5": {
+        "fr": "🎬 PENTAAA de **{player}**. Action reconstituée.",
+        "en": "🎬 PENTAAA by **{player}**. Reconstructed play.",
+    },
+    # Dessinés dans la vidéo.
+    "clip_score": {"fr": "{kills} kills · {deaths} morts", "en": "{kills} kills · {deaths} deaths"},
+    "clip_note": {"fr": "reconstitution", "en": "reconstruction"},
     "tracking_restricted": {
         "fr": "Sur ce serveur, il faut la permission « Gérer le serveur » pour ajouter ou retirer un joueur.",
         "en": 'On this server, adding or removing a player requires the "Manage Server" permission.',
@@ -598,6 +618,7 @@ COMMAND_TEXTS_FR = {
     "Only managers can add and remove players": "Ajout et retrait réservés aux gestionnaires",
     "Game started alerts": "Alertes de début de partie",
     "Daily LP recap": "Bilan LP du jour",
+    "Clips of triple, quadra and penta kills": "Clips des triples, quadras et pentas",
     "On": "Activé",
     "Off": "Désactivé",
     "How the bot works: getting started and list of commands.": (

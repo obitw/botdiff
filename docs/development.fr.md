@@ -13,6 +13,7 @@ Utilise un bot Discord de test, sur un serveur de test, plutôt que le bot de pr
 
 ```bash
 pytest                                # hors ligne : Riot, Discord et Data Dragon sont simulés
+node --test clip-renderer/test/*.mjs  # mise en scène des clips, sans la 3D
 ruff check . && ruff format --check .
 ```
 
@@ -27,6 +28,8 @@ services.py           chargement des profils et historiques, erreurs montrées �
 riot_api.py           client de l'API Riot : limites de débit, cache
 disk_cache.py         cache sur disque (cache.db)
 lolalytics.py         moyennes par champion
+clips.py              choix du multi-kill à filmer, appel du service de clips
+clip-renderer/        service de clips (Node, three.js, Firefox) : dessine la vidéo
 key_change.py         changement de clé Riot
 models.py             données d'une partie
 ranks.py, goals.py, sessions.py, leaderboard.py, daily_lp.py, lp_history.py

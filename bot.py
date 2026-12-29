@@ -12,6 +12,7 @@ from discord.ext import commands
 
 import key_change
 from audit import command_name, log_command, log_riot, log_storage, mark_received
+from clips import ClipService
 from cogs.backup import BackupCog
 from command_sync import sync_if_changed
 from database import DATA_DIR, Database
@@ -40,6 +41,7 @@ class BotDiff(commands.Bot):
         db: Database,
         disk: DiskCache | None = None,
         max_players: int = DEFAULT_MAX_PLAYERS,
+        clips_url: str | None = None,
         **kwargs: Any,
     ) -> None:
         # Aucun intent privilégié : le bot ne reçoit le contenu que des messages qui le mentionnent.
@@ -51,6 +53,8 @@ class BotDiff(commands.Bot):
         # Moyennes par champion et par rang (commande /champion).
         self.disk = disk
         self.lolalytics = Lolalytics(disk)
+        # Vidéos des multi-kills, faites par un service à part (CLIPS_URL).
+        self.clips = ClipService(clips_url)
         # Formulations des messages : tirées au hasard, sans répéter les dernières (par serveur).
         self.variants = VariantPicker()
 
@@ -163,6 +167,7 @@ class BotDiff(commands.Bot):
         await super().close()  # décharge les cogs (arrête la boucle de suivi)
         await self.riot.close()
         await self.lolalytics.close()
+        await self.clips.close()
         await embed_utils.close_session()
         self.db.close()
         if self.disk is not None:

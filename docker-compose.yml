@@ -7,5 +7,23 @@ services:
     volumes:
       - botdiff_data:/app/data
 
+  # Vidéos des multi-kills, facultatif : démarre seulement avec COMPOSE_PROFILES=clips dans le .env.
+  # Joignable par le bot seulement (aucun port ouvert), et ne reçoit aucune clé.
+  clips:
+    build: ./clip-renderer
+    profiles: [clips]
+    restart: unless-stopped
+    init: true
+    volumes:
+      - clips_cache:/cache
+    # Le bot passe avant : le rendu prend le processeur qui reste, et une mémoire limitée.
+    cpu_shares: 128
+    mem_limit: 3g
+    shm_size: 256m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
 volumes:
   botdiff_data:
+  clips_cache:

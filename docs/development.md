@@ -13,6 +13,7 @@ Use a test Discord bot, on a test server, rather than the production bot.
 
 ```bash
 pytest                                # offline: Riot, Discord and Data Dragon are mocked
+node --test clip-renderer/test/*.mjs  # clip staging, without 3D
 ruff check . && ruff format --check .
 ```
 
@@ -27,6 +28,8 @@ services.py           profile and history loading, errors shown to the user
 riot_api.py           Riot API client: rate limits, cache
 disk_cache.py         disk cache (cache.db)
 lolalytics.py         averages per champion
+clips.py              picks the multi-kill to film, calls the clip service
+clip-renderer/        clip service (Node, three.js, Firefox): draws the video
 key_change.py         Riot API key change
 models.py             game data
 ranks.py, goals.py, sessions.py, leaderboard.py, daily_lp.py, lp_history.py

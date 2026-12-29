@@ -36,6 +36,7 @@ Then, on the Discord server: `/setup_channel` in the alert channel, then `/add` 
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Time zone of the leaderboard and the daily messages |
 | `BOTDIFF_FORCE_SYNC` | | `1` to send the slash commands to Discord again at startup |
 | `BACKUP_WEBHOOK` | | Discord webhook for [backups](#database-backups) (optional) |
+| `CLIPS_URL` | | Address of the [clips](#clips) service (optional) |
 
 ## Docker
 
@@ -46,6 +47,24 @@ git pull && docker compose up -d --build   # update by hand
 ```
 
 The data is in the `botdiff_data` volume.
+
+## Clips
+
+[Clips](how-it-works.md#clips) are rendered by a second container, `clips`. To enable it, add these two lines to `.env`, then run `docker compose up -d --build` again:
+
+```
+COMPOSE_PROFILES=clips
+CLIPS_URL=http://clips:8080
+```
+
+Allow for 2 GB of memory and 2 GB of disk space. A clip takes about 3 minutes on 2 cores, without a graphics card; the bot keeps priority.
+
+To turn clips off everywhere, remove these lines, then run `docker compose up -d` and `docker compose rm -sf clips`.
+
+!!! warning "Riot's rights"
+    The videos show League of Legends models and map. [Riot's rules](https://www.riotgames.com/en/legal) on using its art in an application are strict: it's up to you to decide whether to enable them.
+
+    BotDiff was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
 
 ## Database backups
 

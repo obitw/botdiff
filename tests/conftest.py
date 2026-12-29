@@ -134,6 +134,7 @@ class FakeRiot(RiotAPI):
         self.fail_match_ids: dict[str, Exception] = {}
         self.accounts = {PA: ("Alice", "EUW"), PB: ("Bob", "EUW")}
         self.calls: Counter[str] = Counter()
+        self.timelines: dict[str, dict[str, Any]] = {}
         self.live_games: dict[str, dict[str, Any]] = {}  # puuid → partie en cours (Spectator-V5)
         self.fail_live: dict[str, Exception] = {}
         self.platforms: dict[str, str] = {}  # puuid → serveur de jeu (euw1 si absent)
@@ -155,6 +156,12 @@ class FakeRiot(RiotAPI):
         if match_id not in MATCHES:
             raise RiotAPIError(404, "match not found")
         return copy.deepcopy(MATCHES[match_id])
+
+    async def get_match_timeline(self, match_id: str):
+        self.calls["timeline"] += 1
+        if match_id not in self.timelines:
+            raise RiotAPIError(404, "timeline not found")
+        return copy.deepcopy(self.timelines[match_id])
 
     async def get_league_entries_by_puuid(self, platform: str, puuid: str):
         self.calls["league"] += 1

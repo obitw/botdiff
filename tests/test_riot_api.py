@@ -260,6 +260,7 @@ async def test_cache_limite_en_taille(monkeypatch) -> None:
         ("https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/p", "league-v4"),
         ("https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/p/ids?count=5", "match-v5 ids"),
         ("https://europe.api.riotgames.com/lol/match/v5/matches/EUW1_1", "match-v5 match"),
+        ("https://europe.api.riotgames.com/lol/match/v5/matches/EUW1_1/timeline", "match-v5 timeline"),
     ],
 )
 def test_endpoint_name(url, name) -> None:

@@ -24,6 +24,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest
+      - run: node --test clip-renderer/test/*.mjs
 
   deploy:
     needs: tests

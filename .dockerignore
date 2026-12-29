@@ -16,4 +16,5 @@ ruff.toml
 .ruff_cache/
 docs/
 tools/
+clip-renderer/
 README.md

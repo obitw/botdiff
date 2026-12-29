@@ -34,6 +34,7 @@ SUMMONER_V4_URL = "https://{platform}.api.riotgames.com/lol/summoner/v4/summoner
 LEAGUE_V4_PUUID_URL = "https://{platform}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
 MATCH_V5_IDS_URL = "https://{region}.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
 MATCH_V5_DETAIL_URL = "https://{region}.api.riotgames.com/lol/match/v5/matches/{match_id}"
+MATCH_V5_TIMELINE_URL = MATCH_V5_DETAIL_URL + "/timeline"
 SPECTATOR_V5_URL = "https://{platform}.api.riotgames.com/lol/spectator/v5/active-games/by-summoner/{puuid}"
 
 # Limites d'une clé de développement : 20 requêtes / 1 s et 100 requêtes / 2 min.
@@ -85,7 +86,8 @@ def endpoint_name(url: str) -> str:
         if path.startswith(prefix):
             return name
     if path.startswith("/lol/match/v5/matches/"):
-        return "match-v5 ids" if path.endswith("/ids") else "match-v5 match"
+        kind = path.rsplit("/", 1)[-1]
+        return f"match-v5 {kind if kind in ('ids', 'timeline') else 'match'}"
     return "/".join(path.strip("/").split("/")[:3]) or "?"
 
 
@@ -400,10 +402,16 @@ class RiotAPI:
         return await self._request(url, params=params)
 
     async def get_match_detail(self, match_id: str) -> dict[str, Any]:
+        return await self._request(self._match_url(MATCH_V5_DETAIL_URL, match_id))
+
+    async def get_match_timeline(self, match_id: str) -> dict[str, Any]:
+        """Déroulé de la partie : positions chaque minute, kills et dégâts reçus."""
+        return await self._request(self._match_url(MATCH_V5_TIMELINE_URL, match_id))
+
+    def _match_url(self, template: str, match_id: str) -> str:
         platform = platform_of_match(match_id)
         region = PLATFORM_REGIONS[platform] if platform else self.region
-        url = MATCH_V5_DETAIL_URL.format(region=region, match_id=match_id)
-        return await self._request(url)
+        return template.format(region=region, match_id=match_id)
 
     async def get_match(self, match_id: str) -> Match:
         """Détail d'une partie, depuis le cache si possible.

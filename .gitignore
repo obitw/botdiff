@@ -7,3 +7,4 @@ botdiff.db
 .venv/
 site/
 VERSION
+node_modules/

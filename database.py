@@ -40,6 +40,7 @@ GUILD_OPTIONS: dict[str, bool] = {
     "managers_only": False,  # /add et /remove réservés à « Gérer le serveur »
     "daily_lp": True,  # bilan LP du jour, posté après minuit
     "live_alerts": True,  # alerte quand un joueur suivi lance une partie
+    "clips": True,  # vidéo des triples, quadras et pentas (si le service de clips est installé)
 }
 
 

@@ -159,6 +159,7 @@ Without parameters, shows the settings.
 | Only managers can add and remove players | off | Only managers can add or remove players |
 | Daily LP recap | on | Posts the [LP recap](how-it-works.md#daily-lp-recap) every night |
 | Game started alerts | on | Announces games as they start |
+| Clips of triple, quadra and penta kills | on | Posts a [video of the play](how-it-works.md#clips) |
 
 ### `/test_alert` — preview an alert
 

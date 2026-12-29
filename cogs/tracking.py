@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import io
 import logging
 import math
 import time
@@ -17,6 +18,7 @@ from typing import TYPE_CHECKING, Any
 import discord
 from discord.ext import commands, tasks
 
+from clips import ClipError, best_multi_kill, build_job, clip_candidates
 from daily_lp import compute_day, day_bounds
 from database import Database, GameStats, TrackedPlayer
 from embeds.daily_lp import build_daily_lp_card
@@ -68,6 +70,9 @@ GOAL_REMINDER_TIME = dtime(hour=19, tzinfo=TIMEZONE)
 
 # Bilan LP de la veille. Un peu après minuit : Riot met quelques minutes à publier une partie finie à 23 h 59.
 DAILY_LP_TIME = dtime(hour=0, minute=15, tzinfo=TIMEZONE)
+
+# Un clip prend plusieurs minutes de calcul et ils passent un par un : au-delà, les suivants sont ignorés.
+MAX_PENDING_CLIPS = 4
 
 
 class PlayerActivity:
@@ -232,6 +237,7 @@ class TrackingCog(commands.Cog):
     def __init__(self, bot: BotDiff) -> None:
         self.bot = bot
         self.activity = PlayerActivity()
+        self._clips: set[asyncio.Task[None]] = set()
 
     async def cog_load(self) -> None:
         self.check_matches.start()
@@ -244,6 +250,8 @@ class TrackingCog(commands.Cog):
         self.weekly_recap.cancel()
         self.goal_reminder.cancel()
         self.daily_lp.cancel()
+        for task in self._clips:
+            task.cancel()
 
     # ── Boucle ──────────────────────────────────────────────
     @tasks.loop(minutes=CHECK_INTERVAL_MINUTES)
@@ -630,7 +638,7 @@ class TrackingCog(commands.Cog):
         message = card_message(embeds, files, view, intro)
         if (reference := self._live_alert_reference(match, players[0].guild_id, channel)) is not None:
             message["reference"] = reference
-        if not await _send(channel, what, **message):
+        if not (sent := await _send(channel, what, **message)):
             return
         logger.info("Alerte envoyée pour le match %s (serveur %s).", match.match_id, players[0].guild_id)
         log_event(
@@ -643,6 +651,69 @@ class TrackingCog(commands.Cog):
             key = variant_key("tilt", match.mode)
             index = self.bot.variants.index(player.guild_id, lang, key)
             await _send(channel, "l'alerte tilt", content=tilt_message(player, lang, index, key))
+        self._start_clip(match, players, channel, sent.id, lang)
+
+    def _start_clip(
+        self, match: Match, players: list[TrackedPlayer], channel: Any, alert_id: int, lang: str
+    ) -> None:
+        """Prépare le clip en tâche de fond : le rendu dure plusieurs minutes et ne doit rien retarder."""
+        guild_id = players[0].guild_id
+        if not self.bot.clips.enabled or not self.bot.db.get_option(guild_id, "clips"):
+            return
+        puuids = clip_candidates(match, {p.puuid for p in players})
+        if not puuids:
+            return
+        if len(self._clips) >= MAX_PENDING_CLIPS:
+            logger.warning("Clip du match %s ignoré : trop de clips en attente.", match.match_id)
+            return
+        candidates = {p.puuid: p for p in players if p.puuid in puuids}
+        task = asyncio.create_task(self._post_clip(match, candidates, channel, alert_id, lang))
+        self._clips.add(task)
+        task.add_done_callback(self._clips.discard)
+
+    async def _post_clip(
+        self, match: Match, players: dict[str, TrackedPlayer], channel: Any, alert_id: int, lang: str
+    ) -> None:
+        """Filme le plus gros multi-kill de la partie et le poste en réponse à l'alerte."""
+        try:
+            timeline = await self.bot.riot.get_match_timeline(match.match_id)
+            multi = best_multi_kill(timeline, players)
+            if multi is None:
+                return
+            player = players[multi.puuid]
+            labels = {
+                "player": player.riot_id,
+                # Le score monte pendant la vidéo : le service remplit lui-même ces deux nombres.
+                "score": t(lang, "clip_score", kills="{kills}", deaths="{deaths}"),
+                "note": t(lang, "clip_note"),
+            }
+            video = await self.bot.clips.render(build_job(match, timeline, multi, labels))
+        except (RiotAPIError, ClipError) as exc:
+            logger.error("Clip du match %s impossible : %s", match.match_id, exc)
+            return
+        except Exception:
+            logger.exception("Erreur inattendue pour le clip du match %s", match.match_id)
+            return
+        kills = min(len(multi.kills), 5)
+        if await _send(
+            channel,
+            f"le clip du match {match.match_id}",
+            content=t(lang, f"clip_{kills}", player=player.ref.display),
+            file=discord.File(io.BytesIO(video), "clip.mp4"),
+            reference=discord.MessageReference(
+                message_id=alert_id,
+                channel_id=channel.id,
+                guild_id=player.guild_id,
+                fail_if_not_exists=False,
+            ),
+        ):
+            log_event(
+                "clip",
+                match_id=match.match_id,
+                guild_id=player.guild_id,
+                players=[player.ref.display],
+                kills=kills,
+            )
 
     def _live_alert_reference(
         self, match: Match, guild_id: int, channel: Any

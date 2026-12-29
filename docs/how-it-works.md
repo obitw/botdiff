@@ -30,6 +30,14 @@ Under the alert, buttons open the player's **profile**, the **details** of the 1
 
 ![Details button](images/details.png){ width="520" }
 
+## Clips
+
+When a tracked player gets a **triple, quadra or penta kill** on Summoner's Rift, the bot replies to the alert with a video of the play, a few minutes later. One clip per game: the biggest multi-kill.
+
+It isn't a recording but a **3D reconstruction**. The kills, their timing, their position and the damage come from Riot; the movements between two kills are made up.
+
+[`/settings`](commands.md#settings) turns them off. On your own instance, they have to be [enabled](installation.md#clips).
+
 ## Ranks
 
 The bot announces every division gained or lost, in Solo/Duo and Flex. A tier change gets a banner.

@@ -159,6 +159,7 @@ Sans paramètre, affiche les réglages.
 | Ajout et retrait réservés aux gestionnaires | désactivé | Seuls les gestionnaires peuvent ajouter ou retirer des joueurs |
 | Bilan LP du jour | activé | Poste le [bilan LP](how-it-works.md#bilan-lp-du-jour) chaque nuit |
 | Alertes de début de partie | activé | Annonce les parties qui commencent |
+| Clips des triples, quadras et pentas | activé | Poste une [vidéo de l'action](how-it-works.md#clips) |
 
 ### `/test_alert` — tester une alerte
 

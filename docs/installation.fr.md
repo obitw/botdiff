@@ -36,6 +36,7 @@ Ensuite, sur le serveur Discord : `/setup_channel` dans le salon des alertes, pu
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Fuseau horaire du classement et des messages quotidiens |
 | `BOTDIFF_FORCE_SYNC` | | `1` pour renvoyer les commandes slash à Discord au démarrage |
 | `BACKUP_WEBHOOK` | | Webhook Discord des [sauvegardes](#sauvegardes-de-la-base) (facultatif) |
+| `CLIPS_URL` | | Adresse du service de [clips](#clips) (facultatif) |
 
 ## Docker
 
@@ -46,6 +47,24 @@ git pull && docker compose up -d --build   # mettre à jour à la main
 ```
 
 Les données sont dans le volume `botdiff_data`.
+
+## Clips
+
+Les [clips](how-it-works.md#clips) sont calculés par un second conteneur, `clips`. Pour l'activer, ajoute ces deux lignes au `.env`, puis relance `docker compose up -d --build` :
+
+```
+COMPOSE_PROFILES=clips
+CLIPS_URL=http://clips:8080
+```
+
+Prévois 2 Go de mémoire et 2 Go de disque. Un clip prend environ 3 minutes sur 2 cœurs, sans carte graphique ; le bot reste prioritaire.
+
+Pour les couper partout, retire ces lignes, puis lance `docker compose up -d` et `docker compose rm -sf clips`.
+
+!!! warning "Droits de Riot"
+    Les vidéos montrent les modèles et la carte de League of Legends. Les [règles de Riot](https://www.riotgames.com/en/legal) sur l'usage de ses images dans une application sont strictes : à toi de décider si tu les actives.
+
+    BotDiff was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
 
 ## Sauvegardes de la base
 

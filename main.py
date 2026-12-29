@@ -69,7 +69,14 @@ def main() -> None:
         disk=disk,
         platform=platform,
     )
-    bot = BotDiff(riot_api=riot, db=Database(), disk=disk, max_players=max_players, activity=activity)
+    bot = BotDiff(
+        riot_api=riot,
+        db=Database(),
+        disk=disk,
+        max_players=max_players,
+        clips_url=os.getenv("CLIPS_URL", "").strip(),
+        activity=activity,
+    )
 
     logging.info("Démarrage de BotDiff %s (serveur par défaut %s, région %s)…", version, platform, region)
     bot.run(discord_token, log_handler=None)

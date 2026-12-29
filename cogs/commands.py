@@ -62,6 +62,7 @@ SETTING_NAMES = {
     "managers_only": _("Only managers can add and remove players"),
     "daily_lp": _("Daily LP recap"),
     "live_alerts": _("Game started alerts"),
+    "clips": _("Clips of triple, quadra and penta kills"),
 }
 
 # Les messages citent des membres sans les notifier.
