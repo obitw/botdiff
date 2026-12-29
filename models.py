@@ -118,6 +118,7 @@ class Participant:
     plates: int = 0
     cs_10: int = 0  # sbires à 10 minutes
     cs_lead: float = 0  # plus grande avance en CS sur l'adversaire direct
+    largest_multi_kill: int = 0  # 3 = triple, 5 = penta
 
     @property
     def kda(self) -> float:
@@ -154,6 +155,7 @@ class Participant:
             plates=challenges.get("turretPlatesTaken", 0),
             cs_10=challenges.get("laneMinionsFirst10Minutes", 0),
             cs_lead=challenges.get("maxCsAdvantageOnLaneOpponent", 0),
+            largest_multi_kill=p.get("largestMultiKill", 0),
         )
 
 
@@ -261,11 +263,28 @@ class Match:
         )
         return round(min(max(10 * points + (SCORE_RESULT if p.win else -SCORE_RESULT), 0), 10), 1)
 
-    def worst_player(self) -> Participant | None:
-        """Plus mauvaise note de la partie, les deux équipes confondues (à égalité, le plus de morts)."""
+    def _by_score(self) -> list[Participant]:
+        """De la meilleure à la pire note, les deux équipes confondues (à égalité, le moins de morts d'abord)."""
         scores = [(s, -p.deaths, i) for i, p in enumerate(self.participants)
                   if p.puuid != BOT_PUUID and (s := self.score(p)) is not None]  # fmt: skip
-        return self.participants[min(scores)[2]] if scores else None
+        return [self.participants[i] for _, _, i in sorted(scores, reverse=True)]
+
+    def worst_player(self) -> Participant | None:
+        ranked = self._by_score()
+        return ranked[-1] if ranked else None
+
+    def place(self, participant: Participant) -> int | None:
+        """Place du joueur dans la partie d'après sa note : 1 pour le meilleur. None s'il n'a pas de note."""
+        ranked = self._by_score()
+        return ranked.index(participant) + 1 if participant in ranked else None
+
+    def opponent(self, participant: Participant) -> Participant | None:
+        """Adversaire au même poste ; None sans poste (ARAM, Arène), contre un bot ou dans un remake."""
+        p = participant
+        if not p.position or self.is_remake(p):
+            return None
+        rivals = [x for x in self.participants if x.team_id != p.team_id and x.position == p.position]
+        return rivals[0] if len(rivals) == 1 and rivals[0].puuid != BOT_PUUID else None
 
     def _team_ids(self) -> list[int]:
         return sorted({p.team_id for p in self.participants})

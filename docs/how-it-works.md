@@ -26,13 +26,13 @@ A right call earns **1 point**, or **2** if the majority was wrong. Nothing is s
 
 ## End-of-game alert
 
-At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. The message replies to the game started alert of the same game.
+At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position. The message replies to the game started alert of the same game.
 
 ![End-of-game alert](images/alerte.png){ width="560" }
 
-**The rating out of 10** is inspired by the DPM Score: KDA, farm, gold, damage, vision, matchup against the direct opponent and objectives. In ARAM, it compares the player with their team. An average player is around 5. If the worst player of the game is tracked on the server, the bot teases them.
+**The rating out of 10** is inspired by the DPM Score: KDA, farm, gold, damage, vision, matchup against the direct opponent and objectives. In ARAM, it compares the player with their team. An average player is around 5. The **place** (1st to 10th) is the ranking of these ratings, both teams included. If the worst player of the game is tracked on the server, the bot teases them.
 
-No rating in Arena or co-op modes. Remakes are ignored everywhere.
+No rating or place in Arena or co-op modes. Remakes are ignored everywhere.
 
 Under the alert, buttons open the player's **profile**, the **details** of the 10 players and their **DPM.LOL** page.
 

@@ -26,13 +26,13 @@ Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n
 
 ## Alerte de fin de partie
 
-À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. Le message répond à l'alerte en game de la même partie.
+À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste. Le message répond à l'alerte en game de la même partie.
 
 ![Alerte de fin de partie](images/alerte.png){ width="560" }
 
-**La note sur 10** s'inspire du DPM Score : KDA, farm, or, dégâts, vision, duel avec l'adversaire direct et objectifs. En ARAM, elle compare le joueur à son équipe. Un joueur moyen est autour de 5. Si le pire joueur de la partie est suivi sur le serveur, le bot le chambre.
+**La note sur 10** s'inspire du DPM Score : KDA, farm, or, dégâts, vision, duel avec l'adversaire direct et objectifs. En ARAM, elle compare le joueur à son équipe. Un joueur moyen est autour de 5. La **place** (1er à 10e) est le classement de ces notes, les deux équipes confondues. Si le pire joueur de la partie est suivi sur le serveur, le bot le chambre.
 
-Pas de note en Arène ni dans les modes coopératifs. Les remakes sont ignorés partout.
+Pas de note ni de place en Arène ni dans les modes coopératifs. Les remakes sont ignorés partout.
 
 Sous l'alerte, des boutons ouvrent le **profil** du joueur, les **détails** des 10 joueurs et sa page **DPM.LOL**.
 

@@ -8,6 +8,8 @@ import pytest
 from PIL import Image
 
 import embeds.images as images
+from embeds import cards
+from embeds.cards import game_badges
 from embeds.match import alert_text, intro_key
 from i18n import VariantPicker
 from models import Match, PlayerRef, match_sort_key
@@ -340,6 +342,53 @@ def test_pire_joueur_jamais_un_bot() -> None:
     bot = replace(match.participant("e0"), puuid="BOT")
     parts = tuple(bot if p.puuid == "e0" else p for p in match.participants)
     assert replace(match, participants=parts).worst_player().puuid == "p0"
+
+
+def test_place_dans_la_partie() -> None:
+    match = _full_match(CARRY, FEEDER, AVERAGE)
+    places = [match.place(p) for p in match.participants]
+    assert sorted(places) == list(range(1, len(match.participants) + 1))  # jamais deux fois la même
+    assert match.place(match.participant("p0")) == 1
+    assert match.place(match.worst_player()) == len(match.participants)
+    assert _full_match(CARRY, queue=1700).place(match.participants[0]) is None
+
+
+def test_adversaire_au_meme_poste() -> None:
+    match = _full_match((5, 5, 5, 9000, "TOP"), enemies=((0, 15, 0, 2000, "TOP"), (1, 1, 1, 1000, "JUNGLE")))
+    top = match.participant("p0")
+    assert match.opponent(top).puuid == "e0"
+    assert match.opponent(match.participant("e0")).puuid == "p0"
+    assert match.opponent(replace(top, position="")) is None  # ARAM
+    assert match.opponent(replace(top, position="UTILITY")) is None
+    assert replace(match, duration=200).opponent(top) is None  # remake
+    bot = tuple(replace(p, puuid="BOT") if p.puuid == "e0" else p for p in match.participants)
+    assert replace(match, participants=bot).opponent(top) is None
+
+
+@pytest.mark.parametrize(("multi", "badges"), [(1, ["1st"]), (3, ["1st", "TRIPLE"]), (6, ["1st", "PENTA"])])
+def test_badges_de_la_carte(multi, badges) -> None:
+    match = _full_match(CARRY)
+    player = replace(match.participants[0], largest_multi_kill=multi)
+    match = replace(match, participants=(player, *match.participants[1:]))
+    assert [b.text for b in game_badges(match, player, "en")] == badges
+    last = match.worst_player()
+    assert game_badges(match, last, "fr")[0].text == f"{len(match.participants)}e"
+    assert game_badges(replace(match, duration=200), player, "en") == []
+
+
+async def test_carte_avec_adversaire_et_place(monkeypatch) -> None:
+    match = _full_match((9, 1, 5, 30000, "TOP"), enemies=((0, 15, 0, 2000, "TOP"),))
+
+    async def text_and_picture(embed, name, render):
+        return embed, render()
+
+    monkeypatch.setattr(cards.draw, "illustrate", text_and_picture)
+    monkeypatch.setattr(cards, "draw_game", lambda picture: picture)
+    embed, picture = await cards.build_game_card(match, match.participants[0], "x", lang="fr")
+    assert " · 1er" in embed.description
+    assert [b.text for b in picture.badges] == ["1er"]
+    assert picture.opponent.kda == "0 / 15 / 0"
+    assert [b.text for b in picture.opponent.badges] == ["10e"]
 
 
 def test_pire_joueur_cite_seulement_s_il_est_suivi() -> None:

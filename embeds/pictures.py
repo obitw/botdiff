@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from PIL import Image, ImageDraw
 
@@ -68,6 +68,59 @@ def _grid(count: int, top: int, row: int, max_one: int, smallest: int = 56) -> t
 
 
 # ── Alerte de fin de partie ─────────────────────────────────
+MULTI_KILL_COLORS: dict[int, Color] = {2: draw.SILVER, 3: AMBER, 4: (255, 140, 60), 5: (255, 84, 120)}
+
+
+@dataclass(frozen=True)
+class Badge:
+    text: str
+    color: Color
+
+
+def place_color(place: int) -> Color:
+    """Or, argent, bronze ; rouge pour le dernier d'une partie à dix."""
+    return draw.PODIUM[place - 1] if place <= 3 else LOSS if place == 10 else MUTED
+
+
+@dataclass(frozen=True)
+class Opponent:
+    """Adversaire au même poste."""
+
+    champion: str
+    icon: Image.Image | None
+    kda: str
+    badges: list[Badge]
+
+
+def _badges(img: Image.Image, xy: tuple[float, float], badges: list[Badge], size: int, gap: int) -> None:
+    x = xy[0]
+    for badge in badges:
+        x += draw.pill(img, (x, xy[1]), badge.text, badge.color, size) + gap
+
+
+def _badges_width(badges: list[Badge], size: int, gap: int) -> float:
+    return sum(draw.pill_width(b.text, size) + gap for b in badges)
+
+
+def _opponent(img: Image.Image, opponent: Opponent, top: int, height: int = 72) -> None:
+    """« VS Zed 8 / 7 / 4 », dans un cadre à la largeur de son contenu."""
+    text_left, space, size, gap = MARGIN + 150, 24, 30, 9
+    name, name_size = draw.fit(opponent.champion, 40, BOLD, 260)
+    kda_left = text_left + draw.text_width(name, name_size, BOLD) + space
+    badges_left = kda_left + draw.text_width(opponent.kda, 38, BOLD) + space
+    # Sans badge, le cadre s'arrête après le KDA.
+    right = badges_left + _badges_width(opponent.badges, size, gap) - gap + 16
+    area = (MARGIN, top, right, top + height)
+    draw.box(img, area, draw.INK, 0.55, 18)
+    draw.box(img, area, draw.PANEL, 0.06, 18)
+    base = top + 50
+    write(img, (MARGIN + 18, base - 1), "VS", 36, MUTED, TITLE)
+    draw.paste_icon(img, opponent.icon, (MARGIN + 72, top + 6), 60)
+    write(img, (text_left, base), name, name_size, WHITE, BOLD)
+    write(img, (kda_left, base), opponent.kda, 38, MUTED, BOLD)
+    _badges(img, (badges_left, base - 3), opponent.badges, size, gap)
+
+
 @dataclass(frozen=True)
 class GamePicture:
     player: str  # vide si la phrase du message le dit déjà
@@ -85,10 +138,12 @@ class GamePicture:
     emblem: Image.Image | None
     rank: str
     lp: str
+    badges: list[Badge] = field(default_factory=list)  # place dans la partie, multikill
+    opponent: Opponent | None = None
 
 
 def draw_game(game: GamePicture) -> Image.Image:
-    img = draw.canvas(420, game.color)
+    img = draw.canvas(492 if game.opponent else 420, game.color)
     draw.paste_art(img, game.art)
     room = RIGHT - MARGIN
     if game.streak:
@@ -100,7 +155,9 @@ def draw_game(game: GamePicture) -> Image.Image:
     room = max(room - (x - MARGIN), 80)
     size = 36 if draw.text_width(game.context, 36) <= room else 32
     write(img, (x, 67), game.context, size, MUTED, max_width=room)
-    write(img, (MARGIN - 4, 158), game.champion.upper(), 104, WHITE, TITLE, max_width=780)
+    room = min(780, RIGHT - MARGIN - 26 - _badges_width(game.badges, 44, 12))
+    width = write(img, (MARGIN - 4, 158), game.champion.upper(), 104, WHITE, TITLE, max_width=room)
+    _badges(img, (MARGIN + width + 22, 146), game.badges, 44, 12)
 
     _stats(img, game.stats, 184)
 
@@ -117,6 +174,8 @@ def draw_game(game: GamePicture) -> Image.Image:
         write(img, (RIGHT - 96, top + 66), game.lp, 35, MUTED, align="r")
     elif game.position is not None:
         draw.paste_emblem(img, game.position, (RIGHT - 34, top + size / 2), 60)
+    if game.opponent is not None:
+        _opponent(img, game.opponent, 400)
     return img
 
 

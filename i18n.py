@@ -246,6 +246,15 @@ MESSAGES: dict[str, dict[str, str]] = {
     "victory": {"fr": "Victoire", "en": "Victory"},
     "defeat": {"fr": "Défaite", "en": "Defeat"},
     # Place finale en Arène (8 équipes), à la place de Victoire / Défaite.
+    # Badges de la carte de fin : place dans la partie d'après la note, et multikill.
+    "place_1": {"fr": "1er", "en": "1st"},
+    "place_2": {"fr": "2e", "en": "2nd"},
+    "place_3": {"fr": "3e", "en": "3rd"},
+    "place_other": {"fr": "{place}e", "en": "{place}th"},
+    "multi_kill_2": {"fr": "DOUBLÉ", "en": "DOUBLE"},
+    "multi_kill_3": {"fr": "TRIPLÉ", "en": "TRIPLE"},
+    "multi_kill_4": {"fr": "QUADRA", "en": "QUADRA"},
+    "multi_kill_5": {"fr": "PENTA", "en": "PENTA"},
     "arena_place_1": {"fr": "1ʳᵉ place", "en": "1st place"},
     "arena_place_2": {"fr": "2ᵉ place", "en": "2nd place"},
     "arena_place_3": {"fr": "3ᵉ place", "en": "3rd place"},

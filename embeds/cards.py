@@ -11,7 +11,17 @@ from models import Match, Participant
 from ranks import LpChange, short_label
 
 from . import draw, images, utils
-from .pictures import GamePicture, Stat, draw_game, score_color, signed_color
+from .pictures import (
+    MULTI_KILL_COLORS,
+    Badge,
+    GamePicture,
+    Opponent,
+    Stat,
+    draw_game,
+    place_color,
+    score_color,
+    signed_color,
+)
 from .utils import COLOR_LOSS, COLOR_REMAKE, COLOR_WIN
 
 STREAK_DISPLAY_MIN = 3
@@ -30,6 +40,20 @@ def format_score(score: float, lang: str = DEFAULT_LANGUAGE) -> str:
     """« 7,8/10 » / « 7.8/10 »."""
     text = f"{score:.1f}/10"
     return text.replace(".", ",") if lang == "fr" else text
+
+
+def game_badges(match: Match, participant: Participant, lang: str = DEFAULT_LANGUAGE) -> list[Badge]:
+    """Place dans la partie et meilleur multikill (à partir du doublé)."""
+    if match.is_remake(participant):
+        return []
+    badges = []
+    if (place := match.place(participant)) is not None:
+        key = f"place_{place}" if has(f"place_{place}") else "place_other"
+        badges.append(Badge(t(lang, key, place=place), place_color(place)))
+    # Riot compte au-delà de 5 dans certains modes.
+    if (multi := min(participant.largest_multi_kill, 5)) >= 2:
+        badges.append(Badge(t(lang, f"multi_kill_{multi}"), MULTI_KILL_COLORS[multi]))
+    return badges
 
 
 async def build_game_card(
@@ -60,7 +84,9 @@ async def build_game_card(
     context = f"{utils.queue_name(match.queue_id, lang)} · {utils.format_duration(match.duration)}"
 
     # Version texte, envoyée si l'image ne peut pas être dessinée.
+    badges = game_badges(match, p, lang)
     note = f" · {format_score(score, lang)}" if score is not None else ""
+    note += "".join(f" · {badge.text}" for badge in badges)
     lines = [f"### {champion} · {result}", f"**{p.kills} / {p.deaths} / {p.assists}**{note}"]
     lines += [line for line in (lp.line(lang) if lp else "", streak_label) if line]
     details = (f"{cs_per_min} CS/min", t(lang, "damage", damage=f"{p.damage:,}"), f"{p.vision} vision")
@@ -79,9 +105,20 @@ async def build_game_card(
         Stat(t(lang, "champ_stat_damage"), f"{p.damage:,}"),
         Stat(t(lang, "compare_vision"), str(p.vision)),
     ]
-    art, (spells, items, position) = await asyncio.gather(
-        images.champion_art(p.champion), images.game_icons(p)
+    rival = match.opponent(p)
+    art, (spells, items, position), rival_icon = await asyncio.gather(
+        images.champion_art(p.champion),
+        images.game_icons(p),
+        images.champion_icon(rival.champion if rival else None),
     )
+    opponent = None
+    if rival is not None:
+        opponent = Opponent(
+            champion=await utils.champion_name(rival.champion),
+            icon=rival_icon,
+            kda=f"{rival.kills} / {rival.deaths} / {rival.assists}",
+            badges=game_badges(match, rival, lang),
+        )
     ranked = lp.new if lp and lp.new.lp is not None else None
     picture = GamePicture(
         player=player,
@@ -99,5 +136,7 @@ async def build_game_card(
         emblem=images.rank_emblem(ranked.tier) if ranked else None,
         rank=short_label(ranked, lang) if ranked else "",
         lp=f"{ranked.lp} LP" if ranked else "",
+        badges=badges,
+        opponent=opponent,
     )
     return await draw.illustrate(embed, image_name, lambda: draw_game(picture))
