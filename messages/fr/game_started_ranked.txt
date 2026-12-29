@@ -1,3 +1,6 @@
-🎮 {names} lance une game. Le LP, ça ne se gagne pas tout seul.
-🎮 {names} vient d'entrer en partie. Ses LP sont nerveux.
-🎮 {names} est en jeu. Un pas de plus vers Challenger. Ou vers le Fer.
+🎮 {names} est en ranked. Go chercher les LP.
+🎮 {names} est en ranked. +20 ou grosse déprime.
+🎮 {names} lance une ranked. Les LP sont en danger.
+🎮 {names} est en ranked. Pas de first time, hein ?
+🎮 {names} est en ranked. Free LP, mais pour qui ?
+🎮 {names} retourne en elo hell.

@@ -1,61 +1,25 @@
-Pas encore classé et déjà {target} en tête ? Les placements d'abord, champion.
-Objectif {target} sans rang de départ : on lance les dés.
-{target} depuis nulle part. On en reparle après les placements.
-{target} noté. Reste à savoir d'où tu pars…
-{target} sans aucun repère. C'est un pari, et on adore les paris.
-Pas de rang, mais un objectif : {target}. Ça a le mérite d'exister.
-{target} depuis nulle part. La boussole cherche encore le nord.
-Unranked → {target}. Un colis sans adresse d'expédition.
-Pas encore de rang, déjà un objectif {target}. On aime l'enthousiasme.
-{target} comme destination, point de départ inconnu. Le GPS recalcule.
-Unranked → {target}. Les cartes ne sont même pas distribuées.
-{target}. Raisonnable ou délirant ? Les placements trancheront.
-{target} inscrit au tableau. Case « rang actuel » : vide.
-Unranked → {target}. Tu as le ticket, il manque juste le train.
-Pas de rang, objectif {target}. Une graine plantée dans un pot vide.
-{target} depuis… on ne sait pas. Personne ne sait. Même pas toi.
-Objectif {target}. Il manque la première pièce du puzzle : ton rang.
-{target} sans placements. Tu veux le dessert avant l'entrée ?
-Unranked → {target}. Commande enregistrée, paiement en placements.
-{target} verrouillé. Rang de départ : chargement en cours…
-Unranked, objectif {target}. On attend le signal des placements.
-Unranked → {target}. L'œuf n'a pas éclos et tu parles déjà de voler.
-Objectif {target}, valise prête, mais toujours pas de billet.
-Unranked → {target}. Brouillard total sur la ligne de départ.
-{target} : la poêle est sur le feu, mais l'œuf n'est pas encore cassé.
-{target}… On mesurera la distance quand on saura d'où tu pars.
-{target} annoncé sans rang. Belle confiance, on attend la prestation.
-Unranked → {target}. Le manège n'a pas démarré et tu cries déjà.
-Unranked, objectif {target}. Réveille-nous après les placements.
-{target} noté. Première étape : avoir un rang. Révolutionnaire.
-Unranked → {target}. Le ballon n'est même pas gonflé.
-{target} en vue. Le télescope, lui, n'est pas encore monté.
-Objectif {target} posé avant les placements. Stratégie ou impatience ?
-Unranked → {target}. Destination choisie, aéroport de départ inconnu.
-Unranked → {target}. Roulement de tambour… en attente des placements.
-{target} depuis l'inconnu. Mystère total.
-Unranked → {target}. Espérons que les placements soient cléments.
-{target} sans rang. On garde la tête froide jusqu'aux placements.
-Unranked → {target}. Compte à rebours lancé, fusée encore au hangar.
-{target}. La chouette dit : « Fais tes placements, on en reparlera. »
-Objectif {target}. Leçon numéro un : on joue d'abord, on rêve ensuite.
-Unranked → {target}. Réservation faite. Check-in après les placements.
-{target} en objectif. La toile est encore blanche.
-Unranked → {target}. On va suivre ces placements de très près.
-{target}. Premier pas : faire le premier pas.
-Unranked → {target}. Résultats des placements : bientôt dans le salon.
-{target}. Petit objectif sympa. Enfin, petit… on ne sait pas encore.
-{target} épinglé. On le ressortira au bon moment.
-Unranked, objectif {target}. Du calme. Les placements viendront.
-{target} noté. Dring : c'est l'heure des placements.
-{target} ? Ambitieux ou modeste, impossible à dire. Suspense total.
-{target} au bout des rails. Reste à trouver la gare.
-{target} : la flèche est encochée. L'arc, on le cherche encore.
-Unranked → {target}. On ne juge pas. Pas encore.
-{target} sur un compte unranked. Ambiance « Hello world ».
-Unranked → {target}. La pièce est en l'air.
-{target} sans rang. Appuie sur Start pour continuer.
-Unranked → {target}. On attend. Calmement. Avec un pop-corn à la main.
-Objectif {target} reçu. Il ne manque que le point de départ. Détail.
-{target} sans rang. Le feu d'artifice est prêt, il manque l'allumette.
-{target} sans rang. La grande roue n'a pas encore commencé à tourner.
+Unranked et ça vise {target}. Joue déjà tes placements.
+{target} ? Faut un rang d'abord.
+Objectif {target}, zéro ranked jouée. Ok.
+{target}. Les placements vont décider, bon courage.
+Unranked → {target}. Go queue.
+{target} sans rang. On juge après les placements.
+Objectif {target}. Lance déjà une ranked.
+Unranked → {target}. T'as peur de la queue ?
+{target} ? Sors des normales, alors.
+Objectif {target}. Les placements, c'est maintenant.
+Unranked → {target}. On attend de voir les mains.
+{target}. Ok, mais montre le niveau.
+Objectif {target}. Pour l'instant, t'as zéro aura.
+Unranked → {target}. Le smurf ou le mytho ?
+{target} ? Cinq placements et on en reparle.
+Objectif {target}. Le mystère total.
+Unranked → {target}. Fais pas 0-5.
+{target} depuis rien. On prend les paris.
+Objectif {target}. Main tes persos et go.
+Unranked → {target}. Le vrai elo va tomber.
+{target} ? Possible. Personne sait.
+Objectif {target}. Premier LP à gagner, déjà.
+Unranked → {target}. Pas de first time en placements.
+{target}. On note, on screen, on attend.
+Objectif {target}. Lock in dès la première.

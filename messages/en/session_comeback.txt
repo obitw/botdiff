@@ -1,50 +1,25 @@
-{wins_then}W-{losses_then}L after {stop}… and {wins}W-{losses}L at the finish. What a comeback!
-Down {wins_then}W-{losses_then}L, never gave up: {wins}W-{losses}L in the end. Respect.
-Started as a disaster, finished as a parade. {wins}W-{losses}L, no less.
-At {wins_then}W-{losses_then}L, anyone would have turned the PC off. Not this time.
-Mental of steel: {wins_then}W-{losses_then}L and requeued anyway. {wins}W-{losses}L.
-Phoenix mode: burned at {wins_then}W-{losses_then}L, reborn at {wins}W-{losses}L.
-The comeback nobody expected, not even the bot. {wins}W-{losses}L.
-Disastrous start, heroic finish. The sports movie writes itself. {wins}W-{losses}L.
-{wins_then}W-{losses_then}L, then no more throwing. The throw switched teams.
-The bot had a winless-night joke ready. Saving it for next time. {wins}W-{losses}L.
-Plot twist: {wins_then}W-{losses_then}L becomes {wins}W-{losses}L. No writers involved.
-Tilt lost the duel. {wins_then}W-{losses_then}L, then {wins}W-{losses}L. GG, mental.
-The 1v9 wasn't one game, it was the whole night. {wins}W-{losses}L.
-Red, red, then green, green, green. {wins}W-{losses}L. Lovely painting.
-The night had its head underwater. It swam back up. {wins}W-{losses}L.
-The diff switched sides mid-session. {wins}W-{losses}L.
-{wins_then}W-{losses_then}L: the mental wobbled. {wins}W-{losses}L: the mental won.
-The comeback mechanic was the account itself. {wins}W-{losses}L.
-Took hits, then gave them back. With interest. {wins}W-{losses}L.
-Nobody believed. Not even the bot. Especially not the bot. {wins}W-{losses}L.
-The early losses were just a warm-up. A very long warm-up. {wins}W-{losses}L.
-Bad start, good finish. The GPS recalculated the route. {wins}W-{losses}L.
-The night had a losing script. The account threw the script away. {wins}W-{losses}L.
-Went from straight-to-DVD to blockbuster in one night. {wins}W-{losses}L.
-Play was clicked with the rage of desperation. Rage won. {wins}W-{losses}L.
-Some people FF. Some people come back. {wins_then}W-{losses_then}L → {wins}W-{losses}L.
-Behind on the scoreboard, never behind on the will. {wins}W-{losses}L.
-Night saved. Not barely: with style. {wins}W-{losses}L.
-Down bad at {wins_then}W-{losses_then}L. Up good at {wins}W-{losses}L.
-Tilt got surrendered. Unanimous vote. {wins}W-{losses}L.
-The kind of comeback you rewatch in slow-mo with epic music. {wins}W-{losses}L.
-{wins_then}W-{losses_then}L, then nothing could stop the machine. {wins}W-{losses}L.
-Came back like a 10k-gold-deficit game won off a Baron steal. {wins}W-{losses}L.
-From negative to positive without passing through "uninstall". {wins}W-{losses}L.
-The start was a joke. The end was the punchline. It landed. {wins}W-{losses}L.
-Comeback confirmed by VAR. {wins}W-{losses}L.
-Reports of this night's death were greatly exaggerated. {wins}W-{losses}L.
-Not stonks at {wins_then}W-{losses_then}L. Stonks at {wins}W-{losses}L.
-Loser's queue entered, loser's queue escaped. {wins}W-{losses}L.
-Everyone was ready to type "unlucky" in the server. Nobody needs to. {wins}W-{losses}L.
-Final boss of the late night. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
-Comebacks are real. Tonight proved it. {wins}W-{losses}L.
-Down so bad the bot drafted a eulogy. Finished {wins}W-{losses}L. Eulogy cancelled.
-Turned a dumpster fire into a bonfire party. {wins}W-{losses}L.
-The tilt got an ff at 15. {wins}W-{losses}L, and a free lesson in mental.
-The night's Baron got stolen at the last second, by the right team. {wins}W-{losses}L.
-From "uninstall" to "one more" in the same night. {wins}W-{losses}L.
-{wins_then}W-{losses_then}L, then the engine started. {wins}W-{losses}L at the end.
-Low point {wins_then}W-{losses_then}L, high point {wins}W-{losses}L. Scripted night.
-Looked like a wasted night after {stop}. Wrong: {wins}W-{losses}L.
+{wins_then}W-{losses_then}L after {stop}, then {wins}W-{losses}L. What a comeback.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Mental of steel.
+{wins_then}W-{losses_then}L after {stop}, {wins}W-{losses}L at the end. +1000 aura.
+Started {wins_then}W-{losses_then}L, ended {wins}W-{losses}L. No ff.
+{wins}W-{losses}L after a disaster start. Clutch.
+Cooked at {wins_then}W-{losses_then}L. Then boom, {wins}W-{losses}L.
+{wins_then}W-{losses_then}L early. {wins}W-{losses}L. Locked in.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Main character.
+{wins}W-{losses}L. The tilt lost.
+{wins_then}W-{losses_then}L, then {wins}W-{losses}L. Absolute cinema.
+Mental boom at {wins_then}W-{losses_then}L, respawn at {wins}W-{losses}L.
+{wins}W-{losses}L. After {stop}, everyone else would've ff'd.
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. Respect.
+Should've stopped at {wins_then}W-{losses_then}L. Actually no: {wins}W-{losses}L.
+{wins}W-{losses}L. Comeback approved.
+{wins_then}W-{losses_then}L, then they cooked: {wins}W-{losses}L.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Haters in shambles.
+{wins}W-{losses}L. "One last game" actually worked.
+{wins_then}W-{losses_then}L after {stop}. Ended {wins}W-{losses}L. Insane.
+{wins}W-{losses}L. Mental of the year.
+Was {wins_then}W-{losses_then}L. Now {wins}W-{losses}L. We're so back.
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. Never ff.
+{wins}W-{losses}L after {wins_then}W-{losses_then}L. Whose hands were those?
+Start: {wins_then}W-{losses_then}L. End: {wins}W-{losses}L. Massive W.
+{wins}W-{losses}L. And now we stop. Seriously.

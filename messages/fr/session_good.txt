@@ -1,50 +1,25 @@
-Bonne soirée : {wins}V-{losses}D. On valide.
-Fin dans le vert, {wins}V-{losses}D. Pas parfait, mais propre.
-Arrêt au bon moment, sur un {wins}V-{losses}D. Rare, donc on le note.
-Session rentable ({wins}V-{losses}D). Les mates étaient de bonne humeur.
-{wins}V-{losses}D. C'est pas Worlds, mais c'est pas rien.
-{wins}V-{losses}D. Le jungler n'a pas été blâmé ce soir, et c'est une première.
-{wins}V-{losses}D. Le gap était là, et il était du bon côté pour une fois.
-{wins}V-{losses}D. Le smurf intérieur s'est réveillé quelques parties.
-{wins}V-{losses}D. Pas de quoi pavoiser, mais de quoi frimer un peu dans le salon.
-On ne va pas se mentir : {wins}V-{losses}D, c'est bien. Le bot est presque fier.
-{wins}V-{losses}D. Mais oui, c'est clair, c'était une bonne soirée.
-{wins}V-{losses}D. Faker ne tremble pas, mais il a jeté un œil.
-{wins}V-{losses}D. Pas un 1v9, mais un honnête 1v4 à chaque partie.
-{wins}V-{losses}D. Une soirée sans saison blanche à l'horizon.
-{wins}V-{losses}D. On en a vu des moins bien. Beaucoup. Tous les soirs, en fait.
-{wins}V-{losses}D. Quelques défaites, mais la soirée a gardé la tête haute.
-{wins}V-{losses}D. Une soirée qui ne finira pas dans le best-of des rageux.
-Bonne soirée : {wins}V-{losses}D. Le bot vérifie, c'est bien le bon compte.
-{wins}V-{losses}D. Pas un chef-d'œuvre, mais un bon film du dimanche soir.
-Victoires > défaites. {wins}V-{losses}D. Les maths de la soirée sont bonnes.
-{wins}V-{losses}D. Une petite soirée tranquille qui rapporte. Le placement pépère.
-{wins}V-{losses}D. Le diff était là, et ce n'était pas en jungle cette fois.
-{wins}V-{losses}D. Quelques défaites pour l'humilité, plus de victoires pour l'ego.
-{wins}V-{losses}D. C'est pas faux de dire que c'était une bonne soirée.
-Bonne pioche : {wins}V-{losses}D. Les mates étaient du bon côté de la force.
-{wins}V-{losses}D. Le PC a bien travaillé, il mérite une petite pause.
-Une soirée dans le vert, {wins}V-{losses}D. La seule couleur qu'on aime voir ici.
-Positif : {wins}V-{losses}D. Les adversaires ont fait des reports. Pour jalousie.
-{wins}V-{losses}D. Les sbires adverses en parlent encore.
-Victoires majoritaires : {wins}V-{losses}D. Ça commence à ressembler à du niveau.
-{wins}V-{losses}D. Pas parfait, mais le parfait, c'est pour les smurfs.
-Plus de victoires que de défaites. {wins}V-{losses}D. Le salon applaudit poliment.
-{wins}V-{losses}D. Le throw a été évité. Le bot avait pourtant préparé le message.
-{wins}V-{losses}D. C'est l'histoire d'une soirée normale, qui finit bien. Rare ici.
-Bilan : {wins}V-{losses}D. On appelle ça être dans le game.
-{wins}V-{losses}D. Une soirée où le jeu a été gentil. Ne t'y habitue pas.
-{wins}V-{losses}D. Une soirée qui fait du bien.
-{wins}V-{losses}D. Plus de sourires que de soupirs ce soir.
-{wins}V-{losses}D. Le nexus d'en face est tombé plus souvent que le sien.
-Bilan positif : {wins}V-{losses}D. On repart content.
-{wins}V-{losses}D. Pas une soirée parfaite, mais une bonne soirée.
-{wins}V-{losses}D. Les mates ont été à la hauteur, pour une fois.
-{wins}V-{losses}D. La forme est là, il faut en profiter.
-{wins}V-{losses}D. Assez pour bomber le torse dans le salon.
-{wins}V-{losses}D. Le bilan est vert, le moral aussi.
-{wins}V-{losses}D. Une session solide, sans fioritures.
-{wins}V-{losses}D. Quelques défaites, mais les victoires ont le dernier mot.
-{wins}V-{losses}D. Le jeu a été gentil ce soir. Ça n'arrive pas souvent.
-{wins}V-{losses}D. Bonne soirée, bon bilan, bonne nuit.
-{wins}V-{losses}D. Les adversaires ont mangé plus qu'ils n'ont servi.
+{wins}V-{losses}D. Dans le vert, on prend.
+{wins}V-{losses}D. Ça a cuisiné.
+{wins}V-{losses}D. C'est propre.
+{wins}V-{losses}D. Bonne soirée, GG.
+{wins}V-{losses}D. Un W, c'est un W.
+{wins}V-{losses}D. Le mental tient.
+{wins}V-{losses}D. +300 aura.
+{wins}V-{losses}D. Arrête-toi là, stp.
+{wins}V-{losses}D. Positif. Incroyable.
+{wins}V-{losses}D. Solide.
+{wins}V-{losses}D. Les mates étaient humains ce soir.
+{wins}V-{losses}D. Lock in réussi.
+{wins}V-{losses}D. Validé.
+{wins}V-{losses}D. On signe pour ça tous les soirs.
+{wins}V-{losses}D. Ça passe crème.
+{wins}V-{losses}D. Diff, la plupart du temps.
+{wins}V-{losses}D. Requeue demain, pas ce soir.
+{wins}V-{losses}D. Pas une masterclass, mais ça paie.
+{wins}V-{losses}D. Clean.
+{wins}V-{losses}D. Les loses, on dira que c'était les mates.
+{wins}V-{losses}D. Dodo la tête haute.
+{wins}V-{losses}D. Go next, dans le bon sens.
+{wins}V-{losses}D. Tranquille.
+{wins}V-{losses}D. On a vu pire. Souvent.
+{wins}V-{losses}D. Free soirée.

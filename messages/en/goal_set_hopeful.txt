@@ -1,71 +1,25 @@
-{target}… ~{wins}. Hope keeps us alive.
-~{wins} for {target}. Dreaming is allowed.
-{target}. Fingers crossed, let's believe.
-~{wins} to {target}. You'll need a bit of luck. A lot, actually.
-{target}? Good luck. Especially with your teammates.
-~{wins} for {target}. You'll need some luck. Make that a lot.
-{target}… You'll need a four-leaf clover. Per game.
-{target} in ~{wins}. Like the lottery, but with more losses.
-~{wins} for {target}. The forecast is foggy. Very foggy.
-~{wins} for {target}. Cross your fingers. Toes too.
-{target}. You'll need a lucky break. Or twelve. We counted.
-~{wins} for {target}. We believe. Well, we're pretending really hard.
-~{wins} for {target}. Two jokers left, use them wisely.
-{target}. Put it on your letter to Santa, might be faster.
-~{wins} for {target}. We're not looking. We're hoping.
-{target} in ~{wins}. We support you. Morally. From a distance.
-{target}. Heading set. The compass just chuckled.
-~{wins} for {target}. That's cute. Genuinely cute.
-{target} in ~{wins}. You need a joker. And an ace. And a whole hand.
-{target}. Patience is a virtue. You'll need a lot of virtue.
-{target} in ~{wins}. Cardboard rocket, but the intent is there.
-~{wins} for {target}. Let's go, we believe! (No.) (Yes?) (We'll see.)
-{target}. Far. Like, light-years in LP.
-~{wins} for {target}. Can't see the goal from here, too much fog.
-{target} in ~{wins}. Beautiful dream. Cue the violins.
-{target}. Lottery ticket validated. Results at the end of the split.
-{target}. Why not. We've seen stranger things. Not many.
-{target} in ~{wins}. Deep-sea fishing with a plastic rod.
-{target}. If you make it, fireworks. We haven't bought any yet.
-{target} in ~{wins}. Application sent to matchmaking. No read receipt.
-{target}. Optimism detected. Level: dangerous.
-{target} in ~{wins}? Oh. Okay. Right. Good luck, truly.
-{target}. Throwing you a life preserver, just in case.
-{target} in ~{wins}. Order pizza in bulk, you'll be here a while.
-{target} in ~{wins}. We're laughing, but it's nervous laughter.
-~{wins} for {target}. Abracadabra. No, that's not how it works.
-{target} in ~{wins}. Around the world in 80 losses.
-~{wins} for {target}. The owl of wisdom just looked away.
-{target}. There's a light at the end of the tunnel. Way at the end.
-{target} in ~{wins}. We'll be there to comfort you halfway.
-~{wins} for {target}. Promising trailer. The movie… we'll see.
-{target} in ~{wins}. Fair winds! You'll need them.
-~{wins} for {target}. Hopes and dreams. Mostly dreams.
-~{wins} for {target}. For once, the line needs to go up.
-{target}. Copium levels: healthy. For now.
-~{wins} for {target}. Huffing hopium already? Pace yourself.
-{target}. Respect the audacity. Good luck with the rest.
-~{wins} for {target}. Pack snacks. Long trip.
-{target} in ~{wins}. Not a target, a mirage. Pretty mirage though.
-{target}. One wave at a time. There are many waves.
-~{wins} for {target}. You'll need every dragon. And the soul.
-~{wins} for {target}. Pack a big suitcase, it's a long journey.
-{target} in ~{wins}. Long trip. Pack sandwiches.
-{target}… Dreaming is free. Go ahead, dream.
-~{wins} for {target}. We'll be rolling the dice. A lot.
-{target}. Let go of the balloon, maybe it'll float up there.
-~{wins} for {target}. Aiming far is good. Hitting is better.
-{target} in ~{wins}. That number stings a little.
-~{wins} for {target}. Long road. Sometimes it goes downhill.
-~{wins} for {target}. Buckle up, this is no lazy river.
-~{wins} for {target}. Cool head, warm heart, /mute all ready.
-{target}. Sound the horn: the great quest begins.
-{target}. Hopium: inhaled. Reality: pending.
-~{wins} for {target}. Trust the process. The process has concerns.
-{target} in ~{wins}. Odds calculated. Displaying them would be cruel.
-{target}. Not out of this world. Just very far from yours.
-{target} in ~{wins}. Cute bubble. Try not to let it pop.
-{target}. First the marathon, then the ultra, then we'll talk.
-~{wins} for {target}. Small bird, big flight.
-{target} in ~{wins}. Someday, maybe. A distant someday.
-~{wins} for {target}. It's giving "I can fix the solo queue".
+{target}? ~{wins}. Copium.
+~{wins} for {target}. You're far, chief.
+{target} in ~{wins}. Let's say it's possible.
+~{wins} for {target}. Heavy copium.
+{target}? ~{wins}. Having a life is optional.
+~{wins} for {target}. See you in three months.
+{target} in ~{wins}. With whose hands?
+~{wins} for {target}. Elo hell disagrees.
+{target}? ~{wins}. Love the confidence.
+~{wins} for {target}. Take the week off. Or the year.
+{target} in ~{wins}. Maybe if you duo with a smurf.
+~{wins} for {target}. If you say so.
+{target}? ~{wins}. Seen your match history?
+~{wins} for {target}. Long, even in a dream.
+{target} in ~{wins}. We're not laughing. Ok, a little.
+~{wins} for {target}. Step one: learn to farm.
+{target}? ~{wins}. The hardstuck has spoken.
+~{wins} for {target}. Riot, buff LP gains.
+{target} in ~{wins}. Big if true.
+~{wins} for {target}. Goodbye social life.
+{target}? ~{wins}. Need coaching?
+~{wins} for {target}. We're keeping the screenshot.
+{target} in ~{wins}. This season? Which one?
+~{wins} for {target}. Very bold.
+{target}? ~{wins}. Fine, surprise us.

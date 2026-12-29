@@ -1,64 +1,25 @@
-{games}, zéro défaite. Session parfaite, on ne touche plus à rien.
-Sans-faute : {games}, toutes gagnées. Le smurf est démasqué ?
-Tout gagné. Profite, ça n'arrivera plus jamais.
-{games}, toutes gagnées (oui, toutes). Va te coucher sur cette note.
-Session immaculée. Les mates ont dû être échangés à la naissance.
-{games} sans une défaite. Screenshot, encadre, accroche au mur.
-{games}, que des victoires. Pardon, on recompte… oui, tout est gagné.
-{games}, toutes dans la poche. C'est qui le patron ?
-Zéro défaite. Le mot « tilt » n'existe plus dans ce dictionnaire.
-{games} gagnées d'affilée. Faker a demandé le replay.
-Un sans-faute sur {games}. Les mates de ce soir méritent une statue.
-Tout gagné, rien perdu. Le jungler adverse a désinstallé le jeu.
-Session parfaite. Profite bien, le jeu va réclamer sa revanche demain.
-{games} sans perdre. On dirait un montage, mais non.
-L'émission a commencé, et elle n'a montré que des victoires. {games}.
-Tout gagné. Le reste du serveur peut aller pleurer dans son coin.
-{games}, aucune défaite. Le smurf ne se cache même plus.
-{games} gagnées. On appelle ça un 1v9 en série.
-Perfect. Comme dans les jeux de baston, mais sur toute une soirée.
-Session immaculée : pas une défaite, pas une excuse, pas un report.
-{games} gagnées d'affilée. On attend le reportage sur Arte.
-Que des victoires. Le salon est jaloux, et le salon a raison.
-{games} sur {games}. Ça s'appelle une démonstration.
-Sans-faute. Les adversaires de ce soir sont en thérapie de groupe.
-{games}, toutes gagnées. Le bouton « Jouer » mérite une augmentation.
-Tout gagné ce soir. Demain, retour à la réalité, ne t'inquiète pas.
-C'est la soirée des grands soirs : {games} jouées, {games} gagnées.
-{games}, toutes remportées. Les Worlds n'ont qu'à bien se tenir.
-{games} gagnées sans trembler. Le diff était ailleurs, pas ici.
-Une session sans tache. Encadrez-la, elle ne reviendra pas.
-{games} et toutes en victoire. C'est pas du jeu, c'est du racket.
-{games} gagnées, zéro perdue. Le compte est-il partagé avec un pro ?
-Que du vert sur l'historique. Les yeux du salon brûlent.
-Une soirée parfaite. Le jeu a fait une erreur, il ne la refera pas.
-Session sans défaite. Il paraît que ça existe, on en a la preuve.
-Zéro défaite. C'est comme gagner au loto, mais en plus long.
-{games} gagnées, aucun mate flame. L'esprit d'équipe, ce mythe.
-Rien que des victoires. Les autres ont joué au même jeu ?
-Session parfaite. Bon, maintenant, va te coucher avant de tout gâcher.
-{games}, zéro défaite. Le mot de la fin : diff.
-{games} gagnées. À ce rythme-là, Worlds l'année prochaine. (Non.)
-Tout gagné ce soir. Le tilt est en congé payé.
-Session parfaite. Si c'était un film, on dirait que c'est trop gros.
-{games} gagnées sans en lâcher une. Un ogre.
-{games}, tout gagné. Ce soir, le 1v9 n'était pas un meme.
-{games} sur {games}. Même en normal draft contre des bots, c'est rare.
-{games} sans perdre. Les adversaires ont fait ff15 en pensée.
-{games}, zéro défaite. Ça, c'est un pentakill de soirée.
-{games} gagnées, et pas une seule rage. Bonne soirée pour la souris.
-Zéro défaite ce soir. Mais oui, c'est clair : c'était écrit.
-{games} et pas un faux pas. La soirée en mode tutoriel.
-Session parfaite. Le bot va devoir écrire des blagues sur autre chose.
-{games} gagnées. Le salon applaudit, les dents serrées.
-Perfect run sur {games}. Speedrun validé, record du serveur.
-{games}, aucune défaite. Le salon s'incline.
-Que des victoires. Une soirée à encadrer.
-{games}, rien de lâché. Même pas besoin de sortir la calculette.
-Invaincu sur {games}. On peut aller se coucher la tête haute.
-{games}, tout gagné. Le nexus d'en face n'a jamais tenu.
-Pas une défaite. Les mates de ce soir ont gagné au loto.
-{games} sans perdre. Le salon réclame une capture d'écran.
-Une session parfaite. Rare, précieuse, à savourer.
-{games}, zéro défaite. La forme du moment est indiscutable.
-{games}, que des victoires. Suspect numéro un dans l'affaire du smurf.
+{games}, zéro lose. Masterclass.
+{games}, que des wins. +1000 aura.
+{games}, 100 %. C'est du smurf.
+Zéro lose. Main character ce soir.
+{games} gagnées. Vérifiez le compte.
+{games}, zéro lose. Ça a cuisiné.
+Que des wins. Chokbar.
+{games}, sans-faute. Qui a prêté ses mains ?
+Zéro lose. Lock in de fou.
+{games}, tout gagné. Arrête-toi là, vraiment.
+Perfect. En face, ça a uninstall.
+{games}, 100 % de winrate. Screen.
+Que des W. Une dinguerie.
+{games} et zéro L. Imbattable ce soir.
+Zéro lose. Les mates en redemandent.
+{games} gagnées. Winner queue confirmée.
+Que des wins. C'était free ou quoi ?
+{games}, zéro lose. Bouge plus.
+Soirée parfaite. Demain, ça int.
+{games}, tout gagné. GG, vraiment.
+Zéro lose. On cherche encore l'erreur.
+{games}, que du propre.
+100 % de winrate. Riot va enquêter.
+{games}, zéro lose. Personne peut test.
+Que des wins. Profite, ça dure jamais.

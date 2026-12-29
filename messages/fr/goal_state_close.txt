@@ -1,69 +1,25 @@
-Plus que {remaining} LP, ~{wins} et c'est plié !
-{remaining} LP. C'est rien. ~{wins} et on fête ça.
-Ça sent bon : plus que {remaining} LP (~{wins}).
-Si proche… {remaining} LP, ~{wins}. Pas le moment de tilter.
-Dernière ligne droite : {remaining} LP, soit ~{wins}.
-{remaining} LP du but. On ne lâche RIEN.
-~{wins} et c'est fini. Ne regarde surtout pas qui est en jungle.
-~{wins}. Il ne reste qu'à ne pas tout faire exploser.
-Si près du but que même le jungler adverse le sent.
-~{wins} et l'objectif tombe. Ou alors trois soirées de tilt. Au choix.
-L'émission a commencé : {remaining} LP pour conclure.
-{remaining} LP. Pas le moment de jouer un pick « pour rigoler ».
-Le drapeau à damiers est en vue : {remaining} LP.
-Plus que ~{wins}. Statistiquement, c'est le moment de la loose streak.
-{remaining} LP. Mute all, focus, et hydratation.
-~{wins}. On croise les doigts. Ceux des pieds aussi.
-Tellement proche. Tellement facile à rater. {remaining} LP.
-Sang-froid exigé : {remaining} LP. Pas de tilt, pas de chat all.
-~{wins}. Il suffit de ne pas inting. On sait, c'est beaucoup demander.
-À {remaining} LP du but. Le ladder sait. Le ladder attend.
-~{wins}. C'est rien. C'est tout. C'est insoutenable.
-{remaining} LP. L'objectif est à portée de flash.
-{remaining} LP. Les mains commencent à trembler ?
-Dernier virage : ~{wins}. Et pas de dérapage dans le mur, merci.
-Allez, ~{wins} ! On ne laissera pas faire le jungle diff !
-Respire. {remaining} LP. Ne dodge pas. Ne tilt pas. Respire encore.
-~{wins} à aller chercher. C'est le moment d'arrêter les picks fun.
-Le sommet est là, {remaining} LP. Attention aux crevasses.
-~{wins} et c'est dans la poche. La poche est trouée, par contre.
-{remaining} LP. Les promos du cœur commencent.
-~{wins}. Le plus dur, c'est de ne pas tout gâcher maintenant.
-{remaining} LP. Un pas, deux pas… ne trébuche pas.
-L'objectif attire, {remaining} LP. Les défaites aussi, attention.
-Encore ~{wins}. Tu tiens le bon bout, ne le lâche pas pour un ARAM.
-{remaining} LP. C'est le moment où la connexion lâche, en général.
-~{wins}. Musique épique… ou violon triste. Réponse ce soir.
-~{wins}. Doigts croisés, orteils croisés, tout croisé.
-{remaining} LP. Le chrono tourne, et il fait du bruit.
-{remaining} LP. Méfie-toi de la game piège, celle qui a l'air gagnée.
-{remaining} LP. Si tu perds maintenant, on le saura. Tous.
-~{wins}. La dernière marche est la plus haute, mais c'est la dernière.
-Plus que {remaining} LP. Pas d'expérimentation build, merci.
-{remaining} LP. Calme avant la tempête ? Ou juste calme ? Suspense.
-~{wins}. Pas le moment d'aller jouer mid quand on main support.
-Roulements de tambour : {remaining} LP.
-{remaining} LP. Un seul mot d'ordre : no ff.
-~{wins}. Le cœur bat plus fort que pendant un baron steal.
-À {remaining} LP. Ce serait dommage de tout perdre maintenant… non ?
-Dernier mur : ~{wins}. Pas de tête dedans.
-{remaining} LP. Le moment idéal pour couper les notifications du chat.
-~{wins}. Dernière montée avant la descente… ou avant la gloire.
-Plus que {remaining} LP. Les pronostics du salon sont partagés.
-~{wins}. Le 1v9 de la dernière chance.
-{remaining} LP. Le trophée est poli, il n'attend qu'une main.
-{remaining} LP. On n'a jamais été aussi près, ni aussi stressé.
-Un pied dans l'objectif, ~{wins} pour mettre l'autre.
-{remaining} LP. Et si c'était ce soir ? Et si ce n'était pas ce soir ?
-~{wins}. C'est le moment où chaque death recap fait plus mal.
-~{wins}. Hydrate-toi, concentre-toi, et pas de chat all.
-~{wins}. C'est toi qui portes la game. Pas de pression.
-{remaining} LP. L'objectif ouvre la porte, ne la claque pas.
-~{wins}. Facile. Trop facile. C'est louche.
-Feu orange : {remaining} LP. On accélère ou on se plante ?
-~{wins} et le salon devra applaudir. Ça les embêtera, c'est cadeau.
-À {remaining} LP. Si proche que ça en devient presque gênant.
-~{wins}. On sonne la cloche du dernier round.
-~{wins} ! C'est tout proche, il ne faut plus rien encaisser !
-{remaining} LP. Et là, c'est le drame… ou pas. Réponse en classée.
-~{wins}. On a dit « pas de tilt », pas « un peu de tilt ».
+Plus que {remaining} LP (~{wins}). Lock in.
+{remaining} LP, ~{wins}. Choke pas.
+Encore {remaining} LP. ~{wins} et c'est plié.
+{remaining} LP. ~{wins}. C'est ce soir.
+Plus que {remaining} LP. Interdit de flop.
+{remaining} LP. Mute all et go.
+Encore ~{wins}. Pas de first time.
+{remaining} LP. C'est free, normalement.
+Plus que {remaining} LP. Zéro troll.
+{remaining} LP. Si ça rate, on rigole un an.
+Encore {remaining} LP. Main pick only.
+{remaining} LP. Tension max.
+Plus que ~{wins}. Go queue.
+{remaining} LP. L'aura est en jeu.
+Encore {remaining} LP. Finis le taf.
+{remaining} LP. T'as pas le droit de rater ça.
+Plus que {remaining} LP. On est tous là.
+~{wins}. C'est rien.
+Encore {remaining} LP. Joue pas à 3 h du mat.
+{remaining} LP. Une bonne soirée et c'est fait.
+Plus que {remaining} LP. Dernier push.
+{remaining} LP. Tremble pas.
+Encore ~{wins}. Dodge si ça sent mauvais.
+{remaining} LP. Let him cook.
+Plus que {remaining} LP. Clutch ou honte.

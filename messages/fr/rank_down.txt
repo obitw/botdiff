@@ -1,50 +1,25 @@
-📉 {name} perd une division. {old} ➔ **{new}**
-📉 {name} recule d'un cran : **{new}**.
-📉 {old} ➔ **{new}**. {name}, une petite pause ?
-📉 Oups, {name} redescend en **{new}**.
-📉 {old} ➔ **{new}** pour {name}. Le ladder est cruel.
-📉 **{new}** pour {name}. On a connu mieux.
-📉 {old} ➔ **{new}**. {name}, c'est dans l'autre sens.
-📉 {name} chute en **{new}**.
-📉 {name} redescend en **{new}**. La faute aux mates ?
-📉 {name} retourne en **{new}**. Pas de panique.
-📉 {old} ➔ **{new}** : marche arrière pour {name}.
-📉 {name} glisse en **{new}**. Sol mouillé.
-📉 {name} redescend en **{new}**. GG au jungler adverse.
-📉 {name} perd une division : **{new}**. Et les wards ?
-📉 {name} redescend en **{new}**. Tout le monde a vu.
-📉 {name} recule en **{new}**. L'escalier, ça se monte aussi.
-📉 {name} retombe en **{new}**. La gravité.
-📉 {old} ➔ **{new}**. Belle descente, {name}.
-📉 {name} passe en **{new}**. Dans le mauvais sens.
-📉 {name} échange {old} contre **{new}**. Mauvaise affaire.
-📉 {old} ➔ **{new}**. {name} a pris le toboggan.
-📉 {name} redescend en **{new}**. Le salon compatit.
-📉 {name} recule en **{new}**. Trop tard pour dodge.
-📉 {name} chute en **{new}**. Jungle diff.
-📉 {name} retourne en **{new}** consolider ses bases.
-📉 {old} ➔ **{new}**. {name} a pris l'ascenseur.
-📉 {name} glisse en **{new}**. Longue soirée.
-📉 {name} perd une division : **{new}**. Fallait ff15.
-📉 {name} redescend en **{new}**. Au moins, les skins restent.
-📉 {old} ➔ **{new}**. {name}, ça va aller.
-📉 {name} recule en **{new}**. À quand la remontada ?
-📉 {name} rétrograde en **{new}**. Adieu {old}.
-📉 {name} est en **{new}**. C'est juste en dessous.
-📉 {old} ➔ **{new}**. Petit coup de frein pour {name}.
-📉 {name} chute en **{new}**. 0v5.
-📉 {name} perd {old}. **{new}**, c'est presque pareil.
-📉 {name} chute en **{new}**. C'est sûrement le ping.
-📉 {name} rétrograde en **{new}**. Aïe.
-📉 {name} dégringole en **{new}**.
-📉 {old} ➔ **{new}**. {name} recule pour mieux sauter.
-📉 Une division de moins pour {name} : **{new}**.
-📉 {name} glisse en **{new}**. Personne n'avait wardé.
-📉 {name} recule en **{new}**. Rien de grave.
-📉 {name} redescend en **{new}**. Le smurf adverse dit merci.
-📉 {old} ➔ **{new}**. Les LP de {name} sont partis.
-📉 {name} redescend en **{new}**. On remet ça demain ?
-🫠 {name} fond doucement vers **{new}**.
-📉 {old} ➔ **{new}**. {name} joue en mode difficile.
-🧭 {name} a perdu le nord. Direction **{new}**.
-📉 {name} retrouve **{new}**. Rebonjour.
+📉 {name} drop de {old} à **{new}**. Aïe.
+📉 {name} drop **{new}**. Skill issue.
+📉 {name} retombe **{new}**. -500 aura.
+📉 {name} est **{new}**. Retour à la réalité.
+📉 {old} ➔ **{new}** pour {name}. C'est un L.
+📉 {name} drop **{new}**. Les mates, sûrement.
+📉 {name} descend **{new}**. Demote deserved.
+📉 {name} est **{new}**. Le boost a expiré.
+📉 {old} ➔ **{new}**. {name} a int son rang.
+📉 {name} drop **{new}**. On a rien vu.
+📉 {name} retombe **{new}**. Go next, vite.
+📉 {name} est **{new}**. Bienvenue à la maison.
+📉 {name} drop **{new}**. Grosse ambiance.
+📉 {old} ➔ **{new}**. {name} joue à l'envers.
+📉 {name} descend **{new}**. Le climb, c'est de l'autre côté.
+📉 {name} drop **{new}**. Mental boom en cours.
+📉 {name} est **{new}**. C'est là son vrai elo.
+📉 {name} retombe **{new}**. Fallait s'arrêter hier.
+📉 {old} ➔ **{new}**. {name}, c'est chaud là.
+📉 {name} drop **{new}**. Free LP pour tout le monde.
+📉 {name} descend **{new}**. Le flop est officiel.
+📉 {name} est **{new}**. On en parle ou pas ?
+📉 {name} drop **{new}**. Loser queue, il paraît.
+📉 {old} ➔ **{new}**. {name} lâche tout.
+📉 {name} retombe **{new}**. Aucune surprise.

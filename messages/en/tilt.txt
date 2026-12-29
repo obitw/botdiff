@@ -1,50 +1,26 @@
-🚨 **{player}** has lost {count} in a row. Someone take the keyboard away.
-🚨 **{player}**: {count} losses in a row. Put the mouse down, go drink some water
-🚨 **{player}**: {count} losses in a row. It's so over.
-🚨 {count} straight losses for **{player}**. "Just one more," they said.
-🚨 **{player}** has lost {count} in a row. Emotional damage.
-🧯 **{player}** lost {count} straight. Does anyone have a fire extinguisher?
-🚨 **{player}**, {count} losses. Voice chat has gone very quiet.
-🚨 {count} straight losses for **{player}**. It's time. Time to stop.
-🚨 **{player}** lost {count} in a row. Maybe try ARAM? Or Minecraft?
-🚨 **{player}** is on a {count}-game streak. Wrong kind of streak.
-💀 **{player}**: {count} straight losses. The account is requesting sick leave.
-🚨 **{player}** lost {count} in a row. Typing "ff15" is muscle memory now.
-🚨 {count} losses in a row for **{player}**. Faker would have stopped after one.
-🚨 **{player}**: {count} straight losses. We have a suggestion: tomorrow.
-🚨 **{player}** lost {count} in a row. The "last game" has become a trilogy.
-🚨 **{player}**: {count} losses in a row. Best strategy right now: Alt+F4.
-🚨 **{player}** lost {count} straight. Is the game broken? No. You are. Tonight.
-😵 **{player}**: {count} consecutive losses. We can see the smoke from here.
-🚨 **{player}** is on {count} straight losses. The mental is in airplane mode.
-🚨 **{player}** lost {count} straight. The hands took a day off without notice.
-🚨 **{player}** has lost {count} in a row. And no, it's not the ping.
-🚨 {count} losses for **{player}**. Even the minions feel bad.
-🚨 {count} losses in a row. **{player}**, we love you, but let go of the mouse.
-🚨 {count} losses in a row for **{player}**. The enemy teams started a fan club.
-🚨 {count} losses for **{player}**. Diagnosis: chronic tilt.
-🚨 **{player}** lost {count} straight. The KDA is entering witness protection.
-🚨 {count} losses for **{player}**. Jungle diff struck {count} times.
-🚨 {count} losses in a row for **{player}**. At this point it's performance art.
-🎢 **{player}**: {count} losses in a row. This rollercoaster only goes down.
-🚨 **{player}** lost {count} in a row. Match history looks like a red barcode.
-🚨 **{player}**: {count} losses. Skill issue? Skill issue.
-🚨 {count} losses in a row for **{player}**. Hardstuck speedrun, any%.
-🚨 **{player}** is on {count} straight losses. Copium reserves critically low.
-🚨 **{player}**: {count} losses in a row. You were the chosen one!
-🚨 {count} straight losses for **{player}**. Not mad, just disappointed.
-🚨 **{player}**: {count} straight losses. Chat, say something nice. No? Okay.
-🚨 **{player}** has lost {count} straight. The keyboard has filed for divorce.
-🚨 {count} losses in a row for **{player}**. Who queued this? Oh, right.
-🚨 **{player}** lost {count} straight. Gaming chair warranty: voided.
-🚨 **{player}**: {count} losses in a row. The keyboard is crying in binary.
-🚨 {count} straight losses for **{player}**. Our sympathies. Mostly laughter.
-🚨 **{player}**: {count} losses in a row. The Play Again button is optional.
-🚨 {count} straight losses for **{player}**. A break is needed, fast.
-🚨 **{player}** lost {count} games in a row. The very definition of stubborn.
-📉 **{player}**: {count} losses. The graph won't fix itself.
-🚨 {count} losses for **{player}**. The enemies are starting to feel bad.
-🚨 **{player}** is on {count} straight losses. Even the nexus is tired.
-🚨 {count} losses in a row for **{player}**. Call it a night to forget.
-🚨 **{player}**: {count} losses. We already know what the next end screen says.
-🚨 {count} straight losses for **{player}**. There's still time to go to bed.
+🚨 {count} losses in a row. **{player}** is fully mental boomed.
+🚨 {count} losses in a row for **{player}**. Get out of queue, it's over.
+🚨 **{player}**, {count} losses. Go touch grass.
+🚨 **{player}**, {count} losses in a row. Skill issue confirmed.
+🚨 {count} losses in a row. Somebody hide the mouse from **{player}**.
+🚨 **{player}**, {count} losses. Still the team's fault?
+🚨 {count} losses in a row. **{player}** is speedrunning the tilt.
+🚨 **{player}**, {count} losses in a row. Mental: 0 HP.
+🚨 {count} losses for **{player}**. Alt+F4 time.
+🚨 **{player}**, {count} losses. We can smell the next one.
+🚨 {count} losses in a row. **{player}** is officially in loser queue.
+🚨 **{player}**, {count} losses. -4000 aura.
+🚨 {count} losses in a row for **{player}**. Go to bed.
+🚨 **{player}**, {count} losses. Change champ, role, or game.
+🚨 {count} losses in a row. Is **{player}** playing with their feet?
+🚨 **{player}** is on {count} losses. Nobody say anything.
+🚨 {count} losses in a row. **{player}** is about to blame the patch.
+🚨 **{player}**, {count} losses. Requeue privileges revoked.
+🚨 {count} losses for **{player}**. Even the bots are worried.
+🚨 **{player}**, {count} losses. Put. The mouse. Down.
+🚨 {count} losses in a row. **{player}** is tilting in 4K.
+🚨 **{player}**, {count} losses. Solitaire is free.
+🚨 {count} losses in a row. It's so over for **{player}**.
+🚨 **{player}**, {count} losses. The uninstall button is right there.
+🚨 {count} losses for **{player}**. Should we cut the wifi?
+🚨 **{player}**, {count} losses. That's not tilt, that's a lifestyle.

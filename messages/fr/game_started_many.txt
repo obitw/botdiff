@@ -1,91 +1,30 @@
 # Alerte « en game » : plusieurs joueurs suivis dans la même partie. {names} : pseudos en gras, séparés par des virgules.
-🎮 {names} lancent une partie ensemble !
-🎮 Partie en groupe pour {names}. Le salon retient son souffle.
-🎮 {names} sont en jeu. Les paris sont ouverts.
-🎮 {names} lancent une game. L'union fait la force, paraît-il.
-🎮 {names} sont en partie. On saura bientôt qui porte qui.
-🎮 {names} sont en game. Le vocal doit être animé.
-🎮 {names} relancent ensemble. Évidemment.
-🎮 Breaking news : {names} sont dans la même partie.
-🎮 {names} sont en jeu. Les adversaires ne sont pas prêts.
-🎮 {names} sont en partie. On prépare le pop-corn.
-🎮 {names} lancent une game. Le duo de l'année ? On verra.
-🎮 {names} sont en game. On compte les morts à la fin.
-🎮 {names} repartent au charbon, ensemble.
-🎮 {names} sont en jeu. On se retrouve à l'alerte de fin.
-🎮 {names} lancent une partie. Faites vos jeux, rien ne va plus.
-🎮 {names} sont sur la Faille. Silence dans le salon.
-🎮 {names} sont en game. Qui sera le boulet ? Réponse dans 30 minutes.
-🎮 {names} sont en partie. Le jungler adverse est prévenu.
-🎮 {names} sont en jeu. Ensemble, tout devient possible. Même perdre.
-🎮 {names} sont en game. Un pour tous, tous pour un.
-🎮 {names} lancent une partie. Le salon passe en mode spectateur.
-🎮 {names} sont en partie. Le matchmaking a parlé.
-🎮 {names} sont en jeu. Pas de spoil, merci.
-🎮 {names} relancent une game. La définition même de la persévérance.
-🎮 {names} sont en partie. Préparez les mouchoirs.
-🎮 {names} lancent une game. Les sbires tremblent.
-🎮 {names} sont en jeu. On croise tout ce qui peut se croiser.
-🎮 {names} sont en partie. Le reste du serveur peut souffler.
-🎮 {names} sont en game. Les dés sont jetés.
-🎮 {names} lancent une partie. L'histoire jugera.
-🎮 {names} sont en jeu. On espère un bon draft.
-🎮 {names} sont en partie ensemble. Le suspense est insoutenable.
-🎮 {names} sont en game. On parie sur la victoire ou sur l'embrouille ?
-🎮 {names} lancent une game. Pas de pression. Enfin, un peu.
-🎮 {names} sont en jeu. Les amis, c'est fait pour ça.
-🎮 {names} sont en partie. Rendez-vous de l'autre côté.
-🎮 {names} sont en game. Respect à ceux qui vont jouer avec eux.
-🎮 {names} lancent une partie. Plus on est de fous, plus on feed.
-🎮 {names} sont en jeu. Le chrono est lancé.
-🎮 {names} sont en partie. Le salon envoie ses ondes positives.
-🎮 {names} sont en game. Tous les espoirs sont permis.
-🎮 {names} lancent une game. On verra bien qui portera qui.
-🎮 {names} sont en partie. Ce soir, on écrit l'histoire. Ou pas.
-🎮 {names} sont en game. Advienne que pourra.
-🎮 {names} lancent une partie. Le salon est à l'écoute.
-🎮 {names} sont en partie. Ce n'est qu'un jeu, qu'on se le dise.
-🎮 {names} sont en game. Ce soir, pas de « ff 15 » s'il vous plaît.
-🎮 {names} lancent une game. Le grind ne s'arrête jamais.
-🎮 {names} sont en partie. Personne ne bouge.
-🎮 {names} sont en game. Quelqu'un prévient leurs familles ?
-🎮 {names} lancent une partie. Plus de retour en arrière.
-🎮 {names} sont en jeu. Ça sent la soirée.
-🎮 {names} sont en partie. Une minute de silence pour leur ping.
-🎮 {names} sont en game. Les murs de la Faille ont des oreilles.
-🎮 {names} lancent une game. Les cartes sont redistribuées.
-🎮 {names} sont en jeu. Retenez bien cette heure.
-🎮 {names} sont en partie. La suite au prochain épisode.
-🎮 {names} sont en game. C'est maintenant ou jamais.
-🎮 {names} lancent une partie. Allez, on y croit.
-🎮 {names} sont en jeu. Le salon est en alerte rouge.
-🎮 {names} sont en game. Le mental est prêt ? Pas sûr.
-🎮 {names} lancent une game. Le salon passe en direct.
-🎮 {names} sont en jeu. Rien ne sera plus jamais comme avant.
-🎮 {names} sont en partie. On ne change pas une équipe qui perd.
-🎮 {names} sont en game. Qui va flame qui ? Suspense.
-🎮 {names} sont en jeu. Le ping du vocal va exploser.
-🎮 {names} sont en game. L'équipe de rêve. Ou de cauchemar.
-🎮 {names} lancent une game. Coordination : à vérifier.
-🎮 {names} sont en jeu. Pendant ce temps, le salon attend.
-🎮 {names} sont en partie. Bonne chance à tout le monde, vraiment.
-🎮 {names} lancent une partie. Ça commence fort.
-🎮 {names} sont en jeu. Pensée émue pour leurs écrans.
-🎮 {names} sont en game. Une nouvelle aventure commence.
-🎮 {names} lancent une game ensemble. Le salon a hâte de voir ça.
-🎮 {names} sont en partie. Le compte à rebours commence.
-🎮 {names} lancent une partie. Il n'y a plus de retour possible.
-🎮 {names} sont en jeu. Sans peur et sans reproche.
-🎮 {names} sont en partie. Pas de panique.
-🎮 {names} sont en game. Respirez, ça va bien se passer. Peut-être.
-🎮 {names} lancent une game. Il faut bien que quelqu'un le fasse.
-🎮 {names} sont en jeu. Ne leur parlez pas, ils sont concentrés.
-🎮 {names} sont en partie. Les adversaires sont déjà inquiets.
-🎮 {names} sont en game. Le salon retient son souffle, encore.
-🎮 {names} lancent une nouvelle game. Encore une.
-🎮 {names} sont en jeu ensemble. Rendez-vous à la fin pour les comptes.
-🎮 {names} sont en partie. On en reparle dans une demi-heure.
-🎮 {names} sont en game. Le duo de choc est de sortie.
-🎮 {names} lancent une partie ensemble. Les paris sont ouverts.
-🎮 {names} sont en game. Qui va porter qui ?
-🎮 {names} ont cliqué sur « Accepter » en même temps. C'est beau.
+🎮 {names} sont en game. Go lock in.
+🎮 {names} relancent. L'addiction est réelle.
+🎮 {names} sont en game. Les paris sont ouverts.
+🎮 {names} sont en game. 1v9 ou gros int, on verra.
+🎮 {names} lancent une game. Force aux mates.
+🎮 {names} lancent « la dernière ». Mytho.
+🎮 {names} sont en game. Zéro warm-up, évidemment.
+🎮 {names} relancent. L'herbe attendra.
+🎮 {names} sont en game. Mute all direct.
+🎮 {names} sont en game. Le mental tient encore, là.
+🎮 {names} lancent une game. Qui a dit que c'était une bonne idée ?
+🎮 {names} sont en game. ff15 ou masterclass, pas d'entre-deux.
+🎮 {names} sont en game. Prédiction : int.
+🎮 {names} sont en game. Prédiction : diff.
+🎮 {names} sont en game. Try hard activé.
+🎮 {names} lancent une game. Ça va flame.
+🎮 {names} sont en game. On veut du sale.
+🎮 {names} sont en game. Pas le droit de flop.
+🎮 {names} queuent encore. C'est plus un jeu, c'est un CDI.
+🎮 {names} lancent une game. L'aura est en jeu.
+🎮 {names} sont en game. Interdit de troll.
+🎮 {names} sont en game. Trouvez-vous un stream.
+🎮 {names} sont en game. On clip tout.
+🎮 {names} lancent une game. Le go next arrive vite.
+🎮 {names} sont en game. Mode main character.
+🎮 {names} sont en game. À tout de suite pour le flame.
+🎮 {names} sont en game ensemble. Qui carry, qui int ?
+🎮 {names} sont en game. Le vocal va être toxique.
+🎮 {names} lancent une game. L'un des deux va se faire porter.

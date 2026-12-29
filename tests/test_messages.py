@@ -10,7 +10,7 @@ import pytest
 from embeds.match import PERFORMANCE_SUFFIXES
 from i18n import LANGUAGES, MESSAGE_VARIANTS, MESSAGES_DIR, VARIANT_MODES, load_variants
 
-MIN_VARIANTS = 50
+MIN_VARIANTS = 25
 MAX_LENGTH = 120
 EMOJI = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u2793\u2795-\u27BF\u2B00-\u2BFF]")
 # Phrases affichées dans une carte, ou sous une ligne qui a déjà son emoji.

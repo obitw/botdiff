@@ -1,8 +1,6 @@
-⚔️ {names} entered the Arena. Duo or rivals? The final standings will tell.
-⚔️ {names} entered the Arena together. Round 1, fight.
-⚔️ {names} started an Arena game. Top 4 for everyone, ideally.
-⚔️ {names} are in the Arena. The ring is closing in on someone.
-⚔️ {names} entered the Arena. The crowd is hyped.
-⚔️ {names} started an Arena game. Who gets the prismatic?
-⚔️ {names} are in the Arena. No farming, only fighting.
-⚔️ {names} entered the Arena. The podium is waiting.
+⚔️ {names} are in Arena. Top 1 or nothing.
+⚔️ {names} are in Arena. Go find a broken prismatic.
+⚔️ {names} queued Arena. Busted build or 8th place.
+⚔️ {names} are in Arena. About to lose to one augment.
+⚔️ {names} are in Arena. We want degenerate builds.
+⚔️ {names} are in Arena. Hands check.

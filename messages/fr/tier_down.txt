@@ -1,50 +1,25 @@
-💀 {name} change de tier, dans le mauvais sens. {old} ➔ **{new}**
-🪦 RIP {old}. {name} atterrit en **{new}**.
-📉 {name} redécouvre **{new}**. Les souvenirs remontent ?
-🥶 {name} chute en **{new}**. {old}, c'était bien tant que ça a duré.
-🪦 {old}, c'est fini. {name} rejoint **{new}**.
-💀 {old} ➔ **{new}**. {name}, le ladder n'est pas un toboggan.
-🥶 {name} redescend en **{new}**. On n'a rien pu faire.
-💀 {name} chute en **{new}**. C'est une catastrophe !
-📉 {name} retrouve **{new}**. La maison de famille.
-💀 {name} perd son tier : **{new}**.
-💀 {name} retourne en **{new}**. C'était trop beau.
-🪦 RIP {old}, parti trop tôt. {name} descend en **{new}**.
-🥶 {name} redescend en **{new}**. Jungle diff.
-💀 {name} perd {old}. **{new}** l'attendait.
-🪦 {old} n'est plus. {name} survit en **{new}**.
-💀 {name} glisse en **{new}**. Le ladder est cruel.
-🥶 {old} ➔ **{new}**. {name}, le bail est terminé.
-🥶 {name} dégringole en **{new}**. Aïe.
-💀 {old} ➔ **{new}**. {name} n'a pas gardé le tier longtemps.
-💀 {name} tombe en **{new}**. Le smurf adverse envoie un bisou.
-💀 {name} chute en **{new}**. À quand la remontada ?
-🥶 {name} est en **{new}**. Le KDA s'est enfui.
-💀 {old} ➔ **{new}**. {name} a confondu « climb » et « dive ».
-📉 {name} chute en **{new}**. La file classée a gagné.
-💀 {name} retombe en **{new}**. Le gap était énorme.
-🪦 {old}, c'est terminé. {name} reprend ses quartiers en **{new}**.
-💀 {name} est en **{new}**. Prochaine étape : dire que le jeu est cassé.
-🥶 {name} rétrograde en **{new}**. Même les sbires ont eu de la peine.
-💀 {old} ➔ **{new}**. {name} était si près.
-📉 {name} tombe en **{new}**. Ça arrive.
-💀 {name} redescend en **{new}**. Plus de LP.
-🪦 Adieu {old}. {name} s'installe en **{new}**.
-🥶 {name} chute en **{new}**. On venait de féliciter.
-💀 {name} est en **{new}**. On espère que les skins consolent.
-💀 {name} retombe en **{new}**. On a tout vu.
-💀 {name} perd son tier. **{new}**, c'est plus calme.
-💀 {old} ➔ **{new}**. {name} peut recommencer.
-🥶 {name} dégringole en **{new}**. Va boire un verre d'eau.
-💀 {name} redescend en **{new}**. Le tier est parti.
-💀 {name} tombe en **{new}**. C'était prévisible.
-🪦 {old} : venu, vu, perdu. {name} est maintenant **{new}**.
-💀 {name} retombe en **{new}**. Prévoyez un câlin.
-🥶 {name} est en **{new}**. Rien ne va plus.
-💀 {name} redescend en **{new}**. gg ez.
-💀 {name} chute en **{new}**. C'était la game de trop.
-💀 {name} est en **{new}**. Faker a fermé l'onglet.
-🧊 {name} gèle en **{new}**. {old} n'était qu'un mirage.
-💀 {name} redescend en **{new}**. Les mates réclament un remboursement.
-⚰️ {old} ➔ **{new}**. {name} a creusé.
-💀 {name} perd son tier : **{new}**. Le ladder a gagné.
+💀 {name} quitte {old} et tombe **{new}**. Aïe aïe aïe.
+💀 {name} drop **{new}**. -5000 aura.
+💀 {name} est **{new}**. C'est la honte.
+💀 {old} ➔ **{new}**. {name} a tout int.
+💀 {name} tombe **{new}**. Personne rigole. Si, tout le monde.
+💀 Tier down. {name} est **{new}**.
+💀 {name} drop **{new}**. Le boost n'aura pas tenu.
+💀 {name} est **{new}**. Violent.
+💀 Bye {old}. {name} est **{new}** maintenant.
+💀 {name} tombe **{new}**. Changez de sujet quand ça arrive.
+💀 {old} ➔ **{new}**. {name} est en PLS.
+💀 {name} drop **{new}**. Uninstall any%.
+💀 {name} est **{new}**. Avant, c'était un bug.
+💀 {name} tombe **{new}**. Mental boom total.
+💀 Tier down pour {name} : **{new}**. Énorme L.
+💀 {name} drop **{new}**. Go normales.
+💀 {name} est **{new}**. Faut arrêter de requeue à 3 h.
+💀 {old} ➔ **{new}**. {name}, on t'avait dit de dodge.
+💀 {name} tombe **{new}**. Le vrai elo, enfin.
+💀 {name} drop **{new}**. Screen pour le dossier.
+💀 {name} est **{new}**. Quelqu'un lui fait un câlin ?
+💀 Fini {old}. {name} est **{new}**, on repart de zéro.
+💀 {name} tombe **{new}**. Fallait accepter le ff15.
+💀 {old} ➔ **{new}**. {name} a perdu le badge.
+💀 {name} drop **{new}**. Y a plus de mots.

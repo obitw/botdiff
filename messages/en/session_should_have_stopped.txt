@@ -1,50 +1,25 @@
-{wins_then}W-{losses_then}L after {stop}, {wins}W-{losses}L at the end. Should have stopped there.
-"One last game." At {wins_then}W-{losses_then}L, right before ending at {wins}W-{losses}L.
-The best moment of the night was after {stop}. Everything after that goes in the bin.
-{wins_then}W-{losses_then}L turned into {wins}W-{losses}L. Knowing when to stop is a skill too.
-The best moment of the night lasted exactly as long as it took to requeue. {wins}W-{losses}L.
-After {stop}: {wins_then}W-{losses_then}L, smiles. After the rest: {wins}W-{losses}L, silence.
-The night had a happy ending after {stop}. The director insisted on a sequel. {wins}W-{losses}L.
-The cursor was on "Exit". It slipped onto "Play". Result: {wins}W-{losses}L.
-Being positive after {stop} and finishing {wins}W-{losses}L takes real talent. Congrats, kind of.
-Tonight's replay: a good start, a bad idea, and {wins}W-{losses}L.
-History will remember {wins}W-{losses}L. Only real ones remember {wins_then}W-{losses_then}L.
-{wins_then}W-{losses_then}L, the night that could've been. {wins}W-{losses}L, the night that was.
-"I'm warmed up, one more." The warmth lasted one game. {wins}W-{losses}L.
-Peak of the night: after {stop}. Since then, a sled ride with no brakes. {wins}W-{losses}L.
-After {stop}, everything was fine. Then greed grabbed the wheel. {wins}W-{losses}L.
-{wins_then}W-{losses_then}L and wanting more. Result: less. Much less. {wins}W-{losses}L.
-Hit the jackpot, then put it all on red. {wins_then}W-{losses_then}L, then {wins}W-{losses}L.
-{wins_then}W-{losses_then}L: time for bed. Our hero said no. {wins}W-{losses}L.
-Everything was going great. Then everything was going. {wins}W-{losses}L.
-There was a save point after {stop}. It went unused. {wins}W-{losses}L.
-A night in two acts: glory ({wins_then}W-{losses_then}L), then the fall ({wins}W-{losses}L).
-Went double or nothing. Got nothing. Then less than nothing. {wins}W-{losses}L.
-This recap could have started with "great night". Should have stopped after {stop}.
-"One and done." One, then another, then another. {wins}W-{losses}L.
-The difference between a good night and this recap: one requeue. {wins}W-{losses}L.
-{wins_then}W-{losses_then}L and drunk on success. Then the hangover: {wins}W-{losses}L.
-The lead after {stop} melted like a minion under a tower. {wins}W-{losses}L.
-The bot saw it coming. The server saw it coming. Only the account didn't. {wins}W-{losses}L.
-There was an exit. Lit up, with an arrow, right after {stop}. Ignored. {wins}W-{losses}L.
-We all know the song: "last one", then the second-to-last last one. {wins}W-{losses}L.
-The night was wrapped up after {stop}. Then unwrapped, crumpled and binned. {wins}W-{losses}L.
-Winnings reinvested, then lost, then mourned. {wins}W-{losses}L.
-A winning night turned into a losing one. The kind of trick nobody asked for. {wins}W-{losses}L.
-Ahead after {stop}. Then did what every solo queue team does with a lead: threw it.
-Good nights end early. This one ended late. {wins}W-{losses}L.
-The queue sang its siren song tonight. The ship sank. {wins}W-{losses}L.
-The {wins_then}W-{losses_then}L lead got thrown with the consistency of a pro. {wins}W-{losses}L.
-At {wins_then}W-{losses_then}L the night smelled great. At {wins}W-{losses}L it smells burnt.
-After {stop}, the bot got the confetti out. It's putting it back now. {wins}W-{losses}L.
-The account chose to requeue. The account chose suffering. {wins}W-{losses}L.
-Blew the lead like a team up 3-0 at halftime losing 4-3. {wins}W-{losses}L.
-The score after {stop} was treasure. It got traded for {wins}W-{losses}L. Terrible deal.
-The perfect moment to leave existed. It passed. It's not coming back. {wins}W-{losses}L.
-Stonks after {stop}. Not stonks by the end. {wins}W-{losses}L.
-{wins_then}W-{losses_then}L, then hubris. A Greek tragedy in {wins}W-{losses}L.
-Never go full degen. Went full degen. {wins_then}W-{losses_then}L → {wins}W-{losses}L.
-The Quit button was right there after {stop}. {wins}W-{losses}L.
-{wins_then}W-{losses_then}L, a lovely night. Then 'one more'. {wins}W-{losses}L.
-There was an exit after {stop}. It wasn't taken. {wins}W-{losses}L.
-'Last one, I swear.' Several last ones later: {wins}W-{losses}L.
+{wins_then}W-{losses_then}L after {stop}, {wins}W-{losses}L at the end. Should've stopped.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. "One last game", huh?
+{wins_then}W-{losses_then}L, then {wins}W-{losses}L. Massive choke.
+{wins}W-{losses}L. It was perfect after {stop}.
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. One "go next" too many.
+Should've slept at {wins_then}W-{losses_then}L. Now it's {wins}W-{losses}L.
+{wins}W-{losses}L. Gave it all back, with interest.
+{wins_then}W-{losses_then}L: bed. {wins}W-{losses}L: tilt.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. -1000 aura.
+{wins}W-{losses}L. The mental broke after {stop}.
+{wins_then}W-{losses_then}L, and they requeued. {wins}W-{losses}L. Why?
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. Addiction is real.
+{wins}W-{losses}L. We told you to stop.
+Was {wins_then}W-{losses_then}L. Now {wins}W-{losses}L. Ouch.
+{wins_then}W-{losses_then}L, then the int. {wins}W-{losses}L.
+Main character at {wins_then}W-{losses_then}L, NPC at {wins}W-{losses}L.
+{wins}W-{losses}L. After {stop}, pure flop.
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. Skill issue: stopping.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Free fall.
+{wins}W-{losses}L. Alt+F4 existed at {wins_then}W-{losses_then}L.
+{wins_then}W-{losses_then}L, too much ego, {wins}W-{losses}L.
+{wins}W-{losses}L. Loser queue was waiting after {stop}.
+{wins_then}W-{losses_then}L: screenshot. {wins}W-{losses}L: no screenshot.
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. Nice one, champ.
+{wins}W-{losses}L. The grass was right there after {stop}.

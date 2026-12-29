@@ -1,69 +1,29 @@
-🎮 {names} just finished a game!
-🎮 Game over for {names}!
-🎮 {names} are out of the same game. Who carried, who fed?
-🎮 Game finished for {names}. Who's paying the bill?
-🎮 {names} are back, let's see who owes an apology.
-🎮 Same game for {names}. The stats will decide:
-🍿 {names} just shared a game. Friendship status: pending.
-🤝 {names} played together. Did the friendship survive the Rift?
-⚖️ {names} finished the same game. Chat will now decide who's guilty.
-🎮 Same game for {names}. Duo of the year or blooper of the year?
-🎮 {names} just finished. Who carried and who was carried like luggage?
-🔍 {names} shared a game. Opening the investigation: who inted?
-🎮 Game over for {names}. Premade if they won, randoms if they lost.
-🎮 {names} played together. Was that synergy or a hostage situation?
-🎮 {names} just wrapped a game. Let the finger pointing begin.
-🎮 Same game, different stories: {names}. Here's the true one.
-🎮 {names} just got out together. Somebody owes somebody an apology.
-🎮 {names} are back. Who's the 1 in 1v9 and who's in the 9?
-🎮 {names} shared a game. Who took Baron? Who took the blame?
-🎮 {names} finished the same game. Who's buying the pizza?
-🎮 {names} just finished. Teamwork makes the dream work, allegedly.
-🎮 {names} played together. Grade the teamwork: A, B, or "uninstall"?
-🎮 {names} are out of the Rift. The post-game lobby is spicy.
-🎮 {names} finished together. Time to rank the squad.
-🎮 Game over for {names}. Was this a five-stack or a five-car pileup?
-📺 Breaking news: {names} have left the Rift together. Details below.
-🎮 {names} finished a game. The real game starts now: in voice chat.
-🎮 {names} played the same match. Squad goals or squad L's?
-🎮 {names} shared a game. Let's settle this with cold, hard numbers.
-🎮 {names} are out. Whoever had the most deaths, please step forward.
-🎮 {names} finished a match together. Friendship ended? Find out below.
-🎮 {names} just finished. Somebody check the call, I hear yelling.
-🎮 {names} played together. Diff detected. Inside the team, maybe.
-🎮 {names} finished the same game. The squad wipe or the squad win?
-🎮 {names} are back. Group project energy: one did all the work.
-🎮 {names} finished together. The server needs a hero and a scapegoat.
-🎮 {names} played the same game. Rivals or roommates? The stats decide.
-🎮 {names} just finished. Who pinged "?" on whom? We want the logs.
-🎮 {names} finished a match. Ready the receipts, chat.
-🎮 {names} just came out of the same game. Who's getting roasted first?
-🎮 {names} shared a game. Is this the dream team or the meme team?
-🎮 {names} finished the same game. Teamwork? In this economy?
-🎮 {names} just finished together. Let's see whose fault it is.
-🎮 {names} played together. Pls be nice to each other in DMs.
-🎮 {names} finished a game together. Coordination level: TBD.
-🎮 {names} finished the same game. Plot twist incoming?
-🎮 {names} shared a game. Avengers assemble, or avengers disassemble?
-🎮 {names} played together. The fifth player deserves hazard pay.
-🎮 {names} finished a game. Let's crown a king and a clown.
-🎮 {names} finished a game. Synergy: confirmed or denied?
-🎮 {names} just got out. Hope they still follow each other on socials.
-🎮 {names} finished the same game. It's time for the blame game.
-🎮 {names} played together. One brain cell, shared between all of them?
-🎮 {names} finished a game. This group chat is about to go nuclear.
-🎮 {names} wrapped up a shared game. Let's see who has the receipts.
-🎮 {names} finished together. Anyone still talking to anyone?
-🎮 {names} played the same game. "Trust me bro" has entered the chat.
-🎮 {names} finished a game together. And now, the moment of truth.
-🎮 {names} played together. Somebody's getting benched next time.
-🎮 {names} are back. Whoever went 0/10, the chat would like a word.
-🎮 {names} played together. Two (or more) brains, one braincell.
-🎮 {names} finished a game. Squad, assemble for the debrief.
-🎮 {names} played the same match. Let's see who peaked and who leaked.
-🎮 {names} finished together. Feels like a "we need to talk" moment.
-🎮 {names} finished a game. Bro code or bro-ken code?
-🎮 {names} played together. We're about to learn who the real smurf is.
-🎮 {names} shared a game. Team diff? Squad diff? Friend diff?
-🎯 {names} just finished. Tonight's target: whoever has the worst KDA.
-🤔 {names} were in the same game. Coincidence? We think not.
+🎮 {names} just finished a game.
+🎮 {names} finished. Let's see the damage.
+🎮 GG {names}. Or not.
+🎮 {names} finished a game. Verdict below.
+🎮 Game over for {names}. Go next.
+🎮 {names} finished. Stats don't lie.
+🎮 {names} finished a game. We're judging.
+🎮 Game over for {names}. Flame time.
+🎮 {names} finished. Who inted?
+🎮 {names} finished a game. Screenshots out.
+🎮 Game over for {names}. Post-game lobby is open.
+🎮 {names} finished. Just look at that.
+🎮 {names} finished a game. No comment.
+🎮 Game over for {names}. Requeue?
+🎮 {names} finished. KDA check.
+🎮 {names} finished a game. Recalculating aura.
+🎮 Game over for {names}. Diff or no diff?
+🎮 {names} finished. It's all below.
+🎮 {names} finished a game. Mental check.
+🎮 Game over for {names}. Well.
+🎮 {names} finished. There's tea.
+🎮 {names} finished a game. Debate below.
+🎮 Game over for {names}. Breathe.
+🎮 {names} finished. Another one.
+🎮 {names} finished a game. You decide.
+🎮 {names} were on opposite teams. Someone's talking.
+🎮 {names} were on opposite teams. Only one gets to flame.
+🎮 {names} were on opposite teams. The friendship took damage.
+🎮 {names} were on opposite teams. Official diff below.

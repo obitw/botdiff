@@ -1,83 +1,25 @@
-{target}? Ambitious. ~{wins}, you'll have to hang on.
-~{wins} for {target}. We love ambition.
-{target} is a climb. Bring coffee and steady nerves.
-{target} in sight: ~{wins}. This will take some focus.
-~{wins} for {target}. That's not a hobby anymore, that's a job.
-{target} in ~{wins}. Smells like sweat and short nights.
-{target}? That's an expedition. Bring a sherpa. Or a duo.
-~{wins} for {target}. Time to stop throwing won games.
-~{wins} for {target}. Time to /mute all and lock in.
-~{wins} for {target}. Stretch those wrists, this is heavy lifting.
-{target} in ~{wins}. It's going to get hot. Mostly in chat.
-~{wins} for {target}. Add "grinding" to your résumé.
-{target}. You'll have to think before you flash. Big change.
-~{wins} for {target}. Liftoff approved. Landing not guaranteed.
-{target} in ~{wins}. Bring a towel.
-~{wins} for {target}. You'll need to learn timers. All the timers.
-{target}. Brave. Not delusional yet, but brave.
-~{wins} for {target}. More instant noodles than social life ahead.
-~{wins} for {target}. Big mountain. You brought Crocs.
-~{wins} for {target}. You'll have to be hungry. LP hungry.
-{target}. This goal requires carrying, not being carried.
-~{wins} for {target}. Clear your calendar. All of it.
-{target} in ~{wins}. Gloves on. Try not to knock yourself out.
-{target}. Aiming high. Careful, the air gets thin up there.
-~{wins} for {target}. Hope you like pain.
-~{wins} for {target}. We're watching. Closely. With mild concern.
-~{wins} for {target}. Visible, but through a telescope.
-~{wins} for {target}. Grand Prix, not go-karts.
-{target}. Doable on paper. Paper never queued with a 0/10 Yasuo.
-~{wins} for {target}. Take your dragons. Don't get Baron stolen.
-{target} in ~{wins}. Long shot, strong wind, and your support is AFK.
-{target}. We're already out of breath for you.
-{target} in ~{wins}. Hard mode on. No save points.
-~{wins} for {target}. Houston, we have a goal.
-~{wins} for {target}. Return to monke? No. Return to tryhard.
-{target} in ~{wins}. Could blow up. Either way.
-~{wins} for {target}. Say goodbye to your evenings. And some nights.
-{target}. You'll need flame-proof armor.
-{target} in ~{wins}. Major construction. Delivery date: eventually.
-{target}. A 1000-piece puzzle. The jungler piece is probably missing.
-{target} in ~{wins}. Big map, few wards.
-~{wins} for {target}. This ends either in a 1v9 or a /mute all.
-{target}. Ambitious goal. Hands shaking yet?
-~{wins} for {target}. A tall ladder. Some rungs missing.
-{target} in ~{wins}. Long crossing, rough sea, random crew.
-{target} in ~{wins}. The key: stop requeueing after a painful loss.
-~{wins} for {target}. Breathe. Breathe again. Requeue.
-{target}. Time to cut the fun picks.
-{target} in ~{wins}. Work in progress. Expect delays.
-~{wins} for {target}. Surf the win streaks, survive the loss streaks.
-{target}. Set an alarm. Then another one to go to bed.
-{target} in ~{wins}. Stealth, patience, and no public tilting.
-{target} in ~{wins}. Champagne on ice. For a while, probably.
-~{wins} for {target}. Now boarding. Turbulence guaranteed.
-{target} in ~{wins}. Big investment in hours, uncertain returns.
-~{wins} for {target}. Time is your ally. Sleep is your victim.
-~{wins} for {target}. You'll need matchmaking on your side. For once.
-{target} in ~{wins}. Good boots and a strong mind. You have the boots.
-{target}. Screenshotting your current rank, for the memories.
-~{wins} for {target}. Now THAT's ambition. Applause pending results.
-{target} in ~{wins}. Big if true.
-{target}. Ambitious. Hydrate. Touch grass between games.
-~{wins} for {target}. Time to lock in. Like, actually lock in.
-{target} in ~{wins}. Main character energy. Now play like one.
-~{wins} for {target}. Let them cook. We'll check if it burns.
-~{wins} for {target}. RIP your sleep schedule.
-{target} in ~{wins}. Put Eye of the Tiger on loop.
-~{wins} for {target}. Not delusional yet. Just ambitious. Thin line.
-{target}. Bold. Your mental might melt before you get there.
-{target} in ~{wins}. A half-marathon with trolls along the route.
-~{wins} for {target}. A real summit. Not Everest, but bring crampons.
-~{wins} for {target}. Attract LP like a magnet. Not reports.
-{target}. Respect. Now go earn it.
-~{wins} for {target}. Training montage required.
-~{wins} for {target}. A constant duel. Mostly with your own team.
-{target} in ~{wins}. Tea won't cut it. Switch to espresso.
-{target}. Say it louder for the people in Iron.
-~{wins} for {target}. You'll need energy. And nerves of steel.
-{target}. This will loop in your head all night.
-{target} in ~{wins}. Sweat levels: rising. Sleep levels: falling.
-{target} in ~{wins}. Commando mission. No air support.
-~{wins} for {target}. Takes skill. And a little matchmaking luck.
-{target}! Let's go! We believe! A little. A lot. Madly.
+{target}? ~{wins}. Gonna have to lock in.
+~{wins} for {target}. Aiming high.
+{target} in ~{wins}. Tryhard required.
+~{wins} for {target}. Big confidence.
+{target}? ~{wins}. Big grind incoming.
+~{wins} for {target}. Say bye to your weekend.
+{target} in ~{wins}. That's how you farm aura.
+~{wins} for {target}. Needs actual hands.
+{target}? ~{wins}. Tough, but respect.
+~{wins} for {target}. Get the coffee ready.
+{target} in ~{wins}. We'll believe it when we see it.
+~{wins} for {target}. Place your bets.
+{target}? ~{wins}. That climb is gonna hurt.
+~{wins} for {target}. No tilting allowed.
+{target} in ~{wins}. Ok, main character.
+~{wins} for {target}. Maybe watch a guide or two.
+{target}? ~{wins}. Carry or int, no in between.
+~{wins} for {target}. Is the mental ready?
+{target} in ~{wins}. Not free at all.
+~{wins} for {target}. Drop the troll picks first.
+{target}? ~{wins}. That's a lot of queue.
+~{wins} for {target}. Prove it.
+{target} in ~{wins}. Bold.
+~{wins} for {target}. Sweaty.
+{target}? ~{wins}. Screenshotted, just in case.

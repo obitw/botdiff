@@ -1,50 +1,25 @@
-{games}, toutes perdues. On appelle ça une soirée blanche.
-Zéro victoire. Le bouton « Jouer » n'était pas obligatoire.
-Session à effacer. Personne n'en parlera. Sauf nous.
-{games} perdues sur {games}. Même en le faisant exprès, c'est dur.
-Soirée blanche. Enfin, noire. Très noire.
-Zéro victoire en {games}. C'est un talent, à ce niveau.
-Le zéro pointé de la soirée. {games}, aucune victoire.
-Que des défaites. ff15 à chaque partie, et en plus pour toute la soirée.
-{games} et pas une victoire. Le casino a gagné, comme toujours.
-Toutes perdues. Même Faker ne rattrape pas ça.
-{games} perdues. Le bot a relu trois fois, le résultat n'a pas changé.
-Que des défaites. On appelle ça une soirée sans, et c'était vraiment sans.
-{games} sans la moindre victoire. Le speedrun du rang inférieur est lancé.
-Zéro sur {games}. Un bulletin de notes que personne ne voudra signer.
-{games} et zéro win. On peut parler de gap, et pas un petit.
-Aucune victoire. Même les sbires adverses se sont sentis forts ce soir.
-Tout perdu. Le rideau est tombé à chaque partie, {games} au total.
-{games} perdues. Ce n'est pas une session, c'est une chute libre.
-Défaite, défaite, défaite… le bot a arrêté de compter. Enfin non : {games}.
-{games}, que des défaites. On en a gros.
-Aucune victoire. Le bilan tient sur une ligne, et c'est une ligne de zéros.
-Toutes perdues. On sent la soirée qui s'est terminée en regardant le plafond.
-{games} perdues d'affilée. Le tilt avait des abonnés VIP ce soir.
-Que des défaites. C'est pas une saison blanche, mais c'est bien parti pour.
-Zéro victoire. Le serveur organise une minute de silence. Puis de rire.
-{games} sans gagner. On n'appelle plus ça une série, on appelle ça une saga.
-Aucune victoire sur {games}. Les mates de ce soir ont déposé plainte.
-Que des défaites. Le bot conseille une désinstallation temporaire, à vie.
-Tout perdu. Le genre de soirée où même le loading screen avait l'air triste.
-Zéro victoire. Le bouton « Abandonner » a été plus utilisé que les sorts.
-{games}, toutes perdues. Cette soirée, c'est du Kafka avec des sbires.
-{games} sans gagner. Le genre de soirée qui fait vendre des claviers neufs.
-{games}, que des défaites. On ne commente pas, on constate.
-{games} sans gagner une seule fois. Le jeu se demande s'il doit s'excuser.
-Zéro win sur {games}. Le compte a un abonnement premium à l'écran de défaite.
-Que des défaites. Il y a des soirées sans, et il y a celle-là.
-Une soirée blanche, une vraie. Pas une victoire sur {games}.
-Pas une victoire. Le mental a tenu ? Non. Le compte a tenu ? Non plus.
-Zéro victoire. Les mates de demain ont déjà peur.
-Toutes perdues. Le bot ne va pas en rajouter. Si, un peu : toutes perdues.
-{games}, zéro victoire. Le compte vient d'inventer le carry à l'envers.
-Aucune victoire. Même le bot a eu de la peine. Pendant trois secondes.
-{games}, zéro victoire. Le nexus allié a demandé un congé maladie.
-Aucune victoire en {games}. Même la chance a déclaré forfait.
-{games} perdues. Le salon baisse les yeux.
-{games} et pas une seule victoire. C'est presque un exploit, à l'envers.
-Que des défaites. La soirée a été rendue au magasin, sans ticket de caisse.
-{games} sans victoire. Le bouton « Rejouer » mérite une pause, lui aussi.
-Zéro sur {games}. On ne commente pas, on compatit.
-{games}, toutes perdues. Demain, on fera semblant que ça n'a jamais existé.
+{games}, zéro win. Masterclass de l'int.
+{games}, que des L. Violent.
+0 win. -2000 aura.
+{games} et pas une win. Va dormir.
+0 % de winrate. C'est un exploit.
+{games} perdues. Que quelqu'un coupe le wifi.
+Zéro win. Skill issue confirmé.
+{games}, tout perdu. Mental : 0 HP.
+0 win. Loser queue certifiée.
+{games}, 0 %. Désinstalle.
+Que des loses. L'herbe, c'est dehors.
+{games} et zéro W. Aïe aïe aïe.
+0 win. On en reparle jamais.
+{games} perdues. Fallait stop à la première.
+Zéro win. « C'est les mates », {games} de suite.
+{games}, que du flop.
+0 % de winrate. Même en troll, c'est dur.
+{games} pour rien. Pour moins que rien.
+Tout perdu. Run it down toute la soirée.
+{games}, zéro win. Personne lui parle ce soir.
+0 win. Le clavier est toujours vivant ?
+{games} perdues. On supprime l'historique.
+Zéro win. C'était un 1v9 contre soi-même.
+{games}, 0 win. Une dinguerie, mais triste.
+Que des L. Alt+F4 pour une semaine.

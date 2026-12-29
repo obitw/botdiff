@@ -1,6 +1,6 @@
 # Messages à variantes
 
-Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont **au moins 50 formulations** chacun, en français et en anglais. Le bot en tire une au hasard à chaque fois, en évitant celles qu'il a utilisées récemment sur le serveur (voir `VariantPicker` dans `i18n.py`).
+Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont **au moins 25 formulations** chacun, en français et en anglais. Le bot en tire une au hasard à chaque fois, en évitant celles qu'il a utilisées récemment sur le serveur (voir `VariantPicker` dans `i18n.py`).
 
 ## Format
 
@@ -9,7 +9,7 @@ Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont
 - Les paramètres s'écrivent entre accolades : `{player}`, `{count}`… La **première ligne** du fichier contient tous les paramètres de la situation. Les autres lignes en utilisent autant qu'elles veulent, mais aucun autre.
 - Les rangs sont traduits (« Or II » / « Gold II »). « de {target} » devient tout seul « d'Or II » ; éviter « le » et « du » devant un rang.
 - Markdown Discord permis : `**gras**`, `*italique*`, `` `code` ``. Pas d'accolades en dehors des paramètres.
-- **Court** : une seule idée, 70 caractères de préférence, 120 au plus. Pas de doublon.
+- **Très court** : une seule vanne, 3 à 8 mots après le pseudo, 120 caractères au plus. Pas de doublon.
 - **Un emoji au plus**, au début. Aucun dans les phrases affichées dans une carte ou sous une ligne qui a déjà le sien : `session_*`, `daily_lp_*`, `goal_set_*`, `goal_state_*`, `goal_inactive`, `worst_player`.
 
 **Selon le mode de jeu.** Une formulation qui parle de LP, de climb, de ladder ou de file classée n'a pas de sens en ARAM ou en Swiftplay : elle va dans `<clé>_ranked.txt` (ex. `game_won_ranked.txt`). De même, `<clé>_aram.txt` et `<clé>_arena.txt` ajoutent des formulations propres à l'ARAM (pont, reroll…) et à l'Arène (top 4, augments…). Dans ce mode, le bot tire dans `<clé>.txt` **et** `<clé>_<mode>.txt` ; sinon dans `<clé>.txt` seulement.
@@ -19,7 +19,7 @@ Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont
 
 **Selon la performance.** Quand un joueur a fait une très bonne ou une très mauvaise partie (KDA, part des kills et des dégâts de l'équipe : `Match.performance` dans `models.py`), le bot tire **seulement** dans un fichier dédié : `_carry` / `_carried` après une victoire, `_unlucky` / `_feed` après une défaite. Ces phrases sortent dans tous les modes sauf l'Arène : pas de LP, de lane ni de jungle. Au moins 15 formulations par fichier.
 
-Les fichiers de mode n'ont pas de minimum, c'est `<clé>.txt` qui doit garder ses 50 formulations. `pytest` refuse les mots de classée (LP, ladder…) partout sauf dans les fichiers `_ranked`.
+Les fichiers de mode n'ont pas de minimum, c'est `<clé>.txt` qui doit garder ses 25 formulations. `pytest` refuse les mots de classée (LP, ladder…) partout sauf dans les fichiers `_ranked`.
 
 Pour ajouter une formulation, il suffit d'ajouter une ligne. `pytest` vérifie tout ça (`tests/test_messages.py`).
 
@@ -27,6 +27,9 @@ Pour ajouter une formulation, il suffit d'ajouter une ligne. `pytest` vérifie t
 
 Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte, donc plus ça pique, mieux c'est.
 
+- Parler comme dans un vocal de LoL : win, lose, diff, gap, int, carry, go next, lock in… plus un peu de gen z (aura, flop, NPC), pas dans chaque phrase.
+- Pas de tournure d'IA : pas d'objets qui parlent (« le KDA préfère ne pas commenter »), pas de « On appelle ça… », pas de métaphore filée. Mieux vaut peu de phrases que du remplissage.
+- L'anglais s'écrit à part, ce n'est pas une traduction.
 - Chambrer le jeu, les résultats, la soirée, le rang. Jamais la personne elle-même (physique, origine, genre, religion…), jamais de propos haineux, sexuels, ni d'incitation à se faire du mal.
 - Pas de références religieuses ou spirituelles (prières, miracles, destin, voyance…), emojis compris.
 - Les références connues sont bienvenues : répliques cultes, memes, phrases de personnalités devenues des memes, culture LoL et gaming. On ne cite **jamais la source** : la phrase est glissée telle quelle dans le message, comme une phrase du bot.

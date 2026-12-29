@@ -1,60 +1,25 @@
-~{wins} en {days} j pour {target} ? Tu comptes dormir quand ?
-{days} j pour ~{wins}. Prévois des litres de café.
-~{wins} en {days} j : ce n'est plus un objectif, c'est un marathon.
-~{wins} en {days} j. Ton clavier a signé pour ça ?
-~{wins} en {days} j. Le sommeil est officiellement annulé.
-{target} en {days} j ? Ton lit a lancé un avis de recherche.
-~{wins} en {days} j. Prévois un abonnement pizza.
-{target} en {days} j : c'est pas un objectif, c'est un speedrun.
-~{wins} en {days} j. Le calendrier a fait un malaise.
-{target} en {days} j. Mode turbo activé, mode cerveau désactivé.
-{target} en {days} j. Les nuits blanches, c'est à partir de ce soir.
-{days} j pour {target}. Un sprint de plusieurs jours, sans pause.
-~{wins} en {days} j. Ton PC va fondre avant d'atteindre l'objectif.
-{target} en {days} j. On prévient les pompiers pour ta souris.
-~{wins} en {days} j. L'horloge rigole. La deadline aussi.
-{target} en {days} j. Même une fusée aurait besoin de plus de temps.
-~{wins} en {days} j. RIP ton rythme de sommeil.
-{days} j pour {target}. Le clavier va transpirer.
-{target} en {days} j. Ton agenda a démissionné.
-{target} en {days} j. Ta batterie mentale est déjà à 3 %.
-~{wins} en {days} j. On fond rien qu'à l'idée.
-{days} j pour ~{wins}. Alerte deadline : ce n'est pas un exercice.
-{target} en {days} j. Ton oreiller t'attendra. Longtemps.
-{days} j pour ~{wins}. Les montagnes russes, en accéléré.
-{target} en {days} j. On a ri. On a relu. On a ri encore.
-{days} j pour ~{wins}. Respire. Ah non, pas le temps.
-{target} en {days} j. Un TGV sur des rails en carton.
-{days} j pour {target}. Le stress va te glacer les doigts.
-~{wins} en {days} j. Faut galoper. Et ne jamais tomber.
-{target} en {days} j. Le thé ne suffira pas. Ni le café. Ni rien.
-~{wins} en {days} j. Décollage immédiat, atterrissage brutal.
-{target} en {days} j. Une tornade de games, et au milieu, ton mental.
-{days} j pour {target}. Ça serre. Très fort.
-~{wins} en {days} j. Faudra manger pendant les écrans de chargement.
-{target} en {days} j. Garde la tête froide. Le PC, lui, va chauffer.
-~{wins} en {days} j. Faudrait que la courbe monte à la verticale.
-{target} en {days} j. Même un 1v9 par jour ne suffirait pas.
-{days} j pour ~{wins}. Réservoir plein, autonomie nulle.
-{days} j pour {target}. Mission commando, sans ravitaillement.
-~{wins} en {days} j. Aucune émotion. Juste de la peur.
-{target} en {days} j. Faudra du sucre. Beaucoup de sucre.
-~{wins} en {days} j. Même avec un raccourci, la route est trop longue.
-{target} en {days} j. Les touches du clavier vont finir lisses.
-~{wins} en {days} j. Livraison express d'un colis qui n'existe pas.
-{target} en {days} j. Kit de survie : café, chargeur, mute all.
-~{wins} en {days} j. Le nez rouge est livré en express, lui aussi.
-{days} j pour {target}. Roulement de tambour… en accéléré.
-~{wins} en {days} j. La facture en heures de sommeil va être salée.
-~{wins} en {days} j. Il te faut une win streak de légende.
-~{wins} en {days} j. Les violons jouent en double croche.
-{target} en {days} j. Réviser le bac en une nuit, version LoL.
-{days} j pour ~{wins}. Douze rounds par jour, sans tabouret.
-~{wins} en {days} j. Les stats ont regardé ça et ont démissionné.
-{target} en {days} j. Faudrait huit bras. N'essaie pas.
-~{wins} en {days} j. Dormir ? On en reparle après la date limite.
-~{wins} en {days} j. Le tour du monde en quelques jours, mais en elo.
-{target} en {days} j. On n'ose pas regarder la courbe de LP.
-~{wins} en {days} j. Quelque chose va exploser : tes LP ou ton mental.
-~{wins} en {days} j. La chouette a hululé de rire.
-{target} en {days} j. Téléphone en mode avion, vie sociale aussi.
+~{wins} en {days} j pour {target}. Dors pas.
+{target} en {days} j ? ~{wins}. No shot.
+~{wins} en {days} j pour {target}. T'as une vie ? Plus maintenant.
+{target}, {days} j, ~{wins}. C'est mort, mais go.
+~{wins} en {days} j. Pour {target}, faut queue en dormant.
+{target} en {days} j ? T'as vu le nombre de games ?
+~{wins} en {days} j pour {target}. Speedrun any%.
+{target} en {days} j. ~{wins}. Appelle ton patron.
+~{wins} en {days} j pour {target}. Zéro lose autorisée.
+{target}, {days} j. ~{wins}. Le mental va exploser.
+~{wins} en {days} j. {target}, c'est cuit d'avance.
+{target} en {days} j ? ~{wins}. Copium.
+~{wins} en {days} j pour {target}. Même un bot tient pas.
+{target} en {days} j. ~{wins}. Achète du Red Bull.
+~{wins} en {days} j pour {target}. Mode no life.
+{target}, {days} j, ~{wins}. Tu sais compter ?
+~{wins} en {days} j. {target} ou burn-out.
+{target} en {days} j ? ~{wins}. Recule la date, vite.
+~{wins} en {days} j pour {target}. Streame ça, au moins.
+{target} en {days} j. ~{wins}. Adieu l'école, adieu le taf.
+~{wins} en {days} j pour {target}. On te regarde craquer.
+{target}, {days} j. ~{wins}. Le tilt va être légendaire.
+~{wins} en {days} j. Pour {target}, faut cheat.
+{target} en {days} j ? ~{wins}. Audacieux de fou.
+~{wins} en {days} j pour {target}. Queue up, là, maintenant.

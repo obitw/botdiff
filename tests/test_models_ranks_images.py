@@ -123,8 +123,8 @@ def test_noms_des_rangs_dans_chaque_langue() -> None:
     ]  # fmt: skip
     assert [tier_name(tier, "en") for tier in TIER_ORDER] == [tier.title() for tier in TIER_ORDER]
     change = detect_rank_change(ALICE, Rank("GOLD", "III"), Rank("GOLD", "IV"))
-    assert change.message("fr").endswith("commence à apercevoir l'Argent.")
-    assert change.message("en").endswith("can start to see Silver.")
+    assert change.message("fr").endswith("d'Or III à **Or IV**. Juste en dessous, c'est l'Argent.")
+    assert change.message("en").endswith("from Gold III to **Gold IV**. Right below: Silver.")
 
 
 async def test_banniere_seulement_si_le_tier_change() -> None:

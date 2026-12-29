@@ -1,7 +1,7 @@
-❄️ {names} part sur l'Abîme hurlant. Champion au hasard, résultat aussi.
-❄️ {names} lance une ARAM. Un seul chemin, aucune excuse.
-❄️ {names} est sur le pont. On espère un bon reroll.
-❄️ {names} lance une ARAM. Les poros sont prévenus.
-❄️ {names} est en ARAM. Tout le monde au milieu, comme d'habitude.
-❄️ {names} part en ARAM. Le bouton de retour à la base est décoratif.
-❄️ {names} est en ARAM. Le champion tiré au sort a déjà l'air inquiet.
+❄️ {names} est en ARAM. Go full AP.
+❄️ {names} est en ARAM. Team full mêlée incoming.
+❄️ {names} est en ARAM. Le reroll va être claqué.
+❄️ {names} est en ARAM. Mark, dash, mort. On répète.
+❄️ {names} lance une ARAM. « Juste pour chill ». Mytho.
+❄️ {names} est en ARAM. Lâchez les packs de soin.
+❄️ {names} lance une ARAM. Zéro macro, que de la baston.

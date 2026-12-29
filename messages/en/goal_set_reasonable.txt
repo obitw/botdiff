@@ -1,78 +1,25 @@
-{target}, ~{wins}: a reasonable goal, approved.
-~{wins} to {target}. Doable, as long as you don't tilt.
-{target}: a real goal, not too easy, not too crazy.
-Clean goal: {target} in ~{wins}. Get to work.
-{target} noted. ~{wins}, a few evenings and it's done.
-{target} in ~{wins}. Reasonable. Almost suspicious, coming from you.
-{target} in ~{wins}. Seems like a fair deal.
-{target}. A sensible goal. Too sensible. We wanted drama.
-~{wins} for {target}. Brick by brick, LP by LP.
-{target}. Realistic. Are you feeling okay? Fever?
-~{wins} for {target}. Right heading. The captain, though…
-~{wins} for {target}. Doable. The only obstacle is you at 2 a.m.
-{target} in ~{wins}. With some discipline, done by the weekend.
-{target} in ~{wins}. Optimal temperature, zero delusion detected.
-{target}. No dice needed, just consistency.
-~{wins} for {target}. You'll need to recharge between sessions.
-{target} in ~{wins}. Recipe: farm, ward, don't flame. Simple.
-~{wins} for {target}. Not finals week, but study your matchups.
-~{wins} for {target}. The tracks are laid, don't derail.
-{target} in ~{wins}. A 10K, not a marathon. Still a 10K.
-{target} in ~{wins}. Wise. The owl approves.
-~{wins} for {target}. Well calibrated. Unlike your builds.
-{target}. We like realistic. Leaves more time to laugh when it fails.
-{target}. No four-leaf clover needed. A decent jungler will do.
-~{wins} for {target}. Water it a little every evening.
-{target} in ~{wins}: not the moon, not the doormat. Right in between.
-{target} in ~{wins}. A small cliff with handholds everywhere.
-~{wins} for {target}. Get to work. No "just one ARAM to relax".
-{target}. Good idea. Rare, but good.
-~{wins} for {target}. Keep an extinguisher handy for the first tilt.
-{target} in ~{wins}. No strikes needed, a string of spares will do.
-~{wins} for {target}. A turret to take, not the Nexus.
-~{wins} for {target}. Play safe, ward, and stop facechecking bushes.
-{target} in ~{wins}. Reward: one square of chocolate per win. No more.
-~{wins} for {target}. A few evenings. Evenings, not all-nighters.
-~{wins} for {target}. Discipline, patience, zero all chat.
-{target}. Reasonable. So when you miss it, it hurts even more.
-{target} in ~{wins}. We looked for the flaw in the plan. It's you.
-~{wins} for {target}. A hill, not a mountain. Still a hill.
-{target}. Reasonable on paper. On the Rift, we'll see.
-~{wins} for {target}. Quote accepted. Payment in LP.
-~{wins} for {target}. Target in range. Don't miss the skillshot.
-{target}. Doable without giving up your social life. Well, half of it.
-~{wins} for {target}. It's reasonable, my dudes.
-{target}. A goal set with an actual brain. Character development.
-{target} in ~{wins}. Git gud, but at a reasonable pace.
-~{wins} for {target}. Green light. Drive carefully.
-{target} in ~{wins}. Slow and steady wins the race. Allegedly.
-{target} in ~{wins}. Nice hike: bring water and /mute all.
-{target} in ~{wins}. Just the right amount of sweat.
-{target} in ~{wins}. Cooked al dente: not too soft, not too hard.
-{target} locked in. Now play like your grandma is watching the stream.
-~{wins} for {target}. A flat stage. Watch out for crosswinds anyway.
-~{wins} for {target}. Room service doesn't deliver LP, go get them.
-~{wins} for {target}. Collect those LP one flower at a time.
-{target}. Summit in sight. Not exactly documentary material.
-{target} in ~{wins}. Queue, win, repeat. Emphasis on "repeat".
-{target} in ~{wins}. Open goal. Just don't blast it into the stands.
-{target} in ~{wins}. Let it steep. Don't scald your teammates.
-~{wins} for {target}. A trot, not a gallop.
-{target} in ~{wins}. Standard shipping, arrives in a few days.
-~{wins} for {target}. A regular portion. Nothing to choke on.
-~{wins} for {target}. Let's go, we believe, we don't flame.
-{target} in ~{wins}. The bell rings, the session begins.
-~{wins} for {target}. Hard hats on: teamfights fall from above.
-~{wins} for {target}. It grows slowly. No pesticide in chat.
-~{wins} for {target}. The pieces are there, just don't throw them.
-{target} in ~{wins}. Stay on track, no rage quits in the pit lane.
-~{wins} for {target}. A few good nights and it's done. Key word: good.
-~{wins} for {target}. Sensible. Boring. We respect it.
-{target} in ~{wins}. Lo-fi beats to climb ranked to.
-~{wins} for {target}. Measured, sensible, adult. Who wrote this?
-{target}. Mid-season goal. Not the tutorial, not the final boss.
-~{wins} for {target}. You can do it. Probably. Statistically.
-{target} in ~{wins}. Who's a good goal? This is a good goal.
-{target}. Lesson of the day: don't play tilted. Repeat after me.
-~{wins} for {target}. Ride the wave, bail out before it crashes.
-~{wins} for {target}. Worth it. Just don't coinflip every fight.
+{target} in ~{wins}. Doable.
+~{wins} for {target}. Approved.
+{target}? ~{wins}. Lock in and you're good.
+~{wins} for {target}. Doable if you don't tilt.
+{target} in ~{wins}. Solid goal, go.
+~{wins} for {target}. Mute all and it's yours.
+{target}? ~{wins}. We can work with that.
+~{wins} for {target}. One main, no ego, go.
+{target} in ~{wins}. We kinda believe.
+~{wins} for {target}. Just don't first time.
+{target}? ~{wins}. Clean.
+~{wins} for {target}. The grind starts now.
+{target} in ~{wins}. Realistic. Refreshing.
+~{wins} for {target}. Hands required.
+{target}? ~{wins}. Stop at two losses and it's fine.
+~{wins} for {target}. We're watching.
+{target} in ~{wins}. Not even delusional. Ok.
+~{wins} for {target}. Get to work.
+{target}? ~{wins}. Go cook.
+~{wins} for {target}. You got this.
+{target} in ~{wins}. Dodge the trolls and it's done.
+~{wins} for {target}. Challenge accepted.
+{target}? ~{wins}. Show us.
+~{wins} for {target}. Skill required: some.
+{target} in ~{wins}. Screenshotted, we'll check.

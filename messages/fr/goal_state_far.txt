@@ -1,77 +1,25 @@
-Encore du chemin : ~{wins} nettes.
-La route est longue : ~{wins} nettes.
-~{wins} nettes. On n'est pas pressés… si ?
-Pas à pas : il reste ~{wins} nettes.
-Le sommet est loin, ~{wins} nettes. Prévois des snacks.
-Ça grimpe doucement : ~{wins} nettes à faire.
-~{wins} nettes. Prends un thermos, la route est longue.
-L'objectif est visible au télescope : ~{wins} nettes.
-~{wins} nettes. Même l'escargot a demandé s'il pouvait dépasser.
-~{wins} nettes. On a dit objectif, pas utopie… si ?
-Voyage au long cours : ~{wins} nettes. Prévoir les escales.
-Le camp de base est encore loin : ~{wins} nettes.
-L'objectif est en orbite. Nous, on est au sol : ~{wins} nettes.
-Il reste ~{wins} nettes. Le ladder ne fait pas de crédit.
-Le train de l'objectif passe… dans une autre ville : ~{wins} nettes.
-~{wins} nettes. Une victoire à la fois. Beaucoup de fois.
-~{wins} nettes. Le chemin du guerrier est long, surtout en soloQ.
-Patience : ~{wins} nettes. Beaucoup de patience.
-~{wins} nettes. On a le temps… mais pas tant que ça.
-Tour du monde en ~{wins} nettes.
-~{wins} nettes. Tu vas avoir besoin de plus qu'un bon soir.
-Sac à dos chargé, ~{wins} nettes à parcourir. Bonne rando.
-~{wins} nettes. L'objectif est un mirage pour l'instant.
-Il y a du chemin : ~{wins} nettes. Et des escaliers.
-~{wins} nettes. On n'est pas là pour enfiler des perles. Au travail.
-Barre presque vide : ~{wins} nettes pour la remplir.
-~{wins} nettes. L'objectif envoie ses salutations, de très loin.
-Encore au pied de la falaise : ~{wins} nettes.
-Livraison de l'objectif prévue dans ~{wins} nettes. Délai indicatif.
-~{wins} nettes. Le jungle diff devra jouer dans le bon sens, souvent.
-Tellement loin que l'objectif est encore une étoile : ~{wins} nettes.
-Pas de panique : ~{wins} nettes. Bon, un peu de panique.
-~{wins} nettes. L'horloge tourne, le ladder s'en moque.
-Le sprint, ce n'est pas pour tout de suite : ~{wins} nettes.
-~{wins} nettes. Il va falloir carry. Beaucoup.
-~{wins} nettes. Rome ne s'est pas faite en un jour, ni en une session.
-Le décollage n'a pas encore eu lieu : ~{wins} nettes.
-~{wins} nettes. On y croit. On y croit fort. On y croit… voilà.
-~{wins} nettes. Le sommet est caché derrière les nuages.
-~{wins} nettes. Si on comptait en saisons, ce serait plus court.
-Les saisons passent, l'objectif reste : ~{wins} nettes.
-~{wins} nettes. On ne laissera pas faire l'abandon. Pas encore.
-Une longue traversée : ~{wins} nettes. Pagaie.
-~{wins} nettes. Le sablier est grand, mais il coule.
-~{wins} nettes. La barre de progression est surtout une barre.
-Ça germe à peine : ~{wins} nettes avant la récolte.
-~{wins} nettes. Pas de raccourci, à part arrêter de perdre.
-Chantier en phase de fondations : ~{wins} nettes.
-~{wins} nettes. Bonne nouvelle : il y a de la marge pour progresser.
-~{wins} nettes. L'objectif t'a vu, il a ri.
-~{wins} nettes. Même un Faker mettrait un petit moment.
-La règle n'est pas assez longue : ~{wins} nettes.
-Direction : très loin. Distance : ~{wins} nettes.
-~{wins} nettes. Le ladder est une échelle, pas un ascenseur.
-La traversée du désert : ~{wins} nettes.
-~{wins} nettes. Le genre de nombre qu'on lit deux fois.
-~{wins} nettes. Tu peux le faire. Sur plusieurs mois.
-Il reste ~{wins} nettes. Le chemin, c'est le but, paraît-il.
-Paysage magnifique, objectif invisible : ~{wins} nettes.
-~{wins} nettes. Charge lente activée.
-~{wins} nettes. Zéro pression, zéro stress, zéro avancée.
-Le paresseux trouve le rythme un peu lent : ~{wins} nettes.
-~{wins} nettes. On va dire que c'est de l'endurance.
-L'objectif est là-bas, tout là-bas : ~{wins} nettes.
-~{wins} nettes. On y arrivera, un jour, peut-être, sous conditions.
-Autoroute sans aire de repos : ~{wins} nettes.
-~{wins} nettes. L'objectif a l'air petit d'ici. C'est la distance.
-~{wins} nettes. Le soleil se couche avant qu'on arrive.
-~{wins} nettes. Il faudra plus que des « gg wp ».
-Au bas de la première montée : ~{wins} nettes.
-~{wins} nettes. On pourrait faire un documentaire sur cette quête.
-~{wins} nettes. Spoiler : il faudra beaucoup jouer.
-Encore beaucoup de prises à trouver : ~{wins} nettes.
-~{wins} nettes. Les LP ne poussent pas sur les arbres.
-~{wins} nettes. Et là, c'est le drame : il faut toutes les gagner.
-~{wins} nettes. Il va falloir un 1v9 par soir, minimum.
-~{wins} nettes. Le ladder ne bouge pas. Toi, si possible, oui.
+Encore ~{wins}. Grind.
+~{wins}. C'est loin.
+Encore ~{wins}. Go queue.
+~{wins} et c'est bon. Donc c'est pas bon.
+Encore ~{wins}. Copium.
+~{wins}. Prépare le café.
+Encore ~{wins}. Lock in.
+~{wins}. L'herbe attendra.
+Encore ~{wins}. Le climb est long.
+~{wins}. Faut des mains.
+Encore ~{wins}. Arrête les picks troll.
+~{wins}. On est large, hein. Non.
+Encore ~{wins}. Zéro lose, du coup ?
+~{wins}. Le début du grind.
+Encore ~{wins}. Ça va être sale.
+~{wins}. Trouve un duo, vite.
+Encore ~{wins}. Personne a dit que c'était free.
+~{wins}. On juge pas. Si.
+Encore ~{wins}. Mute all et go.
+~{wins}. C'est chaud, mais jouable.
+Encore ~{wins}. À ce rythme, l'année prochaine.
+~{wins}. Faut requeue.
+Encore ~{wins}. L'objectif est en PLS, là.
+~{wins}. Go next, go next, go next.
+Encore ~{wins}. Force.

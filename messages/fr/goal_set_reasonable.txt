@@ -1,50 +1,25 @@
-{target}, ~{wins} : objectif raisonnable, on valide.
-~{wins} jusqu'à {target}. Faisable, à condition de ne pas tilter.
-{target} : un vrai objectif, ni trop facile ni trop fou.
-Objectif propre : {target} en ~{wins}. Au boulot.
-{target} noté. ~{wins}, quelques soirées et c'est réglé.
-{target} en ~{wins}. Raisonnable. Presque suspect, venant de toi.
-{target} en ~{wins}. Ça nous semble honnête, comme deal.
-{target}. Objectif sage. Trop sage. On attendait du drama.
-{target} en ~{wins} : du travail d'artisan, une game après l'autre.
-~{wins} pour {target}. Feu vert. Roule doucement.
-{target} : ni trop facile ni délirant. Le juste milieu, comme le mid.
-~{wins} pour {target}. Brique par brique, LP par LP.
-{target} en ~{wins}. Rien ne sert de courir, il faut partir à point.
-{target}. Réaliste. Tout va bien ? Pas de fièvre ?
-~{wins} pour {target}. Le cap est bon. Le capitaine, on surveille.
-{target} en ~{wins}. Belle rando : prévois de l'eau et un mute all.
-{target} en ~{wins}. Juste ce qu'il faut de sueur.
-{target} en ~{wins}. Objectif cuit al dente : ni trop mou ni trop dur.
-~{wins} pour {target}. Un objectif raisonnable. On ne te reconnaît plus.
-{target} en ~{wins}. Température idéale, aucun délire détecté.
-~{wins} pour {target}. Objectif reçu. On ne laissera pas faire le tilt.
-{target}. Pas besoin de dés, juste de la régularité.
-~{wins} pour {target}. Les rails sont posés, ne déraille pas.
-{target} en ~{wins}. Sage décision. La chouette approuve.
-~{wins} pour {target}. Faut arroser un peu tous les soirs.
-{target} en ~{wins}. Une petite falaise, avec des prises partout.
-{target}. Bonne idée. Rare, mais bonne.
-~{wins} pour {target}. C'est pas faux.
-~{wins} pour {target}. Faut butiner les LP, une fleur à la fois.
-{target} en ~{wins}. Pas besoin de strike, une série de spares suffira.
-~{wins} pour {target}. Une tourelle à prendre, pas le Nexus.
-{target}. On voit le sommet. Pas de quoi en faire un documentaire.
-{target}. Leçon du jour : on ne joue pas en tilt. Répète après moi.
-{target} en ~{wins}. Queue, win, repeat. Surtout « repeat ».
-{target}. Un objectif réfléchi. C'est nouveau, ça.
-~{wins} pour {target}. Au trot, pas besoin de galoper.
-{target} en ~{wins}. Colis standard, livraison sous quelques jours.
-~{wins} pour {target}. Discipline, patience, et zéro all chat.
-~{wins} pour {target}. Une portion normale. Pas de quoi s'étouffer.
-{target} en ~{wins}. On a cherché la faille dans le plan. C'est toi.
-{target} en ~{wins}. Il faut y croire. Et surtout, il faut farmer.
-~{wins} pour {target}. Allez, on y va, on y croit, on ne flame pas.
-{target}. Raisonnable sur le papier. Sur la Faille, on en reparle.
-~{wins} pour {target}. Devis accepté. Paiement en LP.
-~{wins} pour {target}. La cible est à portée. Ne rate pas le skillshot.
-{target}. Faisable sans renoncer à ta vie sociale. Enfin, à la moitié.
-{target} en ~{wins}. La cloche sonne, la session commence.
-{target}. Verdict : recevable. Le tribunal reste attentif aux inting.
-~{wins} pour {target}. Raisonnable. Un peu ennuyeux. On respecte.
-{target}. Tu peux le faire. Probablement. Statistiquement.
+{target} en ~{wins}. Ça se fait.
+~{wins} pour {target}. Validé.
+{target} ? ~{wins}. Lock in et c'est bon.
+~{wins} pour {target}. Faisable si tu tilt pas.
+{target} en ~{wins}. Bon objectif, go.
+~{wins} pour {target}. Mute all et ça passe.
+{target} ? ~{wins}. C'est jouable.
+~{wins} pour {target}. Un main, deux bans, go.
+{target} en ~{wins}. On y croit, un peu.
+~{wins} pour {target}. Pas de first time et ça passe.
+{target} ? ~{wins}. C'est propre.
+~{wins} pour {target}. Le grind commence.
+{target} en ~{wins}. Réaliste, ça change.
+~{wins} pour {target}. Ça demande des mains.
+{target} ? ~{wins}. Arrête à deux loses et c'est bon.
+~{wins} pour {target}. On suit ça de près.
+{target} en ~{wins}. Ni troll, ni délire. Ok.
+~{wins} pour {target}. Au boulot.
+{target} ? ~{wins}. Go cook.
+~{wins} pour {target}. Ça va le faire.
+{target} en ~{wins}. Dodge les trolls et c'est plié.
+~{wins} pour {target}. Challenge accepté.
+{target} ? ~{wins}. Montre-nous ça.
+~{wins} pour {target}. Skill requis : un peu.
+{target} en ~{wins}. On screen, on vérifiera.

@@ -1,9 +1,5 @@
-{games} et pas une seule défaite. Le ladder demande un contrôle antidopage.
-{games} gagnées. Le classement va avoir besoin d'une mise à jour.
-Ni défaite ni regret. Juste une pile de LP et un ego en surchauffe.
-Tout gagné. Le genre de soirée où on se croit Challenger. Ça passera.
-{games}, 100 % de réussite. Le bac avec mention, mais en ranked.
-{games}, toutes gagnées. Faites place, une légende traverse le ladder.
-Zéro défaite. Les LP ont été ramassés à la pelle.
-Invaincu. Le ladder a sorti le drapeau blanc.
-Rien perdu. Pas un LP lâché. La banque est fermée aux adversaires.
+{games}, que des LP. Le climb est réel.
+Zéro lose en ranked. L'elo hell tremble.
+{games} gagnées. Challenger en approche. Presque.
+Que des wins en ranked. Free LP toute la soirée.
+{games}, zéro lose. Boosted par son propre talent.

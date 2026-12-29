@@ -1,50 +1,25 @@
-{wins_then}V-{losses_then}D après {stop}… et {wins}V-{losses}D à l'arrivée. Remontada !
-Mené {wins_then}V-{losses_then}D, rien lâché : {wins}V-{losses}D au final. Respect.
-À {wins_then}V-{losses_then}D, la tombe était creusée. Arrivée à {wins}V-{losses}D.
-Départ catastrophique, arrivée en fanfare. {wins}V-{losses}D, rien que ça.
-À {wins_then}V-{losses_then}D, n'importe qui aurait éteint le PC. Pas ici.
-L'émission a commencé très mal, et s'est très bien finie. {wins}V-{losses}D.
-À {wins_then}V-{losses_then}D, les ennemis riaient. À {wins}V-{losses}D, ils ont arrêté.
-Du fond du trou à {wins}V-{losses}D. Quelqu'un a trouvé une échelle.
-Il y a eu un moment, après {stop}, où tout semblait perdu. Ce moment a perdu. {wins}V-{losses}D.
-Retour gagnant. À {wins_then}V-{losses_then}D, le pari était fou. Il a payé : {wins}V-{losses}D.
-Le compte a planté à {wins_then}V-{losses_then}D, puis redémarré jusqu'à {wins}V-{losses}D.
-La remontada que personne n'attendait, même pas le bot. {wins}V-{losses}D.
-Le salon a enterré la soirée trop tôt. Elle est sortie du cercueil. {wins}V-{losses}D.
-{wins_then}V-{losses_then}D, puis plus une défaite de trop. Le throw a changé de camp.
-Il y avait 4-0 au match aller. Personne ne croyait au match retour. {wins}V-{losses}D.
-Le tilt a perdu le duel. {wins_then}V-{losses_then}D, puis {wins}V-{losses}D. GG le mental.
-Personne ne misait un euro à {wins_then}V-{losses_then}D. La cote était belle. {wins}V-{losses}D.
-Le 1v9 n'était pas sur une partie, il était sur toute la soirée. {wins}V-{losses}D.
-Du rouge, du rouge, puis du vert, du vert, du vert. {wins}V-{losses}D. Joli tableau.
-La soirée avait la tête sous l'eau. Elle est remontée à la surface en crawl. {wins}V-{losses}D.
-Le récap allait piquer. Le récap pique ailleurs : chez les adversaires. {wins}V-{losses}D.
-Le diff a changé de camp en cours de soirée. {wins}V-{losses}D.
-On a cru la soirée finie à {wins_then}V-{losses_then}D. On s'est trompé. {wins}V-{losses}D.
-Le casino a perdu. Ça n'arrive jamais. {wins_then}V-{losses_then}D, puis {wins}V-{losses}D.
-{wins_then}V-{losses_then}D : le mental a vacillé. {wins}V-{losses}D : le mental a gagné.
-La comeback mechanic, c'était le compte lui-même. {wins}V-{losses}D.
-Le compte a pris des coups, puis il a rendu les coups. Avec les intérêts. {wins}V-{losses}D.
-Personne n'y croyait. Même pas le bot. Surtout pas le bot. {wins}V-{losses}D.
-Les défaites du début ont servi d'échauffement. Un échauffement très long. {wins}V-{losses}D.
-La soirée avait un scénario de défaite écrit. Le compte a jeté le scénario. {wins}V-{losses}D.
-La soirée est passée de nanar à blockbuster. {wins}V-{losses}D.
-Il y a ceux qui ff, et ceux qui remontent. {wins_then}V-{losses_then}D → {wins}V-{losses}D.
-Derrière au score, jamais dans la tête. {wins}V-{losses}D.
-Le bot range son discours de condoléances. {wins_then}V-{losses_then}D, puis {wins}V-{losses}D.
-Soirée sauvée. Pas de justesse : avec la manière. {wins}V-{losses}D.
-Le compte était à terre. Le compte s'est relevé. Le compte a gagné. {wins}V-{losses}D.
-Le tilt a été mis en ff. Unanime. {wins}V-{losses}D.
-Le genre de remontada qu'on revoit au ralenti avec de la musique épique. {wins}V-{losses}D.
-{wins_then}V-{losses_then}D, puis plus rien n'a pu arrêter la machine. {wins}V-{losses}D.
-C'était mal engagé. Puis c'était engagé. Puis c'était gagné. {wins}V-{losses}D.
-Du négatif au positif, sans passer par la case « je désinstalle ». {wins}V-{losses}D.
-La remontada est confirmée par la VAR. {wins}V-{losses}D.
-La soirée a fait un ff15 sur le tilt. {wins}V-{losses}D, et une belle leçon de mental.
-Le Baron de la soirée a été volé au dernier moment, par le bon camp. {wins}V-{losses}D.
-Mal parti à {wins_then}V-{losses_then}D, bien arrivé à {wins}V-{losses}D. Belle remontée.
-{wins_then}V-{losses_then}D, puis la machine s'est lancée. {wins}V-{losses}D au final.
-Le creux à {wins_then}V-{losses_then}D, le sommet à {wins}V-{losses}D. Une soirée scénarisée.
-Ça sentait la soirée ratée après {stop}. Raté : {wins}V-{losses}D.
-{wins_then}V-{losses_then}D, et pourtant la file a été relancée. Bien vu : {wins}V-{losses}D.
-Personne n'y croyait à {wins_then}V-{losses_then}D. {wins}V-{losses}D. Le salon s'excuse.
+{wins_then}V-{losses_then}D après {stop}, puis {wins}V-{losses}D. Quel comeback.
+De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Mental en béton.
+{wins_then}V-{losses_then}D après {stop}, {wins}V-{losses}D à la fin. +1000 aura.
+Parti à {wins_then}V-{losses_then}D, fini à {wins}V-{losses}D. No ff.
+{wins}V-{losses}D après un début catastrophe. Clutch.
+C'était cuit à {wins_then}V-{losses_then}D. Et bam, {wins}V-{losses}D.
+{wins_then}V-{losses_then}D au début. {wins}V-{losses}D. Lock in violent.
+De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Main character.
+{wins}V-{losses}D. Le tilt a perdu.
+{wins_then}V-{losses_then}D, puis {wins}V-{losses}D. Chokbar.
+Mental boom à {wins_then}V-{losses_then}D, respawn à {wins}V-{losses}D.
+{wins}V-{losses}D. Après {stop}, tout le monde avait ff.
+{wins_then}V-{losses_then}D → {wins}V-{losses}D. Respect.
+Fallait stop à {wins_then}V-{losses_then}D. Finalement non : {wins}V-{losses}D.
+{wins}V-{losses}D. Remontada validée.
+{wins_then}V-{losses_then}D, puis ça a cuisiné : {wins}V-{losses}D.
+De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Les haters en PLS.
+{wins}V-{losses}D. Le « allez, une dernière » a marché.
+{wins_then}V-{losses_then}D au départ, {wins}V-{losses}D à l'arrivée. Dinguerie.
+{wins}V-{losses}D. Le mental de l'année.
+C'était {wins_then}V-{losses_then}D. C'est {wins}V-{losses}D. On s'incline.
+{wins_then}V-{losses_then}D → {wins}V-{losses}D. Jamais ff.
+{wins}V-{losses}D après {wins_then}V-{losses_then}D. Qui a prêté ses mains ?
+Début : {wins_then}V-{losses_then}D. Fin : {wins}V-{losses}D. Énorme W.
+{wins}V-{losses}D. Et là, on stop. Vraiment.

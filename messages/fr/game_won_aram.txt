@@ -1,7 +1,6 @@
-🏆 {names} gagne son ARAM. Le champion au hasard était le bon.
-🏆 Victoire sur l'Abîme hurlant pour {names}. Le pont est à nous.
-🏆 {names} remporte l'ARAM. Les poros applaudissent.
-🏆 {names} a gagné son ARAM. Un reroll de génie, sans doute.
-🏆 ARAM gagnée pour {names}. Vingt minutes de teamfights, zéro regret.
-🏆 {names} gagne sur le pont. Le hasard a bien fait les choses.
-🏆 {names} gagne son ARAM. Champion imposé, victoire méritée.
+🏆 {names} a gagné l'ARAM. Le reroll était pété.
+🏆 {names} win en ARAM. Zéro cerveau, que des dégâts.
+🏆 {names} a gagné l'ARAM. Comp diff.
+🏆 {names} win en ARAM. Snowball dans la tête, merci, au revoir.
+🏆 {names} a gagné l'ARAM. Le poke, c'est un métier.
+🏆 {names} win en ARAM. Ça compte pour l'aura.

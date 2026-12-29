@@ -1,9 +1,6 @@
-⚔️ {names} entered the Arena. Eight duos, one crown.
-⚔️ {names} started an Arena game. The augments will decide tonight.
-⚔️ {names} is in the Arena. The duo partner better show up.
-⚔️ {names} entered the Arena. The crowd is seated, the bets are in.
-⚔️ {names} is in the Arena. Round 1, fight.
-⚔️ {names} started an Arena game. Goal: top 4. Dream: first place.
-⚔️ {names} is in the Arena. Prismatic augment when?
-⚔️ {names} entered the Arena. No lanes, no farming, just fights.
-⚔️ {names} started an Arena game. The ring is closing in, fast.
+⚔️ {names} is in Arena. Top 1 or nothing.
+⚔️ {names} is in Arena. Go find a broken prismatic.
+⚔️ {names} queued Arena. Busted build or 8th place.
+⚔️ {names} is in Arena. About to lose to one augment.
+⚔️ {names} is in Arena. We want degenerate builds.
+⚔️ {names} is in Arena. Hands check.

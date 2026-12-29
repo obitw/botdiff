@@ -1,50 +1,25 @@
-🎉 {who} **{player}** reached their goal: **{target}**! GG! Next goal? `/goal set`
-🥳 {who} **{player}** hits **{target}**! That's a 1v9 across an entire season.
-🎉 {who} **{target}** for **{player}**! Beautiful. Almost a tear. Almost.
-🏆 {who} **{player}** in **{target}**: goal reached, ego up, humility down.
-🎉 {who} Rare event: **{player}** kept a promise. **{target}**!
-🥂 {who} Cheers to **{player}**, the server's newest **{target}**!
-🏆 {who} Breaking news: **{player}** hits **{target}**. Experts are stunned.
-👑 {who} All hail **{player}**, ruler of **{target}**. For how long though?
-🎉 {who} GOOOAAL! **{player}** scores **{target}**! The crowd goes wild!
-🎉 {who} **{player}** is **{target}**! We'll have to write new jokes. Annoying.
-🎉 {who} **{target}** secured! **{player}** earned 24 hours of roasting rights.
-🏆 {who} **{player}** in **{target}**! The channel bows. Slightly. Not too much.
-🎉 {who} **{target}** checked off by **{player}**! One fewer excuse on the list.
-🏆 {who} Victory! **{player}** is **{target}**. Haters will say it's luck.
-🎉 {who} **{player}** reached **{target}**! The jungle diff was you this time.
-🎈 {who} Balloons, confetti, **{target}**: well done **{player}**!
-🎉 {who} **{player}** is **{target}**! Goal reached, a (local) legend is born.
-🏆 {who} **{target}** for **{player}**! Not a dream. We double-checked.
-🎉 {who} The ladder got carried by **{player}**: **{target}**!
-🏆 {who} **{player}** hits **{target}**! Starting tomorrow, no more excuses.
-🎉 {who} **{target}**! **{player}** ticks the box. The box is happy.
-🎉 {who} Final score: **{player}** 1, ladder 0. **{target}**!
-🏆 {who} **{player}** gets **{target}**! Screenshot saved for the bad days.
-🍕 {who} Pizza party: **{player}** is **{target}**!
-🥳 {who} **{target}**! **{player}** made it where many tilted.
-🎉 {who} **{player}** gets **{target}**! Next stop: Worlds. Kidding. Unless…?
-🥳 {who} **{player}** reached **{target}**! Cue the trumpets. Toot.
-🏆 {who} **{target}**! Eternal glory to **{player}**. Well, until next patch.
-🎉 {who} **{player}** reached **{target}**! Stonks.
-🏆 {who} **{player}** is **{target}**! We're so back.
-🎉 {who} **{target}** for **{player}**! Mom, get the camera!
-🥳 {who} **{player}** hits **{target}**! Built different, confirmed.
-🏆 {who} **{target}** unlocked by **{player}**. Achievement get!
-🎉 {who} **{player}** is **{target}**! Somebody check if the ladder is okay.
-🎉 {who} **{player}** hits **{target}**! It's free real estate now.
-🏆 {who} **{player}** reached **{target}**! They actually called it.
-🥳 {who} **{player}** gets **{target}**! The haters are typing…
-🎉 {who} **{player}** reached **{target}**! Ladies and gentlemen, we got 'em.
-🏆 {who} **{target}** for **{player}**! Mission passed. Respect +.
-🎉 {who} **{player}** is **{target}**! This is the way.
-🎉 {who} **{target}**! **{player}** clutched it. The channel is shook.
-🏆 {who} **{player}** hits **{target}**! Plot twist nobody saw coming.
-🎉 {who} **{player}** in **{target}**! Victory royale. Wrong game, same energy.
-🥳 {who} **{player}** reached **{target}**! Time to update the bio.
-🎉 {who} **{player}** gets **{target}**! Hold this L, ladder.
-🥳 {who} **{player}** in **{target}**! Elo hell? Escaped.
-🏆 {who} **{player}** hits **{target}**! Big if true. It's true.
-🎉 {who} **{player}** is **{target}**! GG EZ (it was not easy).
-🎉 {who} **{player}** reached **{target}**! Enjoy the view, the drop is steep.
-🏆 {who} **{target}** for **{player}**! Everyone said "no way". Way.
+🎉 {who} **{player}** is **{target}**, goal reached! GG!
+🎉 {who} **{player}** hit **{target}**! +5000 aura.
+🎉 {who} **{target}** for **{player}**! About time.
+🎉 {who} **{player}** did it: **{target}**! Huge.
+🎉 {who} Goal done: **{player}** is **{target}**!
+🎉 {who} **{player}** is **{target}**! Haters in shambles.
+🎉 {who} **{target}**: check. **{player}**, masterclass.
+🎉 {who} **{player}** called **{target}**. And did it!
+🎉 {who} **{player}** is **{target}**! Lock in successful.
+🎉 {who} **{target}** unlocked by **{player}**! Insane.
+🎉 {who} **{player}** hit **{target}**! Set the next one.
+🎉 {who} **{player}** is **{target}**! Nobody believed.
+🎉 {who} GG **{player}**! **{target}** secured.
+🎉 {who} **{player}** finished the grind: **{target}**!
+🎉 {who} **{target}**! **{player}** cooked.
+🎉 {who} **{player}** is **{target}**! Screenshot it before it's gone.
+🎉 {who} Goal **{target}**: W for **{player}**!
+🎉 {who} **{player}** made it to **{target}**! Elo hell defeated.
+🎉 {who} **{player}** is **{target}**! Drinks on them.
+🎉 {who} **{player}** got **{target}**! Max respect.
+🎉 {who} **{target}** done! **{player}** can sleep now.
+🎉 {who} **{player}** is **{target}**! Not even boosted.
+🎉 {who} **{player}** wasn't capping: **{target}**!
+🎉 {who} Main character: **{player}**, **{target}**!
+🎉 {who} **{player}** is **{target}**. Absolute cinema!

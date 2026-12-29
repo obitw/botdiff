@@ -1,51 +1,25 @@
-📉 {name} loses a division. {old} ➔ **{new}**
-📉 {name} steps back a notch: **{new}**.
-📉 {old} ➔ **{new}**. {name}, short break?
-📉 Oops, {name} drops back to **{new}**.
-📉 {old} ➔ **{new}** for {name}. The ladder is cruel.
-📉 **{new}** for {name}. We've seen better days.
-📉 {old} ➔ **{new}**. {name}, wrong way.
-📉 {name} falls to **{new}**.
-📉 {name} drops back to **{new}**. Blame the team.
-📉 {name} is back in **{new}**. Don't panic.
-📉 {old} ➔ **{new}**: {name} hits reverse.
-📉 {name} slips to **{new}**. Wet floor.
-📉 {name} drops to **{new}**. GG to the enemy jungler.
-📉 {name} loses a division: **{new}**. Were wards optional?
-📉 {name} drops to **{new}**. Everyone saw.
-📉 {name} drops to **{new}**. A strategic retreat.
-📉 {name} falls to **{new}**. Gravity.
-📉 {old} ➔ **{new}**. Lovely descent, {name}.
-📉 {name} moves to **{new}**. The wrong direction.
-📉 {name} trades {old} for **{new}**. Bad deal.
-📉 {old} ➔ **{new}**. {name} took the slide.
-📉 {name} drops to **{new}**. Chat sympathizes.
-📉 {name} falls to **{new}**. Too late to dodge.
-📉 {name} falls to **{new}**. Jungle diff.
-📉 {name} is back in **{new}**. Back to basics.
-📉 {old} ➔ **{new}**. {name} took the elevator.
-📉 {name} slips to **{new}**. Long evening.
-📉 {name} loses a division: **{new}**. Should've ff'd at 15.
-📉 {name} drops to **{new}**. At least the skins stay.
-📉 {old} ➔ **{new}**. {name}, it'll be fine.
-📉 {name} falls to **{new}**. Comeback when?
-📉 {name} falls to **{new}**. Goodbye {old}.
-📉 {name} is **{new}**. It's just one below.
-📉 {old} ➔ **{new}**. {name} tapped the brakes.
-📉 {name} drops to **{new}**. 0v5.
-📉 {name} loses {old}. **{new}** is basically the same.
-📉 {name} falls to **{new}**. Probably the ping.
-📉 {name} drops to **{new}**. Ouch.
-📉 {name} tumbles to **{new}**.
-📉 {name} falls to **{new}**. It's so over.
-📉 One division less for {name}: **{new}**.
-📉 {name} slips to **{new}**. Nobody warded.
-📉 {name} drops to **{new}**. Nothing serious.
-📉 {name} falls to **{new}**. The enemy smurf says thanks.
-📉 {old} ➔ **{new}**. {name}'s LP left.
-📉 {name} drops to **{new}**. Same time tomorrow?
-🫠 {name} is slowly melting into **{new}**.
-📉 {name} loses a division: **{new}**. This is fine.
-🧭 {name} got lost. Next stop: **{new}**.
-📉 {name} falls to **{new}**. Emotional damage.
-📉 {name} drops to **{new}**. We'll get 'em next time.
+📉 {name} dropped from {old} to **{new}**. Ouch.
+📉 {name} dropped to **{new}**. Skill issue.
+📉 {name} is back in **{new}**. -500 aura.
+📉 {name} is **{new}**. Reality check.
+📉 {old} ➔ **{new}** for {name}. That's an L.
+📉 {name} dropped to **{new}**. "My team."
+📉 {name} got demoted to **{new}**. Deserved.
+📉 {name} is **{new}**. The boost expired.
+📉 {old} ➔ **{new}**. {name} inted the rank.
+📉 {name} dropped to **{new}**. We saw nothing.
+📉 {name} is back in **{new}**. Go next, quick.
+📉 {name} is **{new}**. Welcome home.
+📉 {name} dropped to **{new}**. Big yikes.
+📉 {old} ➔ **{new}**. {name} is playing in reverse.
+📉 {name} is **{new}**. The climb is the other way.
+📉 {name} dropped to **{new}**. Mental boom in progress.
+📉 {name} is **{new}**. That's the real elo.
+📉 {name} is back in **{new}**. Should've stopped yesterday.
+📉 {old} ➔ **{new}**. {name}, you good?
+📉 {name} dropped to **{new}**. Free LP for everyone.
+📉 {name} is **{new}**. The flop is official.
+📉 {name} dropped to **{new}**. Do we talk about it?
+📉 {name} is **{new}**. "Loser queue."
+📉 {old} ➔ **{new}**. {name} is throwing.
+📉 {name} dropped to **{new}**. Nobody is surprised.

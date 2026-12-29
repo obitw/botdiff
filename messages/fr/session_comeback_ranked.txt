@@ -1,5 +1,4 @@
-Le ladder avait gagné la première mi-temps. La seconde, beaucoup moins. {wins}V-{losses}D.
-Le phénix de la ranked. Cendres à {wins_then}V-{losses_then}D, flammes à {wins}V-{losses}D.
-{wins_then}V-{losses_then}D, puis un réveil brutal… pour le ladder. {wins}V-{losses}D.
-Le comeback est réel. Le ladder demande un recomptage. {wins}V-{losses}D.
-Le ladder voulait une soirée blanche. Il a eu une remontada en pleine face. {wins}V-{losses}D.
+{wins_then}V-{losses_then}D → {wins}V-{losses}D. Tous les LP récupérés.
+De {wins_then}V-{losses_then}D à {wins}V-{losses}D. L'elo hell a perdu.
+{wins}V-{losses}D. Les LP sont rentrés à la maison.
+{wins_then}V-{losses_then}D, puis {wins}V-{losses}D. Le climb est sauvé.

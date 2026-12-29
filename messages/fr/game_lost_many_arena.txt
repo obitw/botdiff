@@ -1,7 +1,6 @@
-⚔️ {names} sortent de l'Arène avant le top 4. Le public baisse le pouce.
-⚔️ {names} tombent dans l'Arène. Les augments n'étaient pas les bons.
-⚔️ Pas de top 4 pour {names}. Le duo a craqué.
-⚔️ {names} finissent dans la mauvaise moitié. On rentre au vestiaire.
-⚔️ {names} se sont fait rattraper par le cercle.
-⚔️ {names} quittent l'Arène tôt. Le prismatique n'est jamais venu.
-⚔️ L'Arène a parlé, et pas en faveur de {names}.
+⚔️ {names} ratent le top 4 en Arène. Augment diff.
+⚔️ {names} sortent tôt en Arène. Build claqué.
+⚔️ {names} dégagent de l'Arène. Next.
+⚔️ {names} ratent le top 4. C'était pas du cheaté, juste du nul.
+⚔️ {names} flop en Arène. Le prismatique a rien fait.
+⚔️ {names} sortent de l'Arène avant le top 4. -100 aura.

@@ -1,50 +1,25 @@
-Unranked et {target} en objectif ? C'est complètement fou. On adore.
-Zéro rang, objectif {target}. L'audace, c'est gratuit.
-Unranked → {target}… On prévient Faker ou tu t'en charges ?
-Unranked → {target} : le plan est simple, la réalité un peu moins.
-Unranked → {target}. Qu'est-ce qu'une saison blanche, de toute façon ?
-{target} en partant de zéro. Pas impossible. Juste mythologique.
-Unranked, objectif {target}. Pardon, on a ri. On se reprend. Non.
-{target} sans placements. Une confiance de GOAT. Preuves attendues.
-Unranked → {target}. L'émission a commencé, et le casting est osé.
-{target} depuis zéro. Le thermomètre de l'ambition a explosé.
-{target} annoncé sans rang. Et là, c'est le drame… ou la légende.
-Unranked → {target}. Le ticket est gratuit, le réveil sera brutal.
-{target} depuis nulle part. Viser le soleil avec une sarbacane.
-Unranked → {target}. Le costume de clown est livré avec les placements.
-{target} sans rang. Un château en Espagne sur des sables mouvants.
-{target} sans placements. On ne commente plus, on observe.
-Unranked → {target}. Alerte délire, ce n'est pas un exercice.
-{target}. Un poussin qui annonce qu'il va gagner le Tour de France.
-{target} sans placements. Le manège va secouer, accroche-toi.
-{target} en objectif. On prépare l'extincteur pour les placements.
-Unranked → {target}. Annoncer le marathon avant d'avoir couru le 100 m.
-{target} depuis nulle part. On accorde déjà les violons.
-Unranked → {target}. Rendez-vous dans trois saisons. Peut-être quatre.
-{target}. Respect pour le culot. Uniquement pour le culot.
-Unranked → {target}. Calcul impossible : division par zéro.
-Unranked → {target}. Traverser le volcan avant d'avoir trouvé la carte.
-{target}. Unranked. Aucun commentaire. Le silence en dit long.
-Unranked → {target}. All-in sans regarder ses cartes.
-{target} depuis nulle part. On a relu trois fois. C'est bien ça.
-{target} en partant de rien. On te lance une bouée, par principe.
-{target} depuis l'inconnu. Même au télescope, on ne voit pas le chemin.
-Unranked → {target}. Le salon est sans voix.
-{target} sans placements. L'atterrissage va être glacial.
-{target} sans rang. Sauter en parachute sans savoir où est le sol.
-Unranked → {target}. Un pingouin qui vise le record du monde de vol.
-Unranked → {target}. Mode tryhard activé avant même la première game.
-{target}… depuis Unranked. Roulement de tambour pour le silence gêné.
-{target} depuis nulle part. Bois un verre d'eau et relis l'objectif.
-{target} sans rang. Magnifique audace. Totalement déconnectée.
-Unranked → {target}. On ne juge pas. On rit, mais on ne juge pas.
-{target}. Construire la tour Eiffel avant de poser la première brique.
-{target} depuis zéro. La tortue est déjà partie, et elle a de l'avance.
-Unranked → {target}. Grande roue en panne, objectif tout en haut.
-{target} sans placements. Tout le salon va suivre ça de très près.
-Unranked → {target}. Le support Riot a répondu : « Ça, je peux pas. »
-{target} depuis zéro. C'est pas faux. C'est juste pas possible.
-Unranked → {target}. On demande à voir. Vraiment, on demande à voir.
-Unranked → {target}. Faudrait huit bras et un mental en titane.
-Unranked → {target}. On fond rien qu'à imaginer les placements.
-{target} sans aucun rang. Le matchmaking a ri, puis il a vérifié.
+Unranked et ça vise {target}. Mdr.
+{target} sans un seul placement. L'audace.
+Unranked → {target}. No shot.
+Objectif {target}, zéro ranked. Le mytho est réel.
+{target} ? T'as même pas de rang.
+Unranked → {target}. Copium de compétition.
+Objectif {target}. Smurf ou gros mytho ?
+{target} depuis rien. Dinguerie.
+Unranked → {target}. Commence par finir une game.
+Objectif {target}. Les placements vont faire mal.
+{target} ? Et pourquoi pas pro, tant qu'à faire.
+Unranked → {target}. On a screen, t'inquiète.
+Objectif {target}. C'est de la fanfic.
+{target} sans rang. La confiance d'un main Yasuo.
+Unranked → {target}. T'as regardé trop de montages.
+Objectif {target}. Ok Faker.
+{target} ? Montre une game, une seule.
+Unranked → {target}. Le réveil va être violent.
+Objectif {target}. Avec quelles mains ?
+{target}, direct. Sans passer par l'elo hell. Mdr.
+Unranked → {target}. +1000 aura si ça passe.
+Objectif {target}. Faut toucher de l'herbe.
+{target} depuis unranked. On rigole, mais go.
+Unranked → {target}. Même en rêve, faut des placements.
+Objectif {target}. Bonne chance, vraiment.

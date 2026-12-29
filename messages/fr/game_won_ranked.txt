@@ -1,9 +1,8 @@
-🏆 Victoire de {names}, les LP tombent enfin dans le bon sens.
-🏆 {names} ramène des LP. Ça change.
-🏆 Victoire ! {names} grimpe, doucement mais sûrement.
-🏆 Une win de plus pour {names}. La route vers Challenger est longue.
-🏆 {names} a gagné. Le climb, c'est maintenant.
-🏆 {names} a gagné, les LP arrivent.
-🏆 {names} gagne et repart avec les LP. Merci, au revoir.
-🏆 {names} a gagné. La victoire a un goût de LP.
-🏆 {names} a gagné. L'adversaire est reparti en bronze, mentalement.
+🏆 {names} win. Jgl diff, pour une fois dans le bon sens.
+🏆 {names} win. Free LP.
+🏆 {names} a gagné. Les LP sont dans la poche.
+🏆 {names} win. On sort de l'elo hell, doucement.
+🏆 {names} a gagné. Le climb est lancé, touchez à rien.
+🏆 {names} win. Encore 200 comme ça et c'est Challenger.
+🏆 {names} a gagné. Bot gap.
+🏆 {names} win. Merci pour les LP, go next.

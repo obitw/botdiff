@@ -1,7 +1,6 @@
-🚨 {count} straight losses for **{player}**. The ladder can't take it, and neither can you.
-🚨 {count} losses in a row: **{player}**, the ranked queue says go to bed
-🚨 {count} losses in a row for **{player}**. The ladder sends its condolences.
-📉 **{player}**: {count} losses in a row. LP is evaporating, and so is hope.
-🚨 **{player}**: {count} losses. The ladder needs LP, and you give generously.
-🚨 **{player}** lost {count} in a row. You're not losing, you're redistributing LP.
-🚨 {count} losses for **{player}**. Ranked queue: undefeated.
+🚨 **{player}**, {count} ranked losses. The LP is crying.
+🚨 {count} ranked losses in a row. **{player}** is hardstuck for life.
+🚨 **{player}**, {count} ranked losses. You are the elo hell.
+🚨 {count} ranked losses. **{player}** is giving out free LP.
+🚨 **{player}**, {count} ranked losses. Climbing downwards.
+🚨 {count} ranked losses. **{player}**, go play ARAM.

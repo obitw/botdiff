@@ -1,100 +1,26 @@
-🏆 {names} just won a game!
-🏆 Victory for {names}!
-🏆 {names} walks out with the W. Enjoy it, it doesn't happen every day.
-🏆 GG {names}, another one in the bag!
-🏆 {names} won. Mark the date, this is historic.
-🏆 And it's a win for {names}!
-🏆 {names} brings the victory home.
-🏆 W for {names}. The teammates must have played well.
-🏆 {names} won. Carry or passenger? The stats will tell:
-🏆 {names} just won. Don't panic, it happens sometimes.
-🏆 A win for {names}! Someone check if the enemy team was AFK.
-🏆 {names} wins a game. Round of applause, chat.
-🏆 Confirmed: {names} won.
-🏆 {names} emerges victorious from the Rift.
-🏆 Victory! {names} did the work (or watched it get done).
-🏆 Well played {names}, that's a win!
-🏆 {names} just won. The enemy smurf must be on vacation.
-🏆 Victory for {names}. The enemy nexus never saw it coming.
-🏆 {names} destroyed a nexus. The right one, for once.
-🏆 W! {names} may have finally figured out the game.
-🏆 {names} won. We won't get used to it, promise.
-🏆 Another win for {names}? Or the first one this week?
-🏆 GG WP {names}!
-🏆 {names} just won and won't shut up about it for three days.
-🏆 {names} takes the game. Respect.
-🏆 Victory for {names}. Let's see the damage:
-🏆 {names} won. Who paid for the boost?
-🏆 Victory! {names} can hold their head up high.
-🏆 {names} just won. The kid is ready.
-🏆 It's a W for {names}. Mental: restored, for now.
-🏆 {names} won. Totally unfair. Or completely fair, actually.
-🏆 {names} wins. The enemy team surrendered at 15.
-🏆 {names} won. Time for bed. No? One more?
-🏆 Victory for {names}! Nobody saw it coming, not even {names}.
-🏆 {names} wins and saves the evening. For now.
-🏆 Now that's how you play! {names} takes the game.
-🏆 {names} won. Which side was the diff on again?
-🏆 Game won for {names}. Let's see who actually did the work:
-🏆 {names} won. Everything clicked, even the teammates.
-🏆 Victory for {names}! The enemy jungler went off to cry.
-🏆 {names} won. Matchmaking took pity.
-🏆 Secured the W: {names}.
-🏆 {names} takes the win. Say it fast, before the next game.
-🏆 {names} just won. Finally, some good news.
-🏆 Victory! {names} touched grass. Rift grass, but still.
-🏆 {names} won. Screenshot-worthy.
-🏆 {names} leaves the game smiling.
-🏆 {names} won. So it IS possible.
-🏆 Victory for {names}. Everything went according to plan.
-🏆 {names} wins. "My team is holding me back" won't work tonight.
-🏆 Congrats {names}, it's a win!
-🏆 {names} won. Skill always pays off eventually. Or luck does.
-🏆 {names} just won. Somebody bring the crown.
-🏆 Victory for {names}. Enemy nexus: deleted.
-🏆 {names} got the W. The haters will have to wait.
-🏆 W! {names} did what needed doing. What exactly? Let's look:
-🏆 {names} won a game. Put it in the history books.
-🏆 {names} wins. Faker, watch your back.
-🏆 {names} won. Stay humble, okay?
-🏆 {names} takes the game. Is the comeback arc starting?
-🏆 GG to {names}, a well-deserved win. Probably.
-🏆 {names} just won. Even the enemy support typed GG.
-🏆 {names} won and the enemy team /muted everyone.
-🏆 Victory for {names}! Show us the KDA:
-🏆 {names} won. No need to thank the jungler, they'll do it themselves.
-🏆 {names} leaves the game victorious. It's rare, enjoy it.
-🏆 Victory! {names} didn't give up at 20 minutes.
-🏆 {names} won, without an FF vote. Respect.
-🏆 {names} wins the game. I love it when a plan comes together.
-🏆 {names} just won. You should always quit on a win…
-🏆 Victory for {names}. The mental is sunny.
-🏆 {names} took the W. The enemy took notes.
-🏆 {names} wins. Winner winner, chicken dinner.
-🏆 Victory! {names} showed everyone who's boss.
-🏆 {names} won. That deserves a little message.
-🏆 It's a win! {names} is allowed to brag now.
-🏆 {names} won. The stats will tell if it was deserved:
-🏆 {names} just took a game. The enemies are asking for a remake.
-🏆 Victory for {names}. Nothing to say. Well, let's see.
-🏆 {names} won. What a time to be alive.
-🏆 Victory for {names}! The game is fair after all.
-🏆 {names} won, and it's good for everyone.
-🏆 W! {names} won't be tilting today.
-🏆 {names} just won. Another one? Fine, one last one.
-🏆 Victory for {names}. The score speaks for itself:
-🏆 {names} won. That's what teamwork looks like.
-🏆 {names} wins the game. The world is at peace.
-🏆 GG {names}, the Rift is yours.
-🏆 Victory! {names} is on it.
-🏆 {names} won without breaking a sweat. Almost.
-🏆 {names} just won. That'll shut the critics up.
-🏆 Victory for {names}. The grind pays off.
-🏆 {names} won. Stonks.
-🏆 {names} won. EZ. Probably not EZ, but we'll allow it.
-🏆 {names} won. Frame that scoreboard.
-🏆 Victory for {names}. The enemy team is asking for a rematch.
-🏆 {names} wins. Good start to the evening.
-🏆 {names} won, and not too messily either.
-🏆 {names} takes the game. The enemy nexus never saw it coming.
-🏆 Win for {names}. Chat, you may applaud.
+🏆 {names} won. GG go next.
+🏆 {names} won. Ez.
+🏆 {names} won. Gap.
+🏆 {names} won. Even the enemy team typed GG.
+🏆 {names} won. Clean.
+🏆 {names} won. We take those.
+🏆 Free win for {names}.
+🏆 {names} won. +100 aura.
+🏆 {names} won. Over at champ select.
+🏆 {names} won. Certified W.
+🏆 {names} won. The enemy team is flaming each other.
+🏆 {names} won. "gg ez" allowed.
+🏆 {names} cooked. Win.
+🏆 {names} won. Enemy team was bots.
+🏆 {names} won. Diff.
+🏆 {names} won. Deserved.
+🏆 {names} won. Did anyone clip that?
+🏆 {names} won. And nobody typed ff15. Wild.
+🏆 {names} won. Queue up again.
+🏆 {names} won. Mental restored.
+🏆 {names} won. No diff.
+🏆 {names} won. Calculated.
+🏆 {names} won. We're so back.
+🏆 {names} won. Report enemy team, zero effort.
+🏆 {names} won. Easy clap.
+🏆 {names} won. Nothing to see, just better.

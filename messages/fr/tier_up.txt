@@ -1,50 +1,25 @@
-🏆 {name} change de tier ! {old} ➔ **{new}**
-🏆 {name} passe en **{new}** ! Adieu {old}, on ne te regrettera pas
-🎉 {old} ➔ **{new}** : {name} change de catégorie !
-🚀 {name} décolle : bienvenue en **{new}** ! ({old}, c'est fini)
-👑 {name} est maintenant **{new}**. {old} ? Connais pas.
-🏆 Promotion validée pour {name} : {old} ➔ **{new}**
-🚀 {name} décolle en **{new}**. Aucun problème, Houston.
-🎉 {name} rejoint **{new}** ! {old}, on n'en parle plus.
-👑 {name} règne désormais sur **{new}**.
-🏆 {old} ➔ **{new}** ! Bien joué, {name}.
-🎉 {name} est **{new}** ! On veut le replay.
-🎊 L'émission a commencé : {name} débarque en **{new}** !
-🏆 {name} passe en **{new}**. Personne n'y croyait.
-🎉 {old} ➔ **{new}**. {name} est en mission.
-🚀 {name} quitte {old} et atterrit en **{new}**.
-🏆 {name} gagne sa promo : **{new}**. Belle bordure.
-🏆 {old} ➔ **{new}** pour {name} ! Haie d'honneur.
-👑 {name} passe en **{new}**. Faker a liké.
-🏆 {name} atteint **{new}**. Ça mérite une chanson.
-🎉 {old} ➔ **{new}** ! {name} va le mettre sur son CV.
-🏆 {name} passe en **{new}**. Belle montée.
-🥇 {name} décroche **{new}** ! Ça, c'est un vrai bon point.
-🏆 {name} est en **{new}**. Un discours !
-🚀 {name} : {old} ➔ **{new}**. Le gap est dans le bon sens.
-🔑 {name} emménage en **{new}**. Les clés sont sous le paillasson.
-🎉 {name} est **{new}** ! On fête ça.
-🏆 {name} sort enfin de {old}. Bienvenue en **{new}**.
-🎉 {name} passe en **{new}**. On est contents, promis.
-🏆 {old} ➔ **{new}**. {name} a eu les mains, pour une fois.
-🏆 {name} décroche **{new}** ! On organise une fête.
-🚀 {name} saute en **{new}**.
-🎉 Tier up pour {name} : **{new}** ! Ça, c'est de la gagne.
-👑 {name} entre en **{new}**. Tremblez, mortels de {old}.
-🎉 {name} atteint **{new}** ! Il faudrait presque prévenir la LEC.
-🎆 {name} atteint **{new}** ! Feu d'artifice dans le salon.
-🏆 {name} est **{new}**. Et honnêtement, on espère.
-🏆 {name} monte en **{new}**. Le ladder a ouvert les vannes.
-🥳 {name} passe en **{new}** ! Une soirée qui se termine bien, ça existe.
-🚀 {name} : direction **{new}**.
-🏆 {name} atteint **{new}**. Le 1v9, c'était donc possible.
-🏆 {name} monte en **{new}**. Le jungle diff a enfin joué en ta faveur.
-🏆 {name} passe en **{new}**. Le salon est fier.
-🚀 {name} quitte {old}. En orbite en **{new}**.
-🏆 {name} atteint **{new}** ! On n'a jamais douté.
-🎉 {name} atteint **{new}**. Le ladder a perdu son pari.
-🏆 {name} est **{new}** ! Le salon réclame un tuto.
-🎉 {name} entre en **{new}**. Qui a dit que c'était impossible ?
-🏆 {name} quitte enfin {old} ! **{new}**, on y est.
-🦾 {name} décroche **{new}** à la force du poignet.
-🎉 {name} passe en **{new}** ! La file classée a enfin cédé.
+🏆 {name} quitte {old} et passe **{new}** !
+🏆 {name} passe **{new}** ! +5000 aura.
+🏆 {name} est **{new}** ! C'est une dinguerie.
+🏆 {old} ➔ **{new}** ! {name} a lock in.
+🏆 {name} passe **{new}** ! L'elo hell est vaincu.
+🏆 Tier up ! {name} est **{new}**.
+🏆 {name} est **{new}** ! Personne n'y croyait.
+🏆 {name} passe **{new}** ! Le grind était réel.
+🏆 Bye {old} ! {name} est **{new}**.
+🏆 {name} débarque en **{new}** ! Faites du bruit.
+🏆 {name} est **{new}** ! Même pas boosted.
+🏆 {old} ➔ **{new}** ! {name} a tout cuisiné.
+🏆 {name} passe **{new}** ! Screen direct.
+🏆 {name} est **{new}** ! Changez de ton quand vous lui parlez.
+🏆 Tier up pour {name} : **{new}** ! Énorme W.
+🏆 {name} passe **{new}** ! Les haters, un mot ?
+🏆 {name} est **{new}** ! C'est chokbar.
+🏆 {old} ➔ **{new}** ! {name}, masterclass.
+🏆 {name} passe **{new}** ! Interdit de requeue ce soir.
+🏆 {name} est **{new}** ! Main character confirmé.
+🏆 Nouveau tier : {name} passe **{new}** ! GG.
+🏆 {name} grimpe en **{new}** ! Ça va être insupportable.
+🏆 {name} est **{new}** ! Ça mérite la bannière.
+🏆 {old} ➔ **{new}** ! {name} a gap tout le tier.
+🏆 {name} passe **{new}** ! Respect max.

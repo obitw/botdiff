@@ -1,50 +1,25 @@
-{target} depuis là ? ~{wins}. T'as vu l'heure ?
-~{wins} pour {target}. Quelqu'un peut vérifier qu'il va bien ?
-{target}… on admire le courage, on s'inquiète pour la santé mentale.
-{target} ? Respect. Ton cerveau, par contre, on s'inquiète.
-{target} en ~{wins} ? C'est de la folie. De la pure folie. On adore.
-{target} en ~{wins}. Spoiler : la courbe ne va pas dans ce sens-là.
-~{wins} pour {target}. C'est pas un objectif, c'est un appel à l'aide.
-{target}. C'est même pas sur la même carte. C'est un autre continent.
-~{wins} pour {target}. On a prévu l'extincteur. Pour ton mental.
-{target} en ~{wins}. Objectif Lune, avec une fusée en Lego.
-{target}. À ce rythme, rendez-vous pour la saison 2040.
-~{wins} pour {target}. Le nez rouge est offert avec l'objectif.
-{target} en ~{wins}. Escalade en solo intégral d'une falaise savonnée.
-~{wins} pour {target}. Traverser un volcan à pied. Respect, mais non.
-~{wins} pour {target}. Même l'optimisme a demandé un délai.
-{target}. Visible uniquement au télescope spatial.
-~{wins} pour {target}. Le train est parti. Droit dans un mur.
-~{wins} pour {target}. Une tornade de défaites t'attend au tournant.
-{target}. Rien que de lire l'objectif, on fond.
-{target} en ~{wins}. Même un 1v9 par soir ne suffirait pas.
-~{wins} pour {target}. Faker lui-même trouverait que ça fait beaucoup.
-{target}. On accorde déjà les violons pour accompagner la descente.
-~{wins} pour {target}. Pardon, on rigole. On arrête. Non, on peut pas.
-{target}. Le statisticien a refusé de faire le calcul. Trop violent.
-~{wins} pour {target}. La boussole a démissionné.
-{target} en ~{wins}. Route barrée. Tu fonces quand même. Évidemment.
-~{wins} pour {target}. Une course de Formule 1 en trottinette.
-{target} en ~{wins}. Doctorat en grind, mention « déraisonnable ».
-{target}. Ce n'est pas une montagne, c'est une chaîne de montagnes.
-{target} en ~{wins}. Silence dans le salon. Tout le monde relit.
-~{wins} pour {target}. RIP ton sommeil, ta vie sociale et tes LP.
-{target} en ~{wins}. Ranked en mode cauchemar. Pas de checkpoint.
-{target}. Houston, on a un problème. Un gros.
-~{wins} pour {target}. Même les licornes trouvent ça ambitieux.
-~{wins} pour {target}. Et là, c'est le drame.
-~{wins} pour {target}. Toi. Là. C'est sérieux ?
-{target}. On te lance une bouée. Et un gilet. Et une barque.
-~{wins} pour {target}. Prévois un calendrier. Sur plusieurs années.
-{target} en ~{wins}. Un puzzle de 5000 pièces, toutes bleu ciel.
-~{wins} pour {target}. Allez, on y croit… non. Désolé, on a essayé.
-{target}. Alerte objectif délirant. Ce n'est pas un exercice.
-~{wins} pour {target}. Gagner le Grand Prix sur un poney.
-{target} en ~{wins}. On entend déjà la musique triste en fond.
-{target}. Le serveur a tremblé quand tu as validé.
-~{wins} pour {target}. Allô la Terre ? Ici, la réalité.
-{target}. Tu as essayé d'éteindre et de rallumer tes attentes ?
-~{wins} pour {target}. Erreur 404 : réalisme introuvable.
-{target}. Un pingouin a plus de chances de voler.
-~{wins} pour {target}. Un ballon qui vise l'espace.
-{target}. « En vrai, j'ai le niveau. » Le niveau de quoi, exactement ?
+{target} ? ~{wins}. T'es pas bien.
+~{wins} pour {target}. Qui t'a menti ?
+{target} en ~{wins}. Mdr.
+~{wins} pour {target}. C'est du copium pur.
+{target} ? ~{wins}. T'as un compte smurf à montrer ?
+~{wins} pour {target}. Relis ton historique.
+{target} en ~{wins}. Dinguerie.
+~{wins} pour {target}. Même Faker te dirait non.
+{target} ? ~{wins}. Avec ce KDA ?
+~{wins} pour {target}. Go dodo.
+{target} en ~{wins}. T'as fumé le patch note ?
+~{wins} pour {target}. Le screen part direct dans le dossier.
+{target} ? ~{wins}. En combien de vies ?
+~{wins} pour {target}. Arrête les montages Challenger.
+{target} en ~{wins}. Personne valide ça.
+~{wins} pour {target}. On te laisse redemander.
+{target} ? ~{wins}. Tu confonds avec les normales.
+~{wins} pour {target}. Le délire de 3 h du mat.
+{target} en ~{wins}. No shot.
+~{wins} pour {target}. Faut toucher de l'herbe, là.
+{target} ? ~{wins}. C'est de la fanfic.
+~{wins} pour {target}. Il va falloir un nouveau cerveau.
+{target} en ~{wins}. Et c'est même pas une blague.
+~{wins} pour {target}. +1000 aura si ça passe. Ça passera pas.
+{target} ? ~{wins}. Ok champion.

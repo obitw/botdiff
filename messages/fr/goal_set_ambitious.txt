@@ -1,50 +1,25 @@
-{target} ? Ambitieux. ~{wins}, faudra s'accrocher.
-~{wins} pour {target}. On aime l'ambition.
-{target}, ça grimpe. Prévois du café et des nerfs solides.
-{target} en ligne de mire : ~{wins}. Ça va demander du sérieux.
-~{wins} pour {target}. Ce n'est plus un hobby, c'est un job.
-~{wins} pour {target}. C'est le moment de mute all et de jouer propre.
-~{wins} pour {target}. Échauffe tes poignets, on part sur du lourd.
-{target} en ~{wins}. Ça va chauffer. Surtout dans le chat.
-~{wins} pour {target}. Ajoute « grind » sur ton CV.
-{target}. Il va falloir réfléchir avant de flash. Gros changement.
-~{wins} pour {target}. Décollage autorisé. Atterrissage non garanti.
-{target} en ~{wins}. Prévois une serviette.
-~{wins} pour {target}. La montagne est haute. Et tu as mis des Crocs.
-{target} en ~{wins}. Cap ambitieux. Pourvu que la boussole marche.
-~{wins} pour {target}. Faudra avoir faim. Très faim. Faim de LP.
-{target}. Un objectif qui demande de carry, pas de se faire carry.
-~{wins} pour {target}. Libère ton agenda. Tout ton agenda.
-{target} en ~{wins}. Tu vas consommer plus de café que de wards.
-{target}. Tu vises haut. Attention, l'oxygène se raréfie là-haut.
-~{wins} pour {target}. Faut aimer souffrir. Tu aimes souffrir, non ?
-~{wins} pour {target}. On le voit, mais au télescope.
-~{wins} pour {target}. Grand Prix, pas karting.
-{target} en ~{wins}. Le thé ne suffira pas. Passe au café serré.
-{target}. On est déjà essoufflés pour toi.
-~{wins} pour {target}. Faudra de l'énergie. Et des nerfs d'acier.
-{target} en ~{wins}. Mode difficile activé. Pas de sauvegarde.
-~{wins} pour {target}. Houston, on a un objectif.
-{target}. Pas loin, pas près. Ambitieux, quoi.
-~{wins} pour {target}. Mode tryhard obligatoire.
-{target} en ~{wins}. Ça peut exploser. Dans les deux sens.
-~{wins} pour {target}. Dis adieu à tes soirées. Et à quelques nuits.
-{target}. Faudra une armure en béton contre le flame.
-{target} en ~{wins}. Gros chantier. Livraison prévue… un jour.
-~{wins} pour {target}. Au galop, et sans tomber de cheval.
-{target} en ~{wins}. La carte est grande, les wards sont rares.
-~{wins} pour {target}. Une mission commando. Sans soutien aérien.
-{target}. Objectif ambitieux. Les mains tremblent déjà ?
-{target} en ~{wins}. Traversée longue, mer agitée, équipage aléatoire.
-{target}. On s'installe, ça va être long et sûrement drôle.
-{target} en ~{wins}. Sang-froid obligatoire, surtout après un dodge.
-~{wins} pour {target}. Respire. Respire encore. Relance.
-{target}. Faudra trancher dans le vif : fini les picks fun.
-{target} en ~{wins}. Travaux en cours. Ralentissements à prévoir.
-{target}. Mets un réveil. Puis un deuxième pour aller te coucher.
-{target} en ~{wins}. Discrétion, patience, et pas de tilt en public.
-{target}. Ça va tourner dans ta tête toute la nuit.
-~{wins} pour {target}. Embarquement immédiat. Turbulences garanties.
-~{wins} pour {target}. Le temps est ton allié. Le sommeil, ta victime.
-{target}. Étape de montagne. Passe sur le petit plateau.
-{target}. On prend une photo de ton rang actuel, pour les souvenirs.
+{target} ? ~{wins}. Va falloir lock in.
+~{wins} pour {target}. Ça vise haut.
+{target} en ~{wins}. Try hard obligatoire.
+~{wins} pour {target}. Ça parle fort, là.
+{target} ? ~{wins}. Gros grind incoming.
+~{wins} pour {target}. Dis adieu à ton week-end.
+{target} en ~{wins}. Ça veut de l'aura.
+~{wins} pour {target}. Faut des mains, là.
+{target} ? ~{wins}. Chaud, mais respect.
+~{wins} pour {target}. Prépare le café.
+{target} en ~{wins}. On demande à voir.
+~{wins} pour {target}. Les paris sont ouverts.
+{target} ? ~{wins}. Le climb va piquer.
+~{wins} pour {target}. Interdit de tilt.
+{target} en ~{wins}. Ok, main character.
+~{wins} pour {target}. Regarde deux, trois guides.
+{target} ? ~{wins}. Ça passe ou ça int.
+~{wins} pour {target}. Ton mental est prêt ?
+{target} en ~{wins}. C'est pas free.
+~{wins} pour {target}. Faut arrêter les picks troll.
+{target} ? ~{wins}. Gros programme.
+~{wins} pour {target}. Go, prouve-le.
+{target} en ~{wins}. Grosse confiance.
+~{wins} pour {target}. Ça va grind sale.
+{target} ? ~{wins}. On screen, au cas où.

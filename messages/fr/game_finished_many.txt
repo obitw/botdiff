@@ -1,50 +1,29 @@
-🎮 {names} viennent de terminer une partie !
-🎮 Fin de game pour {names} !
-🎮 {names} sortent de la même game. Qui a carry, qui a feed ?
-🎮 Partie terminée pour {names}. Qui paie l'addition ?
-🎮 {names} rentrent de game, voyons qui doit des excuses.
-🎮 Même partie pour {names}. Les stats vont trancher :
-🤝 {names} dans la même game. L'amitié a-t-elle survécu ?
-🎮 {names} viennent de finir. Qui paie les croissants demain ?
-🎙️ Et c'est fini ! {names} rentrent au vestiaire.
-🎮 Fin de game pour {names}. La duo queue, c'est l'amour… ou la guerre.
-🎮 {names} sortent de la Faille. Le vocal va être tendu.
-🎮 {names} viennent de jouer ensemble. On sort le classement interne ?
-🥊 {names} dans la même partie. Combat de coqs ou duo de choc ?
-🎮 Game terminée pour {names}. Comparons les KDA, ça va être drôle.
-🎮 {names} sortent de game. Qui a flame qui ? On veut les logs.
-📺 Flash spécial : {names} quittent ensemble la Faille.
-🎮 {names} sortent de game. Opération « qui a lâché la team » lancée.
-🎮 {names} ont fini. On ne laissera pas faire… les excuses bidon.
-🎮 Partie terminée pour {names}. On compare, on juge, on se moque.
-🎮 {names} sortent de la même game. C'était un premade ou un accident ?
-🧾 Partie terminée pour {names}. On fait les parts de l'addition.
-🎮 {names} sortent de la même partie. Un pour tous, tous pour… le feed ?
-🎮 {names} viennent de finir. Ça sent l'engueulade de bot lane.
-🎮 Même partie pour {names}. C'était un plan ou de l'improvisation ?
-🎮 {names} ont fini leur game. Ce soir, l'amitié est mise à l'épreuve.
-🎮 Partie terminée pour {names}. L'heure du débrief, sans filtre.
-🎮 {names} sortent de la même game. Vous êtes prêts ? Nous, oui.
-🎮 {names} sortent d'une game commune. Les tensions sont palpables.
-🎮 {names} sortent de game. Qui était le 1v9, et qui était dans les 9 ?
-🎮 Fin de partie pour {names}. Petit rappel : on peut changer d'amis.
-🎮 {names} ont joué ensemble. La synergie, on l'a vue ? On va voir.
-🎮 Partie terminée pour {names}. Les chiffres vont départager les ego.
-🎮 {names} sortent de game. C'est l'heure du « moi j'ai fait mon taff ».
-🎮 {names} sortent de la Faille. Faites entrer les accusés.
-🎮 Même game pour {names}. L'union fait la force, paraît-il.
-🎮 {names} sortent de partie. La team était soudée, ou soudoyée ?
-🎮 Partie terminée pour {names}. Un débrief façon vestiaire s'impose.
-🎮 {names} viennent de jouer ensemble. Les rancunes, c'est pour quand ?
-🎮 {names} sortent de game. Qui a pris le Baron ? Qui a pris le blâme ?
-🎮 Fin de partie pour {names}. La bot lane se renvoie la balle.
-🎮 {names} sortent de la même game. Faites vos jeux, rien ne va plus.
-🎮 {names} ont partagé une partie. Ça mérite un débat télévisé.
-🎮 {names} sortent de game. Tout le monde va dire avoir carry. Vérifions.
-🎮 Partie terminée pour {names}. Le duo de choc frappe encore. Mais qui ?
-🎮 {names} sortent de la même game. Le mot « gap » va beaucoup circuler.
-🎮 Fin de game pour {names}. Le pacte d'amitié est-il rompu ?
-🎮 {names} sortent de partie. Allô, la régie ? On a les images du drama ?
-🎮 {names} sortent de game. Le Discord retient son souffle.
-🎮 {names} sortent de game. Mes chers amis, l'heure est grave (ou pas).
-🧯 {names} sortent de game. Prévoir un extincteur pour le vocal.
+🎮 {names} sortent de game.
+🎮 {names} ont fini. On regarde les dégâts.
+🎮 GG {names}. Ou pas.
+🎮 {names} sortent de game. Verdict en dessous.
+🎮 Fin de game pour {names}. Go next.
+🎮 {names} ont fini. Les stats parlent.
+🎮 {names} sortent de game. On juge.
+🎮 Game terminée pour {names}. Place au flame.
+🎮 {names} ont fini. Qui a int ?
+🎮 {names} sortent de game. Sortez les screens.
+🎮 Fin de game pour {names}. Le débrief commence.
+🎮 {names} ont fini. Regardez-moi ça.
+🎮 {names} sortent de game. Pas de commentaire.
+🎮 Game terminée pour {names}. Requeue ?
+🎮 {names} ont fini. On check le KDA.
+🎮 {names} sortent de game. Aura à recalculer.
+🎮 Fin de game pour {names}. Diff ou pas diff ?
+🎮 {names} ont fini. Tout est en dessous.
+🎮 {names} sortent de game. Mental à vérifier.
+🎮 Game terminée pour {names}. Bon.
+🎮 {names} ont fini. Y a du dossier.
+🎮 {names} sortent de game. On débat.
+🎮 Fin de game pour {names}. Respirez.
+🎮 {names} ont fini. Une de plus.
+🎮 {names} sortent de game. À vous de juger.
+🎮 {names} s'affrontaient. Ça va parler.
+🎮 {names} s'affrontaient. Un seul a le droit de flame.
+🎮 {names} s'affrontaient. L'amitié a pris cher.
+🎮 {names} s'affrontaient. Diff officielle en dessous.

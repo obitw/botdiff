@@ -1,77 +1,25 @@
-{games}, {time} of play. Remember to drink water.
-{games} in a row ({time}). The chair has taken your shape.
-{time} of non-stop play. Your family filed a missing person report.
-{time} in front of LoL. The sun rose, set, and is getting worried.
-{games} in {time}. That's not a session, that's a night shift.
-{games} back to back. The Play button called in sick.
-{games} in one night. That's not gaming, that's clocking in.
-{time} non-stop. The PC is requesting paid leave.
-{games} in {time}. Reality TV, but it's one person and a monitor.
-{time} without a break. The fridge feels abandoned.
-{games} in a row. The fingers are trying to unionize.
-{time} of play. Even streamers take breaks sometimes.
-{time} in one session. At this point it's a second home on the Rift.
-{games} back to back. Riot opened a "loyal customer" file.
-{time} straight. Stand up. The chair needs a breather too.
-{games}, {time}. Entire tournaments have been shorter.
-{time} of League. The bot took three coffee breaks in that time.
-{games} in one night. Summoner's Rift is considering charging rent.
-{time} non-stop. The minions are starting to recognize this account.
-{time} in one session. A marathon is shorter and has water stations.
-{games} in {time}. "One last game" has lost all meaning tonight.
-{games} in {time}. That's not a night, that's a whole season.
-{time} of play. The screensaver never stood a chance.
-{time} straight. The phone notifications gave up.
-{games}. The games-played counter had to add a digit.
-{games} in {time}. Faker practises less than this. Probably.
-{time} non-stop. The early-night opponents are already asleep.
-{games} queued. The client hasn't been closed once. It's sore.
-{time} of play. A full work shift, minus the paycheck, plus reports.
-{games}, {time}. Bed said "not on my watch". Bed lost.
-{time} in one session. The calendar says it's already tomorrow.
-{time} of play. The bot got bored, woke up, and got bored again.
-{games}. At this rate there'll be a long-service award.
-{time} without a break. The microwave felt lonely.
-{games} in {time}. A far cry from "just a quick game after dinner".
-{time} of play. Daylight has been muted.
-{games} in a row. The spacebar filed a complaint with HR.
-{games} in {time}. That's a whole Netflix season.
-{time} of play. The rest of the house got used to the clicking.
-{time} non-stop. The mouse battery died before the account did.
-{games} back to back. The enemies change, the fatigue stays.
-{games} in {time}. Even the queue needs to sleep.
-{games} in a row. "Play again?" got clicked without being read.
-{games} in one night. Commitment is beautiful. Also concerning.
-{time} in one session. The PC is running hotter than a pizza oven.
-{games}, {time}. A marathon with no finish line in sight.
-{time} non-stop. Dinner was served, went cold, and was forgotten.
-{games} in one session. The bot had to make the recap table bigger.
-{time} in one session. The sun set, rose, and looked on with pity.
-{games} back to back. This account is now part of the Rift's scenery.
-{games} in {time}. The grind won.
-{games} in a row. Even the Co-op bots are asking for a break.
-{time} straight. An all-nighter, minus the party.
-{time} of play. Go see daylight. It still exists, promise.
-{games} in {time}. The gaming chair paid for itself in one night.
-{time} in one session. The Rift saw more sunrises than the window did.
-{games}. It's time. It's been time for a while.
-{time} of play. Go to bed. Seriously. The bot insists.
-{games} back to back. Touch grass speedrun: failed.
-{time} straight. Hydrate or diedrate. Just drink some water.
-{time} of League. The loading screen tips have all been memorized.
-{games} in a row. Achievement unlocked: "Do you even log off?"
-{time} on the Rift. Somewhere, a bed is wondering what it did wrong.
-{time} of play. The bot ran out of popcorn watching.
-{games} back to back. Gamer fuel reserves: critical.
-{games} in {time}. All-nighter any% speedrun, new personal best.
-{games} in {time}. The chair is asking for a raise.
-{time} in front of the screen. The eyes are begging for a break.
-{games} in a row. The fridge hasn't been opened in {time}.
-{time} of play. The outside world still exists, apparently.
-{games} in {time}. Tour de France levels of endurance.
-{time} without looking up. The cat feels abandoned.
-{games}, {time}. At this point, it's a second job.
-{time} straight. A shower would be the next good decision.
-{games} in {time}. Even Riot's servers need a breather.
-{time} of gaming. The evening was eaten down to the last crumb.
-{games} back to back. The keyboard deserves a holiday.
+{games}, {time}. Go touch grass.
+{games} in {time}. That's a full-time job.
+{time} of play. Did you eat?
+{games}. Addiction is real.
+{games} in {time}. Certified no life.
+{time} non-stop. The bed is looking for you.
+{games} in a row. We need to talk.
+{games}, {time}. Even pros take breaks.
+{time} of gaming. When's the shower?
+{games}. "Last one", they said.
+{games} in {time}. Grind or cry for help?
+{time} of play. Open a window.
+{games}. The PC is begging.
+{games}, {time}. +0 aura, -10 vitamin D.
+{time} in a row. Drink water.
+{games}. Should we call someone?
+{games} in {time}. Bot farm behavior.
+{time} of play. It was nice outside.
+{games}. No thoughts left in there.
+{games}, {time}. Log off, please.
+{time} session. The back is gone.
+{games} in {time}. Uninstall speedrun.
+{games}. School tomorrow?
+{time} of play. Respect, but sleep.
+{games}, {time}. Locked in, a bit too much.

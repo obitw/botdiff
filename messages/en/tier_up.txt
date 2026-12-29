@@ -1,64 +1,25 @@
-🏆 {name} just **MOVED UP a tier**! {old} ➔ **{new}**
-🏆 {name} reaches **{new}**! Bye {old}, we won't miss you
-🎉 {old} ➔ **{new}**: {name} moves up a league!
-🚀 {name} takes off: welcome to **{new}**! ({old} is over)
-👑 {name} is now **{new}**. {old}? Never heard of it.
-🏆 Promotion confirmed for {name}: {old} ➔ **{new}**
-🏆 Finally! {name} reaches **{new}**.
-🎉 {name} joins **{new}**! {old} is the ex we don't talk about anymore.
-👑 {name} now rules **{new}**.
-🏆 {old} ➔ **{new}**! {name} definitely promised someone something.
-🎉 {name} is **{new}**! We want the replay.
-🎊 {name} enters **{new}**! New border, new ego.
-🏆 {name} reaches **{new}**. Nobody believed it.
-🏆 {name} is **{new}**. Screenshot it.
-🎉 {name} tiers up to **{new}**! Boost rumors denied.
-🚀 {name} leaves {old} and lands in **{new}**.
-🏆 {name} enters **{new}**. No more excuses.
-🏆 {name} hits **{new}**. This deserves a song.
-🎉 {old} ➔ **{new}**! {name} is putting this on the résumé.
-🥇 {name} secures **{new}**! Gold star.
-🏆 {name} is **{new}**. Speech!
-🔑 {name} moves into **{new}**. Keys are under the doormat.
-🏆 {name} reaches **{new}**. Historic.
-🎉 {name} is **{new}**! Time to celebrate.
-🎉 {name} enters **{new}**. We're happy, promise.
-🏆 {old} ➔ **{new}**. {name} had hands, for once.
-🏆 {name} secures **{new}**! Party time.
-🏆 {name} is **{new}**. Respect.
-🎉 Tier up for {name}: **{new}**! That's the dog in them.
-🏆 {name} finally reaches **{new}**. Worth the lost sleep.
-👑 {name} enters **{new}**. Tremble, mortals of {old}.
-🏆 {name} hits **{new}**. Should we thank the smurf on your team?
-🎉 {name} reaches **{new}**! Somebody notify the LCS.
-🎆 {name} reaches **{new}**! Fireworks in the chat.
-🏆 {name} is **{new}**. We hope those LP were earned honestly.
-🎉 {name} joins **{new}**. {old} is relieved.
-🥳 {name} hits **{new}**! Great evening.
-🏆 {name} enters **{new}**. Skill or luck?
-🚀 {name}: next stop, **{new}**.
-🏆 {name} reaches **{new}**. So the 1v9 was possible all along.
-🎉 {name} tiers up! **{new}**: new playground.
-🏆 {name} climbs to **{new}**. The jungle diff finally went your way.
-🏆 {name} reaches **{new}**. Chat is proud.
-🚀 {name} leaves {old}. Now in orbit in **{new}**.
-🏆 {name} hits **{new}**! We never doubted it.
-🏆 {name} is **{new}**. We're so back.
-🎉 {name} reaches **{new}**. GG go next tier.
-🏆 {name} hits **{new}**. Certified climber.
-🏆 {name} enters **{new}**. Hardstuck? We don't know her.
-🎉 {old} ➔ **{new}**: {name} has leveled up.
-🏆 {name} reaches **{new}**. Respect the grind, fear the demotion.
-🦾 {name} secures **{new}** through sheer willpower.
-🏆 {name} is now **{new}**. Let them cook.
-🎉 {name} reaches **{new}**. It's giving main character.
-🚀 {name} reaches **{new}**. To infinity!
-🏆 {name} hits **{new}**. The ranked queue finally gave in.
-🎉 {name} hits **{new}**. It really happened.
-🏆 {old} ➔ **{new}**: {name} is moving out.
-🎉 {name} reaches **{new}**. The ladder lost its bet.
-🏆 {name} is **{new}**. Chat demands a tutorial.
-🎉 {name} enters **{new}**. Big W.
-🏆 {name} gets **{new}**. Stonks.
-🎉 {name} hits **{new}**. Gamers rise up.
-🎊 {name} reaches **{new}**. Mom, get the camera!
+🏆 {name} left {old} for **{new}**!
+🏆 {name} hit **{new}**! +5000 aura.
+🏆 {name} is **{new}**! Insane.
+🏆 {old} ➔ **{new}**! {name} locked in.
+🏆 {name} hit **{new}**! Elo hell defeated.
+🏆 Tier up! {name} is **{new}**.
+🏆 {name} is **{new}**! Nobody believed.
+🏆 {name} hit **{new}**! The grind was real.
+🏆 Bye {old}! {name} is **{new}**.
+🏆 {name} just landed in **{new}**! Make some noise.
+🏆 {name} is **{new}**! Not even boosted.
+🏆 {old} ➔ **{new}**! {name} cooked.
+🏆 {name} hit **{new}**! Screenshot now.
+🏆 {name} is **{new}**! Watch your tone.
+🏆 Tier up for {name}: **{new}**! Massive W.
+🏆 {name} hit **{new}**! Haters, any words?
+🏆 {name} is **{new}**! Absolute cinema.
+🏆 {old} ➔ **{new}**! {name}, masterclass.
+🏆 {name} hit **{new}**! No more queue tonight.
+🏆 {name} is **{new}**! Main character confirmed.
+🏆 New tier: {name} is **{new}**! GG.
+🏆 {name} climbed to **{new}**! The ego will be unbearable.
+🏆 {name} is **{new}**! We're so back.
+🏆 {old} ➔ **{new}**! {name} gapped the whole tier.
+🏆 {name} hit **{new}**! Max respect.

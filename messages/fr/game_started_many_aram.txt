@@ -1,8 +1,7 @@
-❄️ {names} partent ensemble sur l'Abîme hurlant. On échange les champions ?
-❄️ {names} lancent une ARAM. Le pont va être bien rempli.
-❄️ {names} sont en ARAM. Les rerolls vont voler.
-❄️ {names} sont sur le pont. Les poros comptent les points.
-❄️ {names} lancent une ARAM. Qui va voler le soin de qui ?
-❄️ {names} sont en ARAM. Champions au hasard, amitié mise à l'épreuve.
-❄️ {names} sont sur l'Abîme hurlant. Teamfight dans 3, 2, 1…
-❄️ {names} lancent une ARAM ensemble. Le bouton d'échange va chauffer.
+❄️ {names} sont en ARAM. Go full AP.
+❄️ {names} sont en ARAM. Team full mêlée incoming.
+❄️ {names} sont en ARAM. Le reroll va être claqué.
+❄️ {names} sont en ARAM. Mark, dash, mort. On répète.
+❄️ {names} lancent une ARAM. « Juste pour chill ». Mytho.
+❄️ {names} sont en ARAM. Lâchez les packs de soin.
+❄️ {names} lancent une ARAM. Zéro macro, que de la baston.

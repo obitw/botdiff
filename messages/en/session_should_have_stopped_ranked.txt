@@ -1,3 +1,4 @@
-LP earned, then returned with interest. {wins_then}W-{losses_then}L, then {wins}W-{losses}L. The bank says thanks.
-Tonight's LP were loaned, not given. The ladder took them back. {wins}W-{losses}L.
-"I'm on fire, keep going." The fire burned everything, LP included. {wins}W-{losses}L.
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. The LP gained? Gone.
+{wins}W-{losses}L. All the LP given back. Generous.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Climb cancelled.
+{wins_then}W-{losses_then}L, then elo hell. {wins}W-{losses}L.

@@ -1,15 +1,5 @@
-{wins}W-{losses}L. The ladder gave more than it took.
-{wins}W-{losses}L. The ladder lost tonight, and it's not happy about it.
-Positive night, {wins}W-{losses}L. The LP came home. Not many, but they came home.
-{wins}W-{losses}L. Smells like a promo. Or at least the rumour of one.
-More Ws than Ls. {wins}W-{losses}L. The recipe for happiness, ranked edition.
-{wins}W-{losses}L. The climb is slow, but it exists.
-Score: {wins}W-{losses}L. The ladder gave up a few rungs, reluctantly.
-{wins}W-{losses}L. The ladder says thanks, the account says "told you so".
-{wins}W-{losses}L. Small wins make big promotions.
-A rung or two climbed. {wins}W-{losses}L. No vertigo.
-{wins}W-{losses}L. Honest result, LP up, ego up too.
-A solid night: {wins}W-{losses}L. Rank going up, head size going up.
-{wins}W-{losses}L. A bit of luck, a bit of skill, a lot of LP.
-{wins}W-{losses}L. Ranked was kind tonight. Don't ask it for anything else.
-{wins}W-{losses}L. Elo hell has an exit, and tonight it got used.
+{wins}W-{losses}L. More LP, we take those.
+{wins}W-{losses}L. The climb moves on.
+{wins}W-{losses}L. Elo hell is losing ground.
+{wins}W-{losses}L. Free LP.
+{wins}W-{losses}L. LP coming in, touch nothing.

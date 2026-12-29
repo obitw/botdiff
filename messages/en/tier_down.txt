@@ -1,54 +1,25 @@
-💀 {name} just dropped a tier. {old} ➔ **{new}**
-💀 {old} ➔ **{new}**. {name}, we told you not to queue that last game.
-🪦 RIP {old}. {name} lands in **{new}**.
-📉 {name} rediscovers **{new}**. Bringing back memories?
-🥶 {name} falls to **{new}**. {old} was nice while it lasted.
-💀 {name} drops to **{new}**. It's so over.
-💀 {old} ➔ **{new}**. {name}, the ladder isn't a slide.
-🥶 {name} falls to **{new}**. Emotional damage.
-💀 {name} crashes into **{new}**. Live.
-📉 {name} returns to **{new}**. The family home.
-💀 {name} loses the tier: **{new}**.
-💀 {name} is back in **{new}**. It was too good to be true.
-🪦 RIP {old}, gone too soon. {name} drops to **{new}**.
-🥶 {name} drops to **{new}**. Jungle diff.
-💀 {name} loses {old}. **{new}** was waiting.
-🪦 {old} is no more. {name} survives in **{new}**.
-🥶 {name} tumbles to **{new}**. Ouch.
-💀 {name} drops to **{new}**. The enemy smurf blows you a kiss.
-🥶 {name} is **{new}**. The KDA ran away.
-💀 {old} ➔ **{new}**. {name} confused "climb" with "dive."
-💀 {name} drops to **{new}**. The gap was massive.
-📉 {name} falls to **{new}**. Back to the roots.
-🪦 {old} has passed. {name} moves back into **{new}**.
-💀 {name} is **{new}**. Next step: claiming the game is broken.
-🥶 {name} drops to **{new}**. Even the minions felt bad.
-💀 {old} ➔ **{new}**. {name} was so close.
-💀 {name} is **{new}**. Hope the skins are comforting.
-📉 {name} tumbles to **{new}**. The enemy jungler says hi.
-💀 {name} drops to **{new}**. We saw everything.
-💀 {name} loses the tier. **{new}** is quieter.
-💀 {name} is back in **{new}**. The locals knew.
-💀 {old} ➔ **{new}**. {name} gets to start over.
-🥶 {name} tumbles to **{new}**. Go drink some water.
-🪦 {old}: came, saw, got demoted. {name} is now **{new}**.
-💀 {name} drops to **{new}**. Prepare a hug.
-💀 {old} ➔ **{new}**: plot twist for {name}.
-💀 {name} tumbles to **{new}**. Don't panic!
-💀 {name} drops to **{new}**. gg ez.
-💀 {name} loses {old} and lands in **{new}**.
-💀 {name} falls to **{new}**. One game too many.
-💀 {name} is **{new}**. Faker closed the tab.
-💀 {name} drops to **{new}**. Press F to pay respects.
-💀 {name} drops to **{new}**. Not mad, just disappointed.
-📉 {name} falls to **{new}**. Certified throw of the season.
-💀 {name} drops to **{new}**. Thank you for your service, {old}.
-🥶 {name} is **{new}**. Instructions unclear.
-💀 {name} falls to **{new}**. Don't queue tilted.
-🪦 {old} has left the chat. {name} is now **{new}**.
-💀 {name} falls to **{new}**. Copium supplies running low.
-💀 {name} drops to **{new}**. Not even mad.
-⚰️ {old} ➔ **{new}**. {name} dug deep.
-🧊 {name} freezes in **{new}**. {old} was just a mirage.
-💀 {name} drops to **{new}**. The teammates are asking for a refund.
-🪦 Pour one out for {old}. {name} now resides in **{new}**.
+💀 {name} fell from {old} to **{new}**. Yikes.
+💀 {name} dropped to **{new}**. -5000 aura.
+💀 {name} is **{new}**. It's so over.
+💀 {old} ➔ **{new}**. {name} inted it all.
+💀 {name} dropped to **{new}**. Nobody laugh. Ok, everybody laugh.
+💀 Tier down. {name} is **{new}**.
+💀 {name} dropped to **{new}**. The boost didn't last.
+💀 {name} is **{new}**. Violent.
+💀 Bye {old}. {name} lives in **{new}** now.
+💀 {name} dropped to **{new}**. Change the subject.
+💀 {old} ➔ **{new}**. {name} is in shambles.
+💀 {name} dropped to **{new}**. Uninstall any%.
+💀 {name} is **{new}**. {old} was a glitch.
+💀 {name} dropped to **{new}**. Full mental boom.
+💀 Tier down for {name}: **{new}**. Massive L.
+💀 {name} dropped to **{new}**. Go play normals.
+💀 {name} is **{new}**. Stop queuing at 3 am.
+💀 {old} ➔ **{new}**. {name}, we told you to dodge.
+💀 {name} dropped to **{new}**. The real elo, finally.
+💀 {name} is **{new}**. Screenshotted for later.
+💀 {name} dropped to **{new}**. Someone hug them.
+💀 No more {old}. {name} is **{new}**, back to square one.
+💀 {name} is **{new}**. Pain.
+💀 {old} ➔ **{new}**. {name} lost the badge.
+💀 {name} dropped to **{new}**. No words.
