@@ -132,6 +132,11 @@ def participant(puuid, name, team, win, champ, k, d, a, dmg, cs, vision):
     return p
 
 
+def with_multi_kills(parts, **multi):
+    """`multi` : PUUID → meilleur multikill."""
+    return [{**p, "largestMultiKill": multi.get(p["puuid"], 1)} for p in parts]
+
+
 def match(match_id, parts, duration=1912, queue=420):
     return Match.from_api(
         {
@@ -148,18 +153,21 @@ def match(match_id, parts, duration=1912, queue=420):
 
 MAIN = match(
     "EUW1_7000000001",
-    [
-        participant(K.puuid, "Kaelis", 100, True, "Ahri", 11, 3, 9, 31840, 214, 22),
-        participant(M.puuid, "Mira", 100, True, "Jinx", 9, 4, 12, 28710, 248, 14),
-        participant("a", "Rokk", 100, True, "LeeSin", 6, 5, 14, 17320, 41, 31),
-        participant("b", "Pebble", 100, True, "Thresh", 1, 6, 21, 6240, 28, 78),
-        participant("c", "Vargo", 100, True, "Darius", 5, 4, 3, 19870, 186, 12),
-        participant("d", "Shade", 200, False, "Zed", 8, 7, 4, 24510, 192, 15),
-        participant("e", "Lumen", 200, False, "Lux", 3, 8, 9, 18930, 176, 19),
-        participant("f", "Bastion", 200, False, "Garen", 4, 6, 2, 15210, 171, 9),
-        participant("g", "Viol", 200, False, "Kaisa", 5, 7, 6, 21780, 231, 11),
-        participant("h", "Anchor", 200, False, "Nautilus", 0, 6, 10, 5120, 31, 64),
-    ],
+    with_multi_kills(
+        [
+            participant(K.puuid, "Kaelis", 100, True, "Ahri", 11, 3, 9, 31840, 214, 22),
+            participant(M.puuid, "Mira", 100, True, "Jinx", 9, 4, 12, 28710, 248, 14),
+            participant("a", "Rokk", 100, True, "LeeSin", 6, 5, 14, 17320, 41, 31),
+            participant("b", "Pebble", 100, True, "Thresh", 1, 6, 21, 6240, 28, 78),
+            participant("c", "Vargo", 100, True, "Darius", 5, 4, 3, 19870, 186, 12),
+            participant("d", "Shade", 200, False, "Zed", 8, 7, 4, 24510, 192, 15),
+            participant("e", "Lumen", 200, False, "Lux", 3, 8, 9, 18930, 176, 19),
+            participant("f", "Bastion", 200, False, "Garen", 4, 6, 2, 15210, 171, 9),
+            participant("g", "Viol", 200, False, "Kaisa", 5, 7, 6, 21780, 231, 11),
+            participant("h", "Anchor", 200, False, "Nautilus", 0, 6, 10, 5120, 31, 64),
+        ],
+        **{K.puuid: 3, M.puuid: 2, "e": 2},
+    ),
 )
 
 

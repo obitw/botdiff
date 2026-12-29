@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 
 from embeds import draw, pictures
-from embeds.pictures import GamePicture, GoalRow, LivePlayer, LpRow, Stat
+from embeds.pictures import Badge, GamePicture, GoalRow, LivePlayer, LpRow, Opponent, Stat
 
 FIT = draw.fit
 ILLUSTRATE = draw.illustrate  # la vraie : no_network en met une version enregistrée
@@ -52,6 +52,18 @@ def test_carte_de_partie_sans_aucune_image() -> None:
     assert pictures.draw_game(_game(art=art)).getpixel((40, 600)) == pictures.draw_game(_game()).getpixel(
         (40, 600)
     )  # … et pas sous les textes, à gauche
+
+
+def test_carte_de_partie_avec_badges_et_adversaire() -> None:
+    badges = [Badge("10e", draw.LOSS), Badge("DOUBLÉ", draw.SILVER)]
+    rival = Opponent("Nunu et Willump", None, "28 / 12 / 34", badges)
+    img = pictures.draw_game(_game(badges=badges, opponent=rival))
+    assert img.size == (2000, 984)
+    # Même avec le nom le plus long, rien ne sort du cadre.
+    for x in range((pictures.RIGHT + 4) * draw.SCALE, img.width):
+        column = [img.getpixel((x, y)) for y in range(404 * draw.SCALE, 470 * draw.SCALE)]
+        assert max(max(pixel) for pixel in column) < 60
+    assert pictures.draw_game(_game(opponent=Opponent("Vi", None, "0 / 0 / 0", []))).height == 984
 
 
 @pytest.mark.parametrize("count", [1, 2, 5])

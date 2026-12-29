@@ -211,17 +211,20 @@ def paste_emblem(
     )
 
 
+def pill_width(text: str, size: int = 32) -> float:
+    return text_width(text, size, BOLD) + size * 1.1
+
+
 def pill(
     img: Image.Image, xy: tuple[float, float], text: str, color: Color, size: int = 32, align: str = "l"
 ) -> float:
     """Étiquette arrondie ; `xy` : ligne de base du texte. Renvoie sa largeur."""
-    pad = size * 0.55
-    width = text_width(text, size, BOLD) + 2 * pad
+    width = pill_width(text, size)
     left = xy[0] - {"l": 0, "m": width / 2, "r": width}[align]
     area = (left, xy[1] - size * 1.05, left + width, xy[1] + size * 0.42)
     box(img, area, INK, 0.72, size)
     box(img, area, color, 0.22, size)
-    write(img, (left + pad, xy[1]), text, size, color, BOLD)
+    write(img, (left + size * 0.55, xy[1]), text, size, color, BOLD)
     return width
 
 
