@@ -56,14 +56,20 @@ def test_carte_de_partie_sans_aucune_image() -> None:
 
 def test_carte_de_partie_avec_badges_et_adversaire() -> None:
     badges = [Badge("10e", draw.LOSS), Badge("DOUBLÉ", draw.SILVER)]
-    rival = Opponent("Nunu et Willump", None, "28 / 12 / 34", badges)
+    stats = [
+        Stat("KDA", "28 / 12 / 34"),
+        Stat("Note", "10,0"),
+        Stat("CS/min", "10.4"),
+        Stat("Dégâts", "131,840"),
+    ]
+    rival = Opponent("Nunu et Willump", None, stats, badges)
     img = pictures.draw_game(_game(badges=badges, opponent=rival))
-    assert img.size == (2000, 984)
+    assert img.size == (2000, 1032)
     # Même avec le nom le plus long, rien ne sort du cadre.
     for x in range((pictures.RIGHT + 4) * draw.SCALE, img.width):
-        column = [img.getpixel((x, y)) for y in range(404 * draw.SCALE, 470 * draw.SCALE)]
+        column = [img.getpixel((x, y)) for y in range(404 * draw.SCALE, 490 * draw.SCALE)]
         assert max(max(pixel) for pixel in column) < 60
-    assert pictures.draw_game(_game(opponent=Opponent("Vi", None, "0 / 0 / 0", []))).height == 984
+    assert pictures.draw_game(_game(opponent=Opponent("Vi", None, stats[:1], []))).height == 1032
 
 
 @pytest.mark.parametrize("count", [1, 2, 5])
