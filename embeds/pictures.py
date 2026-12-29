@@ -38,41 +38,25 @@ def _header(img: Image.Image, title: str, subtitle: str = "") -> None:
         write(img, (RIGHT, 80), subtitle, 34, MUTED, align="r")
 
 
-def _columns(
-    img: Image.Image,
-    stats: list[Stat],
-    left: float,
-    right: float,
-    bases: tuple[float, float],
-    size: int,
-    label: int,
-) -> None:
-    """Valeurs et libellés, en colonnes à la largeur de leur contenu ; `bases` : leurs deux lignes de base."""
+def _stats(img: Image.Image, stats: list[Stat], top: int, height: int = 112, size: int = 54) -> None:
+    """Bandeau de stats : la valeur en grand, le libellé dessous. Colonnes à la largeur de leur contenu."""
+    draw.box(img, (MARGIN, top, RIGHT, top + height), draw.INK, 0.55, 18)
+    draw.box(img, (MARGIN, top, RIGHT, top + height), draw.PANEL, 0.06, 18)
+    pad = 26
 
     def width(stat: Stat, at: int) -> float:
-        return max(draw.text_width(stat.value, at, BOLD), draw.text_width(stat.label.upper(), label))
+        return max(draw.text_width(stat.value, at, BOLD), draw.text_width(stat.label.upper(), LABEL))
 
-    room = right - left
+    room = RIGHT - MARGIN - 2 * pad
     while size > 34 and sum(width(s, size) for s in stats) > room - 24 * (len(stats) - 1):
         size -= 2
     widths = [width(s, size) for s in stats]
     gap = (room - sum(widths)) / max(len(stats) - 1, 1)
-    x = left
+    x = MARGIN + pad
     for stat, w in zip(stats, widths, strict=True):
-        write(img, (x, bases[0]), stat.value, size, stat.color, BOLD)
-        write(img, (x, bases[1]), stat.label.upper(), label, MUTED)
+        write(img, (x, top + height * 0.54), stat.value, size, stat.color, BOLD)
+        write(img, (x, top + height * 0.86), stat.label.upper(), LABEL, MUTED)
         x += w + gap
-
-
-def _panel(img: Image.Image, top: int, height: int) -> None:
-    draw.box(img, (MARGIN, top, RIGHT, top + height), draw.INK, 0.55, 18)
-    draw.box(img, (MARGIN, top, RIGHT, top + height), draw.PANEL, 0.06, 18)
-
-
-def _stats(img: Image.Image, stats: list[Stat], top: int, height: int = 112, size: int = 54) -> None:
-    """Bandeau de stats : la valeur en grand, le libellé dessous."""
-    _panel(img, top, height)
-    _columns(img, stats, MARGIN + 26, RIGHT - 26, (top + height * 0.54, top + height * 0.86), size, LABEL)
 
 
 def _grid(count: int, top: int, row: int, max_one: int, smallest: int = 56) -> tuple[int, int, int, float]:
@@ -104,7 +88,7 @@ class Opponent:
 
     champion: str
     icon: Image.Image | None
-    stats: list[Stat]
+    kda: str
     badges: list[Badge]
 
 
@@ -118,16 +102,23 @@ def _badges_width(badges: list[Badge], size: int, gap: int) -> float:
     return sum(draw.pill_width(b.text, size) + gap for b in badges)
 
 
-def _opponent(img: Image.Image, opponent: Opponent, top: int) -> None:
-    """« VS », le champion et ses badges à gauche, ses stats à droite."""
-    _panel(img, top, 94)
-    write(img, (MARGIN + 20, top + 60), "VS", 38, MUTED, TITLE)
-    draw.paste_icon(img, opponent.icon, (MARGIN + 74, top + 13), 68)
-    x = MARGIN + 160
-    name_base = top + (42 if opponent.badges else 61)
-    write(img, (x, name_base), opponent.champion, 42, WHITE, BOLD, max_width=205)
-    _badges(img, (x, top + 79), opponent.badges, 26, 7)
-    _columns(img, opponent.stats, x + 225, RIGHT - 26, (top + 47, top + 79), 44, 29)
+def _opponent(img: Image.Image, opponent: Opponent, top: int, height: int = 72) -> None:
+    """« VS Zed 8 / 7 / 4 », dans un cadre à la largeur de son contenu."""
+    text_left, space, size, gap = MARGIN + 150, 24, 30, 9
+    name, name_size = draw.fit(opponent.champion, 40, BOLD, 260)
+    kda_left = text_left + draw.text_width(name, name_size, BOLD) + space
+    badges_left = kda_left + draw.text_width(opponent.kda, 38, BOLD) + space
+    # Sans badge, le cadre s'arrête après le KDA.
+    right = badges_left + _badges_width(opponent.badges, size, gap) - gap + 16
+    area = (MARGIN, top, right, top + height)
+    draw.box(img, area, draw.INK, 0.55, 18)
+    draw.box(img, area, draw.PANEL, 0.06, 18)
+    base = top + 50
+    write(img, (MARGIN + 18, base - 1), "VS", 36, MUTED, TITLE)
+    draw.paste_icon(img, opponent.icon, (MARGIN + 72, top + 6), 60)
+    write(img, (text_left, base), name, name_size, WHITE, BOLD)
+    write(img, (kda_left, base), opponent.kda, 38, MUTED, BOLD)
+    _badges(img, (badges_left, base - 3), opponent.badges, size, gap)
 
 
 @dataclass(frozen=True)
@@ -152,21 +143,24 @@ class GamePicture:
 
 
 def draw_game(game: GamePicture) -> Image.Image:
-    img = draw.canvas(516 if game.opponent else 420, game.color)
+    img = draw.canvas(492 if game.opponent else 420, game.color)
     draw.paste_art(img, game.art)
-    room = RIGHT - MARGIN
+    # Badges et série dans le coin : à côté du nom, ils cacheraient le visage du champion.
+    corner = _badges_width(game.badges, 34, 9) - 9 if game.badges else 0
+    _badges(img, (RIGHT - corner, 68), game.badges, 34, 9)
     if game.streak:
-        room -= draw.pill(img, (RIGHT, 68), game.streak, game.streak_color, 32, "r") + 24
+        size, base = (28, 122) if game.badges else (32, 68)
+        width = draw.pill(img, (RIGHT, base), game.streak, game.streak_color, size, "r")
+        corner = corner or width
+    room = RIGHT - MARGIN - (corner + 24 if corner else 0)
     x = MARGIN
     if game.player:
         x += write(img, (x, 68), game.player, 42, WHITE, BOLD, max_width=260) + 18
     x += write(img, (x, 68), game.result.upper(), 42, game.color, BOLD) + 18
     room = max(room - (x - MARGIN), 80)
     size = 36 if draw.text_width(game.context, 36) <= room else 32
-    write(img, (x, 67), game.context, size, MUTED, max_width=room)
-    room = min(780, RIGHT - MARGIN - 26 - _badges_width(game.badges, 44, 12))
-    width = write(img, (MARGIN - 4, 158), game.champion.upper(), 104, WHITE, TITLE, max_width=room)
-    _badges(img, (MARGIN + width + 22, 146), game.badges, 44, 12)
+    write(img, (x, 67), game.context, size, MUTED, max_width=room, stroke=2)
+    write(img, (MARGIN - 4, 158), game.champion.upper(), 104, WHITE, TITLE, max_width=780)
 
     _stats(img, game.stats, 184)
 
@@ -181,10 +175,11 @@ def draw_game(game: GamePicture) -> Image.Image:
         draw.paste_emblem(img, game.emblem, (RIGHT - 40, top + size / 2), 96)
         write(img, (RIGHT - 96, top + 31), game.rank, 42, WHITE, BOLD, "r", max_width=RIGHT - 96 - x)
         write(img, (RIGHT - 96, top + 66), game.lp, 35, MUTED, align="r")
-    elif game.position is not None:
-        draw.paste_emblem(img, game.position, (RIGHT - 34, top + size / 2), 60)
     if game.opponent is not None:
         _opponent(img, game.opponent, 400)
+        draw.paste_emblem(img, game.position, (RIGHT - 40, 436), 60)
+    elif game.emblem is None:
+        draw.paste_emblem(img, game.position, (RIGHT - 34, top + size / 2), 60)
     return img
 
 
