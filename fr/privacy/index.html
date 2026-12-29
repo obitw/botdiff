@@ -783,7 +783,7 @@
 
 
 <h1 id="politique-de-confidentialite">Politique de confidentialité<a class="headerlink" href="#politique-de-confidentialite" title="Permanent link">&para;</a></h1>
-<p><em>Dernière mise à jour : 28 décembre 2026</em></p>
+<p><em>Dernière mise à jour : 29 décembre 2026</em></p>
 <p>Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses contributeurs (« nous »). Son <a href="https://github.com/obitw/botdiff">code source</a> est public : tout ce qui suit peut être vérifié. Si quelqu'un héberge sa propre copie du bot, c'est cette personne qui en est responsable, pas nous.</p>
 <h2 id="ce-que-le-bot-enregistre">Ce que le bot enregistre<a class="headerlink" href="#ce-que-le-bot-enregistre" title="Permanent link">&para;</a></h2>
 <p><strong>Sur chaque compte League of Legends suivi</strong>, pour chaque serveur Discord :</p>
@@ -794,7 +794,7 @@
 <li>ce qu'il faut pour les alertes : série en cours, dernière partie vue, partie en cours, dernier récap de session ;</li>
 <li>l'objectif de rang, s'il y en a un : rang visé, date limite, progression.</li>
 </ul>
-<p><strong>Sur les membres Discord</strong> : l'ID Discord d'un membre lié à un compte suivi (<code>/link</code>, ou <code>/add</code> avec un membre). Rien n'est enregistré dans la base pour les autres membres.</p>
+<p><strong>Sur les membres Discord</strong> : l'ID Discord d'un membre lié à un compte suivi (<code>/link</code>, ou <code>/add</code> avec un membre), et celui d'un membre qui vote sur une partie : son choix, la date et le résultat. Rien n'est enregistré dans la base pour les autres membres.</p>
 <p><strong>Sur chaque serveur Discord</strong> : son ID, l'ID du salon des alertes, la langue et les réglages.</p>
 <p>Toute personne qui peut utiliser <code>/add</code> ou <code>/link</code> sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec <code>/settings</code>.</p>
 <h2 id="messages-et-logs">Messages et logs<a class="headerlink" href="#messages-et-logs" title="Permanent link">&para;</a></h2>
@@ -840,6 +840,10 @@
 <td>jusqu'à <code>/unlink</code>, ou au retrait du compte</td>
 </tr>
 <tr>
+<td>Votes sur les parties</td>
+<td>pas de suppression automatique</td>
+</tr>
+<tr>
 <td>Réglages du serveur</td>
 <td>pas de suppression automatique</td>
 </tr>
@@ -867,6 +871,7 @@
 <ul>
 <li><strong>Ne plus faire suivre un compte</strong> : <code>/remove</code> sur chaque serveur qui le suit. Ses parties, son rang et son objectif sur ce serveur sont effacés de la base immédiatement. Si le serveur restreint <code>/remove</code>, demandez à l'un de ses gérants.</li>
 <li><strong>Retirer le lien avec votre compte Discord</strong> : <code>/unlink</code>. Vous pouvez toujours le faire pour vous-même.</li>
+<li><strong>Effacer ses votes sur les parties</strong> : il n'y a pas de commande, <a href="#contact">contactez-nous</a>.</li>
 <li><strong>Retirer seulement un objectif</strong> : <code>/goal</code>, action <em>Abandonner mon objectif</em>.</li>
 <li><strong>Tout le reste</strong> (sauvegardes, cache, logs, réglages d'un serveur que le bot a quitté, ou compte suivi sur un serveur où vous n'êtes pas) : il n'y a pas de commande, <a href="#contact">contactez-nous</a>.</li>
 </ul>

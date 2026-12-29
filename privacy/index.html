@@ -783,7 +783,7 @@
 
 
 <h1 id="privacy-policy">Privacy Policy<a class="headerlink" href="#privacy-policy" title="Permanent link">&para;</a></h1>
-<p><em>Last updated: December 28, 2026</em></p>
+<p><em>Last updated: December 29, 2026</em></p>
 <p>This page covers the public BotDiff bot and this website. BotDiff is run by its contributors ("we"). Its <a href="https://github.com/obitw/botdiff">source code</a> is public, so everything below can be checked. If someone else hosts their own copy of the bot, they are responsible for it, not us.</p>
 <h2 id="what-the-bot-stores">What the bot stores<a class="headerlink" href="#what-the-bot-stores" title="Permanent link">&para;</a></h2>
 <p><strong>About each tracked League of Legends account</strong>, per Discord server:</p>
@@ -794,7 +794,7 @@
 <li>what the alerts need: current streak, last game seen, game in progress, last session recap;</li>
 <li>the rank goal, if there is one: target, deadline, progress.</li>
 </ul>
-<p><strong>About Discord members</strong>: the Discord ID of a member linked to a tracked account (<code>/link</code>, or <code>/add</code> with a member). Nothing is stored in the database for other members.</p>
+<p><strong>About Discord members</strong>: the Discord ID of a member linked to a tracked account (<code>/link</code>, or <code>/add</code> with a member), and of a member who votes on a game: their choice, the date and the result. Nothing is stored in the database for other members.</p>
 <p><strong>About each Discord server</strong>: its ID, the alert channel's ID, the language and the settings.</p>
 <p>Anyone who can use <code>/add</code> or <code>/link</code> on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with <code>/settings</code>.</p>
 <h2 id="messages-and-logs">Messages and logs<a class="headerlink" href="#messages-and-logs" title="Permanent link">&para;</a></h2>
@@ -840,6 +840,10 @@
 <td>until <code>/unlink</code>, or the account's removal</td>
 </tr>
 <tr>
+<td>Votes on games</td>
+<td>no automatic deletion</td>
+</tr>
+<tr>
 <td>Server settings</td>
 <td>no automatic deletion</td>
 </tr>
@@ -867,6 +871,7 @@
 <ul>
 <li><strong>Stop an account from being tracked</strong>: <code>/remove</code> on each server that tracks it. Its games, its rank and its goal on that server are deleted from the database immediately. If the server restricts <code>/remove</code>, ask one of its managers.</li>
 <li><strong>Remove the link with your Discord account</strong>: <code>/unlink</code>. You can always do it for yourself.</li>
+<li><strong>Delete your votes on games</strong>: there is no command, <a href="#contact">contact us</a>.</li>
 <li><strong>Remove only a goal</strong>: <code>/goal</code>, action <em>Give up my goal</em>.</li>
 <li><strong>Everything else</strong> (backups, cache, logs, settings of a server the bot has left, or an account tracked on a server you aren't in): there is no command for it, <a href="#contact">contact us</a>.</li>
 </ul>
