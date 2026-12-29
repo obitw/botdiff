@@ -1,55 +1,55 @@
-Pire joueur de la partie.
-Pire note de la partie.
-Et c'est la pire note de la partie.
-Le boulet de la game, c'est ici.
-Le maillon faible de la partie. Au revoir.
-Pire note des dix. Le clavier était branché ?
-Pire note des dix. L'écran était allumé ?
-Pire note des dix, et on a arrondi au-dessus.
-Pire note des dix. Il y avait pourtant du niveau.
-Pire note des dix. On a vérifié deux fois.
-Pire note des dix. Un discours ?
-Pire note des dix. Convocation des parents.
-Pire note des dix. Le correcteur a pleuré.
-Pire note des dix. On va dire que c'était le ping.
-Pire note des dix. La VAR a confirmé.
-Pire note des dix. Il fallait oser.
-Pire note des dix, et elle est méritée.
-Pire note des dix. On n'est pas en colère, juste très déçus.
-Pire note des dix. L'entraînement paiera. Pas aujourd'hui.
-Pire note des dix. Le tutoriel est toujours disponible.
-Pire joueur de la partie. Allô, quoi.
-Pire joueur de la partie. C'est non.
-Pire joueur de la partie. Aucun commentaire.
-Pire joueur de la partie. La salle est debout.
-Pire joueur de la partie. Mais c'est une catastrophe !
-Pire joueur de la partie. Même les sbires ont fait mieux.
-Pire joueur de la partie. Même Yuumi AFK fait mieux.
-Pire joueur de la partie. Même le Nexus a eu plus d'impact.
-Pire joueur de la partie. Son chat a joué à sa place ?
-Pire joueur de la partie. Les stats ont demandé un avocat.
-Pire joueur de la partie. On recherche ses réflexes.
-Pire joueur de la partie. Sabotage ou talent ?
-Pire joueur de la partie. Une stratégie, sûrement.
-Pire joueur de la partie. La prochaine fois, avec l'écran.
-Pire joueur de la partie. Désinstaller prend deux minutes.
-Pire joueur de la partie. Dossier clos.
-Lanterne rouge de la partie. Elle éclaire bien, au moins.
-Bonnet d'âne de la partie. Le coin est par là.
-Trophée du poids mort.
-Prix du figurant de la partie.
-Prix du mois, mais à l'envers.
-Carton rouge de la partie.
-Le PNJ de la partie.
-Le sac de sable de la partie.
-Le point faible de la partie, c'était ici.
-Dernière place sur dix. Bravo quand même.
-Dernière place sur dix. La souris fonctionne, on a vérifié.
-Dernière place sur dix. Quelqu'un devait s'y coller.
-Première place du classement, à l'envers.
-Élection du boulet : victoire au premier tour.
-La palme du pire est attribuée.
-C'était un 4 contre 5, avec un témoin.
-On cherchait un fautif, on a trouvé.
-Une visite guidée de la carte, sans jouer.
-Un fusible aurait tenu plus longtemps.
+Pire joueur de la game. Et de loin.
+Pire joueur de la game. Désinstalle.
+Pire joueur de la game. Alt+F4, c'est gratuit.
+Pire joueur de la game. Rends le compte à son propriétaire.
+Pire joueur de la game. Un bot débutant aurait fait mieux.
+Pire joueur de la game. Un AFK aurait été plus utile.
+Pire joueur de la game. Ses mates ont joué à quatre.
+Pire joueur de la game. Ses mates méritent des excuses.
+Pire joueur de la game. Quatre mates, quatre victimes.
+Pire joueur de la game. L'équipe d'en face dit merci.
+Pire joueur de la game. L'équipe d'en face veut l'ajouter en ami.
+Pire joueur de la game. L'équipe d'en face avait un sixième joueur.
+Pire joueur de la game. Même les sbires ont eu honte.
+Pire joueur de la game. Un sbire canon a plus d'impact.
+Pire joueur de la game. Une ward aurait servi à quelque chose, elle.
+Pire joueur de la game. Même Yuumi AFK carry plus.
+Pire joueur de la game. Même l'écran gris en avait marre.
+Pire joueur de la game. Son meilleur sort, c'était la mort.
+Pire joueur de la game. Son meilleur moment, c'était l'écran de chargement.
+Pire joueur de la game. Sa meilleure action : avoir accepté la partie. Et encore.
+Pire joueur de la game. Zéro impact, zéro excuse.
+Pire joueur de la game. Zéro cerveau allumé pendant la partie.
+Pire joueur de la game. Aucun plan, aucune mécanique, aucune honte.
+Pire joueur de la game. Ni macro, ni micro, ni rien.
+Pire joueur de la game. Tout était raté, même les autos.
+Pire joueur de la game. Chaque décision était la mauvaise.
+Pire joueur de la game. Chaque fight, une humiliation.
+Pire joueur de la game. Chaque mort était évitable. Toutes.
+Pire joueur de la game. Un distributeur de golds, sans le code.
+Pire joueur de la game. Un buffet à volonté, ouvert toute la partie.
+Pire joueur de la game. Un sac à golds avec un pseudo.
+Pire joueur de la game. Un handicap de départ pour ses mates.
+Pire joueur de la game. Le report est mérité.
+Pire joueur de la game. Dix joueurs, et personne n'a fait pire.
+Pire joueur de la game. Le neuvième est loin devant.
+Pire joueur de la game. La note est basse, le niveau encore plus.
+Pire joueur de la game. C'est honteux, et c'est affiché devant tout le monde.
+Pire joueur de la game. Arrêtez le massacre.
+Pire joueur de la game. Il y a des jeux de cartes, sinon.
+Pire joueur de la game. Le Solitaire, c'est bien aussi.
+Pire joueur de la game. Le tutoriel, c'est par là.
+Pire joueur de la game. Retour au tutoriel, et sans passer la vidéo.
+Pire joueur de la game. Toutes ces heures de jeu pour ça.
+Pire joueur de la game. Des années de jeu, et toujours rien.
+Pire joueur de la game. Ce n'est pas le ping, c'est le niveau.
+Pire joueur de la game. Ce n'est pas le jungler, cette fois.
+Pire joueur de la game. Ce n'est pas la malchance, c'est l'habitude.
+Pire joueur de la game. Rien à sauver, on jette tout.
+Pire joueur de la game. Même le replay refuse de s'ouvrir.
+Pire joueur de la game. À montrer dans les écoles, en prévention.
+Pire joueur de la game. Le clavier porte plainte.
+Pire joueur de la game. La souris demande un autre propriétaire.
+Pire joueur de la game. Gap. Énorme gap.
+Pire joueur de la game. Diff sur toute la ligne.
+Pire joueur de la game. Faut lâcher la file, là.
