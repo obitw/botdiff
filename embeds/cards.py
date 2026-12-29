@@ -56,6 +56,25 @@ def game_badges(match: Match, participant: Participant, lang: str = DEFAULT_LANG
     return badges
 
 
+def _kda_and_score(match: Match, p: Participant, lang: str) -> list[Stat]:
+    stats = [Stat(t(lang, "champ_stat_kda"), f"{p.kills} / {p.deaths} / {p.assists}")]
+    if (score := match.score(p)) is not None:
+        value = format_score(score, lang).removesuffix("/10")
+        stats.append(Stat(t(lang, "compare_score"), value, score_color(score)))
+    return stats
+
+
+def _farm_and_damage(match: Match, p: Participant, lang: str) -> list[Stat]:
+    return [
+        Stat("CS/min", _cs_per_min(match, p)),
+        Stat(t(lang, "champ_stat_damage"), f"{p.damage:,}"),
+    ]
+
+
+def _cs_per_min(match: Match, p: Participant) -> str:
+    return f"{p.cs / max(match.duration / 60, 1):.1f}"
+
+
 async def build_game_card(
     match: Match,
     participant: Participant,
@@ -80,7 +99,6 @@ async def build_game_card(
     champion = await utils.champion_name(p.champion)
     score = match.score(p)
     streak_label = streak_text(streak, lang)
-    cs_per_min = f"{p.cs / max(match.duration / 60, 1):.1f}"
     context = f"{utils.queue_name(match.queue_id, lang)} · {utils.format_duration(match.duration)}"
 
     # Version texte, envoyée si l'image ne peut pas être dessinée.
@@ -89,22 +107,19 @@ async def build_game_card(
     note += "".join(f" · {badge.text}" for badge in badges)
     lines = [f"### {champion} · {result}", f"**{p.kills} / {p.deaths} / {p.assists}**{note}"]
     lines += [line for line in (lp.line(lang) if lp else "", streak_label) if line]
-    details = (f"{cs_per_min} CS/min", t(lang, "damage", damage=f"{p.damage:,}"), f"{p.vision} vision")
+    details = (
+        f"{_cs_per_min(match, p)} CS/min",
+        t(lang, "damage", damage=f"{p.damage:,}"),
+        f"{p.vision} vision",
+    )
     lines.append("-# " + " · ".join(details))
     embed = discord.Embed(color=color, description="\n".join(lines), title=player or None)
     embed.set_footer(text=context)
 
-    stats = [Stat(t(lang, "champ_stat_kda"), f"{p.kills} / {p.deaths} / {p.assists}")]
-    if score is not None:
-        value = format_score(score, lang).removesuffix("/10")
-        stats.append(Stat(t(lang, "compare_score"), value, score_color(score)))
+    stats = _kda_and_score(match, p, lang)
     if lp and lp.delta is not None:
         stats.append(Stat("LP", utils.signed_lp(lp.delta).removesuffix(" LP"), signed_color(lp.delta)))
-    stats += [
-        Stat("CS/min", cs_per_min),
-        Stat(t(lang, "champ_stat_damage"), f"{p.damage:,}"),
-        Stat(t(lang, "compare_vision"), str(p.vision)),
-    ]
+    stats += [*_farm_and_damage(match, p, lang), Stat(t(lang, "compare_vision"), str(p.vision))]
     rival = match.opponent(p)
     art, (spells, items, position), rival_icon = await asyncio.gather(
         images.champion_art(p.champion),
@@ -116,7 +131,7 @@ async def build_game_card(
         opponent = Opponent(
             champion=await utils.champion_name(rival.champion),
             icon=rival_icon,
-            kda=f"{rival.kills} / {rival.deaths} / {rival.assists}",
+            stats=_kda_and_score(match, rival, lang) + _farm_and_damage(match, rival, lang),
             badges=game_badges(match, rival, lang),
         )
     ranked = lp.new if lp and lp.new.lp is not None else None
