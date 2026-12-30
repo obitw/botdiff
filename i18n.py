@@ -101,6 +101,11 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "📢 Les alertes de fin de partie seront envoyées dans <#{channel}>.",
         "en": "📢 End-of-game alerts will be posted in <#{channel}>.",
     },
+    "channel_webhooks_hint": {
+        "fr": "Donne-moi « Gérer les webhooks » pour que les alertes aient le nom et l'icône du joueur.",
+        "en": 'Give me "Manage Webhooks" so alerts show the player\'s name and icon.',
+    },
+    "live_alert_link": {"fr": "[Début de la partie]({url})", "en": "[Start of the game]({url})"},
     "channel_missing_perms": {
         "fr": (
             "⚠️ Je ne peux pas poster les alertes dans ce salon : il me manque {perms}. "

@@ -73,7 +73,7 @@ home:
 
 ## Démarrer en 3 étapes
 
-1. [**Invitez BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands) sur votre serveur (il faut la permission « Gérer le serveur »).
+1. [**Invitez BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2684406784&integration_type=0&scope=bot+applications.commands) sur votre serveur (il faut la permission « Gérer le serveur »).
 2. Dans le salon où vous voulez les alertes, tapez **`/setup_channel`**.
 3. Ajoutez chaque joueur à suivre avec **`/add`**, par exemple `/add riot_id:Hide on bush tag:KR1`.
 
@@ -81,7 +81,7 @@ C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le
 
 !!! warning "Salon privé : ajoutez le rôle BotDiff"
     Dans *Modifier le salon → Permissions*, ajoutez le rôle **BotDiff**, avec « Voir le salon »,
-    « Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
+    « Envoyer des messages », « Intégrer des liens », « Joindre des fichiers » et « Gérer les webhooks ».
     Sans ça, les commandes répondent mais les alertes n'arrivent jamais.
 
 ## Questions fréquentes
@@ -90,7 +90,7 @@ C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le
     Oui. Le [code source](https://github.com/obitw/botdiff) est public lui aussi, et vous pouvez [héberger le bot vous-même](installation.md).
 
 ??? question "Quelles permissions demande-t-il ?"
-    Voir les salons, envoyer des messages, intégrer des liens, joindre des fichiers et utiliser les commandes slash. Il ne demande pas à être administrateur.
+    Voir les salons, envoyer des messages, intégrer des liens, joindre des fichiers, utiliser les commandes slash et gérer les webhooks (pour envoyer les alertes au nom du joueur). Il ne demande pas à être administrateur.
 
 ??? question "Peut-on empêcher tout le monde d'ajouter des joueurs ?"
     Oui : `/settings` réserve `/add` et `/remove` aux personnes qui gèrent le serveur. Il permet aussi de couper l'alerte de début de partie.

@@ -314,7 +314,10 @@ class CommandsCog(GoalCommands, commands.Cog):
             # Première configuration : les alertes automatiques parleront la langue de cette réponse.
             self.bot.db.set_language(interaction.guild_id, lang)
         self.bot.db.set_channel(interaction.guild_id, interaction.channel_id)
-        await interaction.response.send_message(t(lang, "channel_set", channel=interaction.channel_id))
+        text = t(lang, "channel_set", channel=interaction.channel_id)
+        if not perms.manage_webhooks:  # facultatif : sans elle, les alertes partent sous le nom du bot
+            text = f"{text}\n-# {t(lang, 'channel_webhooks_hint')}"
+        await interaction.response.send_message(text)
 
     @app_commands.guild_only()
     @app_commands.command(name="language", description=_("Change the bot's language on this server."))

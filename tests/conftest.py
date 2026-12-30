@@ -34,6 +34,7 @@ from riot_api import RiotAPI, RiotAPIError  # noqa: E402
 PA, PB = "puuid-A", "puuid-B"
 GUILD_ID, GUILD_2, CHANNEL_ID, CHANNEL_2 = 1, 2, 10, 20
 USER_ID, OTHER_USER_ID = 42, 43
+BOT_USER_ID = 99
 
 
 # ── Données de match (format brut de l'API Riot) ───────────
@@ -223,10 +224,42 @@ def _received(content: str | None, message: dict[str, Any]) -> dict[str, Any]:
     return {**message, "content": content}
 
 
+class FakeWebhook:
+    """Webhook d'un salon : ses messages arrivent dans `channel.sent`, avec `username` et `avatar_url`."""
+
+    def __init__(self, channel: FakeChannel, owner_id: int = BOT_USER_ID, token: str | None = "t") -> None:
+        self.id = 500 + len(channel.hooks)
+        self.channel = channel
+        self.user = types.SimpleNamespace(id=owner_id)
+        self.token = token
+        self.error: Exception | None = None
+
+    async def send(self, content: str | None = None, *, wait: bool = False, **kwargs: Any) -> Any:
+        assert wait  # sinon Discord ne renvoie pas le message
+        assert "reference" not in kwargs  # un webhook ne peut pas répondre à un message
+        assert 1 <= len(kwargs["username"]) <= 80
+        if self.error is not None:
+            raise self.error
+        return await self.channel.send(content, **kwargs)
+
+
 class FakeChannel:
     def __init__(self, channel_id: int = CHANNEL_ID) -> None:
         self.id = channel_id
         self.sent: list[dict[str, Any]] = []
+        self.guild = types.SimpleNamespace(me=types.SimpleNamespace(id=BOT_USER_ID))
+        self.manage_webhooks = False  # sans la permission, les alertes partent sous le nom du bot
+        self.hooks: list[FakeWebhook] = []
+
+    def permissions_for(self, member: Any) -> discord.Permissions:
+        return discord.Permissions(manage_webhooks=self.manage_webhooks)
+
+    async def webhooks(self) -> list[FakeWebhook]:
+        return list(self.hooks)
+
+    async def create_webhook(self, *, name: str) -> FakeWebhook:
+        self.hooks.append(FakeWebhook(self))
+        return self.hooks[-1]
 
     async def send(self, content: str | None = None, **kwargs: Any) -> Any:
         self.sent.append(_received(content, kwargs))

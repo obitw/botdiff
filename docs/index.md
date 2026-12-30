@@ -73,7 +73,7 @@ home:
 
 ## Get started in 3 steps
 
-1. [**Invite BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands) to your server (you need the "Manage Server" permission).
+1. [**Invite BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2684406784&integration_type=0&scope=bot+applications.commands) to your server (you need the "Manage Server" permission).
 2. In the channel where you want the alerts, type **`/setup_channel`**.
 3. Add each player to follow with **`/add`**, for example `/add riot_id:Hide on bush tag:KR1`.
 
@@ -81,7 +81,7 @@ That's it: the next game finished by a tracked player will show up in the channe
 
 !!! warning "Private channel: add the BotDiff role"
     In *Edit Channel → Permissions*, add the **BotDiff** role, with "View Channel",
-    "Send Messages", "Embed Links" and "Attach Files".
+    "Send Messages", "Embed Links", "Attach Files" and "Manage Webhooks".
     Without it, commands reply but alerts never arrive.
 
 ## Frequently asked questions
@@ -90,7 +90,7 @@ That's it: the next game finished by a tracked player will show up in the channe
     Yes. The [source code](https://github.com/obitw/botdiff) is public too, and you can [host the bot yourself](installation.md).
 
 ??? question "Which permissions does it ask for?"
-    View channels, send messages, embed links, attach files and use slash commands. It doesn't ask to be an administrator.
+    View channels, send messages, embed links, attach files, use slash commands and manage webhooks (to send alerts under the player's name). It doesn't ask to be an administrator.
 
 ??? question "Can I stop everyone from adding players?"
     Yes: `/settings` restricts `/add` and `/remove` to the people who manage the server. It also turns off the alert sent when a game starts.

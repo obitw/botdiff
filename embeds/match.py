@@ -48,10 +48,18 @@ def intro_key(match: Match, puuids: list[str]) -> str:
 
 
 def alert_text(
-    match: Match, players: list[PlayerRef], picker: VariantPicker, guild_id: int, lang: str = DEFAULT_LANGUAGE
+    match: Match,
+    players: list[PlayerRef],
+    picker: VariantPicker,
+    guild_id: int,
+    lang: str = DEFAULT_LANGUAGE,
+    signed: bool = False,
 ) -> str:
-    """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie s'il est suivi."""
-    names = ", ".join(p.mention for p in players)
+    """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie s'il est suivi.
+
+    `signed` : voir PlayerRef.label.
+    """
+    names = ", ".join(p.cited(signed) for p in players)
     text = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
     worst = match.worst_player()
     # On ne chambre que les joueurs suivis : un inconnu n'intéresse personne sur le serveur.
@@ -61,8 +69,7 @@ def alert_text(
     line = picker.pick(guild_id, lang, "worst_player")
     # Seul, son pseudo est déjà dans la phrase du dessus ; le KDA et la note sont sur la carte.
     if len(players) > 1:
-        name = tracked.mention if tracked.discord_id else f"**{tracked.riot_id}**"
-        line = t(lang, "worst_player_name", name=name, line=line)
+        line = t(lang, "worst_player_name", name=tracked.cited(signed=True), line=line)
     return f"{text}\n-# {line}"
 
 

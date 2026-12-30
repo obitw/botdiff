@@ -8,6 +8,10 @@ Toutes les **2 minutes**, le bot regarde si les joueurs suivis ont lancé ou ter
 
 Si un joueur change de pseudo, le suivi continue : le nouveau nom est repris au plus tard le lendemain.
 
+## Au nom du joueur
+
+Les alertes d'un joueur (parties, rangs, tilt, session, objectifs) portent son Riot ID et son icône de profil LoL. Il faut la permission « Gérer les webhooks » ; sans elle, elles partent sous le nom du bot.
+
 ## Alerte en game
 
 Quand un joueur suivi lance une partie, le bot l'annonce avec son champion, son rang et sa série en cours. Si plusieurs joueurs suivis sont dans la même partie, il n'y a qu'une alerte.
@@ -26,7 +30,7 @@ Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n
 
 ## Alerte de fin de partie
 
-À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste. Le message répond à l'alerte en game de la même partie.
+À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste. Le message renvoie à l'alerte en game de la même partie.
 
 ![Alerte de fin de partie](images/alerte.png){ width="560" }
 
@@ -81,7 +85,7 @@ Lier un compte à un membre avec `/link` permet de :
 - lancer `/history`, `/profile` ou `/champion` sans taper son pseudo ;
 - se fixer un objectif de rang ;
 - voir qui est qui dans `/list` ;
-- être cité par son @ Discord, à la place du pseudo LoL, dans les alertes de début et de fin de partie.
+- être cité par son @ Discord, à la place du pseudo LoL, dans les alertes.
 
 À part pour les objectifs, le bot ne notifie personne.
 

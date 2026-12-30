@@ -8,6 +8,10 @@ Every **2 minutes**, the bot checks whether the tracked players have started or 
 
 If a player changes their name, tracking goes on: the new name is picked up the next day at the latest.
 
+## Under the player's name
+
+A player's alerts (games, ranks, tilt, session, goals) carry their Riot ID and LoL profile icon. This needs the "Manage Webhooks" permission; without it, they are sent under the bot's name.
+
 ## Game started alert
 
 When a tracked player starts a game, the bot announces it with their champion, rank and current streak. If several tracked players are in the same game, there's only one alert.
@@ -26,7 +30,7 @@ A right call earns **1 point**, or **2** if the majority was wrong. Nothing is s
 
 ## End-of-game alert
 
-At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position. The message replies to the game started alert of the same game.
+At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position. The message points back to the game started alert of the same game.
 
 ![End-of-game alert](images/alerte.png){ width="560" }
 
@@ -81,7 +85,7 @@ Linking an account to a member with `/link` lets you:
 - run `/history`, `/profile` or `/champion` without typing your name;
 - set a rank goal;
 - see who is who in `/list`;
-- be named by your Discord @, instead of your LoL name, in game started and end-of-game alerts.
+- be named by your Discord @, instead of your LoL name, in alerts.
 
 Except for goals, the bot doesn't notify anyone.
 
