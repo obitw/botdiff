@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { Assets, layerOf } from './assets.mjs'
 import { direct } from './web/director.mjs'
+import { buildingsAround } from './web/buildings.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const PORT = Number(process.env.PORT ?? 8080)
@@ -25,6 +26,7 @@ export function check(job) {
   const ids = Object.keys(job.players ?? {})
   const known = (id) => ids.includes(String(id))
   if (!known(job.hero) || !Array.isArray(job.kills) || !job.sequence?.length) throw new Error('données incomplètes')
+  if (job.fallen && !(Array.isArray(job.fallen) && job.fallen.every((f) => [f.t, f.x, f.z].every(Number.isFinite)))) throw new Error('bâtiments invalides')
   // Le nom d'un champion devient un nom de fichier et une adresse : lettres et chiffres seulement.
   for (const p of Object.values(job.players)) if (!/^[A-Za-z0-9]{2,30}$/.test(p.champ)) throw new Error('champion invalide')
   for (const i of job.sequence) if (job.kills[i]?.k !== job.hero) throw new Error('séquence invalide')
@@ -44,14 +46,19 @@ async function render(job, { frames, quality } = {}) {
   const beast = seq.flatMap((k) => k.received).find((h) => !h.p && /^sru_dragon(_[a-z]+)?/.test(h.name))
   const ranges = Object.fromEntries(champs.map((c) => [c, all[c.toLowerCase()].range]))
   // Le modèle 3D n'est utile que pour ceux qui sont à l'image ; les autres n'ont besoin que de leur icône.
-  const seen = new Set(direct(job, { ranges }).cast.map((id) => job.players[id].champ))
-  const [files, terrain, dragon] = await Promise.all([
+  const scene = direct(job, { ranges })
+  const seen = new Set(scene.cast.map((id) => job.players[id].champ))
+  const standing = job.fallen ? buildingsAround(center, seq[0].t, job.fallen, job.players[job.hero].team) : []
+  const [files, terrain, dragon, buildings] = await Promise.all([
     Promise.all(champs.map(async (c) => [c, await assets.champion(all[c.toLowerCase()], seen.has(c))])),
     assets.terrain(center, layerOf(job.dragons ?? [])),
     beast ? assets.dragon(beast.name.match(/^sru_dragon(_[a-z]+)?/)[0]) : null,
+    assets.buildings(standing),
     assets.file('https://raw.communitydragon.org/latest/game/assets/maps/info/map11/2dlevelminimap.png', 'minimap.png'),
   ])
-  const setup = { job, files: Object.fromEntries(files), terrain: terrain.pieces, dragon, frames, quality, ranges }
+  const vfx = await assets.effects(scene, job.players, files).catch((e) => { console.error('Effets du jeu indisponibles :', e.message); return null })
+  for (const [, f] of files) delete f.sources
+  const setup = { job, files: Object.fromEntries(files), terrain: terrain.pieces, dragon, frames, quality, ranges, vfx, buildings }
   return film(setup, terrain.data, assets.dir)
 }
 

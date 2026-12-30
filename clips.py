@@ -156,6 +156,17 @@ def build_job(
             and e.get("monsterSubType") != "ELDER_DRAGON"
             and e["timestamp"] / 1000 <= first
         ],
+        # Tourelles et inhibiteurs déjà tombés : les autres sont encore debout.
+        "fallen": [
+            {
+                "t": e["timestamp"] / 1000,
+                "x": e["position"]["x"],
+                "z": e["position"]["y"],
+                "inhibitor": e.get("buildingType") == "INHIBITOR_BUILDING",
+            }
+            for e in events
+            if e["type"] == "BUILDING_KILL" and "position" in e and e["timestamp"] / 1000 <= last
+        ],
         "labels": labels,
     }
 

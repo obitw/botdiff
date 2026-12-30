@@ -14,7 +14,9 @@ const BEFORE = 2.0 // autour des autres kills : le reste est coupé
 const AFTER = 0.9
 const FIGHT = 2.2 // les dégâts reçus par une victime sont répartis sur ses dernières secondes
 const NEARBY = 2600 // au-delà, un kill au même moment n'est pas dans le champ
-const SPEED = 400 // vitesse de déplacement habituelle
+const SPEED = 385 // vitesse de déplacement habituelle
+const DODGE = 150 // plus grand pas de côté entre deux coups
+const BODY = 125 // place que prend un personnage
 export const PIT = [9866, 4414]
 
 /** Moments montrés : autour de chaque kill, sans les temps morts. */
@@ -30,16 +32,73 @@ export function segments(times) {
   return out
 }
 
+/** Écarte les vivants qui se rentrent dedans, sans à-coup ni toucher aux places données par Riot (`known`). */
+export function separate(paths, { segs, deaths = {}, known = {}, blocked = () => false, size = BODY }) {
+  const ids = Object.keys(paths), shifts = Object.fromEntries(ids.map((id) => [id, []])), HZ = 30, REACH = 7
+  for (const [a, b] of segs) {
+    const times = Array.from({ length: Math.ceil((b - a) * HZ) + 1 }, (_, i) => a + i / HZ)
+    const base = {}, free = {}, off = {}
+    for (const id of ids) {
+      base[id] = times.map((t) => positionAt(paths[id], t)); off[id] = times.map(() => [0, 0])
+      free[id] = times.map((t) => Math.min(1, ...(known[id] ?? []).map((k) => Math.abs(t - k.t) / 0.35)))
+    }
+    for (let round = 0; round < 14; round++) {
+      times.forEach((t, i) => {
+        for (let m = 0; m < ids.length; m++) for (let n = 0; n < m; n++) {
+          const [p, q] = [ids[m], ids[n]]
+          if (deaths[p] <= t || deaths[q] <= t) continue
+          const x = base[p][i][0] + off[p][i][0] - base[q][i][0] - off[q][i][0], z = base[p][i][1] + off[p][i][1] - base[q][i][1] - off[q][i][1], d = Math.hypot(x, z)
+          const [wp, wq] = [free[p][i], free[q][i]], sum = wp + wq
+          if (d >= size || sum < 0.01) continue
+          const turn = m * 2.4 + n, u = d > 1 ? [x / d, z / d] : [Math.cos(turn), Math.sin(turn)], push = ((size - d) / sum) * 0.7
+          off[p][i] = [off[p][i][0] + u[0] * push * wp, off[p][i][1] + u[1] * push * wp]
+          off[q][i] = [off[q][i][0] - u[0] * push * wq, off[q][i][1] - u[1] * push * wq]
+        }
+      })
+      // La moyenne dans le temps transforme les poussées en pas de côté.
+      for (const id of ids) off[id] = off[id].map((_, i) => {
+        let x = 0, z = 0, n = 0
+        for (let j = Math.max(0, i - REACH); j <= Math.min(times.length - 1, i + REACH); j++) { const k = REACH + 1 - Math.abs(i - j); x += off[id][j][0] * k; z += off[id][j][1] * k; n += k }
+        return [(x / n) * free[id][i], (z / n) * free[id][i]]
+      })
+    }
+    for (const id of ids) times.forEach((t, i) => { const p = base[id][i], [x, z] = off[id][i]; shifts[id].push([t, ...(blocked(p, [p[0] + x, p[1] + z]) ? [0, 0] : [x, z])]) })
+  }
+  return Object.fromEntries(ids.map((id) => [id, paths[id].map(([t, x, z]) => { const o = positionAt(shifts[id], t); return [t, x + o[0], z + o[1]] })]))
+}
+
 export function positionAt(path, t) {
+  let a = 0, b = path.length - 1
   if (t <= path[0][0]) return [path[0][1], path[0][2]]
-  for (let i = 1; i < path.length; i++) {
-    if (t <= path[i][0]) {
-      const k = (t - path[i - 1][0]) / (path[i][0] - path[i - 1][0] || 1)
-      return [lerp(path[i - 1][1], path[i][1], k), lerp(path[i - 1][2], path[i][2], k)]
+  if (t >= path[b][0]) return [path[b][1], path[b][2]]
+  while (b - a > 1) { const m = (a + b) >> 1; if (path[m][0] < t) a = m; else b = m }
+  const k = (t - path[a][0]) / (path[b][0] - path[a][0] || 1)
+  return [lerp(path[a][1], path[b][1], k), lerp(path[a][2], path[b][2], k)]
+}
+
+/** Arrondit les virages et adoucit départs et arrêts, sans déplacer les places données par Riot (`fixed`). */
+export function smooth(path, fixed, cuts = [], width = 0.09) {
+  const out = [], start = path[0][0], end = path[path.length - 1][0]
+  const bounds = [start, ...cuts.flat().filter((t) => t > start && t < end), end]
+  for (let i = 1; i < bounds.length; i++) {
+    const [a, b] = [bounds[i - 1], bounds[i]], pins = fixed.filter((x) => x.t >= a && x.t <= b)
+    // Près d'un bord ou d'une place connue, la moyenne se resserre : on n'y dépasse rien.
+    const mean = (t) => {
+      const w = Math.min(width, t - a, b - t); let x = 0, z = 0, n = 0
+      for (let j = -4; j <= 4; j++) { const k = 5 - Math.abs(j), p = positionAt(path, t + (w * j) / 4); x += p[0] * k; z += p[1] * k; n += k }
+      return [x / n, z / n]
+    }
+    const shift = pins.map(({ t, at }) => { const m = mean(t); return [t, at[0] - m[0], at[1] - m[1]] })
+    const times = [...new Set([a, ...Array.from({ length: Math.floor((b - a) * 40) }, (_, j) => a + (j + 1) / 40), ...pins.map((x) => x.t), b])].filter((t) => t <= b).sort((x, y) => x - y)
+    for (const t of times) {
+      const pin = pins.find((x) => x.t === t)
+      if (pin) { out.push([t, ...pin.at]); continue }
+      const p = mean(t)
+      for (const [at, x, z] of shift) { const k = Math.max(0, 1 - Math.abs(t - at) / 0.2); p[0] += x * k; p[1] += z * k }
+      out.push([t, ...p])
     }
   }
-  const e = path[path.length - 1]
-  return [e[1], e[2]]
+  return out
 }
 
 const toward = (from, to, d) => {
@@ -120,9 +179,7 @@ export function direct(job, { ranges = {}, blocked = () => false } = {}) {
     if (k.k === hero || k.v === hero) for (const a of [...k.a, ...k.received.map((h) => h.p)]) if (a) cast.add(a)
   }
 
-  // ── Trajets ──
-  const paths = {}
-  const anchors = {}
+  // ── Places connues du joueur ── à chaque kill, et à sa mort
   const heroAt = (k, i) => {
     const v = [k.x, k.z]
     if (k.hx !== undefined) {
@@ -132,61 +189,8 @@ export function direct(job, { ranges = {}, blocked = () => false } = {}) {
     const side = seq[i + 1] ? [seq[i + 1].hx ?? seq[i + 1].x, seq[i + 1].hz ?? seq[i + 1].z] : lastSeen(hero, k.t)
     return place(v, dist(side, v) < 1 ? center : side, standoff(hero), blocked)
   }
-  const heroStops = seq.map((k, i) => [k.t, ...heroAt(k, i)])
-  if (deaths[hero]) heroStops.push([deaths[hero].t, deaths[hero].x, deaths[hero].z])
-  const start = place(heroStops[0].slice(1), lastSeen(hero, t0), Math.min(620, SPEED * 1.5), blocked)
-  anchors[hero] = [[t0, ...start]]
-  heroStops.forEach((s, i) => {
-    const prev = anchors[hero][anchors[hero].length - 1]
-    const from = prev.slice(1), to = s.slice(1)
-    const left = i ? prev[0] + 0.12 : t0
-    const need = dist(from, to) / (SPEED * 1.15)
-    const settle = Math.min(1.3, (s[0] - left) * 0.55)
-    const arrive = Math.max(left + 0.08, Math.min(s[0] - settle, left + need))
-    if (i) anchors[hero].push([left, ...from])
-    const via = route(from, to, blocked)
-    via.forEach((p, j) => anchors[hero].push([lerp(left, arrive, (j + 1) / (via.length + 1)), ...p]))
-    anchors[hero].push([arrive, ...to], [s[0], ...to])
-  })
-  paths[hero] = anchors[hero]
-
-  // Où sont les autres au même moment : pour ne pas se superposer.
-  const around = (t) => Object.values(paths).map((p) => positionAt(p, t))
-  // Les victimes d'abord : leur position est connue, les autres se placent autour.
-  for (const id of [...cast].sort((a, b) => (b in deaths) - (a in deaths))) {
-    if (id === hero) continue
-    const d = deaths[id]
-    if (d) {
-      const end = [d.x, d.z]
-      const from = place(end, lastSeen(id, t0), Math.min(420, SPEED * 0.45 * (d.t - t0), dist(end, lastSeen(id, t0)) + 60), blocked, ((id * 7) % 5) * 0.12 - 0.24)
-      const settle = Math.min(1.1, (d.t - t0) * 0.45)
-      paths[id] = [[t0, ...from], [d.t - settle, ...toward(end, from, 35)], [d.t, ...end]]
-      continue
-    }
-    // Vivant : à sa portée des victimes qu'il a touchées, du côté d'où il vient.
-    const stops = []
-    for (const k of kills) {
-      const target = k.received.some((h) => h.p === id) || k.k === id ? [k.x, k.z] : null
-      if (!target) continue
-      const at = stops.length ? stops[stops.length - 1].slice(1) : null
-      if (at && dist(at, target) <= reach(id) + 160 && around(k.t).every((o) => dist(o, at) >= SPACE * 0.8)) stops.push([k.t, ...at])
-      else stops.push([k.t, ...place(target, at ?? lastSeen(id, t0), standoff(id), blocked, ((id * 13) % 7) * 0.17 - 0.5, around(k.t))])
-    }
-    if (!stops.length) {
-      const k = kills.find((x) => x.a.includes(id)) ?? seq[0]
-      stops.push([k.t, ...place([k.x, k.z], lastSeen(id, t0), standoff(id) + 160, blocked, ((id * 13) % 7) * 0.17 - 0.5, around(k.t))])
-    }
-    const path = [[t0, ...place(stops[0].slice(1), lastSeen(id, t0), 330, blocked)]]
-    for (const s of stops) {
-      const prev = path[path.length - 1]
-      const arrive = Math.max(prev[0] + 0.1, s[0] - FIGHT * 0.75)
-      const go = Math.max(prev[0] + 0.02, arrive - dist(prev.slice(1), s.slice(1)) / SPEED)
-      if (go < arrive) path.push([go, ...prev.slice(1)])
-      path.push([arrive, ...s.slice(1)])
-      if (s[0] > arrive) path.push([s[0], ...s.slice(1)])
-    }
-    paths[id] = path
-  }
+  const known = { [hero]: seq.map((k, i) => ({ t: k.t, at: heroAt(k, i) })) }
+  for (const [id, k] of Object.entries(deaths)) (known[id] ??= []).push({ t: k.t, at: [k.x, k.z] })
 
   // ── Coups ── {t, source, target, kind, slot, dmg: [physique, magique, brut]}
   const hits = []
@@ -231,8 +235,9 @@ export function direct(job, { ranges = {}, blocked = () => false } = {}) {
   const count = {}
   for (const h of fight) {
     if (h.source === 'monster' || h.signature) continue
-    const far = !melee(h.source) || (h.kind === 'spell' && dist(positionAt(paths[h.source], h.t), positionAt(paths[h.target], h.t)) > 260)
-    h.travel = far ? clamp(dist(positionAt(paths[h.source], h.t), positionAt(paths[h.target], h.t)) / 2200, 0.1, 0.32) : 0
+    const from = known[h.source]?.find((x) => x.t === h.t)?.at, to = known[h.target]?.find((x) => x.t === h.t)?.at
+    const gap = from && to ? dist(from, to) : standoff(h.source)
+    h.travel = !melee(h.source) || (h.kind === 'spell' && gap > 260) ? clamp(gap / 2200, 0.1, 0.32) : 0
     const list = (acts[h.source] ??= [])
     const n = (count[h.source] = (count[h.source] ?? 0) + 1)
     const big = h.dmg[0] + h.dmg[1] + h.dmg[2] > 450
@@ -240,8 +245,130 @@ export function direct(job, { ranges = {}, blocked = () => false } = {}) {
     const last = list[list.length - 1]
     if (last && at - last.t < 0.14) continue
     if (last) last.d = Math.min(last.d, at - last.t)
-    list.push({ t: at, d: h.kind === 'spell' ? 0.7 : 0.6, clip: h.kind === 'spell' ? ['spell', h.slot] : big ? ['crit', 0] : ['attack', n], target: h.target })
+    list.push({ t: at, d: h.kind === 'spell' ? 0.62 : 0.5, clip: h.kind === 'spell' ? ['spell', h.slot] : big ? ['crit', 0] : ['attack', n], target: h.target })
   }
+
+  // ── Trajets ── on court, on s'arrête pour frapper, on se replace jusqu'au coup suivant
+  const paths = {}
+  const cuts = segs.slice(1).map((x, i) => [segs[i][1], x[0]])
+  const roughly = (id, t) => {
+    if (paths[id]) return positionAt(paths[id], t)
+    return known[id]?.reduce((a, b) => (Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a)).at ?? lastSeen(id, t)
+  }
+  const crowd = (id, p, t) => Math.min(...Object.entries(paths).filter(([o]) => +o !== id && !(deaths[o]?.t < t)).map(([, q]) => dist(positionAt(q, t), p)), 1e4)
+  const foeOf = (id) => (P[id].team !== P[hero].team ? hero : null)
+  const nextSeen = (id, t) => P[id].frames.find((x) => x[0] > t)?.slice(1)
+
+  /** Arrêts d'un champion : ses coups, et les places que Riot donne. */
+  const stancesOf = (id) => {
+    const end = deaths[id]?.t ?? t1
+    const list = (acts[id] ?? []).filter((x) => x.t < end).map((x) => ({ a: x.t, b: Math.min(x.t + x.d, end), target: x.target }))
+    for (const { t, at } of known[id] ?? []) {
+      const hold = list.findLast((x) => x.a <= t && t <= x.b && !x.at)
+      if (hold) Object.assign(hold, { at, t })
+      else list.push({ a: t - 0.04, b: Math.min(t + 0.12, end), at, t })
+    }
+    list.sort((x, y) => x.a - y.a)
+    for (let i = 1; i < list.length; i++) list[i - 1].b = Math.min(list[i - 1].b, list[i].a)
+    // En remontant le temps : chaque place doit permettre d'atteindre la suivante sans glisser.
+    for (let i = list.length - 1; i >= 0; i--) {
+      const x = list[i], next = list[i + 1]
+      if (x.at) continue
+      const target = roughly(x.target, x.a + 0.16), from = next?.at ?? lastSeen(id, x.a)
+      const fits = next && dist(from, target) <= (melee(id) ? standoff(id) + 60 : reach(id) + 80) && dist(from, target) > 80
+      x.at = fits ? from : place(target, dist(from, target) < 1 ? center : from, standoff(id), blocked, 0, Object.keys(paths).filter((o) => +o !== id && !(deaths[o]?.t < x.a)).map((o) => positionAt(paths[o], x.a)))
+      const far = next ? SPEED * 1.2 * Math.max(next.a - x.b, 0) : Infinity
+      const cut = next && cuts.some(([c, d]) => c >= x.b && d <= next.a)
+      if (next && !cut && dist(x.at, next.at) > far) x.at = toward(next.at, x.at, far)
+    }
+    // Deux places données par Riot trop proches dans le temps : l'arrêt est raccourci, le reste est une ruée.
+    for (let i = 1; i < list.length; i++) {
+      const x = list[i - 1], next = list[i], need = dist(x.at, next.at) / (SPEED * 2.2)
+      if (next.a - x.b >= need) continue
+      x.b = Math.max(x.t ?? x.a, Math.min(x.b, next.a - need))
+      next.a = Math.max(next.a, Math.min(next.t ?? next.a, x.b + need))
+      next.b = Math.max(next.b, next.a)
+    }
+    return list
+  }
+
+  /** De `a` à `b` sans temps mort : en ligne droite s'il faut se presser, sinon avec des pas de côté. */
+  const walk = (path, id, b, tb, foe) => {
+    const [ta, ...a] = path[path.length - 1], time = tb - ta
+    if (time < 0.02) { if (dist(a, b) > 1) path.push([tb, ...b]); return }
+    const via = route(a, b, blocked), points = [a, ...via, b]
+    const long = points.slice(1).reduce((sum, p, i) => sum + dist(points[i], p), 0)
+    if (long >= SPEED * 0.8 * time || time < 0.2 || via.length) {
+      let done = 0
+      for (let i = 1; i < points.length; i++) { done += dist(points[i - 1], points[i]); path.push([ta + time * (long ? done / long : 1), ...points[i]]) }
+      return
+    }
+    const steps = Math.max(1, Math.round(time / (0.62 + ((id * 7) % 5) * 0.07)))
+    const wide = Math.min((Math.sqrt(SPEED ** 2 - (long / time) ** 2) * time) / steps / 2, DODGE)
+    let side = (id + path.length) % 2 ? 1 : -1
+    for (let j = 0; j < steps; j++) {
+      const k = (j + 0.5) / steps, t = ta + time * k, base = [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]
+      const l = dist(base, foe) || 1, tilt = (((id * 11 + j * 5) % 7) / 6 - 0.5) * 1.1
+      const flank = rotate([0, 0], [-(foe[1] - base[1]) / l, (foe[0] - base[0]) / l], tilt)
+      let best = null
+      for (const [sign, size] of [[side, 1], [-side, 1], [side, 0.6], [-side, 0.6], [side, 0.3]]) {
+        const p = [base[0] + flank[0] * wide * sign * size, base[1] + flank[1] * wide * sign * size]
+        if (blocked(base, p)) continue
+        // Un pas trop court se verrait comme un arrêt.
+        const last = path[path.length - 1], short = dist(p, [last[1], last[2]]) < SPEED * 0.35 * (t - last[0]) ? SPACE : 0
+        const room = Math.min(crowd(id, p, t), SPACE) - short
+        if (!best || room > best.room + 15) best = { p, room, sign }
+        if (room >= SPACE) break
+      }
+      path.push([t, ...(best?.p ?? base)])
+      side = -(best?.sign ?? side)
+    }
+    path.push([tb, ...b])
+  }
+  /** Comme `walk`, mais ce qui tombe dans un moment coupé n'est pas joué : on reprend en pleine course. */
+  const go = (path, id, b, tb, foe) => {
+    for (const [c, d] of cuts) {
+      const [ta, ...a] = path[path.length - 1]
+      if (!(ta <= c && tb >= d)) continue
+      walk(path, id, toward(a, b, Math.min(SPEED * (c - ta), dist(a, b))), c, foe)
+      const run = Math.min(SPEED * 0.92 * (tb - d), Math.max(dist(a, b), 320))
+      path.push([d, ...place(b, dist(a, b) < 1 ? lastSeen(id, d) : a, run, blocked)])
+    }
+    walk(path, id, b, tb, foe)
+  }
+
+  // Les victimes d'abord : leur place est connue. Puis le joueur, puis ceux qui sont autour.
+  const order = [...cast].sort((a, b) => (b in deaths) - (a in deaths) || (b === hero) - (a === hero) || (deaths[a]?.t ?? 0) - (deaths[b]?.t ?? 0))
+  for (const id of order) {
+    const stances = stancesOf(id)
+    if (!stances.length) {
+      // Aucun coup connu : il reste au bord du combat.
+      const k = kills.find((x) => x.a.includes(id)) ?? seq[0]
+      const at = place([k.x, k.z], lastSeen(id, t0), standoff(id) + 160, blocked, ((id * 13) % 7) * 0.17 - 0.5, Object.values(paths).map((p) => positionAt(p, k.t)))
+      stances.push({ a: k.t, b: k.t, at, target: k.v })
+    }
+    const first = stances[0], early = first.a - t0
+    const start = early > 0.05 ? place(first.at, lastSeen(id, t0), Math.min(SPEED * 0.95 * early, 640), blocked) : first.at
+    const path = [[Math.min(t0, first.a - 0.01), ...start]]
+    for (const x of stances) {
+      const foe = x.target ?? foeOf(id) ?? kills.find((k) => k.t >= x.a - 0.1)?.v ?? hero
+      go(path, id, x.at, x.a, foe === id ? center : roughly(foe, x.a))
+      if (x.b > x.a) path.push([x.b, ...x.at])
+    }
+    // Après son dernier coup : le joueur et ses alliés repartent, un ennemi en vie s'enfuit.
+    const [te, ...e] = path[path.length - 1]
+    if (!deaths[id] && t1 - te > 0.15) {
+      const leader = positionAt(paths[hero] ?? path, t1)
+      const goal = foeOf(id) !== null ? toward(e, leader, -900) : id === hero ? (nextSeen(id, t1) ?? lastSeen(id, t1)) : leader
+      const room = id === hero || foeOf(id) !== null ? 900 : Math.max(dist(e, leader) - 170, 0)
+      const run = Math.min(SPEED * 0.8 * (t1 - te), room)
+      const others = Object.values(paths).map((p) => positionAt(p, t1))
+      go(path, id, run > 60 ? place(e, dist(goal, e) < 1 ? center : goal, run, blocked, 0, others) : e, t1, roughly(foeOf(id) ?? seq[seq.length - 1].v, t1))
+    }
+    paths[id] = smooth(path, known[id] ?? [], cuts)
+  }
+
+  Object.assign(paths, separate(paths, { segs, known, blocked, deaths: Object.fromEntries(Object.entries(deaths).map(([id, k]) => [id, k.t])) }))
 
   // ── Points de vie ── (les dégâts connus ne disent pas les soins : on les ramène à la vie du champion)
   const hp = {}
@@ -267,10 +394,15 @@ export function direct(job, { ranges = {}, blocked = () => false } = {}) {
     let c = null
     for (let t = a; t <= b + 0.001; t += 0.1) {
       const next = seq.find((k) => k.t >= t - 0.25) ?? seq[seq.length - 1]
-      const h = positionAt(paths[hero], t), v = [next.x, next.z]
+      // Après le dernier kill, la caméra reste avec le joueur, assez haut pour qu'il passe sous l'annonce.
+      const after = clamp((t - seq[seq.length - 1].t - 0.2) / 0.8)
+      const h = positionAt(paths[hero], Math.min(t + 0.25 * after, t1)), v = [next.x, next.z]
+      h[1] += 90 * after
       const gap = Math.min(dist(h, v), 1100)
-      const g = [lerp(h[0], v[0], 0.45), lerp(h[1], v[1], 0.45), clamp(960 + gap * 0.75, 980, 1650) - (t > seq[seq.length - 1].t - 0.5 ? 60 : 0)]
-      c = c ? c.map((x, i) => lerp(x, g[i], i === 2 ? 0.07 : 0.13)) : g
+      const share = 0.45 * (1 - after)
+      const g = [lerp(h[0], v[0], share), lerp(h[1], v[1], share), clamp(960 + gap * 0.75, 980, 1650) - (t > seq[seq.length - 1].t - 0.5 ? 60 : 0)]
+      const follow = 0.13 + 0.2 * after
+      c = c ? c.map((x, i) => lerp(x, g[i], i === 2 ? 0.07 : follow)) : g
       camera.push([t, ...c])
     }
   }
@@ -286,8 +418,13 @@ export function healthAt(scene, id, t) {
 }
 
 /** Instants des images : les moments montrés, bout à bout. */
-export function frameTimes(segs, fps) {
+/** Instants à dessiner. `slow` = [début, fin, vitesse] : un passage au ralenti. */
+export function frameTimes(segs, fps, slow = null) {
   const out = []
+  if (slow) {
+    for (const [a, b] of segs) for (let t = a; t < b - 1e-6; t += (t >= slow[0] && t < slow[1] ? slow[2] : 1) / fps) out.push(t)
+    return out
+  }
   for (const [a, b] of segs) for (let i = 0; i < Math.round((b - a) * fps); i++) out.push(a + i / fps)
   return out
 }

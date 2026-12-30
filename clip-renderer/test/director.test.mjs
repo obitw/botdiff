@@ -1,7 +1,7 @@
 // Le réalisateur, sans réseau ni 3D.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { direct, segments, positionAt, healthAt, frameTimes, groupHits } from '../web/director.mjs'
+import { direct, segments, smooth, positionAt, healthAt, frameTimes, groupHits } from '../web/director.mjs'
 import { resolveAnimations } from '../web/champion.mjs'
 import { visibility, layerOf } from '../assets.mjs'
 import { check } from '../server.mjs'
@@ -97,4 +97,30 @@ test('données refusées', () => {
   bad((j) => { j.kills[0].v = 99 })
   bad((j) => { j.kills[0].x = 'a' })
   bad((j) => { j.kills[0].received = [hit(42)] })
+})
+
+test('personne ne reste planté : un vivant court ou frappe', () => {
+  const S = direct(job(), { ranges })
+  for (const id of S.cast) {
+    let still = 0
+    for (const t of frameTimes(S.segs, 24)) {
+      if (S.deaths[id] <= t) break
+      const [a, b] = [positionAt(S.paths[id], t), positionAt(S.paths[id], t + 0.03)]
+      const busy = Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.03 > 40 || (S.acts[id] ?? []).some((x) => t >= x.t && t < x.t + x.d)
+      still = busy ? 0 : still + 1 / 24
+      assert.ok(still < 0.4, `${id} immobile ${still.toFixed(2)} s à ${t.toFixed(1)}`)
+    }
+  }
+})
+
+test('les virages sont arrondis sans déplacer les places connues', () => {
+  const path = [[0, 0, 0], [1, 400, 0], [2, 400, 400], [3, 400, 400]], fixed = [{ t: 1, at: [400, 0] }]
+  const speed = (p, t) => { const [a, b] = [positionAt(p, t), positionAt(p, t + 0.01)]; return [(b[0] - a[0]) / 0.01, (b[1] - a[1]) / 0.01] }
+  const p = smooth(path, fixed)
+  assert.deepEqual(positionAt(p, 1), [400, 0])
+  assert.deepEqual(positionAt(p, 3), [400, 400])
+  let jump = 0
+  for (let t = 1.5; t < 2.5; t += 0.02) jump = Math.max(jump, Math.abs(speed(p, t + 0.02)[1] - speed(p, t)[1]))
+  assert.ok(jump < 200, `à-coup de ${jump.toFixed(0)}`)
+  assert.ok(smooth(path, [], [[1.2, 1.8]]).every((x, i, l) => !i || x[0] >= l[i - 1][0]))
 })

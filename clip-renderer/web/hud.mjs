@@ -49,7 +49,7 @@ export class Hud {
       if (k < 0 || k > 1) return
       const p = positionAt(this.S.paths[h.target], h.t), [x, y] = this.ground(p[0], p[1], 150)
       h.dmg.forEach((v, j) => {
-        if (v < 20) return
+        if (v < 40) return
         const s = (15 + Math.min(v, 900) / 38) * (k < 0.12 ? 1.35 - k * 2.9 : 1)
         g.globalAlpha = k < 0.65 ? 1 : (1 - k) / 0.35
         this.text(Math.round(v), x + (((i * 3 + j) * 37) % 84) - 42, y - 20 - j * 13 - k * 62, s, ['#ff9d3b', '#c98bff', '#fff'][j])
@@ -100,6 +100,9 @@ export class Hud {
   draw(t, since, left) {
     const g = this.g, { S, job } = this, P = job.players
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.W, this.H); g.scale(this.k, this.k)
+    // Bords assombris : le regard reste sur le combat
+    this.shade ??= (() => { const a = g.createRadialGradient(640, 350, 330, 640, 350, 800); a.addColorStop(0, 'rgba(2,8,14,0)'); a.addColorStop(1, 'rgba(2,8,14,.5)'); return a })()
+    g.fillStyle = this.shade; g.fillRect(0, 0, 1280, 720)
     const order = S.cast.filter((id) => id !== S.hero).sort((a, b) => this.champs[b].o.position.z - this.champs[a].o.position.z)
     for (const id of order) this.bar(id, t)
     this.bar(S.hero, t); this.damage(t)

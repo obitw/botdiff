@@ -41,7 +41,7 @@ export class Effects {
   }
   slash(t, a, b, flip, color, size) {
     const yaw = Math.atan2(b.x - a.x, b.z - a.z)
-    for (const [c, s, op] of [[color, size, 0.95], [0xffffff, size * 0.93, 0.6]]) this.add(t - 0.05, 0.26, this.plane(ARC, c), (k, o) => {
+    for (const [c, s, op] of [[color, size, 0.45], [0xffffff, size * 0.93, 0.22]]) this.add(t - 0.05, 0.26, this.plane(ARC, c), (k, o) => {
       o.position.set(a.x, a.y, a.z); o.rotation.set(-Math.PI / 2 + (flip ? 0.32 : -0.28), yaw, (flip ? -1 : 1) * (-1.1 + k * 1.7) + 0.16, 'YXZ')
       o.scale.set((flip ? -s : s) * 1.1, s * 1.1, 1); o.material.opacity = op * (k < 0.25 ? k * 4 : (1 - k) / 0.75)
     })

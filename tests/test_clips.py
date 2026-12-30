@@ -130,7 +130,22 @@ def test_donnees_du_clip() -> None:
         }
         for name, t in (("FIRE_DRAGON", 300_000), ("ELDER_DRAGON", 400_000), ("AIR_DRAGON", 700_000))
     ]
-    events = copy.deepcopy(TRIPLE) + dragons
+    towers = [
+        {
+            "type": "BUILDING_KILL",
+            "buildingType": kind,
+            "position": {"x": x, "y": 4505},
+            "teamId": 200,
+            "timestamp": t,
+            "killerId": 1,
+        }
+        for kind, x, t in (
+            ("TOWER_BUILDING", 13866, 300_000),
+            ("INHIBITOR_BUILDING", 13604, 400_000),
+            ("TOWER_BUILDING", 8955, 900_000),
+        )
+    ]
+    events = copy.deepcopy(TRIPLE) + dragons + towers
     events[2]["victimDamageReceived"].append(damage(0, "", 0, 80))
     timeline = make_timeline(events)
     multi = best_multi_kill(timeline, {PA})
@@ -138,6 +153,10 @@ def test_donnees_du_clip() -> None:
 
     assert (job["hero"], job["sequence"], job["labels"]) == (1, [1, 2, 3], LABELS)
     assert job["dragons"] == ["FIRE_DRAGON"]  # ni l'Ancestral, ni ceux d'après
+    assert job["fallen"] == [  # pas la tourelle tombée après le clip
+        {"t": 300.0, "x": 13866, "z": 4505, "inhibitor": False},
+        {"t": 400.0, "x": 13604, "z": 4505, "inhibitor": True},
+    ]
     assert job["players"]["1"]["champ"] == "Ahri"
     assert (job["players"]["1"]["hp"], job["players"]["1"]["lvl"]) == (2100, 11)
     assert job["players"]["1"]["frames"][0] == [540.0, 1000, 2000]

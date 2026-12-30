@@ -3,6 +3,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
+import { Spellbook, plan, hash } from './spells.mjs'
+import { flat } from './web/vfx-names.mjs'
 
 const run = promisify(execFile)
 const GAME = 'https://raw.communitydragon.org/latest/game/'
@@ -59,17 +61,53 @@ export class Assets {
 
   async champion(c, visible) {
     const a = c.id.toLowerCase()
-    const [model, icon, bin] = await Promise.all([
+    const [model, icon, bin, record, motions] = await Promise.all([
       visible ? this.file(`${MODELS}${a}/${c.key}000/model.glb`, `${a}.glb`) : null,
       this.file(`${DDRAGON}cdn/${this.version}/img/champion/${c.id}.png`, `${a}.png`),
       visible ? this.file(`${GAME}data/characters/${a}/skins/skin0.bin.json`, `${a}.bin.json`).catch(() => null) : null,
+      visible ? this.file(`${GAME}data/characters/${a}/${a}.bin.json`, `${a}.spells.json`).catch(() => null) : null,
+      visible ? this.file(`${GAME}data/characters/${a}/animations/skin0.bin.json`, `${a}.anm.json`).catch(() => null) : null,
     ])
+    const shared = visible && bin ? await this.shared(a, bin).catch(() => null) : null
     const text = bin ? fs.readFileSync(bin, 'utf8') : ''
     return {
       model: model && path.basename(model), icon: path.basename(icon),
       hide: (text.match(/"initialSubmeshToHide": *"([^"]*)"/)?.[1] ?? '').split(/[\s,]+/).filter(Boolean),
       scale: +(text.match(/"skinScale": *([\d.]+)/)?.[1] ?? 1),
+      sources: { model, bin, record, motions, shared },
     }
+  }
+
+  /** Effets communs à plusieurs apparences : un fichier de 15 Mo, dont on ne garde que ceux de l'apparence de base. */
+  async shared(a, bin) {
+    const dest = path.join(this.dir, `${a}.fx.json`)
+    if (fs.existsSync(dest)) return dest
+    const resolver = Object.values(JSON.parse(fs.readFileSync(bin, 'utf8'))).find((v) => v?.__type === 'ResourceResolver')
+    const wanted = new Set(Object.values(resolver?.resourceMap ?? {}).flatMap((p) => [String(p).toLowerCase(), hash(String(p))]))
+    const all = await this.json(`${GAME}data/characters/${a}/${a}_multi.bin.json`)
+    const kept = Object.entries(all).filter(([k, v]) => v?.__type === 'VfxSystemDefinitionData' && [k, v.particlePath, v.objectPath].some((p) => p && wanted.has(p.toLowerCase())))
+    const tmp = `${dest}.${process.pid}.tmp`
+    fs.writeFileSync(tmp, JSON.stringify(Object.fromEntries(kept))); fs.renameSync(tmp, dest)
+    return dest
+  }
+
+  /** Vrais effets des sorts joués dans la scène, avec leurs textures et leurs formes. Un fichier absent est ignoré. */
+  async effects(scene, players, champions) {
+    const books = {}, clips = {}, json = (f) => (f ? JSON.parse(fs.readFileSync(f, 'utf8')) : {})
+    for (const [name, c] of champions) {
+      if (!c.sources?.bin || !c.sources.model) continue
+      books[name] = new Spellbook({ ...json(c.sources.shared), ...json(c.sources.bin) }, json(c.sources.record), json(c.sources.motions))
+      clips[name] = animationNames(c.sources.model)
+    }
+    const p = plan(scene, players, books, clips), jobs = [...p.textures, ...p.meshes], missing = new Set()
+    await Promise.all(Array.from({ length: 16 }, async () => {
+      for (let f = jobs.pop(); f; f = jobs.pop()) {
+        const url = GAME + f.toLowerCase().replace(/\.(tex|dds)$/, '.png')
+        await this.file(url, `vfx/${flat(f)}`).catch(() => missing.add(f))
+      }
+    }))
+    if (missing.size) console.error(`Effets : ${missing.size} fichiers introuvables`)
+    return { ...p, textures: p.textures.filter((f) => !missing.has(f)), meshes: p.meshes.filter((f) => !missing.has(f)) }
   }
 
   /** Modèle du dragon présent au combat, ou null s'il n'est pas disponible. */
@@ -90,6 +128,22 @@ export class Assets {
       console.error(`Dragon ${type} indisponible : ${e.message}`)
       return null
     }
+  }
+
+  /** Modèle d'un bâtiment (turret, nexus, inhibitor, turretrubble) dans une de ses variantes. */
+  async building(kind, skin) {
+    const name = `${kind}_${skin}`, bin = await this.file(`${GAME}data/characters/${kind}/skins/skin${skin}.bin.json`, `${name}.bin.json`)
+    const m = Object.values(JSON.parse(fs.readFileSync(bin, 'utf8'))).find((v) => v?.__type === 'SkinCharacterDataProperties').skinMeshProperties
+    const get = async (p, ext) => path.basename(await this.file(GAME + p.toLowerCase().replace(/\.(tex|dds)$/, '.png'), `b_${path.posix.basename(p.toLowerCase()).replace(/\.\w+$/, '')}.${ext}`))
+    const parts = await Promise.all((m.materialOverride ?? []).filter((o) => o.texture && o.submesh).map(async (o) => [o.submesh.toLowerCase(), await get(o.texture, 'png')]))
+    return { mesh: await get(m.simpleSkin, 'skn'), texture: await get(m.texture, 'png'), parts: Object.fromEntries(parts), hide: (m.initialSubmeshToHide ?? '').toLowerCase().split(/[\s,]+/).filter(Boolean), scale: m.skinScale ?? 1 }
+  }
+
+  /** Bâtiments à dresser autour du combat : [{x, z, team, kind, down, …fichiers}]. */
+  async buildings(list) {
+    return (await Promise.all(list.map(async (b) => {
+      try { return { ...b, model: await this.building(b.kind, b.skin) } } catch (e) { console.error(`Bâtiment ${b.kind} indisponible : ${e.message}`); return null }
+    }))).filter(Boolean)
   }
 
   async terrain(center, layer) {
@@ -122,6 +176,16 @@ export function visibility(materials, layer) {
     return bits === undefined ? c.DefaultVisible !== false : Boolean(bits & layer)
   }
   return (vis, ctrl) => (vis === 1 || Boolean(vis & layer)) && seen(ctrl)
+}
+
+/** Noms des animations d'un modèle GLB, lus dans son en-tête. */
+function animationNames(file) {
+  const fd = fs.openSync(file, 'r')
+  try {
+    const head = Buffer.alloc(20); fs.readSync(fd, head, 0, 20, 0)
+    const body = Buffer.alloc(head.readUInt32LE(12)); fs.readSync(fd, body, 0, body.length, 20)
+    return JSON.parse(body).animations.map((a) => a.name)
+  } finally { fs.closeSync(fd) }
 }
 
 const half = (h) => { const s = h & 0x8000 ? -1 : 1, e = (h >> 10) & 31, f = h & 1023; return s * (e ? 2 ** (e - 15) * (1 + f / 1024) : 2 ** -14 * (f / 1024)) }

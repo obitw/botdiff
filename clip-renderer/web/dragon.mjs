@@ -31,3 +31,16 @@ export async function loadDragon(files){
   clips[n]=new THREE.AnimationClip(n,dur,tracks)}
  return{root,clips}
 }
+
+/** Pièces d'un modèle du jeu (.skn) dans sa pose de repos, X inversé. */
+export function readSkin(buffer){
+ const k=new DataView(buffer),major=k.getUint16(4,true);let o=8;const n=k.getUint32(o,true);o+=4;const parts=[]
+ for(let i=0;i<n;i++,o+=80){let name='';for(let j=0;j<64;j++){const c=k.getUint8(o+j);if(!c)break;name+=String.fromCharCode(c)}parts.push({name:name.toLowerCase(),start:k.getUint32(o+72,true),count:k.getUint32(o+76,true)})}
+ if(major>=4)o+=4
+ const ic=k.getUint32(o,true),vc=k.getUint32(o+4,true);o+=8;let vs=52;if(major>=4){vs=k.getUint32(o,true);o+=48}
+ const at=o,vo=o+ic*2,pos=[],nor=[],uv=[]
+ for(let i=0;i<vc;i++){const f=n=>k.getFloat32(vo+i*vs+n,true);pos.push(-f(0),f(4),f(8));nor.push(-f(32),f(36),f(40));uv.push(f(44),f(48))}
+ const A=(a,s)=>new THREE.Float32BufferAttribute(a,s),P=A(pos,3),N=A(nor,3),U=A(uv,2)
+ return parts.map(({name,start,count})=>{const g=new THREE.BufferGeometry(),idx=[];for(let i=start;i<start+count;i+=3){const v=j=>k.getUint16(at+(i+j)*2,true);idx.push(v(0),v(2),v(1))}
+  g.setIndex(idx);g.setAttribute('position',P);g.setAttribute('normal',N);g.setAttribute('uv',U);return{name,geometry:g}})
+}
