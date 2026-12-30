@@ -30,7 +30,7 @@ Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n
 
 ## Alerte de fin de partie
 
-À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste. Le message renvoie à l'alerte en game de la même partie.
+À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste.
 
 ![Alerte de fin de partie](images/alerte.png){ width="560" }
 

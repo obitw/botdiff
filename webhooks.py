@@ -62,8 +62,9 @@ class PlayerSenders:
         self.bot = bot
         self._webhooks: dict[int, discord.Webhook] = {}
 
-    async def get(self, channel: Any, players: list[PlayerRef]) -> Sender | None:
-        """De quoi envoyer au nom de ces joueurs (icône du premier). None : c'est le bot qui envoie."""
+    async def get(self, channel: Any, players: list[PlayerRef], icon_id: int | None = None) -> Sender | None:
+        """De quoi envoyer au nom de ces joueurs (icône du premier, demandée à Riot si elle n'est pas donnée).
+        None : c'est le bot qui envoie."""
         username = sender_name(players)
         if FORBIDDEN_NAME.search(username):
             return None
@@ -71,9 +72,26 @@ class PlayerSenders:
         webhook = await self._webhook(channel, thread.parent if thread else channel)
         if webhook is None:
             return None
-        return Sender(webhook, username, await self._avatar_url(players[0]), thread)
+        avatar_url = await self._icon_url(icon_id) if icon_id else await self._avatar_url(players[0])
+        return Sender(webhook, username, avatar_url, thread)
 
-    def forget(self, sender: Sender) -> None:
+    async def send(self, sender: Sender, what: str, **message: Any) -> discord.Message | None:
+        """Envoie au nom du joueur. None si Discord refuse le webhook : `message` peut alors partir autrement.
+
+        Panne de Discord : DiscordServerError, car le message a peut-être été envoyé quand même.
+        """
+        try:
+            return await sender.send(**message)
+        except discord.DiscordServerError:
+            raise
+        except discord.HTTPException as exc:
+            logger.warning("Webhook refusé pour %s, envoi sous le nom du bot : %s", what, exc)
+        self._forget(sender)
+        for file in message.get("files", ()):
+            file.reset()  # déjà lu par le premier envoi
+        return None
+
+    def _forget(self, sender: Sender) -> None:
         """Webhook refusé (supprimé dans Discord…) : il sera cherché ou recréé à la prochaine alerte."""
         self._webhooks = {cid: w for cid, w in self._webhooks.items() if w.id != sender.webhook.id}
 
@@ -103,4 +121,8 @@ class PlayerSenders:
             icon_id = None
         if icon_id is None:
             return self.bot.user.display_avatar.url if self.bot.user else None
+        return await self._icon_url(icon_id)
+
+    @staticmethod
+    async def _icon_url(icon_id: int) -> str:
         return utils.DDRAGON_PROFILE_ICON.format(version=await utils.get_ddragon_version(), icon_id=icon_id)

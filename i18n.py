@@ -105,7 +105,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "Donne-moi « Gérer les webhooks » pour que les alertes aient le nom et l'icône du joueur.",
         "en": 'Give me "Manage Webhooks" so alerts show the player\'s name and icon.',
     },
-    "live_alert_link": {"fr": "[Début de la partie]({url})", "en": "[Start of the game]({url})"},
     "channel_missing_perms": {
         "fr": (
             "⚠️ Je ne peux pas poster les alertes dans ce salon : il me manque {perms}. "
@@ -214,6 +213,7 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "🧪 Exemple, avec une partie fictive.",
         "en": "🧪 Example, with a made-up game.",
     },
+    "test_alert_sent": {"fr": "🧪 Alerte de test envoyée.", "en": "🧪 Test alert sent."},
     "test_alert_no_game": {
         "fr": "🧪 Aucune partie récente pour **{player}** : voici un exemple.",
         "en": "🧪 No recent game for **{player}**: here is an example.",

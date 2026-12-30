@@ -30,7 +30,7 @@ A right call earns **1 point**, or **2** if the majority was wrong. Nothing is s
 
 ## End-of-game alert
 
-At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position. The message points back to the game started alert of the same game.
+At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position.
 
 ![End-of-game alert](images/alerte.png){ width="560" }
 

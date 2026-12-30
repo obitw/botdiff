@@ -5,6 +5,7 @@ des parties fictifs, puis affichés dans une page au style de Discord et captur�
 avec Firefox (headless). Les icônes viennent de Data Dragon (accès réseau requis).
 
     python -m tools.apercus            # depuis la racine du dépôt : régénère docs/images/*.png
+    python -m tools.apercus rang tilt  # seulement ces captures (« home » : cartes de la page d'accueil)
 
 Chaque capture existe en anglais (docs/images/x.png, pages anglaises de la doc et README)
 et en français (docs/images/x.fr.png, pages françaises : choisie par mkdocs-static-i18n).
@@ -50,6 +51,7 @@ from lp_history import LpHistory, LpPoint
 from models import LiveGame, Match, PlayerRef
 from ranks import LpChange, Rank, RankChange
 from sessions import Session, SessionGame
+from webhooks import sender_name
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "docs" / "images"
@@ -63,11 +65,14 @@ CHROME = {
     "fr": {"today": "Aujourd'hui à {time}", "channel": "#alertes", "member": "membre"},
 }
 
-K = PlayerRef("Kaelis", "EUW", "p-kaelis")
-M = PlayerRef("Mira", "EUW", "p-mira")
-T = PlayerRef("Tobi", "EUW", "p-tobi")
+K = PlayerRef("Kaelis", "EUW", "p-kaelis", 12345)
+M = PlayerRef("Mira", "EUW", "p-mira", 23456)
+T = PlayerRef("Tobi", "EUW", "p-tobi", 34567)
 Z = PlayerRef("Zephyr", "EUW", "p-zephyr")
 N = PlayerRef("Nyx", "EUW", "p-nyx")
+
+
+PROFILE_ICONS = {K.puuid: 5367, T.puuid: 4568}  # joueurs au nom de qui une alerte est envoyée
 
 
 class OnlyFirst(VariantPicker):
@@ -348,9 +353,20 @@ a { color:#00a8fc; }
 """
 
 
-def page(
-    name: str, content: str | None, embeds: list[discord.Embed], files: list[discord.File], view=None
+async def icon_url(player: PlayerRef) -> str:
+    version = await eutils.get_ddragon_version()
+    return eutils.DDRAGON_PROFILE_ICON.format(version=version, icon_id=PROFILE_ICONS[player.puuid])
+
+
+async def page(
+    name: str,
+    content: str | None,
+    embeds: list[discord.Embed],
+    files: list[discord.File],
+    view=None,
+    players: list[PlayerRef] | None = None,
 ) -> None:
+    """`players` : joueurs au nom de qui l'alerte est envoyée (webhooks.py) ; sinon, c'est le bot."""
     out = OUT / LANG
     out.mkdir(exist_ok=True)
     mapping = {}
@@ -361,9 +377,11 @@ def page(
         mapping[f.filename] = path.name
     body = "".join(embed_html(e, mapping) for e in embeds)
     text = f'<div class="content">{md(content)}</div>' if content else ""
+    author = html.escape(sender_name(players)) if players else "BotDiff"
+    avatar = await icon_url(players[0]) if players else AVATAR.as_uri()
     doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-<div class="msg"><img class="avatar" src="{AVATAR.as_uri()}"><div>
-<div class="head"><span class="name">BotDiff</span><span class="app">APP</span><span class="time">{CHROME[LANG]["today"].format(time="21:47")}</span></div>
+<div class="msg"><img class="avatar" src="{avatar}"><div>
+<div class="head"><span class="name">{author}</span><span class="app">APP</span><span class="time">{CHROME[LANG]["today"].format(time="21:47")}</span></div>
 {text}{body}{buttons_html(view)}</div></div></body></html>"""
     (out / f"{name}.html").write_text(doc)
 
@@ -415,6 +433,9 @@ async def home_cards(lang: str) -> None:
     for name, file in (("live", live), ("end", end)):
         path = IMAGES / f"home-{name}{'' if lang == 'en' else f'.{lang}'}.jpg"
         path.write_bytes(file.fp.read())
+    async with eutils.get_session().get(await icon_url(T)) as response:
+        response.raise_for_status()
+        (IMAGES / "home-avatar.png").write_bytes(await response.read())
 
 
 async def generate(lang: str) -> None:
@@ -428,17 +449,18 @@ async def generate(lang: str) -> None:
     embeds, files, view = await build_match_embed(
         MAIN, [K, M], streaks={K.puuid: 4, M.puuid: 2}, lp=lp, lang=LANG
     )
-    page(
+    await page(
         "alerte",
-        alert_text(MAIN, [K, M], OnlyFirst(), 1, LANG),
+        alert_text(MAIN, [K, M], OnlyFirst(), 1, LANG, signed=True),
         embeds,
         files,
         view,
+        [K, M],
     )
 
     # 2. Bouton Détails.
     details, files = await build_team_details_card(MAIN, {K.puuid: "Kaelis", M.puuid: "Mira"}, LANG)
-    page("details", None, [details], files)
+    await page("details", None, [details], files)
 
     # 3. Profil.
     entries = [
@@ -472,11 +494,11 @@ async def generate(lang: str) -> None:
         LANG,
         lp=lp_history(int(time.time())),
     )
-    page("profile", None, [embed], files, view)
+    await page("profile", None, [embed], files, view)
 
     # 4. Historique.
     embeds, files, view = await build_history_embed(K, hist, LANG)
-    page("history", None, embeds, files, view)
+    await page("history", None, embeds, files, view)
 
     # 5. Classement de la semaine.
     results = [
@@ -488,7 +510,7 @@ async def generate(lang: str) -> None:
     ]
     week = Week.containing(datetime.now(TIMEZONE))
     embeds, files = await build_week_cards(results, week_games(), week, t(LANG, "leaderboard_current"), LANG)
-    page("leaderboard", None, embeds, files)
+    await page("leaderboard", None, embeds, files)
 
     # 6. Objectifs de rang.
     now = datetime.now(TIMEZONE)
@@ -519,20 +541,20 @@ async def generate(lang: str) -> None:
     ]
     entries = [(p, evaluate(g, r, now)) for p, g, r in goal_entries]
     embed, files = await build_goals_card(entries, t(LANG, "goals_title"), LANG, comment=False)
-    page("goals", None, [embed], files)
+    await page("goals", None, [embed], files)
 
     # 7. Changement de tier, avec bannière.
     change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
     banner = await change.banner(LANG)
-    embed = discord.Embed(description=change.message(LANG))
+    embed = discord.Embed(description=change.message(LANG, signed=True))
     files = []
     if banner is not None:
         embed.set_image(url="attachment://rank_change.png")
         files = [discord.File(banner, filename="rank_change.png")]
-    page("rang", None, [embed], files)
+    await page("rang", None, [embed], files, players=[K])
 
     # 8. Alerte tilt.
-    page("tilt", variant(LANG, "tilt", 0, player="Tobi#EUW", count=4), [], [])
+    await page("tilt", variant(LANG, "tilt", 0, player=T.label(signed=True), count=4), [], [], players=[T])
 
     # 9. Récap de session : 2 victoires, puis 4 défaites.
     end = int(now.timestamp())
@@ -551,8 +573,10 @@ async def generate(lang: str) -> None:
             )
         )
     )
-    embed, files = await build_session_card(tracked(T, "SILVER", "I", 88, 34567), session, LANG, OnlyFirst())
-    page("session", None, [embed], files)
+    embed, files = await build_session_card(
+        tracked(T, "SILVER", "I", 88, 34567), session, LANG, OnlyFirst(), signed=True
+    )
+    await page("session", None, [embed], files, players=[T])
 
     # 10. /list.
     players = [
@@ -562,7 +586,7 @@ async def generate(lang: str) -> None:
         tracked(Z),
         tracked(N),
     ]
-    page("list", None, [build_list_embed(players, LANG)], [])
+    await page("list", None, [build_list_embed(players, LANG)], [])
 
     # 11. Alerte en game : deux joueurs suivis dans la même partie.
     # Début à 21:44, juste avant l'heure affichée du message (21:47).
@@ -583,11 +607,12 @@ async def generate(lang: str) -> None:
     live_players = [tracked(K, "GOLD", "I", 12), tracked(M, "GOLD", "IV", 62)]
     live_players[0].streak = 4
     embed, files = await build_live_card(live, live_players, LANG)
-    page(
+    await page(
         "live",
-        variant(LANG, "game_started_many", 0, names="**Kaelis#EUW**, **Mira#EUW**"),
+        variant(LANG, "game_started_many", 0, names=f"{K.cited(signed=True)}, {M.cited(signed=True)}"),
         [embed],
         files,
+        players=[K, M],
     )
 
     # 12. /champion : Ahri, comparé aux joueurs Gold en mid.
@@ -598,28 +623,29 @@ async def generate(lang: str) -> None:
     embed, files = await build_champion_card(
         K, eutils.Champion("Ahri", "Ahri"), mine, reference, tier="GOLD", position="MIDDLE", lang=LANG
     )
-    page("champion", None, [embed], files)
+    await page("champion", None, [embed], files)
 
     # 13. /compare.
     left = Form(K, Rank("GOLD", "I", 12), 18, 61.1, 3.42, 6.9, 28940, 21, 6.8, "Ahri", 7)
     right = Form(M, Rank("GOLD", "IV", 62), 16, 56.3, 2.87, 7.6, 25310, 17, 6.1, "Jinx", 9)
     embed, files = await build_compare_embed(left, right, [], LANG)
-    page("compare", None, [embed], files)
+    await page("compare", None, [embed], files)
 
     # 14. Bilan LP du jour.
     days = [DayLp(K, 41, 3, 1), DayLp(Z, 18, 2, 1), DayLp(M, -4, 1, 1), DayLp(T, -61, 0, 3)]
     embed, files = await build_daily_lp_card(days, now.date(), 1, OnlyFirst(), LANG)
-    page("daily_lp", None, [embed], files)
+    await page("daily_lp", None, [embed], files)
 
 
-async def main() -> None:
+async def main(only: list[str]) -> None:
     for lang in LANGUAGES:
         await generate(lang)
-        await home_cards(lang)
+        if not only or "home" in only:
+            await home_cards(lang)
     await eutils.close_session()
 
 
-def capture() -> None:
+def capture(only: list[str]) -> None:
     """Capture chaque page avec Firefox, recadrée sur le message (x.png en anglais, x.fr.png en français)."""
     firefox = shutil.which("firefox")
     if firefox is None:
@@ -628,6 +654,8 @@ def capture() -> None:
     profile = OUT / "firefox-profile"
     profile.mkdir()
     for page_path in sorted(OUT.glob("*/*.html")):
+        if only and page_path.stem not in only:
+            continue
         lang = page_path.parent.name
         name = page_path.stem if lang == "en" else f"{page_path.stem}.{lang}"
         raw = page_path.parent / f"{page_path.stem}.raw.png"
@@ -646,5 +674,5 @@ def capture() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
-    capture()
+    asyncio.run(main(sys.argv[1:]))
+    capture(sys.argv[1:])

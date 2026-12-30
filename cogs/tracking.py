@@ -35,7 +35,7 @@ from predictions import predictable_teams, winning_team
 from ranks import LpChange, Rank, RankChange, detect_rank_change, ranks_from_entries
 from riot_api import RiotAPIError
 from sessions import finished_sessions, worth_a_recap
-from webhooks import PlayerSenders, Sender
+from webhooks import Sender
 
 if TYPE_CHECKING:
     from bot import BotDiff
@@ -242,7 +242,6 @@ class TrackingCog(commands.Cog):
     def __init__(self, bot: BotDiff) -> None:
         self.bot = bot
         self.activity = PlayerActivity()
-        self.senders = PlayerSenders(bot)
 
     async def _send_as(
         self, sender: Sender | None, channel: Any, what: str, **message: Any
@@ -251,16 +250,11 @@ class TrackingCog(commands.Cog):
         if sender is None:
             return await _send(channel, what, **message)
         try:
-            return await sender.send(**message)
+            sent = await self.bot.senders.send(sender, what, **message)
         except discord.DiscordServerError as exc:  # peut-être envoyé quand même : pas de doublon
             logger.error("Impossible d'envoyer %s : %s", what, exc)
             return None
-        except discord.HTTPException as exc:
-            logger.warning("Webhook refusé pour %s, envoi sous le nom du bot : %s", what, exc)
-        self.senders.forget(sender)
-        for file in message.get("files", ()):
-            file.reset()  # déjà lu par le premier envoi
-        return await _send(channel, what, **message)
+        return sent or await _send(channel, what, **message)
 
     async def cog_load(self) -> None:
         self.check_matches.start()
@@ -658,19 +652,16 @@ class TrackingCog(commands.Cog):
             lp=lp,
             lang=lang,
         )
-        sender = await self.senders.get(channel, refs)
+        sender = await self.bot.senders.get(channel, refs)
         intro = alert_text(match, refs, self.bot.variants, guild_id, lang, signed=sender is not None)
         if game_id is not None:
             votes = self.bot.db.settle_predictions(guild_id, game_id, winning_team(match), match.ended_at)
             if votes:
                 intro = f"{intro}\n{prediction_result_text(votes, lang)}"
         what = f"l'alerte du match {match.match_id}"
-        reference = self._live_alert_reference(match, guild_id, channel)
-        if reference is not None and sender is not None:
-            # Un webhook ne peut pas répondre à un message : un lien à la place.
-            intro = f"{intro}\n-# {t(lang, 'live_alert_link', url=reference.jump_url)}"
         message = card_message(embeds, files, view, intro)
-        if reference is not None and sender is None:
+        # Un webhook ne peut pas répondre à un message.
+        if sender is None and (reference := self._live_alert_reference(match, guild_id, channel)) is not None:
             message["reference"] = reference
         if not await self._send_as(sender, channel, what, **message):
             return
@@ -684,7 +675,7 @@ class TrackingCog(commands.Cog):
         for player in tilted:
             key = variant_key("tilt", match.mode)
             index = self.bot.variants.index(player.guild_id, lang, key)
-            sender = await self.senders.get(channel, [player.ref])
+            sender = await self.bot.senders.get(channel, [player.ref])
             await self._send_as(
                 sender,
                 channel,
@@ -767,7 +758,7 @@ class TrackingCog(commands.Cog):
         for game_id, game in games.items():
             game_players = new_players[game_id]
             refs = [p.ref for p in game_players]
-            sender = await self.senders.get(channel, refs)
+            sender = await self.bot.senders.get(channel, refs)
             names = ", ".join(ref.cited(signed=sender is not None) for ref in refs)
             key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
@@ -804,7 +795,7 @@ class TrackingCog(commands.Cog):
             for session in sessions:
                 if not worth_a_recap(session, now):
                     continue
-                sender = await self.senders.get(channel, [player.ref])
+                sender = await self.bot.senders.get(channel, [player.ref])
                 embed, files = await build_session_card(
                     player, session, lang, self.bot.variants, signed=sender is not None
                 )
@@ -865,7 +856,7 @@ class TrackingCog(commands.Cog):
         db.update_goal(player.puuid, player.guild_id, **updates)
         if key is None:
             return
-        sender = await self.senders.get(channel, [player.ref])
+        sender = await self.bot.senders.get(channel, [player.ref])
         signed = sender is not None
         message = self.bot.variants.pick(
             player.guild_id,
@@ -888,7 +879,7 @@ class TrackingCog(commands.Cog):
     async def _send_rank_change(
         self, change: RankChange, channel: Any, lang: str = DEFAULT_LANGUAGE, index: int = 0
     ) -> None:
-        sender = await self.senders.get(channel, [change.player])
+        sender = await self.bot.senders.get(channel, [change.player])
         what, text = "le changement de rang", change.message(lang, index, signed=sender is not None)
         banner = await change.banner(lang)
         if banner is None:

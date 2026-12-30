@@ -17,6 +17,7 @@ from .session import build_session_card
 from .views import MatchDetailsButton
 
 EXAMPLE_PLAYER = PlayerRef("BotDiff", "DEMO", "example")
+EXAMPLE_ICON_ID = 29  # icône de profil donnée à tous les nouveaux comptes
 # Même format qu'un vrai identifiant : le bouton Détails le reconnaît, même après un redémarrage.
 EXAMPLE_MATCH_ID = "EXAMPLE_1"
 
@@ -112,7 +113,7 @@ def example_session(now: float | None = None) -> Session:
 
 
 async def build_example_alert(
-    guild_id: int, picker: VariantPicker, lang: str = DEFAULT_LANGUAGE
+    guild_id: int, picker: VariantPicker, lang: str = DEFAULT_LANGUAGE, signed: bool = False
 ) -> tuple[str, list[discord.Embed], list[discord.File], discord.ui.View]:
     """Phrase, carte, image et bouton d'une alerte de fin de partie fictive."""
     puuid = EXAMPLE_PLAYER.puuid
@@ -123,7 +124,7 @@ async def build_example_alert(
         lp={puuid: LpChange(Rank("GOLD", "II", 33), Rank("GOLD", "II", 54))},
         lang=lang,
     )
-    intro = alert_text(EXAMPLE_MATCH, [EXAMPLE_PLAYER], picker, guild_id, lang)
+    intro = alert_text(EXAMPLE_MATCH, [EXAMPLE_PLAYER], picker, guild_id, lang, signed)
     # Ni Profil ni DPM.LOL : ce joueur n'existe pas. Détails marche (voir MatchDetailsButton.callback).
     view = discord.ui.View(timeout=None)
     view.add_item(MatchDetailsButton(EXAMPLE_MATCH_ID, lang))
@@ -131,10 +132,10 @@ async def build_example_alert(
 
 
 async def build_example_session(
-    guild_id: int, picker: VariantPicker, lang: str = DEFAULT_LANGUAGE
+    guild_id: int, picker: VariantPicker, lang: str = DEFAULT_LANGUAGE, signed: bool = False
 ) -> tuple[discord.Embed, list[discord.File]]:
     player = EXAMPLE_PLAYER
     tracked = TrackedPlayer(
         player.riot_id, player.tag, player.puuid, guild_id, None, solo_tier="GOLD", solo_rank="II", solo_lp=54
     )
-    return await build_session_card(tracked, example_session(), lang, picker)
+    return await build_session_card(tracked, example_session(), lang, picker, signed)

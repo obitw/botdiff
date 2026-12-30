@@ -16,17 +16,18 @@ home:
   demo:
     label: Exemple de messages de BotDiff dans un salon Discord
     channel: alertes-lol
+    player: Tobi#EUW
     start:
       time: Aujourd'hui à 21:12
-      text: "🎮 <b>Tobi#EUW</b> lance une game. Le LP, ça ne se gagne pas tout seul."
+      text: "🎮 <b>Tobi</b> lance une game. Le LP, ça ne se gagne pas tout seul."
       alt: "Yasuo, Argent I, 3 défaites d'affilée"
     end:
       time: Aujourd'hui à 21:40
-      text: "💀 <b>Tobi#EUW</b> a tout donné. Surtout des golds."
+      text: "💀 <b>Tobi</b> a tout donné. Surtout des golds."
       alt: "Yasuo, défaite, 1 / 11 / 3, −18 LP, 4 défaites d'affilée"
     tilt:
       time: Aujourd'hui à 21:40
-      text: "🚨 4 défaites d'affilée : <b>Tobi#EUW</b>, la file classée te dit d'aller dormir."
+      text: "🚨 4 défaites d'affilée : <b>Tobi</b>, la file classée te dit d'aller dormir."
   features_title: Tout ce qu'il faut pour juger vos amis
   features:
     - - title: Une alerte à chaque partie

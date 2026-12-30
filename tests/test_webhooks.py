@@ -6,6 +6,7 @@ import types
 
 import discord
 import pytest
+from discord import app_commands
 
 from cogs.tracking import TrackingCog
 from models import PlayerRef
@@ -13,14 +14,14 @@ from riot_api import RiotAPIError
 from webhooks import sender_name
 
 from .conftest import (
-    CHANNEL_ID,
     GUILD_ID,
     PA,
     PB,
+    FakeInteraction,
     FakeWebhook,
     files_of,
+    invoke,
     make_live_game,
-    texts_of,
     variants_of,
 )
 
@@ -90,7 +91,7 @@ async def test_objectif_notifie_une_seule_fois(tracked_bot, tracking, riot, hook
     assert goal["content"].count("<@42>") == 1 and "Alice" not in goal["content"]
 
 
-async def test_plusieurs_joueurs_et_lien_vers_le_debut(tracked_bot, tracking, riot, hooked) -> None:
+async def test_plusieurs_joueurs(tracked_bot, tracking, riot, hooked) -> None:
     await tracking.run_cycle()
     game = make_live_game(200, [(PA, AHRI, 100), (PB, WUKONG, 100)])
     riot.live_games = {PA: game, PB: game}
@@ -104,8 +105,7 @@ async def test_plusieurs_joueurs_et_lien_vers_le_debut(tracked_bot, tracking, ri
     assert start["content"].split("\n")[0] in variants_of(
         "game_started_many_ranked", names="**Alice**, **Bob**"
     )
-    url = f"https://discord.com/channels/{GUILD_ID}/{CHANNEL_ID}/{CHANNEL_ID * 1000 + 1}"
-    assert texts_of(end)[0].endswith(f"\n-# [Début de la partie]({url})")
+    assert "discord.com" not in end["content"]  # ni réponse (voir FakeWebhook), ni lien vers le début
 
 
 async def test_webhook_retrouve_apres_un_redemarrage(tracked_bot, tracking, riot, hooked, db) -> None:
@@ -162,8 +162,48 @@ async def test_icone_inconnue(tracked_bot, tracking, riot, hooked, db, monkeypat
 
 
 async def test_pseudo_refuse_par_discord(tracked_bot, hooked) -> None:
-    senders = TrackingCog(tracked_bot).senders
-    assert await senders.get(hooked, [PlayerRef("Discord Mod", "EUW", PA)]) is None
+    assert await tracked_bot.senders.get(hooked, [PlayerRef("Discord Mod", "EUW", PA)]) is None
+
+
+# ── /test_alert ─────────────────────────────────────────────
+SESSION = app_commands.Choice(name="Session recap", value="session")
+
+
+async def test_test_alert_au_nom_du_joueur(tracked_bot, cmds, riot, hooked, db) -> None:
+    db.link_discord(PA, GUILD_ID, 42)
+    riot.match_ids[PA] = ["EUW1_200"]
+    it = FakeInteraction(tracked_bot)
+    await invoke(cmds, cmds.test_alert, it, "Alice", "EUW")
+    (alert,) = hooked.sent
+    assert (alert["username"], alert["avatar_url"]) == ("Alice#EUW", ICON)
+    assert "<@42>" in alert["content"] and "Alice" not in alert["content"]
+    assert [m["content"] for m in it.sent] == ["🧪 Alerte de test envoyée."]
+
+
+@pytest.mark.parametrize("alert", [None, SESSION])
+async def test_test_alert_exemple_au_nom_du_joueur(
+    tracked_bot, cmds, riot, hooked, monkeypatch, alert
+) -> None:
+    async def forbidden(*_: object) -> None:
+        raise AssertionError("appel à Riot")
+
+    monkeypatch.setattr(riot, "get_summoner_by_puuid", forbidden)
+    it = FakeInteraction(tracked_bot)
+    await invoke(cmds, cmds.test_alert, it, None, None, alert)
+    (sent,) = hooked.sent
+    assert sent["username"] == "BotDiff#DEMO" and sent["avatar_url"].endswith("/29.png")
+    assert "🧪" not in sent["content"]
+    assert [m["content"] for m in it.sent] == ["🧪 Exemple, avec une partie fictive."]
+
+
+async def test_test_alert_webhook_refuse(tracked_bot, cmds, hooked) -> None:
+    hook = FakeWebhook(hooked)
+    hook.error = http_error(discord.NotFound, 404)
+    hooked.hooks.append(hook)
+    it = FakeInteraction(tracked_bot)
+    await invoke(cmds, cmds.test_alert, it)
+    assert hooked.sent == []
+    assert files_of(it.sent[0]) == ["match_0.png"]
 
 
 def test_nom_de_l_expediteur() -> None:
