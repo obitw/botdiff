@@ -441,6 +441,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#au-nom-du-joueur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Au nom du joueur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#alerte-en-game" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -688,6 +699,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#au-nom-du-joueur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Au nom du joueur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#alerte-en-game" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -833,6 +855,8 @@
 <h2 id="suivi-des-parties">Suivi des parties<a class="headerlink" href="#suivi-des-parties" title="Permanent link">&para;</a></h2>
 <p>Toutes les <strong>2 minutes</strong>, le bot regarde si les joueurs suivis ont lancé ou terminé une partie. Les parties jouées avant l'ajout d'un joueur ne donnent pas d'alerte.</p>
 <p>Si un joueur change de pseudo, le suivi continue : le nouveau nom est repris au plus tard le lendemain.</p>
+<h2 id="au-nom-du-joueur">Au nom du joueur<a class="headerlink" href="#au-nom-du-joueur" title="Permanent link">&para;</a></h2>
+<p>Les alertes d'un joueur (parties, rangs, tilt, session, objectifs) portent son Riot ID et son icône de profil LoL. Il faut la permission « Gérer les webhooks » ; sans elle, elles partent sous le nom du bot.</p>
 <h2 id="alerte-en-game">Alerte en game<a class="headerlink" href="#alerte-en-game" title="Permanent link">&para;</a></h2>
 <p>Quand un joueur suivi lance une partie, le bot l'annonce avec son champion, son rang et sa série en cours. Si plusieurs joueurs suivis sont dans la même partie, il n'y a qu'une alerte.</p>
 <p>Pas d'alerte pour les parties personnalisées, l'entraînement et les tutoriels. <a href="../commands/#settings"><code>/settings</code></a> permet de la couper.</p>
@@ -842,7 +866,7 @@
 <p>Un bon prono rapporte <strong>1 point</strong>, ou <strong>2</strong> si la majorité s'est trompée. Il n'y a pas de mise : une erreur ne coûte rien. Les remakes et l'Arène ne comptent pas, et un joueur lié avec <code>/link</code> ne peut pas voter sur sa propre partie.</p>
 <p><code>/pronos</code> affiche le classement du serveur. <a href="../commands/#settings"><code>/settings</code></a> permet de couper les pronos.</p>
 <h2 id="alerte-de-fin-de-partie">Alerte de fin de partie<a class="headerlink" href="#alerte-de-fin-de-partie" title="Permanent link">&para;</a></h2>
-<p>À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste. Le message répond à l'alerte en game de la même partie.</p>
+<p>À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste.</p>
 <p><img alt="Alerte de fin de partie" src="../images/alerte.png" width="560" /></p>
 <p><strong>La note sur 10</strong> s'inspire du DPM Score : KDA, farm, or, dégâts, vision, duel avec l'adversaire direct et objectifs. En ARAM, elle compare le joueur à son équipe. Un joueur moyen est autour de 5. La <strong>place</strong> (1er à 10e) est le classement de ces notes, les deux équipes confondues. Si le pire joueur de la partie est suivi sur le serveur, le bot le chambre.</p>
 <p>Pas de note ni de place en Arène ni dans les modes coopératifs. Les remakes sont ignorés partout.</p>
@@ -872,7 +896,7 @@
 <li>lancer <code>/history</code>, <code>/profile</code> ou <code>/champion</code> sans taper son pseudo ;</li>
 <li>se fixer un objectif de rang ;</li>
 <li>voir qui est qui dans <code>/list</code> ;</li>
-<li>être cité par son @ Discord, à la place du pseudo LoL, dans les alertes de début et de fin de partie.</li>
+<li>être cité par son @ Discord, à la place du pseudo LoL, dans les alertes.</li>
 </ul>
 <p>À part pour les objectifs, le bot ne notifie personne.</p>
 <h2 id="langue">Langue<a class="headerlink" href="#langue" title="Permanent link">&para;</a></h2>

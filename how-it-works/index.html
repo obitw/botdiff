@@ -441,6 +441,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#under-the-players-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Under the player's name
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#game-started-alert" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -688,6 +699,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#under-the-players-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Under the player's name
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#game-started-alert" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -833,6 +855,8 @@
 <h2 id="game-tracking">Game tracking<a class="headerlink" href="#game-tracking" title="Permanent link">&para;</a></h2>
 <p>Every <strong>2 minutes</strong>, the bot checks whether the tracked players have started or finished a game. Games played before a player was added don't get an alert.</p>
 <p>If a player changes their name, tracking goes on: the new name is picked up the next day at the latest.</p>
+<h2 id="under-the-players-name">Under the player's name<a class="headerlink" href="#under-the-players-name" title="Permanent link">&para;</a></h2>
+<p>A player's alerts (games, ranks, tilt, session, goals) carry their Riot ID and LoL profile icon. This needs the "Manage Webhooks" permission; without it, they are sent under the bot's name.</p>
 <h2 id="game-started-alert">Game started alert<a class="headerlink" href="#game-started-alert" title="Permanent link">&para;</a></h2>
 <p>When a tracked player starts a game, the bot announces it with their champion, rank and current streak. If several tracked players are in the same game, there's only one alert.</p>
 <p>No alert for custom games, the practice tool and tutorials. <a href="../commands/#settings"><code>/settings</code></a> can turn it off.</p>
@@ -842,7 +866,7 @@
 <p>A right call earns <strong>1 point</strong>, or <strong>2</strong> if the majority was wrong. Nothing is staked: a wrong call costs nothing. Remakes and Arena don't count, and a player linked with <code>/link</code> can't vote on their own game.</p>
 <p><code>/pronos</code> shows the server's ranking. <a href="../commands/#settings"><code>/settings</code></a> turns predictions off.</p>
 <h2 id="end-of-game-alert">End-of-game alert<a class="headerlink" href="#end-of-game-alert" title="Permanent link">&para;</a></h2>
-<p>At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position. The message replies to the game started alert of the same game.</p>
+<p>At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position.</p>
 <p><img alt="End-of-game alert" src="../images/alerte.png" width="560" /></p>
 <p><strong>The rating out of 10</strong> is inspired by the DPM Score: KDA, farm, gold, damage, vision, matchup against the direct opponent and objectives. In ARAM, it compares the player with their team. An average player is around 5. The <strong>place</strong> (1st to 10th) is the ranking of these ratings, both teams included. If the worst player of the game is tracked on the server, the bot teases them.</p>
 <p>No rating or place in Arena or co-op modes. Remakes are ignored everywhere.</p>
@@ -872,7 +896,7 @@
 <li>run <code>/history</code>, <code>/profile</code> or <code>/champion</code> without typing your name;</li>
 <li>set a rank goal;</li>
 <li>see who is who in <code>/list</code>;</li>
-<li>be named by your Discord @, instead of your LoL name, in game started and end-of-game alerts.</li>
+<li>be named by your Discord @, instead of your LoL name, in alerts.</li>
 </ul>
 <p>Except for goals, the bot doesn't notify anyone.</p>
 <h2 id="language">Language<a class="headerlink" href="#language" title="Permanent link">&para;</a></h2>
