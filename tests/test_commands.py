@@ -146,6 +146,15 @@ async def test_setup_channel(bot, cmds, db) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.setup_channel, it)
     assert db.get_channel(GUILD_ID) == it.channel_id
+    assert "webhooks" not in it.sent[0]["content"]
+
+
+async def test_setup_channel_sans_webhooks(bot, cmds, db) -> None:
+    it = FakeInteraction(bot)
+    it.app_permissions.update(manage_webhooks=False)
+    await invoke(cmds, cmds.setup_channel, it)
+    assert db.get_channel(GUILD_ID) == it.channel_id  # facultatif : le salon est quand même choisi
+    assert "« Gérer les webhooks »" in it.sent[0]["content"]
 
 
 async def test_setup_channel_refuses_channel_the_bot_cannot_see(bot, cmds, db) -> None:

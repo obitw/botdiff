@@ -1,14 +1,14 @@
 # Installation et déploiement
 
 !!! info "Pas besoin d'héberger le bot pour l'utiliser"
-    Pour simplement utiliser BotDiff, [invitez le bot public](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2147535872&integration_type=0&scope=bot+applications.commands) sur votre serveur. Cette page explique comment faire tourner **votre propre instance**.
+    Pour simplement utiliser BotDiff, [invitez le bot public](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2684406784&integration_type=0&scope=bot+applications.commands) sur votre serveur. Cette page explique comment faire tourner **votre propre instance**.
 
 ## Prérequis
 
 - Docker et Docker Compose ;
 - un bot Discord, créé sur le [portail développeur](https://discord.com/developers/applications) :
   - scopes `bot` et `applications.commands` ;
-  - permissions `Send Messages`, `Embed Links`, `Attach Files`, `Use Application Commands` ;
+  - permissions `Send Messages`, `Embed Links`, `Attach Files`, `Manage Webhooks`, `Use Application Commands` ;
 - une clé API Riot ([portail développeur Riot](https://developer.riotgames.com/)). Une clé de développement expire toutes les 24 h : pour un usage permanent, il faut une clé personnelle ou de production.
 
 ## Lancer le bot

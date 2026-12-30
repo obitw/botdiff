@@ -257,8 +257,11 @@ def draw_session(
 ) -> Image.Image:
     img = draw.canvas(420, color)
     draw.paste_art(img, art)
-    write(img, (MARGIN, 66), label.upper(), 36, color, BOLD)
-    write(img, (MARGIN - 2, 150), player, 92, WHITE, TITLE, max_width=700)
+    if player:
+        write(img, (MARGIN, 66), label.upper(), 36, color, BOLD)
+        write(img, (MARGIN - 2, 150), player, 92, WHITE, TITLE, max_width=700)
+    else:  # envoyé au nom du joueur : son pseudo est déjà au-dessus
+        write(img, (MARGIN - 2, 130), label.upper(), 92, color, TITLE, max_width=700)
     _stats(img, stats, 178)
     # Une icône par partie, dans l'ordre, soulignée en vert ou en rouge.
     gap = 10

@@ -86,13 +86,19 @@ class PlayerRef:
     def display(self) -> str:
         return f"{self.riot_id}#{self.tag}"
 
-    @property
-    def mention(self) -> str:
-        """Pour les alertes de partie : le membre lié au compte, sinon le Riot ID en gras.
+    def label(self, signed: bool = False) -> str:
+        """Nom du joueur dans une alerte : le membre lié au compte, sinon le Riot ID.
 
+        `signed` : l'alerte est envoyée au nom du joueur (webhooks.py), son tag est déjà affiché au-dessus.
         À envoyer sans notifier (allowed_mentions), comme le fait card_message.
         """
-        return f"<@{self.discord_id}>" if self.discord_id else f"**{self.display}**"
+        if self.discord_id:
+            return f"<@{self.discord_id}>"
+        return self.riot_id if signed else self.display
+
+    def cited(self, signed: bool = False) -> str:
+        """Pareil, le Riot ID en gras."""
+        return self.label(signed) if self.discord_id else f"**{self.label(signed)}**"
 
     def same_name(self, other: PlayerRef) -> bool:
         """Même Riot ID à la casse et aux espaces près (voir name_key)."""

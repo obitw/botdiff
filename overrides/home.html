@@ -14,9 +14,9 @@
 
 {% macro message(time) %}
   <li class="bd-message">
-    <img class="bd-message__avatar" src="{{ 'images/avatar.png' | url }}" alt="" width="40" height="40">
+    <img class="bd-message__avatar" src="{{ 'images/home-avatar.png' | url }}" alt="" width="40" height="40">
     <div class="bd-message__body">
-      <div class="bd-message__author">BotDiff <span class="bd-message__app">APP</span> <small>{{ time }}</small></div>
+      <div class="bd-message__author">{{ home.demo.player }} <span class="bd-message__app">APP</span> <small>{{ time }}</small></div>
       {{ caller() }}
     </div>
   </li>

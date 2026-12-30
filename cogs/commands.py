@@ -6,7 +6,7 @@ import asyncio
 import logging
 from dataclasses import replace
 from datetime import datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import discord
 from discord import app_commands
@@ -17,7 +17,12 @@ from cogs.accounts import RIOT_ID_OR_SELF_DESC, TAG_OPTIONAL_DESC, can_manage_gu
 from cogs.goals import GoalCommands
 from database import GUILD_OPTIONS, TrackedPlayer
 from embeds import utils as embed_utils
-from embeds.example import build_example_alert, build_example_session
+from embeds.example import (
+    EXAMPLE_ICON_ID,
+    EXAMPLE_PLAYER,
+    build_example_alert,
+    build_example_session,
+)
 from embeds.help import HelpView, build_help_embed
 from embeds.leaderboard import build_week_cards
 from embeds.match import alert_text, build_match_embed
@@ -42,6 +47,7 @@ from services import (
     user_error_message,
 )
 from sessions import games_from_matches, split_sessions
+from webhooks import Sender
 
 if TYPE_CHECKING:
     from bot import BotDiff
@@ -314,7 +320,10 @@ class CommandsCog(GoalCommands, commands.Cog):
             # Première configuration : les alertes automatiques parleront la langue de cette réponse.
             self.bot.db.set_language(interaction.guild_id, lang)
         self.bot.db.set_channel(interaction.guild_id, interaction.channel_id)
-        await interaction.response.send_message(t(lang, "channel_set", channel=interaction.channel_id))
+        text = t(lang, "channel_set", channel=interaction.channel_id)
+        if not perms.manage_webhooks:  # facultatif : sans elle, les alertes partent sous le nom du bot
+            text = f"{text}\n-# {t(lang, 'channel_webhooks_hint')}"
+        await interaction.response.send_message(text)
 
     @app_commands.guild_only()
     @app_commands.command(name="language", description=_("Change the bot's language on this server."))
@@ -412,21 +421,50 @@ class CommandsCog(GoalCommands, commands.Cog):
             # Lié à un membre : il est cité comme dans une vraie alerte.
             tracked = self.bot.db.player_by_puuid(player.puuid, interaction.guild_id)
             player = replace(player, discord_id=tracked.discord_id if tracked else None)
+        sender = await self._test_sender(interaction, player)
         embeds, files, view = await build_match_embed(match, [player], lang=lang)
-        intro = alert_text(match, [player], self.bot.variants, interaction.guild_id, lang)
-        await interaction.followup.send(**card_message(embeds, files, view, intro))
+        intro = alert_text(
+            match, [player], self.bot.variants, interaction.guild_id, lang, signed=sender is not None
+        )
+        await self._send_test(interaction, sender, card_message(embeds, files, view, intro), lang)
+
+    async def _test_sender(
+        self, interaction: discord.Interaction, player: PlayerRef, icon_id: int | None = None
+    ) -> Sender | None:
+        """Comme une vraie alerte : au nom du joueur si le bot peut gérer les webhooks de ce salon."""
+        channel = self.bot.get_channel(interaction.channel_id) if interaction.channel_id else None
+        return await self.bot.senders.get(channel, [player], icon_id) if channel is not None else None
+
+    async def _send_test(
+        self,
+        interaction: discord.Interaction,
+        sender: Sender | None,
+        message: dict[str, Any],
+        lang: str,
+        notice: str = "",
+    ) -> None:
+        """L'alerte au nom du joueur, puis la réponse à la commande ; sinon l'alerte sert de réponse."""
+        if sender is not None and await self.bot.senders.send(sender, "l'alerte de test", **message):
+            await interaction.followup.send(notice or t(lang, "test_alert_sent"))
+            return
+        await interaction.followup.send(**message)
 
     async def _send_example(
         self, interaction: discord.Interaction, notice: str, session: bool, lang: str
     ) -> None:
         """Alerte d'exemple (joueur et partie fictifs, sans appel à Riot), précédée d'une ligne qui le dit."""
         assert interaction.guild_id is not None
+        sender = await self._test_sender(interaction, EXAMPLE_PLAYER, EXAMPLE_ICON_ID)
+        signed = sender is not None  # la ligne part alors à part, en réponse à la commande
         if session:
-            embed, files = await build_example_session(interaction.guild_id, self.bot.variants, lang)
-            await interaction.followup.send(**card_message([embed], files, content=notice))
-            return
-        intro, embeds, files, view = await build_example_alert(interaction.guild_id, self.bot.variants, lang)
-        await interaction.followup.send(**card_message(embeds, files, view, f"{notice}\n\n{intro}"))
+            embed, files = await build_example_session(interaction.guild_id, self.bot.variants, lang, signed)
+            message = card_message([embed], files, content=None if signed else notice)
+        else:
+            intro, embeds, files, view = await build_example_alert(
+                interaction.guild_id, self.bot.variants, lang, signed
+            )
+            message = card_message(embeds, files, view, intro if signed else f"{notice}\n\n{intro}")
+        await self._send_test(interaction, sender, message, lang, notice)
 
     async def _test_session(self, interaction: discord.Interaction, player: PlayerRef, lang: str) -> None:
         """Récap de la dernière session du joueur (même en cours), d'après ses parties chez Riot."""
@@ -438,8 +476,11 @@ class CommandsCog(GoalCommands, commands.Cog):
             await self._send_example(interaction, notice, True, lang)
             return
         tracked = TrackedPlayer(player.riot_id, player.tag, player.puuid, interaction.guild_id, None)
-        embed, files = await build_session_card(tracked, sessions[-1], lang, self.bot.variants)
-        await interaction.followup.send(**card_message([embed], files))
+        sender = await self._test_sender(interaction, player)
+        embed, files = await build_session_card(
+            tracked, sessions[-1], lang, self.bot.variants, signed=sender is not None
+        )
+        await self._send_test(interaction, sender, card_message([embed], files), lang)
 
     # ── Consultation ────────────────────────────────────────
     @app_commands.guild_only()

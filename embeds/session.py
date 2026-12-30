@@ -63,9 +63,12 @@ def build_session_embed(
 
 
 async def build_session_card(
-    player: TrackedPlayer, session: Session, lang: str, picker: VariantPicker
+    player: TrackedPlayer, session: Session, lang: str, picker: VariantPicker, signed: bool = False
 ) -> tuple[discord.Embed, list[discord.File]]:
-    """La phrase du verdict, et l'image : chaque partie dans l'ordre, LP, bilan et durée."""
+    """La phrase du verdict, et l'image : chaque partie dans l'ordre, LP, bilan et durée.
+
+    `signed` : envoyé au nom du joueur, l'image ne répète pas son pseudo.
+    """
     embed = build_session_embed(player, session, lang, picker)
     assert embed.description is not None
     verdict = embed.description.split("\n")[0]
@@ -83,9 +86,10 @@ async def build_session_card(
         stats.append(Stat(t(lang, "session_champion"), await champion_name(top[0])))
     games = [(g.win, icons[g.champion]) for g in session.games]
     color = signed_color(session.balance)
+    name = "" if signed else player.riot_id
     return await draw.illustrate(
         embed,
         "session",
-        lambda: draw_session(t(lang, "session_label"), player.riot_id, color, stats, games, art),
+        lambda: draw_session(t(lang, "session_label"), name, color, stats, games, art),
         verdict,
     )

@@ -35,6 +35,7 @@ from predictions import predictable_teams, winning_team
 from ranks import LpChange, Rank, RankChange, detect_rank_change, ranks_from_entries
 from riot_api import RiotAPIError
 from sessions import finished_sessions, worth_a_recap
+from webhooks import Sender
 
 if TYPE_CHECKING:
     from bot import BotDiff
@@ -228,7 +229,8 @@ def _game_id(match: Match) -> int | None:
 
 
 async def _send(channel: Any, what: str, **message: Any) -> discord.Message | None:
-    """Envoie un message. Refusé par Discord : None, et l'erreur est journalisée (« Impossible d'envoyer … »)."""
+    """Envoie un message sous le nom du bot. Refusé par Discord : None, et l'erreur est journalisée
+    (« Impossible d'envoyer … »)."""
     try:
         return await channel.send(**message)
     except discord.HTTPException as exc:
@@ -240,6 +242,19 @@ class TrackingCog(commands.Cog):
     def __init__(self, bot: BotDiff) -> None:
         self.bot = bot
         self.activity = PlayerActivity()
+
+    async def _send_as(
+        self, sender: Sender | None, channel: Any, what: str, **message: Any
+    ) -> discord.Message | None:
+        """Envoie une alerte au nom du joueur, ou sous celui du bot si c'est impossible."""
+        if sender is None:
+            return await _send(channel, what, **message)
+        try:
+            sent = await self.bot.senders.send(sender, what, **message)
+        except discord.DiscordServerError as exc:  # peut-être envoyé quand même : pas de doublon
+            logger.error("Impossible d'envoyer %s : %s", what, exc)
+            return None
+        return sent or await _send(channel, what, **message)
 
     async def cog_load(self) -> None:
         self.check_matches.start()
@@ -637,16 +652,18 @@ class TrackingCog(commands.Cog):
             lp=lp,
             lang=lang,
         )
-        intro = alert_text(match, refs, self.bot.variants, guild_id, lang)
+        sender = await self.bot.senders.get(channel, refs)
+        intro = alert_text(match, refs, self.bot.variants, guild_id, lang, signed=sender is not None)
         if game_id is not None:
             votes = self.bot.db.settle_predictions(guild_id, game_id, winning_team(match), match.ended_at)
             if votes:
                 intro = f"{intro}\n{prediction_result_text(votes, lang)}"
         what = f"l'alerte du match {match.match_id}"
         message = card_message(embeds, files, view, intro)
-        if (reference := self._live_alert_reference(match, players[0].guild_id, channel)) is not None:
+        # Un webhook ne peut pas répondre à un message.
+        if sender is None and (reference := self._live_alert_reference(match, guild_id, channel)) is not None:
             message["reference"] = reference
-        if not await _send(channel, what, **message):
+        if not await self._send_as(sender, channel, what, **message):
             return
         logger.info("Alerte envoyée pour le match %s (serveur %s).", match.match_id, players[0].guild_id)
         log_event(
@@ -658,7 +675,14 @@ class TrackingCog(commands.Cog):
         for player in tilted:
             key = variant_key("tilt", match.mode)
             index = self.bot.variants.index(player.guild_id, lang, key)
-            await _send(channel, "l'alerte tilt", content=tilt_message(player, lang, index, key))
+            sender = await self.bot.senders.get(channel, [player.ref])
+            await self._send_as(
+                sender,
+                channel,
+                "l'alerte tilt",
+                content=tilt_message(player, lang, index, key, signed=sender is not None),
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
 
     def _live_alert_reference(
         self, match: Match, guild_id: int, channel: Any
@@ -733,7 +757,9 @@ class TrackingCog(commands.Cog):
         lang = self.bot.db.get_language(guild_id)
         for game_id, game in games.items():
             game_players = new_players[game_id]
-            names = ", ".join(p.ref.mention for p in game_players)
+            refs = [p.ref for p in game_players]
+            sender = await self.bot.senders.get(channel, refs)
+            names = ", ".join(ref.cited(signed=sender is not None) for ref in refs)
             key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed, files = await build_live_card(game, game_players, lang)
@@ -743,7 +769,8 @@ class TrackingCog(commands.Cog):
                     game_id, predictable_teams(game, [p.puuid for p in game_players]), lang
                 )
             message = card_message([embed], files, view, intro)
-            if sent := await _send(channel, f"l'alerte en game (partie {game_id})", **message):
+            what = f"l'alerte en game (partie {game_id})"
+            if sent := await self._send_as(sender, channel, what, **message):
                 self.bot.db.save_live_alert(guild_id, game_id, channel.id, sent.id)
                 log_event(
                     "live_alert",
@@ -768,9 +795,12 @@ class TrackingCog(commands.Cog):
             for session in sessions:
                 if not worth_a_recap(session, now):
                     continue
-                embed, files = await build_session_card(player, session, lang, self.bot.variants)
+                sender = await self.bot.senders.get(channel, [player.ref])
+                embed, files = await build_session_card(
+                    player, session, lang, self.bot.variants, signed=sender is not None
+                )
                 what = f"le récap de session de {player.ref.display}"
-                if await _send(channel, what, **card_message([embed], files)):
+                if await self._send_as(sender, channel, what, **card_message([embed], files)):
                     log_event(
                         "session_recap", guild_id=guild_id, player=player.ref.display, games=session.count
                     )
@@ -826,16 +856,20 @@ class TrackingCog(commands.Cog):
         db.update_goal(player.puuid, player.guild_id, **updates)
         if key is None:
             return
+        sender = await self.bot.senders.get(channel, [player.ref])
+        signed = sender is not None
         message = self.bot.variants.pick(
             player.guild_id,
             lang,
             key,
-            who=f"<@{player.discord_id}>" if player.discord_id else "",
-            player=player.ref.display,
+            # Envoyé au nom du joueur : son @ remplace le pseudo, au lieu de s'y ajouter.
+            who=f"<@{player.discord_id}>" if player.discord_id and not signed else "",
+            player=player.ref.label(signed) if signed else player.ref.display,
             target=target_label(goal.target_tier, goal.target_division, lang),
             remaining=progress.remaining_lp,
         )
-        await _send(
+        await self._send_as(
+            sender,
             channel,
             "l'alerte d'objectif",
             content=message.replace("  ", " "),
@@ -845,14 +879,17 @@ class TrackingCog(commands.Cog):
     async def _send_rank_change(
         self, change: RankChange, channel: Any, lang: str = DEFAULT_LANGUAGE, index: int = 0
     ) -> None:
-        what, text, banner = "le changement de rang", change.message(lang, index), await change.banner(lang)
+        sender = await self.bot.senders.get(channel, [change.player])
+        what, text = "le changement de rang", change.message(lang, index, signed=sender is not None)
+        banner = await change.banner(lang)
         if banner is None:
-            await _send(channel, what, content=text)
+            no_ping = discord.AllowedMentions.none()
+            await self._send_as(sender, channel, what, content=text, allowed_mentions=no_ping)
             return
         embed = discord.Embed(description=text)
         embed.set_image(url="attachment://rank_change.png")
         files = [discord.File(banner, filename="rank_change.png")]
-        await _send(channel, what, **card_message([embed], files))
+        await self._send_as(sender, channel, what, **card_message([embed], files))
 
 
 def _stored_rank(player: TrackedPlayer, queue_id: int = QUEUE_RANKED_SOLO) -> Rank | None:
@@ -879,9 +916,13 @@ def _save_rank(db: Database, player: TrackedPlayer, queue_id: int, rank: Rank) -
 
 
 def tilt_message(
-    player: TrackedPlayer, lang: str = DEFAULT_LANGUAGE, index: int = 0, key: str = "tilt"
+    player: TrackedPlayer,
+    lang: str = DEFAULT_LANGUAGE,
+    index: int = 0,
+    key: str = "tilt",
+    signed: bool = False,
 ) -> str:
-    return variant(lang, key, index, player=player.ref.display, count=TILT_STREAK)
+    return variant(lang, key, index, player=player.ref.label(signed), count=TILT_STREAK)
 
 
 async def setup(bot: BotDiff) -> None:

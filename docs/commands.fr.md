@@ -140,7 +140,7 @@ Tout le monde peut voir les objectifs. Un gestionnaire peut aussi fixer ou retir
 
 !!! warning "Salon privé : ajoutez le rôle BotDiff"
     Dans *Modifier le salon → Permissions*, ajoutez le rôle **BotDiff**, avec « Voir le salon »,
-    « Envoyer des messages », « Intégrer des liens » et « Joindre des fichiers ».
+    « Envoyer des messages », « Intégrer des liens », « Joindre des fichiers » et « Gérer les webhooks ».
     Sans ça, les commandes répondent mais les alertes n'arrivent jamais.
 
 ### `/language` — langue du bot

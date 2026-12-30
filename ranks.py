@@ -170,13 +170,13 @@ class RankChange:
             return t(lang, "rank_flex", rank=rank.label(lang))
         return rank.label(lang)
 
-    def message(self, lang: str = DEFAULT_LANGUAGE, index: int = 0) -> str:
-        """Message de montée / descente, formulation n° `index`."""
+    def message(self, lang: str = DEFAULT_LANGUAGE, index: int = 0, signed: bool = False) -> str:
+        """Message de montée / descente, formulation n° `index`. `signed` : voir PlayerRef.label."""
         return variant(
             lang,
             self.key,
             index,
-            name=f"**{self.player.display}**",
+            name=self.player.cited(signed),
             old=self.label(self.old, lang),
             new=self.label(self.new, lang),
             below=t(lang, f"tier_below_{self.below.lower()}") if self.below else "",

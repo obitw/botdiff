@@ -24,6 +24,7 @@ from i18n import DEFAULT_LANGUAGE, CommandTranslator, VariantPicker, language_of
 from lolalytics import Lolalytics
 from riot_api import RiotAPI
 from storage import storage_report
+from webhooks import PlayerSenders
 
 logger = logging.getLogger("botdiff.bot")
 
@@ -54,6 +55,8 @@ class BotDiff(commands.Bot):
         self.lolalytics = Lolalytics(disk)
         # Formulations des messages : tirées au hasard, sans répéter les dernières (par serveur).
         self.variants = VariantPicker()
+        # Alertes envoyées au nom du joueur.
+        self.senders = PlayerSenders(self)
 
     async def setup_hook(self) -> None:
         # Avant la connexion à Discord : aucune commande ni boucle ne tourne pendant le remplacement des PUUID.

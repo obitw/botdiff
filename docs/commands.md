@@ -140,7 +140,7 @@ Run it **in the channel** that should receive the alerts. Without a channel, the
 
 !!! warning "Private channel: add the BotDiff role"
     In *Edit Channel → Permissions*, add the **BotDiff** role, with "View Channel",
-    "Send Messages", "Embed Links" and "Attach Files".
+    "Send Messages", "Embed Links", "Attach Files" and "Manage Webhooks".
     Without it, commands reply but alerts never arrive.
 
 ### `/language` — bot language
