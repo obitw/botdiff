@@ -13,72 +13,122 @@ home:
   invite: Add to Discord
   commands: See the commands
   note: Free and open source, in English and French.
-  demo:
+  alert:
+    avatar: tobi
+    player: Tobi#EUW
+    time: Today at 21:40
+    text: "💀 <b>Tobi</b> gave everything. Mostly gold."
+    alt: "Yasuo, defeat, 1 / 11 / 3, −18 LP, 4-game losing streak"
+  games:
+    title: Every game ends up in the channel
     label: Example of BotDiff messages in a Discord channel
     channel: lol-alerts
-    player: Tobi#EUW
+    points:
+      - title: A game starts
+        text: The server votes Win or Lose. A right call earns 1 point, 2 if the majority was wrong.
+      - title: A game ends
+        text: KDA, rating, items, LP and lane opponent. One button opens the stats of all ten players.
+      - title: The losses pile up
+        text: The tilt alert goes out on its own. Everyone sees it.
     start:
+      avatar: tobi
+      player: Tobi#EUW
       time: Today at 21:12
       text: "🎮 <b>Tobi</b> started a game. LP doesn't farm itself."
       alt: "Yasuo, Silver I, 3-game losing streak"
+      win: Win
+      lose: Lose
     end:
-      time: Today at 21:40
-      text: "💀 <b>Tobi</b> gave everything. Mostly gold."
-      alt: "Yasuo, defeat, 1 / 11 / 3, −18 LP, 4-game losing streak"
+      avatar: kaelis
+      player: Kaelis#EUW
+      time: Today at 21:31
+      text: "🏆 <b>Kaelis</b> won. Free LP."
+      alt: "Ahri, victory, 11 / 3 / 9, +41 LP, 4-game winning streak"
     tilt:
+      avatar: tobi
+      player: Tobi#EUW
       time: Today at 21:40
-      text: "🚨 4 losses in a row: <b>Tobi</b>, the ranked queue says go to bed."
-  features_title: Everything your server needs to judge
-  features:
-    - - title: An alert for every game
-        text: Champion, KDA, rating, items and LP. Friends who played together share one alert.
-        image: alerte
-        alt: End-of-game alert for two players who won together
-      - title: Promotions and demotions
-        text: The climb gets its moment. So does the fall.
-        image: rang
-        alt: Announcement of a move from Gold I to Platinum IV
-      - title: The session recap
-        text: When a player stops, BotDiff tells how the evening went.
-        image: session
-        alt: "Session recap: 2 wins, 4 losses"
-      - title: The whole game in one click
-        text: The Details button, under every alert, shows all ten players.
-        image: details
-        alt: Champions, KDA and damage of the ten players in a game
-      - title: The daily LP recap
-        text: Every night, who gained LP and who gave them away.
-        image: daily_lp
-        alt: LP gained and lost during the day by four players
-    - - title: The weekly leaderboard
-        text: Who played the most, who won the most, and who should have stopped.
-        image: leaderboard
-        alt: Weekly leaderboard, by games and by wins
-      - title: Rank goals
-        text: Everyone announces a target with /goal, and the server follows the progress.
-        image: goals
-        alt: Progress of three players towards their rank goal
-      - title: Your stats against your rank
-        text: /champion compares your games with the average of players at your level.
-        image: champion
-        alt: Stats on Ahri compared with the average for the rank
-      - title: Two players face to face
-        text: /compare settles the argument, with numbers.
+      text: "🚨 4 losses in a row. <b>Tobi</b> is fully mental boomed."
+  rank:
+    title: The climb gets its moment
+    text: So does the fall.
+    from: Gold I
+    to: Platinum IV
+  recaps:
+    - title: At night, the bill comes in
+      text: A recap when a player stops, then the whole server's LP count overnight.
+      cards:
+        - title: Session recap.
+          text: 2W-0L after 2 games, 2W-4L by the end.
+          image: session
+          height: 504
+          alt: "Session recap: 2 wins, 4 losses"
+        - title: Daily LP recap.
+          text: Who gained some, who gave them away.
+          image: daily_lp
+          height: 641
+          alt: LP gained and lost during the day by four players
+    - title: Every week, the leaderboard
+      text: Who played the most, who won the most, and who should have stopped.
+      cards:
+        - title: The podium.
+          text: By games and by wins.
+          image: leaderboard1
+          height: 624
+          alt: Weekly leaderboard, by games and by wins
+        - title: The awards.
+          text: The cursed duo gets one too.
+          image: leaderboard2
+          height: 751
+          alt: "Weekly awards: biggest drop, cursed duo, most deaths…"
+  explore:
+    title: Settle every argument
+    text: One command, and the numbers are there.
+    tabs:
+      - name: /compare
+        text: Two players face to face
         image: compare
+        height: 890
         alt: Two players compared on seven points
-      - title: The latest games
-        text: /history shows a player's last five games.
+      - name: /profile
+        text: Ranks, LP graph, favorite champions
+        image: profile
+        height: 900
+        alt: A player's profile, with their LP graph
+      - name: /champion
+        text: Your stats against your rank's average
+        image: champion
+        height: 896
+        alt: Stats on Ahri compared with the average for the rank
+      - name: /goal
+        text: The server's rank goals
+        image: goals
+        height: 790
+        alt: Progress of three players towards their rank goal
+      - name: /history
+        text: The last five games
         image: history
+        height: 893
         alt: A player's last five games
+      - name: Details button
+        text: All ten players in the game
+        image: details
+        height: 893
+        alt: Champions, KDA and damage of the ten players in a game
+  start:
+    title: Ready in three commands
+    steps:
+      - title: Pick the channel
+        text: Once the bot is invited, type this where you want the alerts.
+        command: /setup_channel
+      - title: Add your friends
+        text: One name and one tag per player, up to 25 players.
+        command: "/add riot_id:Faker tag:T1"
+      - title: Test it
+        text: A fake alert, to see the result right away.
+        command: /test_alert
+    after: You need the "Manage Server" permission to invite the bot.
 ---
-
-## Get started in 3 steps
-
-1. [**Invite BotDiff**](https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2684406784&integration_type=0&scope=bot+applications.commands) to your server (you need the "Manage Server" permission).
-2. In the channel where you want the alerts, type **`/setup_channel`**.
-3. Add each player to follow with **`/add`**, for example `/add riot_id:Hide on bush tag:KR1`.
-
-That's it: the next game finished by a tracked player will show up in the channel. To see right away what an alert looks like, type **`/test_alert`**. Lost? Type **`/help`**.
 
 !!! warning "Private channel: add the BotDiff role"
     In *Edit Channel → Permissions*, add the **BotDiff** role, with "View Channel",
