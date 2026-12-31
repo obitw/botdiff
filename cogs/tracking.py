@@ -74,6 +74,10 @@ GOAL_REMINDER_TIME = dtime(hour=19, tzinfo=TIMEZONE)
 DAILY_LP_TIME = dtime(hour=0, minute=15, tzinfo=TIMEZONE)
 
 
+# Par (PUUID, file) : le joueur, et le champion de sa dernière classée (pour l'image des alertes de rang).
+type RankedPlayers = dict[tuple[str, int], tuple[TrackedPlayer, str | None]]
+
+
 class PlayerActivity:
     """Ce que la boucle sait de chaque joueur d'un cycle à l'autre (en mémoire : perdu au redémarrage,
     ce qui revient juste à tout redemander au premier cycle)."""
@@ -492,14 +496,14 @@ class TrackingCog(commands.Cog):
         channel: Any,
         cache: CycleCache,
         lang: str,
-    ) -> dict[tuple[str, int], TrackedPlayer]:
-        """Une alerte par match. Renvoie les joueurs qui ont joué une classée, par (PUUID, file)."""
+    ) -> RankedPlayers:
+        """Une alerte par match. Renvoie les joueurs qui ont joué une classée, avec leur dernier champion."""
         last_ranked = _last_ranked_matches(matches, new_matches)
         # Rangs nécessaires aux LP, demandés en même temps (gardés par le cache du cycle, erreurs comprises).
         puuids = {puuid for puuid, _ in last_ranked}
         await asyncio.gather(*(cache.ranks(puuid) for puuid in puuids), return_exceptions=True)
 
-        played_ranked: dict[tuple[str, int], TrackedPlayer] = {}
+        played_ranked: RankedPlayers = {}
         for match in matches:
             players = new_matches[match.match_id]
             lp: dict[str, LpChange] = {}
@@ -518,16 +522,18 @@ class TrackingCog(commands.Cog):
                 logger.exception("Erreur inattendue pour le match %s", match.match_id)
                 continue
             if match.is_ranked:
-                played_ranked.update({(p.puuid, match.queue_id): p for p in players})
+                for p in players:
+                    part = match.participant(p.puuid)
+                    played_ranked[p.puuid, match.queue_id] = p, part.champion if part else None
         return played_ranked
 
     async def _check_ranks_and_goals(
-        self, played_ranked: dict[tuple[str, int], TrackedPlayer], channel: Any, cache: CycleCache, lang: str
+        self, played_ranked: RankedPlayers, channel: Any, cache: CycleCache, lang: str
     ) -> None:
         """Un rang ne peut changer qu'après une partie classée dans sa file (Solo/Duo ou Flex)."""
-        for (_, queue_id), player in played_ranked.items():
+        for (_, queue_id), (player, champion) in played_ranked.items():
             try:
-                await self._check_rank(player, channel, cache, lang, queue_id)
+                await self._check_rank(player, channel, cache, lang, queue_id, champion)
             except RiotAPIError as exc:
                 logger.error("Erreur récupération rang pour %s : %s", player.ref.display, exc)
             except Exception:
@@ -535,7 +541,7 @@ class TrackingCog(commands.Cog):
             if queue_id != QUEUE_RANKED_SOLO:
                 continue  # les objectifs portent sur le rang Solo/Duo
             try:
-                await self._check_goal(player, channel, lang)
+                await self._check_goal(player, channel, lang, champion)
             except Exception:
                 logger.exception("Erreur inattendue (objectif) pour %s", player.ref.display)
 
@@ -813,6 +819,7 @@ class TrackingCog(commands.Cog):
         cache: CycleCache,
         lang: str = DEFAULT_LANGUAGE,
         queue_id: int = QUEUE_RANKED_SOLO,
+        champion: str | None = None,
     ) -> None:
         new = await cache.rank(player.puuid, queue_id)
         if new is None:
@@ -822,12 +829,14 @@ class TrackingCog(commands.Cog):
         change = detect_rank_change(player.ref, old, new, queue_id)
         if change is not None:
             index = self.bot.variants.index(player.guild_id, lang, change.key)
-            await self._send_rank_change(change, channel, lang, index)
+            await self._send_rank_change(change, channel, lang, index, champion)
 
         if old != new:
             _save_rank(self.bot.db, player, queue_id, new)
 
-    async def _check_goal(self, player: TrackedPlayer, channel: Any, lang: str = DEFAULT_LANGUAGE) -> None:
+    async def _check_goal(
+        self, player: TrackedPlayer, channel: Any, lang: str = DEFAULT_LANGUAGE, champion: str | None = None
+    ) -> None:
         """Après une classée : objectif atteint ou tout proche → alerte (avec mention du membre lié)."""
         db = self.bot.db
         row = db.get_goal(player.puuid, player.guild_id)
@@ -871,13 +880,18 @@ class TrackingCog(commands.Cog):
         cards: Cards = ([], [])
         if progress.state is State.REACHED:
             target = Rank(goal.target_tier, goal.target_division)
-            cards = await build_goal_reached_card(text, target, lang)
+            cards = await build_goal_reached_card(text, target, lang, champion)
         alert = _animated_message(cards, text)
         alert["allowed_mentions"] = discord.AllowedMentions(users=True)
         await self._send_as(sender, channel, "l'alerte d'objectif", **alert)
 
     async def _send_rank_change(
-        self, change: RankChange, channel: Any, lang: str = DEFAULT_LANGUAGE, index: int = 0
+        self,
+        change: RankChange,
+        channel: Any,
+        lang: str = DEFAULT_LANGUAGE,
+        index: int = 0,
+        champion: str | None = None,
     ) -> None:
         sender = await self.bot.senders.get(channel, [change.player])
         what, text = "le changement de rang", change.message(lang, index, signed=sender is not None)
@@ -885,7 +899,7 @@ class TrackingCog(commands.Cog):
             no_ping = discord.AllowedMentions.none()
             await self._send_as(sender, channel, what, content=text, allowed_mentions=no_ping)
             return
-        cards = await build_rank_change_card(text, change.old, change.new, change.promoted, lang)
+        cards = await build_rank_change_card(text, change.old, change.new, change.promoted, lang, champion)
         await self._send_as(sender, channel, what, **_animated_message(cards, text))
 
 

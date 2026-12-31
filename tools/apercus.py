@@ -580,7 +580,7 @@ async def generate(lang: str) -> None:
     # 7. Changement de tier, avec bannière.
     change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
     text = change.message(LANG, signed=True)
-    cards, files = await build_rank_change_card(text, change.old, change.new, change.promoted, LANG)
+    cards, files = await build_rank_change_card(text, change.old, change.new, change.promoted, LANG, "Ahri")
     await page("rang", None, cards, files, players=[K])
 
     # 8. Alerte tilt.

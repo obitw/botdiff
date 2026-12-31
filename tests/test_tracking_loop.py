@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 
 import cogs.tracking as tracking_mod
+from models import Match
 from riot_api import RiotAPIError
 
 from .conftest import (
@@ -69,6 +70,24 @@ async def test_premade_un_seul_message_et_changements_de_rang(tracked_bot, track
     assert players[PA].streak == 1
     assert (players[PA].solo_tier, players[PA].solo_rank) == ("PLATINUM", "IV")
     assert (players[PB].solo_tier, players[PB].solo_rank) == ("SILVER", "I")
+
+
+async def test_champion_de_la_derniere_classee_dans_l_alerte_de_rang(
+    tracked_bot, tracking, riot, channel, monkeypatch
+) -> None:
+    asked = []
+    build = tracking_mod.build_rank_change_card
+
+    async def spy(*args):
+        asked.append(args[-1])
+        return await build(*args)
+
+    monkeypatch.setattr(tracking_mod, "build_rank_change_card", spy)
+    await tracking.run_cycle()
+    riot.match_ids = {PA: ["EUW1_200", "EUW1_100"]}
+    riot.ranks = {PA: ("PLATINUM", "IV")}
+    await tracking.run_cycle()
+    assert asked == [Match.from_api(MATCHES["EUW1_200"]).participant(PA).champion]
 
 
 async def test_carte_de_partie(tracked_bot, tracking, riot, channel) -> None:

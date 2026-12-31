@@ -143,13 +143,15 @@ def _with_text(text: str, cards: Cards) -> Example:
     return Example(None if embeds else text, embeds, files)
 
 
-def _rank(old: Rank, new: Rank) -> Callable[[Context], Awaitable[Example]]:
+def _rank(old: Rank, new: Rank, champion: str = "Ahri") -> Callable[[Context], Awaitable[Example]]:
     async def build(ctx: Context) -> Example:
         change = RankChange(ctx.player, old, new)
         text = change.message(ctx.lang, ctx.picker.index(ctx.guild_id, ctx.lang, change.key), ctx.signed)
         if not change.tier_changed:
             return Example(text)
-        return _with_text(text, await build_rank_change_card(text, old, new, change.promoted, ctx.lang))
+        return _with_text(
+            text, await build_rank_change_card(text, old, new, change.promoted, ctx.lang, champion)
+        )
 
     return build
 
@@ -164,7 +166,7 @@ def _goal_text(ctx: Context, key: str, target: Rank, remaining: int) -> str:
 async def _goal_reached(ctx: Context) -> Example:
     target = Rank("DIAMOND", "IV")
     text = _goal_text(ctx, "goal_reached_alert", target, 0)
-    return _with_text(text, await build_goal_reached_card(text, target, ctx.lang))
+    return _with_text(text, await build_goal_reached_card(text, target, ctx.lang, "Ahri"))
 
 
 async def _goal_close(ctx: Context) -> Example:
@@ -231,7 +233,7 @@ BUILDERS: dict[str, Callable[[Context], Awaitable[Example]]] = {
     "penta": _penta,
     "live": _live,
     "tier_up": _rank(Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14)),
-    "tier_down": _rank(Rank("GOLD", "IV", 0), Rank("SILVER", "I", 75)),
+    "tier_down": _rank(Rank("GOLD", "IV", 0), Rank("SILVER", "I", 75), "Yasuo"),
     "rank_up": _rank(Rank("GOLD", "II", 90), Rank("GOLD", "I", 12)),
     "rank_down": _rank(Rank("GOLD", "II", 0), Rank("GOLD", "III", 75)),
     "goal": _goal_reached,
