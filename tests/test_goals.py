@@ -205,7 +205,7 @@ async def test_goal_set(tracked_bot, cmds, db) -> None:
     assert first == "🎯 **Alice#EUW** vise **Platine III** avant le 31 décembre."
     # 150 LP à faire : objectif raisonnable.
     assert comment in one_of(
-        "goal_set_reasonable", target="Platine III", wins="8 victoires", current="Or I 50 LP", days=1
+        "goal_set_reasonable", target="Platine III", wins="8 victoires", current="Or I 50 LP", days="1 jour"
     )
     goal = Goal.from_row(db.get_goal(PA, GUILD_ID))
     assert (goal.target_tier, goal.target_division) == ("PLATINUM", "III")
@@ -256,13 +256,13 @@ async def test_goal_set_non_classe(tracked_bot, cmds, db, riot, monkeypatch) -> 
     await invoke(cmds, cmds.goal, it, action("set"), choice("GOLD"), None, None, None, None)
     assert it.sent[0]["content"].startswith("🎯 **Alice#EUW** vise **Or IV**.\n")
     assert it.sent[0]["content"].split("\n")[-1] in one_of(
-        "goal_set_unranked", target="Or IV", current="Non classé", wins="60 victoires", days=1
+        "goal_set_unranked", target="Or IV", current="Non classé", wins="60 victoires", days="1 jour"
     )
 
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("set"), choice("MASTER"), None, None, None, None)
     assert it.sent[0]["content"].split("\n")[-1] in one_of(
-        "goal_set_unranked_crazy", target="Maître", current="Non classé", wins="140 victoires", days=1
+        "goal_set_unranked_crazy", target="Maître", current="Non classé", wins="140 victoires", days="1 jour"
     )
     assert Goal.from_row(db.get_goal(PA, GUILD_ID)).start_lp is None
 

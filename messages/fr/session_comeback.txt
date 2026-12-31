@@ -1,10 +1,10 @@
 {wins_then}V-{losses_then}D après {stop}, puis {wins}V-{losses}D. Quel comeback.
 De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Mental en béton.
 {wins_then}V-{losses_then}D après {stop}, {wins}V-{losses}D à la fin. +1000 aura.
-Parti à {wins_then}V-{losses_then}D, fini à {wins}V-{losses}D. No ff.
-{wins}V-{losses}D après un début catastrophe. Clutch.
+Tombé à {wins_then}V-{losses_then}D, fini à {wins}V-{losses}D. No ff.
+{wins}V-{losses}D après une catastrophe. Clutch.
 C'était cuit à {wins_then}V-{losses_then}D. Et bam, {wins}V-{losses}D.
-{wins_then}V-{losses_then}D au début. {wins}V-{losses}D. Lock in violent.
+{wins_then}V-{losses_then}D, puis {wins}V-{losses}D. Lock in violent.
 De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Main character.
 {wins}V-{losses}D. Le tilt a perdu.
 {wins_then}V-{losses_then}D, puis {wins}V-{losses}D. Chokbar.
@@ -16,10 +16,10 @@ Fallait stop à {wins_then}V-{losses_then}D. Finalement non : {wins}V-{losses}D.
 {wins_then}V-{losses_then}D, puis ça a cuisiné : {wins}V-{losses}D.
 De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Les haters en PLS.
 {wins}V-{losses}D. Le « allez, une dernière » a marché.
-{wins_then}V-{losses_then}D au départ, {wins}V-{losses}D à l'arrivée. Dinguerie.
+{wins_then}V-{losses_then}D au pire, {wins}V-{losses}D à l'arrivée. Dinguerie.
 {wins}V-{losses}D. Le mental de l'année.
 C'était {wins_then}V-{losses_then}D. C'est {wins}V-{losses}D. On s'incline.
 {wins_then}V-{losses_then}D → {wins}V-{losses}D. Jamais ff.
 {wins}V-{losses}D après {wins_then}V-{losses_then}D. Qui a prêté ses mains ?
-Début : {wins_then}V-{losses_then}D. Fin : {wins}V-{losses}D. Énorme W.
+Au pire : {wins_then}V-{losses_then}D. À la fin : {wins}V-{losses}D. Énorme W.
 {wins}V-{losses}D. Et là, on stop. Vraiment.

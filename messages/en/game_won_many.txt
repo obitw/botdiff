@@ -6,7 +6,7 @@
 🏆 {names} won. We take those.
 🏆 Free win for {names}.
 🏆 {names} won. +100 aura.
-🏆 {names} won. Over at champ select.
+🏆 {names} won. Over at the loading screen.
 🏆 {names} won. Certified W.
 🏆 {names} won. The enemy team is flaming each other.
 🏆 {names} won. "gg ez" allowed.
@@ -15,14 +15,14 @@
 🏆 {names} won. Diff.
 🏆 {names} won. Deserved.
 🏆 {names} won. Did anyone clip that?
-🏆 {names} won. And nobody typed ff15. Wild.
+🏆 {names} won. Good thing nobody ff'd.
 🏆 {names} won. Queue up again.
-🏆 {names} won. Mental restored.
+🏆 {names} won. Mental maxed out.
 🏆 {names} won. No diff.
 🏆 {names} won. Calculated.
-🏆 {names} won. We're so back.
+🏆 {names} won. Easy game, easy life.
 🏆 {names} won. Report enemy team, zero effort.
 🏆 {names} won. Easy clap.
 🏆 {names} won. Nothing to see, just better.
-🏆 {names} won. The duo is approved.
+🏆 {names} won. The squad is approved.
 🏆 {names} won. They actually have synergy.

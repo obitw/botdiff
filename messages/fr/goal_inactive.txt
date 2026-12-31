@@ -1,25 +1,25 @@
 {days} jours sans ranked. {target} va pas se faire tout seul.
-{days} jours AFK. Et {target} ?
+{days} jours sans ranked. Et {target} ?
 Aucune ranked depuis {days} jours. T'as peur ?
-{days} jours sans queue. {target}, c'était du mytho.
-{days} jours. Le decay arrive.
+{days} jours sans ranked. {target}, c'était du mytho.
+{days} jours. Ta ranked t'attend.
 Zéro ranked en {days} jours. Ranked anxiety.
-{days} jours sans jouer. {target} attend.
-{days} jours. Retraite anticipée ?
+{days} jours sans climb. {target} attend.
+{days} jours. Retraite de la ranked ?
 Pas de ranked depuis {days} jours. Go queue.
 {days} jours sans LP. {target} rigole.
-{days} jours AFK. Report.
-Aucune ranked en {days} jours. T'as touché de l'herbe, au moins ?
+{days} jours à esquiver la ranked. Report.
+Aucune ranked en {days} jours. Les ARAM comptent pas.
 {days} jours. {target} t'a oublié.
 {days} jours sans ranked. Les mains rouillent.
-Zéro game en {days} jours. Le climb est en pause.
+Zéro ranked en {days} jours. Le climb est en pause.
 {days} jours. C'est du dodge longue durée.
 {days} jours sans ranked. Reviens, {target} est toujours là.
-Rien depuis {days} jours. Hardstuck par absence.
-{days} jours. On lance un avis de recherche ?
-{days} jours sans queue. L'aura fond.
+Zéro LP joué en {days} jours. Hardstuck par absence.
+{days} jours sans ranked. On lance un avis de recherche ?
+{days} jours sans ranked. L'aura fond.
 Aucune ranked depuis {days} jours. Une petite, allez.
-{days} jours. T'as switch sur un autre jeu, avoue.
-{days} jours AFK. {target} ou abandon ?
+{days} jours. T'as switch sur les normales, avoue.
+{days} jours sans ranked. {target} ou abandon ?
 Zéro ranked en {days} jours. Lock in, stp.
-{days} jours sans jouer. Même le hardstuck, faut le mériter.
+{days} jours sans ranked. Même le hardstuck, faut le mériter.

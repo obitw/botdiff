@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import random
+from datetime import datetime
 
 import pytest
 
 from database import GameStats
 from embeds.session import build_session_embed, format_playtime
 from i18n import VariantPicker
+from leaderboard import TIMEZONE
 from sessions import SESSION_GAP, Session, SessionGame, finished_sessions, split_sessions, verdict
 
 from .conftest import GUILD_ID, PA, PB, embeds_of, variants_of
@@ -141,7 +143,7 @@ def test_phrases_de_classee_seulement_si_que_des_classees(bot, db) -> None:
 
     db.add_player("Alice", "EUW", PA, GUILD_ID)
     (alice,) = db.list_players(GUILD_ID)
-    ranked = [replace(g, queue_id=420) for g in games("VVVV")]
+    ranked = [replace(g, queue_id=420, lp_delta=20) for g in games("VVVV")]
     mixed = [*ranked[:3], replace(ranked[3], queue_id=450)]
     ranked_texts = variants_of("session_flawless_ranked", games="4 parties")
     general = variants_of("session_flawless", games="4 parties")
@@ -155,6 +157,44 @@ def test_phrases_de_classee_seulement_si_que_des_classees(bot, db) -> None:
         for _ in range(200)
     }
     assert seen <= ranked_texts and seen - general  # des phrases de classée finissent par sortir
+
+
+@pytest.mark.parametrize(
+    ("results", "lp", "ranked"),
+    [
+        ("VVDVD", 6, True),
+        ("VVDVD", -4, False),
+        ("VDD", -30, True),
+        ("VDD", 3, False),
+        ("VDVD", 9, True),
+        ("V", None, False),
+    ],
+)
+def test_phrases_de_classee_d_accord_avec_les_lp(bot, db, results, lp, ranked) -> None:
+    """3 victoires et 2 défaites, mais des LP en moins : pas de « des LP en plus, on prend »."""
+    from dataclasses import replace
+
+    from embeds.session import _mode
+
+    played = [replace(g, queue_id=420) for g in games(results)]
+    session = Session((*played[:-1], replace(played[-1], lp_delta=lp)))
+    assert _mode(session, session.verdict().key) == ("ranked" if ranked else None)
+
+
+def test_soiree_et_dodo_seulement_la_nuit(bot, db) -> None:
+    db.add_player("Alice", "EUW", PA, GUILD_ID)
+    (alice,) = db.list_players(GUILD_ID)
+    night = variants_of("session_bad_night", wins=1, losses=2) - variants_of("session_bad", wins=1, losses=2)
+
+    def texts(hour: int) -> set[str]:
+        end = int(datetime(2026, 3, 4, hour, 30, tzinfo=TIMEZONE).timestamp())
+        session, picker = Session(tuple(games("VDD", end))), VariantPicker()
+        return {
+            build_session_embed(alice, session, "fr", picker).description.split("\n")[0] for _ in range(200)
+        }
+
+    assert not texts(14) & night
+    assert texts(23) & night
 
 
 # ── Dans la boucle de suivi ─────────────────────────────────

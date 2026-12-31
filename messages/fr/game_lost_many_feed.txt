@@ -4,7 +4,7 @@
 💀 {names} ont feed comme jamais.
 💀 {names} lose. C'était un int ou un art ?
 💀 {names} ont nourri toute l'équipe d'en face.
-💀 {names} lose. Le tutoriel est toujours dispo.
+💀 {names} lose. Plus de temps mort que vivant.
 💀 {names} ont offert la game. Avec le ruban.
 💀 {names} lose. Écran gris any%.
 💀 {names} ont perdu. Le diff est tout trouvé.
@@ -12,5 +12,5 @@
 💀 {names} ont tellement feed que c'est suspect.
 💀 {names} lose. Les mates en ont bavé.
 💀 {names} ont flop violemment.
-💀 {names} lose. Désinstalle, on dira rien.
+💀 {names} lose. Faites genre on connaît pas.
 💀 {names} ont donné plus de golds que les sbires.

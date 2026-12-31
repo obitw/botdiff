@@ -1,4 +1,4 @@
-"""Embed du récap de session (posté 1 h après la dernière partie d'une session)."""
+"""Embed du récap de session (posté 2 h après la dernière partie d'une session)."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import discord
 
 from database import TrackedPlayer
 from i18n import VariantPicker, plural, t, variant_key
+from leaderboard import is_night
 from models import MODE_RANKED
 from sessions import MARATHON_GAMES, Session
 
@@ -21,19 +22,36 @@ def format_playtime(lang: str, seconds: int) -> str:
     return f"{hours} h {minutes:02d}" if lang == "fr" else f"{hours}h{minutes:02d}"
 
 
+# Verdicts dont les phrases de classée parlent de LP gagnés (1) ou perdus (-1).
+LP_SIGNS = {
+    "session_one_win": 1, "session_flawless": 1, "session_good": 1, "session_comeback": 1,
+    "session_one_loss": -1, "session_disaster": -1, "session_bad": -1,
+}  # fmt: skip
+
+
+def _mode(session: Session, key: str) -> str | None:
+    """Phrases de classée : seulement si les LP sont connus (pas en placements) et vont dans le sens du bilan.
+
+    Trois victoires et deux défaites peuvent faire perdre des LP : « on prend les LP » serait faux.
+    """
+    if not session.is_ranked or session.lp is None:
+        return None
+    return MODE_RANKED if session.lp * LP_SIGNS.get(key, 0) > 0 or key not in LP_SIGNS else None
+
+
 def verdict_text(player: TrackedPlayer, session: Session, lang: str, picker: VariantPicker) -> str:
     """Une seule phrase : l'endurance à partir de MARATHON_GAMES parties, sinon le verdict."""
-    mode = MODE_RANKED if session.is_ranked else None
+    night = "night" if is_night(session.ended_at) else None
     games = plural(lang, session.count, "game")
     if session.count >= MARATHON_GAMES:
         time = format_playtime(lang, session.playtime)
-        key = variant_key("session_marathon", mode)
+        key = variant_key("session_marathon", _mode(session, "session_marathon"), night)
         return picker.pick(player.guild_id, lang, key, games=games, time=time)
     verdict = session.verdict()
     return picker.pick(
         player.guild_id,
         lang,
-        variant_key(verdict.key, mode),
+        variant_key(verdict.key, _mode(session, verdict.key), night),
         games=games,
         wins=session.wins,
         losses=session.losses,

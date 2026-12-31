@@ -1,25 +1,25 @@
-Toujours unranked. Joue tes placements.
+Toujours unranked. Finis tes placements.
 Pas de rang, pas d'aura.
-Unranked. T'attends quoi ?
-Zéro ranked, zéro progrès. Logique.
-Toujours pas de rang. Les normales, c'est fini.
+Unranked. Ça avance ?
+Pas de rang, pas de progrès. Logique.
+Toujours pas de rang. Go placements.
 Unranked. La queue mord pas.
 Les placements vont pas se jouer tout seuls.
 Unranked. L'objectif rigole.
 Rang : aucun. Excuse : aucune.
 Toujours unranked. Ranked anxiety détectée.
-Pas de placements, pas de climb.
+Pas de rang, pas de climb.
 Unranked. Go queue, là.
 Aucun rang. Même en Fer, faut jouer pour y être.
 Toujours unranked. C'est du dodge de haut niveau.
-Zéro placement. On attend.
-Unranked. Fini les ARAM.
+Placements pas finis. On attend.
+Unranked. Les ARAM comptent pas.
 Pas encore de rang. Le suspense est nul.
 Unranked. T'as peur du vrai elo ?
 Toujours rien. Lance une ranked.
 Zéro LP au compteur. Bravo.
 Unranked. L'objectif, c'était une blague ?
-Placements : en attente. Depuis longtemps.
+Placements : en attente.
 Toujours unranked. Skip.
 Unranked. Même les bots ont un rang.
-Aucune ranked. Lock in, stp.
+Aucun rang. Lock in, stp.

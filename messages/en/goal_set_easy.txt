@@ -1,6 +1,6 @@
 {target} in ~{wins}. Free.
 {target}? ~{wins}. Easy, aim higher.
-~{wins} for {target}. That's tonight.
+~{wins} for {target}. That's quick.
 {target} in ~{wins}. Barely a goal.
 ~{wins} for {target}. Zero excuses.
 {target} in ~{wins}. Miss that and uninstall.
@@ -8,9 +8,9 @@
 {target}? ~{wins}. What are you scared of?
 ~{wins} for {target}. You call that a goal?
 {target} in ~{wins}. Free LP.
-~{wins} for {target}. One evening, tops.
+~{wins} for {target}. One session, tops.
 {target} in ~{wins}. No choking allowed.
-~{wins}, {target}, bedtime.
+~{wins}, {target}, done.
 {target}? ~{wins}. Light work.
 ~{wins} for {target}. No risk, no aura.
 {target} in ~{wins}. Easy mode on.

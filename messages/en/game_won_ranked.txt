@@ -1,8 +1,9 @@
-🏆 {names} won. Jungle diff, in the right direction for once.
+🏆 {names} won. Winner queue, enjoy it.
 🏆 {names} won. Free LP.
 🏆 {names} won. The LP is secured.
 🏆 {names} won. Escaping elo hell, slowly.
 🏆 {names} won. The climb is on, touch nothing.
 🏆 {names} won. 200 more of those and it's Challenger.
-🏆 {names} won. Bot gap.
+🏆 {names} won. Elo diff.
 🏆 {names} won. Thanks for the LP, go next.
+🏆 {names} won. Over at draft.

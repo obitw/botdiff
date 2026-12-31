@@ -3,18 +3,18 @@
 {wins}V-{losses}D. Skill issue.
 {wins}V-{losses}D. -300 aura.
 {wins}V-{losses}D. C'est un L.
-{wins}V-{losses}D. On oublie cette soirée.
+{wins}V-{losses}D. On oublie cette session.
 {wins}V-{losses}D. C'est les mates, hein ?
 {wins}V-{losses}D. Fallait regarder une série.
 {wins}V-{losses}D. Mental en PLS.
 {wins}V-{losses}D. Aïe.
 {wins}V-{losses}D. Loser queue, il paraît.
-{wins}V-{losses}D. Va dormir.
+{wins}V-{losses}D. Va prendre l'air.
 {wins}V-{losses}D. L'herbe était dispo pourtant.
-{wins}V-{losses}D. C'était pas la soirée.
+{wins}V-{losses}D. C'était pas le jour.
 {wins}V-{losses}D. On met ça sur le patch.
 {wins}V-{losses}D. Personne a cuisiné.
-{wins}V-{losses}D. Demain, lock in.
+{wins}V-{losses}D. La prochaine, lock in.
 {wins}V-{losses}D. Trop de int.
 {wins}V-{losses}D. Fallait mute all.
 {wins}V-{losses}D. Violent.
@@ -22,4 +22,4 @@
 {wins}V-{losses}D. On supprime l'historique ?
 {wins}V-{losses}D. Diff, mais pour les autres.
 {wins}V-{losses}D. C'est pas glorieux.
-{wins}V-{losses}D. Alt+F4, dodo.
+{wins}V-{losses}D. Alt+F4, terminé.

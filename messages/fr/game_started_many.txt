@@ -1,23 +1,17 @@
 # Alerte « en game » : plusieurs joueurs suivis dans la même partie. {names} : pseudos en gras, séparés par des virgules.
 🎮 {names} sont en game. Go lock in.
-🎮 {names} relancent. L'addiction est réelle.
 🎮 {names} sont en game. Les paris sont ouverts.
 🎮 {names} sont en game. 1v9 ou gros int, on verra.
-🎮 {names} lancent une game. Force aux mates.
-🎮 {names} lancent « la dernière ». Mytho.
-🎮 {names} sont en game. Zéro warm-up, évidemment.
-🎮 {names} relancent. L'herbe attendra.
+🎮 {names} lancent une game. Force aux autres.
 🎮 {names} sont en game. Mute all direct.
-🎮 {names} sont en game. Le mental tient encore, là.
 🎮 {names} lancent une game. Qui a dit que c'était une bonne idée ?
-🎮 {names} sont en game. ff15 ou masterclass, pas d'entre-deux.
+🎮 {names} sont en game. Carry ou se faire carry, au choix.
 🎮 {names} sont en game. Prédiction : int.
 🎮 {names} sont en game. Prédiction : diff.
 🎮 {names} sont en game. Try hard activé.
 🎮 {names} lancent une game. Ça va flame.
 🎮 {names} sont en game. On veut du sale.
 🎮 {names} sont en game. Pas le droit de flop.
-🎮 {names} queuent encore. C'est plus un jeu, c'est un CDI.
 🎮 {names} lancent une game. L'aura est en jeu.
 🎮 {names} sont en game. Interdit de troll.
 🎮 {names} sont en game. Trouvez-vous un stream.
@@ -27,4 +21,10 @@
 🎮 {names} sont en game. À tout de suite pour le flame.
 🎮 {names} sont en game ensemble. Qui carry, qui int ?
 🎮 {names} sont en game. Le vocal va être toxique.
-🎮 {names} lancent une game. L'un des deux va se faire porter.
+🎮 {names} lancent une game. Y en a un qui va se faire porter.
+🎮 {names} sont en game. Faites du bruit.
+🎮 {names} lancent une game. On suit ça de près.
+🎮 {names} sont en game. Aucun droit à l'erreur.
+🎮 {names} sont en game. Le report est déjà prêt.
+🎮 {names} lancent une game. Calmos sur les pings.
+🎮 {names} sont en game. Go cook.

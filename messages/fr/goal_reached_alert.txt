@@ -18,7 +18,7 @@
 🎉 {who} **{player}** atteint **{target}** ! L'elo hell est vaincu.
 🎉 {who} **{player}** est **{target}** ! Tournée générale.
 🎉 {who} **{player}** a eu son **{target}** ! Respect max.
-🎉 {who} **{target}** validé ! **{player}** peut aller dormir.
+🎉 {who} **{target}** validé ! **{player}** peut souffler.
 🎉 {who} **{player}** est **{target}** ! Même pas boosted.
 🎉 {who} **{player}** a tenu parole : **{target}** !
 🎉 {who} Main character : **{player}**, **{target}** !

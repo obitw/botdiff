@@ -1,25 +1,25 @@
-~{wins} en {days} j. Dors pas.
-{days} j, ~{wins}. C'est chaud.
-~{wins} en {days} j. Queue up, là.
-Plus que {days} j. ~{wins}. Panique.
-~{wins} en {days} j. Zéro lose autorisée.
-{days} j pour ~{wins}. Copium.
-~{wins} en {days} j. Annule tout.
-Encore {days} j. ~{wins}. Try hard.
-~{wins} en {days} j. Ça sent le ff.
-{days} j, ~{wins}. Mode no life.
-~{wins} en {days} j. Speedrun.
-Plus que {days} j pour ~{wins}. Lock in ou honte.
-~{wins} en {days} j. No shot, mais go.
-{days} j. ~{wins}. Mental solide demandé.
-~{wins} en {days} j. Fallait commencer avant.
-Encore {days} j. ~{wins}. Tic tac.
-~{wins} en {days} j. Trouve un duo, vite.
-{days} j pour ~{wins}. Clutch time.
-~{wins} en {days} j. L'herbe, ce sera après.
-Plus que {days} j. ~{wins}. Sors le tryhard.
-~{wins} en {days} j. Pas une game à int.
-{days} j, ~{wins}. On prend les paris.
-~{wins} en {days} j. Ça va finir en tilt.
-Encore {days} j pour ~{wins}. C'est maintenant.
-~{wins} en {days} j. Red Bull et mute all.
+~{wins} en {days}. Dors pas.
+{days}, ~{wins}. C'est chaud.
+~{wins} en {days}. Queue up, là.
+Plus que {days}. ~{wins}. Panique.
+~{wins} en {days}. Zéro lose autorisée.
+{days} pour ~{wins}. Copium.
+~{wins} en {days}. Annule tout.
+Encore {days}. ~{wins}. Try hard.
+~{wins} en {days}. Ça sent le ff.
+{days}, ~{wins}. Mode no life.
+~{wins} en {days}. Speedrun.
+Plus que {days} pour ~{wins}. Lock in ou honte.
+~{wins} en {days}. No shot, mais go.
+{days}. ~{wins}. Mental solide demandé.
+~{wins} en {days}. Fallait commencer avant.
+Encore {days}. ~{wins}. Tic tac.
+~{wins} en {days}. Trouve un duo, vite.
+{days} pour ~{wins}. Clutch time.
+~{wins} en {days}. L'herbe, ce sera après.
+Plus que {days}. ~{wins}. Sors le tryhard.
+~{wins} en {days}. Pas une game à int.
+{days}, ~{wins}. On prend les paris.
+~{wins} en {days}. Ça va finir en tilt.
+Encore {days} pour ~{wins}. C'est maintenant.
+~{wins} en {days}. Red Bull et mute all.

@@ -1,7 +1,7 @@
 Objectif {target}, maintenant {current}. À l'envers.
 {current}. Pour {target}, c'est de l'autre côté.
 Ça visait {target}, c'est {current}. Skill issue.
-{current}, et ça descend. {target}, laisse tomber.
+{current}, après une belle descente. {target}, laisse tomber.
 Objectif {target}. Résultat {current}. Gros L.
 {current}. {target} s'éloigne, l'aura aussi.
 {target} demandé, {current} livré.
@@ -12,13 +12,13 @@ Objectif {target}, rang {current}. Mental boom.
 {current}. {target}, c'était du copium.
 Objectif {target}. Là, c'est {current}. On respire.
 {current}, plus bas qu'au départ. {target} attendra.
-{target} ? Déjà, sors de {current}.
+{target} ? Déjà, remonte de {current}.
 Rang {current}. Objectif {target}. Loser queue.
 Objectif {target}, {current} en vrai. Aïe.
 {current}. Pour {target}, change de main.
 Ça fait {current} au lieu de {target}. Flop.
 {target} en objectif, {current} en réalité.
-{current}. Demote deserved. {target}, plus tard.
+{current}. C'est mérité. {target}, plus tard.
 Objectif {target}. {current}, c'était pas dans le plan.
 {current}. T'étais mieux avant. {target}, on oublie ?
 {target} visé, {current} touché. Bien joué.

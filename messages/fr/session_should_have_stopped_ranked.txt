@@ -1,4 +1,4 @@
-{wins_then}V-{losses_then}D → {wins}V-{losses}D. Les LP gagnés ? Repartis.
-{wins}V-{losses}D. Tous les LP rendus. Généreux.
-De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Climb annulé.
+{wins_then}V-{losses_then}D → {wins}V-{losses}D. Des LP gagnés, puis rendus.
+{wins}V-{losses}D. Des LP rendus. Généreux.
+De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Le climb a calé.
 {wins_then}V-{losses_then}D, puis l'elo hell. {wins}V-{losses}D.

@@ -3,10 +3,10 @@
 📉 {name} is **{new}**. Next stop: {below}.
 📉 {name} dropped to **{new}**. Smells like {below}.
 📉 {old} ➔ **{new}**. {name}, don't look down, it's {below}.
-📉 {name} is **{new}**. One more flop and it's {below}.
+📉 {name} is **{new}**. A few more flops and it's {below}.
 📉 {name} dropped to **{new}**. Hi {below}.
 📉 {name} is **{new}**. Survival mode before {below}.
-📉 {name} dropped to **{new}**. {below} soon, trust.
+📉 {name} dropped to **{new}**. {below} soon, at this pace.
 📉 {old} ➔ **{new}**. {name} is speedrunning to {below}.
 📉 {name} is **{new}**. Last step before {below}.
 📉 {name} dropped to **{new}**. Lock in or it's {below}.

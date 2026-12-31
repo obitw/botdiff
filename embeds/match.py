@@ -7,7 +7,8 @@ import asyncio
 import discord
 
 from i18n import DEFAULT_LANGUAGE, VariantPicker, t, variant_key
-from models import PERF_BAD, PERF_GOOD, Match, PlayerRef
+from leaderboard import is_night
+from models import MODE_RANKED, PERF_BAD, PERF_GOOD, Match, PlayerRef
 from ranks import LpChange
 
 from . import draw, images, utils
@@ -24,27 +25,37 @@ PERFORMANCE_SUFFIXES = {
 }
 
 
-def intro_key(match: Match, puuids: list[str]) -> str:
+def _message_mode(match: Match, lp: dict[str, LpChange] | None) -> str | None:
+    """Mode de la partie pour les phrases. Classée sans aucun LP connu (`lp` vide : placements) : pas de
+    phrase qui parle de LP."""
+    return None if match.mode == MODE_RANKED and lp is not None and not lp else match.mode
+
+
+def intro_key(match: Match, puuids: list[str], lp: dict[str, LpChange] | None = None) -> str:
     """Clé de la phrase au-dessus de l'alerte, d'après le résultat des joueurs suivis.
 
-    Victoire ou défaite si tous ont le même résultat ; phrase neutre sinon (joueurs dans
-    des équipes opposées, ou remake affiché par /test_alert). Les phrases propres à un mode
-    (LP en classée, pont en ARAM, Arène…) ne sortent que dans ce mode.
+    Victoire ou défaite si tous ont le même résultat ; sinon ils étaient adversaires. Remake (affiché
+    par /test_alert) : phrases à part. Les phrases propres à un mode (LP en classée, pont en ARAM,
+    Arène…) ne sortent que dans ce mode.
 
     Très bonne ou très mauvaise partie (Match.performance) : phrases dédiées, et elles seules, pour ne
     pas dire « les mates ont bien joué » à qui vient de carry. À plusieurs, il faut que tous aient
-    la même performance.
+    la même performance. Gagner en étant le pire joueur de la partie, c'est s'être fait porter.
     """
     parts = [part for puuid in puuids if (part := match.participant(puuid)) is not None]
     suffix = "_many" if len(parts) > 1 else ""
-    if not parts or any(match.is_remake(p) for p in parts) or len({p.win for p in parts}) > 1:
-        key = f"game_finished{suffix}"
+    if not parts or any(match.is_remake(p) for p in parts):
+        return "game_remake"
+    if len({p.win for p in parts}) > 1:
+        key = "game_versus"
     else:
         key = f"{'game_won' if parts[0].win else 'game_lost'}{suffix}"
         performances = {match.performance(p) for p in parts}
         if len(performances) == 1 and (perf := performances.pop()) is not None:
             return f"{key}_{PERFORMANCE_SUFFIXES[parts[0].win, perf]}"
-    return variant_key(key, match.mode)
+        if len(parts) == 1 and parts[0].win and match.worst_player() == parts[0]:
+            return f"{key}_carried"
+    return variant_key(key, _message_mode(match, lp))
 
 
 def alert_text(
@@ -55,16 +66,17 @@ def alert_text(
     lang: str = DEFAULT_LANGUAGE,
     signed: bool = False,
     streaks: dict[str, int] | None = None,
+    lp: dict[str, LpChange] | None = None,
 ) -> str:
     """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie s'il est suivi.
 
     `signed` : voir PlayerRef.label. `streaks` : à la 4e défaite d'affilée, la phrase de tilt s'ajoute au
-    résultat, ou le remplace quand le joueur est seul (elle dit déjà qu'il a perdu).
+    résultat, ou le remplace quand le joueur est seul (elle dit déjà qu'il a perdu). `lp` : voir _message_mode.
     """
+    night = "night" if match.ended_at and is_night(match.ended_at) else None
+    tilt = variant_key("tilt", _message_mode(match, lp), night)
     tilts = [
-        picker.pick(
-            guild_id, lang, variant_key("tilt", match.mode), player=p.label(signed), count=TILT_STREAK
-        )
+        picker.pick(guild_id, lang, tilt, player=p.label(signed), count=TILT_STREAK)
         for p in players
         if is_tilt((streaks or {}).get(p.puuid, 0))
     ]
@@ -72,7 +84,7 @@ def alert_text(
         text = tilts[0]
     else:
         names = ", ".join(p.cited(signed) for p in players)
-        intro = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
+        intro = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players], lp), names=names)
         text = "\n".join([intro, *tilts])
     worst = match.worst_player()
     # On ne chambre que les joueurs suivis : un inconnu n'intéresse personne sur le serveur.

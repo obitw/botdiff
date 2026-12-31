@@ -1,7 +1,7 @@
 Plus que {remaining} LP (~{wins}). Lock in.
 {remaining} LP, ~{wins}. Choke pas.
 Encore {remaining} LP. ~{wins} et c'est plié.
-{remaining} LP. ~{wins}. C'est ce soir.
+{remaining} LP. ~{wins}. C'est pour bientôt.
 Plus que {remaining} LP. Interdit de flop.
 {remaining} LP. Mute all et go.
 Encore ~{wins}. Pas de first time.
@@ -17,7 +17,7 @@ Encore {remaining} LP. Finis le taf.
 Plus que {remaining} LP. On est tous là.
 ~{wins}. C'est rien.
 Encore {remaining} LP. Joue pas à 3 h du mat.
-{remaining} LP. Une bonne soirée et c'est fait.
+{remaining} LP. Une bonne session et c'est fait.
 Plus que {remaining} LP. Dernier push.
 {remaining} LP. Tremble pas.
 Encore ~{wins}. Dodge si ça sent mauvais.

@@ -15,6 +15,13 @@ from models import Match
 
 # Fuseau des semaines (lundi 0 h → lundi suivant 0 h) et de l'heure du récap.
 TIMEZONE = ZoneInfo(os.getenv("BOTDIFF_TIMEZONE", "Europe/Paris"))
+NIGHT_START, NIGHT_END = 20, 5  # heures : entre les deux, on peut parler de « soirée » et de « dodo »
+
+
+def is_night(at: float) -> bool:
+    hour = datetime.fromtimestamp(at, TIMEZONE).hour
+    return hour >= NIGHT_START or hour < NIGHT_END
+
 
 # Files comptées : classées (Solo/Duo, Flex) et normales (Draft, Blind, Quickplay, Swiftplay).
 COUNTED_QUEUES = frozenset({420, 440, 400, 430, 480, 490})

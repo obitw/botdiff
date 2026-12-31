@@ -1,0 +1,4 @@
+🚨 {count} loses d'affilée pour **{player}**. Go dodo.
+🚨 **{player}**, {count} loses. Va dormir, vraiment.
+🚨 {count} loses de suite. **{player}**, la soirée est cuite.
+🚨 {count} loses pour **{player}**. Le lit, c'est maintenant.

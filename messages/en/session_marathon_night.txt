@@ -1,0 +1,3 @@
+{time} non-stop. The bed is looking for you.
+{games}. School tomorrow?
+{time} of play. Respect, but sleep.

@@ -16,10 +16,10 @@
 🏆 {name} hit **{new}**! Haters, any words?
 🏆 {name} is **{new}**! Absolute cinema.
 🏆 {old} ➔ **{new}**! {name}, masterclass.
-🏆 {name} hit **{new}**! No more queue tonight.
+🏆 {name} hit **{new}**! Now stop queuing.
 🏆 {name} is **{new}**! Main character confirmed.
 🏆 New tier: {name} is **{new}**! GG.
 🏆 {name} climbed to **{new}**! The ego will be unbearable.
-🏆 {name} is **{new}**! We're so back.
+🏆 {name} is **{new}**! Frame it.
 🏆 {old} ➔ **{new}**! {name} gapped the whole tier.
 🏆 {name} hit **{new}**! Max respect.

@@ -58,7 +58,7 @@ async def test_envoi_apres_minuit(tracked_bot, tracking, db, channel, channel_2)
     embed = embeds_of(msg)[0]
     assert embed.title == "Bilan LP du 7 décembre"
     lines = embed.description.split("\n")
-    assert lines[0] in variants_of("daily_lp_down", lp=9)
+    assert lines[0] in variants_of("daily_lp_down_group", lp=9)
     assert lines[1:] == ["**Alice#EUW** · +21 LP (1V 0D)", "**Bob#EUW** · −30 LP (0V 1D)"]
     assert channel_2.sent == []
 

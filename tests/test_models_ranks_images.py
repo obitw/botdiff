@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import datetime
 
 import pytest
 from PIL import Image
@@ -12,6 +13,7 @@ from embeds import cards
 from embeds.cards import game_badges
 from embeds.match import alert_text, intro_key
 from i18n import VariantPicker
+from leaderboard import TIMEZONE
 from models import Match, PlayerRef, match_sort_key
 from ranks import TIER_ORDER, Rank, detect_rank_change, find_solo_queue, rank_value, tier_name
 
@@ -39,9 +41,9 @@ def test_phrase_selon_le_resultat() -> None:
     assert key("EUW1_100", PB) == "game_lost_ranked"
     assert key("EUW1_200", PA, PB) == "game_won_many_ranked"
     assert key("EUW1_300", PB, "absent") == "game_lost_ranked"
-    # Équipes opposées : une gagne, l'autre perd → phrase neutre.
-    assert key("EUW1_100", PA, PB) == "game_finished_many_ranked"
-    assert key("EUW1_250", PB) == "game_finished_ranked"  # remake
+    # Équipes opposées : une gagne, l'autre perd.
+    assert key("EUW1_100", PA, PB) == "game_versus_ranked"
+    assert key("EUW1_250", PB) == "game_remake"
     # ARAM : phrases générales et phrases de l'ARAM, jamais de LP.
     assert key("EUW1_400", PA) == "game_won_aram"
     assert key("EUW1_402", PA) == "game_lost_aram"
@@ -382,6 +384,49 @@ async def test_carte_avec_adversaire_et_place(monkeypatch) -> None:
     assert [b.text for b in picture.badges] == ["1er"]
     assert picture.opponent.kda == "0 / 15 / 0"
     assert [b.text for b in picture.opponent.badges] == ["10e"]
+
+
+def test_gagner_en_etant_le_pire_joueur_c_est_se_faire_porter() -> None:
+    """« C'est validé. » juste au-dessus de « Pire joueur de la game. » n'a pas de sens."""
+    match = _full_match(CARRY, FEEDER)
+    worst = match.worst_player()
+    won = replace(
+        match, participants=tuple(replace(p, win=p.team_id == worst.team_id) for p in match.participants)
+    )
+    won = replace(
+        won,
+        participants=tuple(replace(p, deaths=5) if p.puuid == worst.puuid else p for p in won.participants),
+    )
+    assert won.worst_player().puuid == worst.puuid
+    assert intro_key(won, [worst.puuid]) == "game_won_carried"
+
+
+def test_pas_de_lp_pendant_les_placements() -> None:
+    match = Match.from_api(MATCHES["EUW1_300"])
+    bob = PlayerRef("Bob", "EUW", PB)
+    general = variants_of("game_lost", names="**Bob#EUW**")
+    picker = VariantPicker()
+    assert all(alert_text(match, [bob], picker, 1, lp={}) in general for _ in range(60))
+    tilts = variants_of("tilt", player="Bob#EUW", count=4)
+    assert all(alert_text(match, [bob], picker, 1, streaks={PB: -4}, lp={}) in tilts for _ in range(60))
+
+
+def test_dodo_seulement_la_nuit() -> None:
+    match = Match.from_api(MATCHES["EUW1_300"])
+    bob = PlayerRef("Bob", "EUW", PB)
+    bed = variants_of("tilt_night", player="Bob#EUW", count=4) - variants_of(
+        "tilt", player="Bob#EUW", count=4
+    )
+
+    def texts(hour: int) -> set[str]:
+        at = int(datetime(2026, 3, 4, hour, 30, tzinfo=TIMEZONE).timestamp())
+        picker = VariantPicker()
+        return {
+            alert_text(replace(match, ended_at=at), [bob], picker, 1, streaks={PB: -4}) for _ in range(200)
+        }
+
+    assert not texts(14) & bed
+    assert texts(23) & bed and texts(2) & bed
 
 
 def test_pire_joueur_cite_seulement_s_il_est_suivi() -> None:

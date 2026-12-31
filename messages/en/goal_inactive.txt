@@ -1,25 +1,25 @@
 {days} days without ranked. {target} won't get itself.
-{days} days AFK. What about {target}?
+{days} days without ranked. What about {target}?
 No ranked for {days} days. Scared?
-{days} days without a queue. {target} was cap.
-{days} days. Decay is coming.
+{days} days without ranked. {target} was cap.
+{days} days. Ranked is waiting.
 Zero ranked in {days} days. Ranked anxiety.
-{days} days without playing. {target} is waiting.
-{days} days. Early retirement?
+{days} days without climbing. {target} is waiting.
+{days} days. Retired from ranked?
 No ranked in {days} days. Go queue.
 {days} days without LP. {target} is laughing.
-{days} days AFK. Report.
-No ranked in {days} days. Touched grass, at least?
+{days} days dodging ranked. Report.
+No ranked in {days} days. ARAM doesn't count.
 {days} days. {target} forgot about you.
 {days} days without ranked. The hands are rusting.
-Zero games in {days} days. The climb is paused.
+Zero ranked in {days} days. The climb is paused.
 {days} days. World record dodge.
 {days} days without ranked. Come back, {target} is still there.
-Nothing for {days} days. Hardstuck by absence.
-{days} days. Do we send a search party?
-{days} days without a queue. The aura is melting.
+No LP at stake for {days} days. Hardstuck by absence.
+{days} days without ranked. Do we send a search party?
+{days} days without ranked. The aura is melting.
 No ranked in {days} days. Just one, come on.
-{days} days. You switched games, admit it.
-{days} days AFK. {target} or give up?
+{days} days. You switched to normals, admit it.
+{days} days without ranked. {target} or give up?
 Zero ranked in {days} days. Lock in, please.
-{days} days off. Even hardstuck takes effort.
+{days} days off ranked. Even hardstuck takes effort.

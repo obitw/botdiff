@@ -1,0 +1,4 @@
+{wins}V-{losses}D. Bonne soirée, GG.
+{wins}V-{losses}D. Les mates étaient humains ce soir.
+{wins}V-{losses}D. Dodo la tête haute.
+{wins}V-{losses}D. Free soirée.

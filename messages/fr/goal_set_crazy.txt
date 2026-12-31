@@ -7,7 +7,7 @@
 {target} en ~{wins}. Dinguerie.
 ~{wins} pour {target}. Même Faker te dirait non.
 {target} ? ~{wins}. Avec ce KDA ?
-~{wins} pour {target}. Go dodo.
+~{wins} pour {target}. Redescends.
 {target} en ~{wins}. T'as fumé le patch note ?
 ~{wins} pour {target}. Le screen part direct dans le dossier.
 {target} ? ~{wins}. En combien de vies ?
@@ -15,7 +15,7 @@
 {target} en ~{wins}. Personne valide ça.
 ~{wins} pour {target}. On te laisse redemander.
 {target} ? ~{wins}. Tu confonds avec les normales.
-~{wins} pour {target}. Le délire de 3 h du mat.
+~{wins} pour {target}. C'est quoi ce délire ?
 {target} en ~{wins}. No shot.
 ~{wins} pour {target}. Faut toucher de l'herbe, là.
 {target} ? ~{wins}. C'est de la fanfic.

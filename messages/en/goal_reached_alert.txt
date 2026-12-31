@@ -18,7 +18,7 @@
 🎉 {who} **{player}** made it to **{target}**! Elo hell defeated.
 🎉 {who} **{player}** is **{target}**! Drinks on them.
 🎉 {who} **{player}** got **{target}**! Max respect.
-🎉 {who} **{target}** done! **{player}** can sleep now.
+🎉 {who} **{target}** done! **{player}** can breathe now.
 🎉 {who} **{player}** is **{target}**! Not even boosted.
 🎉 {who} **{player}** wasn't capping: **{target}**!
 🎉 {who} Main character: **{player}**, **{target}**!

@@ -1,15 +1,15 @@
-−{lp} LP aujourd'hui. Le serveur a int.
-−{lp} LP. C'est un L collectif.
+−{lp} LP sur la journée. Ça a int.
+−{lp} LP. Journée à oublier.
 −{lp} LP. Free LP pour les autres.
-−{lp} LP. Qui a feed ? Balancez.
-−{lp} LP. Mental boom général.
-−{lp} LP. L'aura du serveur est partie.
+−{lp} LP. Mental boom.
+−{lp} LP. L'aura est partie avec.
 −{lp} LP. Fallait faire des ARAM.
-−{lp} LP. Demain, on lock in.
 −{lp} LP. Le climb est annulé.
-−{lp} LP. Tout le monde dehors, y a de l'herbe.
-−{lp} LP. Skill issue de groupe.
+−{lp} LP. Skill issue.
 −{lp} LP. Gros flop, go next.
 −{lp} LP. L'elo hell recrute.
-−{lp} LP. Interdiction de requeue pour tous.
-−{lp} LP. On dira que c'était le patch.
+−{lp} LP. L'herbe, c'est dehors.
+−{lp} LP. C'est un L.
+−{lp} LP. Loser queue, il paraît.
+−{lp} LP. Requeue interdit.
+−{lp} LP. Aïe.

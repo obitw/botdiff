@@ -1,30 +1,30 @@
 # Live alert: several tracked players in the same game. {names}: names in bold, comma-separated.
 🎮 {names} are in game. Lock in.
-🎮 {names} queued again. Touching grass can wait.
 🎮 {names} are in game. Place your bets.
 🎮 {names} are in game. Hard carry or hard int, no in between.
 🎮 {names} are in game. Good luck to the mates.
-🎮 {names} said "last one". Cap.
-🎮 {names} are in game. No warm-up, obviously.
 🎮 {names} are in game. /mute all.
-🎮 {names} are in game. Mental still intact, for now.
 🎮 {names} queued up. Who let this happen?
-🎮 {names} are in game. ff15 or masterclass.
+🎮 {names} are in game. Carry or get carried.
 🎮 {names} are in game. Prediction: int.
 🎮 {names} are in game. Prediction: gap.
 🎮 {names} are in game. Tryhard mode on.
 🎮 {names} queued up. Aura is on the line.
 🎮 {names} are in game. Don't flop.
-🎮 {names} queued again. This is a full-time job now.
 🎮 {names} are in game. Clip everything.
 🎮 {names} are in game. Main character energy.
 🎮 {names} queued up. Someone's getting flamed.
 🎮 {names} are in game. Let them cook.
 🎮 {names} are in game. Trust. Or don't.
-🎮 {names} are in game. No trolling this time.
+🎮 {names} are in game. No trolling.
 🎮 {names} queued up. The "go next" is loading.
 🎮 {names} are in game. We're so back. Or so over.
 🎮 {names} are in game. Chat, is this a win?
 🎮 {names} are in game together. Who's carrying, who's inting?
 🎮 {names} are in game. The voice chat is about to get toxic.
-🎮 {names} queued as a premade. One of them is getting carried.
+🎮 {names} are in game. Somebody is getting carried.
+🎮 {names} are in game. Make some noise.
+🎮 {names} are in game. The report is already typed.
+🎮 {names} are in game. Go cook.
+🎮 {names} are in game. We're watching.
+🎮 {names} queued up. Easy on the pings.

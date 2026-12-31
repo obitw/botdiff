@@ -3,7 +3,7 @@
 {time} de jeu. T'as mangé, au moins ?
 {games}. L'addiction est réelle.
 {games} en {time}. No life validé.
-{time} non-stop. Le lit te cherche.
+{time} non-stop. La chaise a plus de forme.
 {games} d'affilée. Faut qu'on parle.
 {games}, {time}. Même les pros font des pauses.
 {time} de game. La douche, c'est quand ?
@@ -15,11 +15,11 @@
 {time} d'affilée. Bois de l'eau.
 {games}. On appelle quelqu'un ?
 {games} en {time}. Mode bot farm.
-{time} de jeu. Dehors, c'était sympa.
+{time} de jeu. Dehors, ça existe.
 {games}. Y a plus de cerveau, là.
-{games}, {time}. Déco, stp.
+{games}, {time}. Fallait déco avant.
 {time} de session. Le dos est mort.
 {games} en {time}. Speedrun de l'uninstall.
-{games}. Demain, y a école ?
-{time} de jeu. Respect, mais dodo.
+{games}. T'as une vie, à côté ?
+{time} de jeu. Respect, mais stop.
 {games}, {time}. Lock in, mais trop.

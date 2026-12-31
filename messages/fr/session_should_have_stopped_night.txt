@@ -1,0 +1,2 @@
+Fallait dormir à {wins_then}V-{losses_then}D. Maintenant c'est {wins}V-{losses}D.
+{wins_then}V-{losses_then}D : dodo. {wins}V-{losses}D : tilt.

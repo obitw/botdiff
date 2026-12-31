@@ -1,20 +1,20 @@
-Unranked et ça vise {target}. Joue déjà tes placements.
+Unranked et ça vise {target}. Finis déjà tes placements.
 {target} ? Faut un rang d'abord.
-Objectif {target}, zéro ranked jouée. Ok.
+Objectif {target}, zéro rang. Ok.
 {target}. Les placements vont décider, bon courage.
 Unranked → {target}. Go queue.
 {target} sans rang. On juge après les placements.
-Objectif {target}. Lance déjà une ranked.
+Objectif {target}. Commence par les placements.
 Unranked → {target}. T'as peur de la queue ?
-{target} ? Sors des normales, alors.
+{target} ? Go ranked, alors.
 Objectif {target}. Les placements, c'est maintenant.
 Unranked → {target}. On attend de voir les mains.
 {target}. Ok, mais montre le niveau.
 Objectif {target}. Pour l'instant, t'as zéro aura.
 Unranked → {target}. Le smurf ou le mytho ?
-{target} ? Cinq placements et on en reparle.
+{target} ? Finis tes placements et on en reparle.
 Objectif {target}. Le mystère total.
-Unranked → {target}. Fais pas 0-5.
+Unranked → {target}. Rate pas tes placements.
 {target} depuis rien. On prend les paris.
 Objectif {target}. Main tes persos et go.
 Unranked → {target}. Le vrai elo va tomber.
@@ -22,4 +22,4 @@ Unranked → {target}. Le vrai elo va tomber.
 Objectif {target}. Premier LP à gagner, déjà.
 Unranked → {target}. Pas de first time en placements.
 {target}. On note, on screen, on attend.
-Objectif {target}. Lock in dès la première.
+Objectif {target}. Lock in en placements.

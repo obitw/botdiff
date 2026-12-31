@@ -151,7 +151,7 @@ class GoalCommands(AccountLookup):
             target=target,
             current=rank_label(current, lang) if current else t(lang, "unranked"),
             wins=plural(lang, math.ceil(max(target_lp - (current_lp or 0), 0) / LP_PER_WIN), "goal_win"),
-            days=max(days_left or 1, 1),
+            days=plural(lang, max(days_left or 1, 1), "goal_day"),
         )
         await interaction.followup.send(f"{message}\n{comment}")
 

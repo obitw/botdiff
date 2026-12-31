@@ -1,16 +1,16 @@
 {target} en ~{wins}. Free.
 {target} ? ~{wins}. Easy, vise plus haut.
-~{wins} pour {target}. C'est ce soir.
-{target} dans ~{wins}. Même en ARAM ça passe.
+~{wins} pour {target}. Ça se plie vite.
+{target} dans ~{wins}. Même en troll pick ça passe.
 ~{wins} pour {target}. Zéro excuse.
 {target} en ~{wins}. Si tu rates ça, uninstall.
 ~{wins} et {target} tombe. Go.
 {target} ? ~{wins}. T'as peur de quoi ?
 ~{wins} pour {target}. C'est un objectif, ça ?
 {target} dans ~{wins}. Free LP.
-~{wins} pour {target}. Une soirée, max.
+~{wins} pour {target}. Une session, max.
 {target} en ~{wins}. Interdit de choke.
-~{wins}, {target}, dodo.
+~{wins}, {target}, terminé.
 {target} ? ~{wins}. Les doigts dans le nez.
 ~{wins} pour {target}. Aucun risque, aucune aura.
 {target} en ~{wins}. Mode facile activé.

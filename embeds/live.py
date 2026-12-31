@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Iterable
 
 import discord
 
 from database import TrackedPlayer
-from i18n import DEFAULT_LANGUAGE, t
+from i18n import DEFAULT_LANGUAGE, t, variant_key
 from leaderboard import COUNTED_QUEUES
-from models import LiveGame
+from models import MODE_ARENA, LiveGame
 from ranks import Rank, short_label
 
 from . import draw, images, utils
@@ -27,6 +28,22 @@ def _queue_rank(player: TrackedPlayer, game: LiveGame) -> Rank | None:
     return Rank(tier, division, lp) if tier and division else None
 
 
+def _opposed(game: LiveGame, players: list[TrackedPlayer]) -> bool:
+    parts = (game.participant(p.puuid) for p in players)
+    return len({part.team_id for part in parts if part is not None}) > 1
+
+
+def live_key(game: LiveGame, players: list[TrackedPlayer], moments: Iterable[str]) -> str:
+    """Clé de la phrase au-dessus de l'alerte. `moments` : ce qui est vrai de tous (« again »…)."""
+    # En Arène, Riot ne donne pas les équipes de deux.
+    if game.mode != MODE_ARENA and _opposed(game, players):
+        return "game_started_versus"
+    mode = game.mode
+    if game.is_ranked and not any(_queue_rank(p, game) for p in players):
+        mode = None  # placements : pas encore de LP
+    return variant_key("game_started_many" if len(players) > 1 else "game_started", mode, *moments)
+
+
 async def build_live_card(
     game: LiveGame, players: list[TrackedPlayer], lang: str = DEFAULT_LANGUAGE
 ) -> tuple[discord.Embed, list[discord.File]]:
@@ -41,7 +58,7 @@ async def build_live_card(
     arts = await asyncio.gather(*(images.champion_art(c.key if c else None) for c in found))
 
     alone = len(present) == 1
-    opposed = len({part.team_id for _, part in present}) > 1
+    opposed = _opposed(game, players)
     lines, rows = [], []
     for (player, part), champion, art in zip(present, found, arts, strict=True):
         name = champion.name if champion else f"#{part.champion_id}"

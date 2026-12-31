@@ -1,8 +1,9 @@
-🏆 {names} win. Jgl diff, pour une fois dans le bon sens.
+🏆 {names} win. Winner queue, faut en profiter.
 🏆 {names} win. Free LP.
 🏆 {names} a gagné. Les LP sont dans la poche.
 🏆 {names} win. On sort de l'elo hell, doucement.
 🏆 {names} a gagné. Le climb est lancé, touchez à rien.
 🏆 {names} win. Encore 200 comme ça et c'est Challenger.
-🏆 {names} a gagné. Bot gap.
+🏆 {names} a gagné. Elo diff.
 🏆 {names} win. Merci pour les LP, go next.
+🏆 {names} win. C'était plié au draft.

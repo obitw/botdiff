@@ -3,18 +3,18 @@
 {wins}W-{losses}L. Skill issue.
 {wins}W-{losses}L. -300 aura.
 {wins}W-{losses}L. That's an L.
-{wins}W-{losses}L. We forget this evening.
+{wins}W-{losses}L. We forget this session.
 {wins}W-{losses}L. "My team", right?
 {wins}W-{losses}L. Should've watched a show.
 {wins}W-{losses}L. Mental in shambles.
 {wins}W-{losses}L. Ouch.
 {wins}W-{losses}L. "Loser queue."
-{wins}W-{losses}L. Go to sleep.
+{wins}W-{losses}L. Get some air.
 {wins}W-{losses}L. Grass was right there.
-{wins}W-{losses}L. Not the night.
+{wins}W-{losses}L. Not the day.
 {wins}W-{losses}L. Blame the patch.
 {wins}W-{losses}L. Nobody cooked.
-{wins}W-{losses}L. Lock in tomorrow.
+{wins}W-{losses}L. Lock in next time.
 {wins}W-{losses}L. Too much int.
 {wins}W-{losses}L. Should've muted all.
 {wins}W-{losses}L. Brutal.
@@ -22,4 +22,4 @@
 {wins}W-{losses}L. Delete the history?
 {wins}W-{losses}L. Diffed.
 {wins}W-{losses}L. It's so over.
-{wins}W-{losses}L. Alt+F4, bed.
+{wins}W-{losses}L. Alt+F4, done.

@@ -14,6 +14,7 @@ import re
 from collections import defaultdict, deque
 from collections.abc import Hashable
 from datetime import date
+from functools import cache
 from pathlib import Path
 
 import discord
@@ -313,6 +314,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     # ── Objectifs de rang ──────────────────────────────────
     "unranked": {"fr": "Non classé", "en": "Unranked"},
     "goal_win": {"fr": "victoire", "en": "win"},
+    "goal_day": {"fr": "jour", "en": "day"},
     "goal_need_link": {
         "fr": "Pour fixer un objectif, lie d'abord ton compte avec `/link`.",
         "en": "To set a goal, first link your account with `/link`.",
@@ -518,34 +520,67 @@ MESSAGES_DIR = Path(__file__).resolve().parent / "messages"
 
 # Modes de jeu qui ont leurs propres formulations (voir models.game_mode_of).
 VARIANT_MODES = ("ranked", "aram", "arena")
+# Moments où d'autres formulations deviennent vraies (« ça relance », « va dormir »…).
+VARIANT_MOMENTS = ("first", "again", "losing", "winning", "night", "group")
+VARIANT_CONTEXTS = VARIANT_MODES + VARIANT_MOMENTS
+# Rien de commun avec les autres modes (ni équipe d'en face, ni mates) : ses formulations remplacent les autres.
+STANDALONE_MODE = "arena"
+
+Variants = dict[str, dict[str, tuple[str, ...]]]
 
 
-def load_variants(directory: Path = MESSAGES_DIR) -> dict[str, dict[str, tuple[str, ...]]]:
-    """Formulations par message et par langue.
-
-    `x_<mode>.txt` (`x_ranked.txt`, `x_aram.txt`…) complète `x.txt` avec des formulations propres
-    à un mode de jeu : la clé `x_<mode>` contient les deux, `x` seulement les formulations valables
-    partout.
-    """
-    variants: dict[str, dict[str, tuple[str, ...]]] = {}
+def read_variants(directory: Path = MESSAGES_DIR) -> Variants:
+    """Contenu de chaque fichier, par message et par langue."""
+    files: Variants = {}
     for path in sorted(directory.glob("*/*.txt")):
         lines = (line.strip() for line in path.read_text(encoding="utf-8").splitlines())
         options = tuple(line for line in lines if line and not line.startswith("#"))
-        variants.setdefault(path.stem, {})[path.parent.name] = options
-    for key, texts in variants.items():
-        base_key, _, mode = key.rpartition("_")
-        if mode in VARIANT_MODES and base_key in variants:
-            for lang, extra in texts.items():
-                texts[lang] = variants[base_key].get(lang, ()) + extra
-    return variants
+        files.setdefault(path.stem, {})[path.parent.name] = options
+    return files
 
 
-def variant_key(key: str, mode: str | None) -> str:
-    """`key_<mode>` quand ce mode a ses propres formulations pour ce message, sinon `key`."""
-    return f"{key}_{mode}" if mode and f"{key}_{mode}" in MESSAGE_VARIANTS else key
+def split_key(key: str) -> tuple[str, list[str]]:
+    """« game_started_ranked_again » → (« game_started », [« ranked », « again »])."""
+    contexts: list[str] = []
+    base, _, last = key.rpartition("_")
+    while base and last in VARIANT_CONTEXTS:
+        contexts.insert(0, last)
+        key = base
+        base, _, last = key.rpartition("_")
+    return key, contexts
 
 
+def _merged(files: Variants, key: str, lang: str) -> tuple[str, ...]:
+    base, contexts = split_key(key)
+    general = () if STANDALONE_MODE in contexts else files.get(base, {}).get(lang, ())
+    return sum((files[f"{base}_{context}"].get(lang, ()) for context in contexts), general)
+
+
+def load_variants(directory: Path = MESSAGES_DIR) -> Variants:
+    """Formulations par message et par langue.
+
+    `x_<contexte>.txt` (`x_ranked.txt`, `x_night.txt`…) complète `x.txt` avec des formulations vraies
+    seulement dans ce contexte : la clé `x_<contexte>` contient les deux, `x` seulement les formulations
+    valables partout. L'Arène, elle, n'utilise que son fichier.
+    """
+    files = read_variants(directory)
+    return {key: {lang: _merged(files, key, lang) for lang in texts} for key, texts in files.items()}
+
+
+def variant_key(key: str, *contexts: str | None) -> str:
+    """`key` suivi des contextes qui ont leurs propres formulations pour ce message."""
+    return "_".join([key, *(c for c in contexts if c and f"{key}_{c}" in MESSAGE_VARIANTS)])
+
+
+VARIANT_FILES = read_variants()
 MESSAGE_VARIANTS = load_variants()
+
+
+@cache
+def variant_options(lang: str, key: str) -> tuple[str, ...]:
+    """Formulations de `key`, contextes compris (français si la langue manque)."""
+    return _merged(VARIANT_FILES, key, lang) or _merged(VARIANT_FILES, key, DEFAULT_LANGUAGE)
+
 
 VOWELS = ("A", "E", "É", "I", "O", "U")
 MONTHS = {
@@ -579,14 +614,12 @@ def t(lang: str, key: str, **kwargs: object) -> str:
 
 
 def variant_count(lang: str, key: str) -> int:
-    texts = MESSAGE_VARIANTS[key]
-    return len(texts.get(lang) or texts[DEFAULT_LANGUAGE])
+    return len(variant_options(lang, key))
 
 
 def variant(lang: str, key: str, index: int, **kwargs: object) -> str:
     """Une des formulations de `key` : la n° `index` (modulo leur nombre)."""
-    texts = MESSAGE_VARIANTS[key]
-    options = texts.get(lang) or texts[DEFAULT_LANGUAGE]
+    options = variant_options(lang, key)
     return _fill(lang, options[index % len(options)], kwargs)
 
 
@@ -596,20 +629,20 @@ class VariantPicker:
     L'historique est tenu par « portée » (en pratique, le serveur Discord) et par message :
     la moitié des formulations d'un message, les plus récentes, sont exclues du tirage.
     Deux messages de suite sont donc toujours différents, et avec 6 formulations,
-    trois messages de suite aussi.
+    trois messages de suite aussi. Les contextes d'un même message (classée, nuit…) partagent leur historique.
     """
 
     def __init__(self, rng: random.Random | None = None) -> None:
         self._rng = rng or random.Random()
-        self._recent: dict[tuple[Hashable, str], deque[int]] = defaultdict(deque)
+        self._recent: dict[tuple[Hashable, str], deque[str]] = defaultdict(deque)
 
     def index(self, scope: Hashable, lang: str, key: str) -> int:
-        count = variant_count(lang, key)
-        recent = self._recent[(scope, key)]
-        candidates = [i for i in range(count) if i not in recent] or list(range(count))
+        options = variant_options(lang, key)
+        recent = self._recent[(scope, split_key(key)[0])]
+        candidates = [i for i, text in enumerate(options) if text not in recent] or list(range(len(options)))
         index = self._rng.choice(candidates)
-        recent.append(index)
-        while len(recent) > count // 2:
+        recent.append(options[index])
+        while len(recent) > len(options) // 2:
             recent.popleft()
         return index
 
