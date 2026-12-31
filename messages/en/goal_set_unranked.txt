@@ -1,20 +1,20 @@
-Unranked and aiming for {target}. Play your placements first.
+Unranked and aiming for {target}. Finish your placements first.
 {target}? Get a rank first.
-Goal {target}, zero ranked games. Ok.
+Goal {target}, zero rank. Ok.
 {target}. Placements will decide, good luck.
 Unranked → {target}. Go queue.
 {target} with no rank. We judge after placements.
-Goal {target}. Start with one ranked game.
+Goal {target}. Start with the placements.
 Unranked → {target}. Scared of the queue?
-{target}? Leave normals, then.
+{target}? Go ranked, then.
 Goal {target}. Placements, now.
 Unranked → {target}. Hands check pending.
 {target}. Ok, show the gameplay.
 Goal {target}. Current aura: zero.
 Unranked → {target}. Smurf or cap?
-{target}? Five placements, then we talk.
+{target}? Finish your placements, then we talk.
 Goal {target}. Total mystery.
-Unranked → {target}. Don't go 0-5.
+Unranked → {target}. Don't throw your placements.
 {target} from nothing. Place your bets.
 Goal {target}. Stick to your mains and go.
 Unranked → {target}. The real elo is about to drop.
@@ -22,4 +22,4 @@ Unranked → {target}. The real elo is about to drop.
 Goal {target}. Get one LP first.
 Unranked → {target}. No first timing in placements.
 {target}. Noted, screenshotted, waiting.
-Goal {target}. Lock in from game one.
+Goal {target}. Lock in for placements.

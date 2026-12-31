@@ -1,10 +1,10 @@
 {wins_then}W-{losses_then}L after {stop}, then {wins}W-{losses}L. What a comeback.
 From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Mental of steel.
 {wins_then}W-{losses_then}L after {stop}, {wins}W-{losses}L at the end. +1000 aura.
-Started {wins_then}W-{losses_then}L, ended {wins}W-{losses}L. No ff.
-{wins}W-{losses}L after a disaster start. Clutch.
+Fell to {wins_then}W-{losses_then}L, ended {wins}W-{losses}L. No ff.
+{wins}W-{losses}L after a disaster. Clutch.
 Cooked at {wins_then}W-{losses_then}L. Then boom, {wins}W-{losses}L.
-{wins_then}W-{losses_then}L early. {wins}W-{losses}L. Locked in.
+{wins_then}W-{losses_then}L, then {wins}W-{losses}L. Locked in.
 From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Main character.
 {wins}W-{losses}L. The tilt lost.
 {wins_then}W-{losses_then}L, then {wins}W-{losses}L. Absolute cinema.
@@ -21,5 +21,5 @@ From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Haters in shambles.
 Was {wins_then}W-{losses_then}L. Now {wins}W-{losses}L. We're so back.
 {wins_then}W-{losses_then}L → {wins}W-{losses}L. Never ff.
 {wins}W-{losses}L after {wins_then}W-{losses_then}L. Whose hands were those?
-Start: {wins_then}W-{losses_then}L. End: {wins}W-{losses}L. Massive W.
+Low point: {wins_then}W-{losses_then}L. End: {wins}W-{losses}L. Massive W.
 {wins}W-{losses}L. And now we stop. Seriously.

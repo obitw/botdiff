@@ -3,7 +3,7 @@
 {time} of play. Did you eat?
 {games}. Addiction is real.
 {games} in {time}. Certified no life.
-{time} non-stop. The bed is looking for you.
+{time} non-stop. The chair gave up.
 {games} in a row. We need to talk.
 {games}, {time}. Even pros take breaks.
 {time} of gaming. When's the shower?
@@ -15,11 +15,11 @@
 {time} in a row. Drink water.
 {games}. Should we call someone?
 {games} in {time}. Bot farm behavior.
-{time} of play. It was nice outside.
+{time} of play. Outside exists.
 {games}. No thoughts left in there.
-{games}, {time}. Log off, please.
+{games}, {time}. Should've logged off sooner.
 {time} session. The back is gone.
 {games} in {time}. Uninstall speedrun.
-{games}. School tomorrow?
-{time} of play. Respect, but sleep.
+{games}. Got a life on the side?
+{time} of play. Respect, but stop.
 {games}, {time}. Locked in, a bit too much.

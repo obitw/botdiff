@@ -10,7 +10,7 @@
 🚨 **{player}**, {count} losses. We can smell the next one.
 🚨 {count} losses in a row. **{player}** is officially in loser queue.
 🚨 **{player}**, {count} losses. -4000 aura.
-🚨 {count} losses in a row for **{player}**. Go to bed.
+🚨 {count} losses in a row for **{player}**. Take a break. Mandatory.
 🚨 **{player}**, {count} losses. Change champ, role, or game.
 🚨 {count} losses in a row. Is **{player}** playing with their feet?
 🚨 **{player}** is on {count} losses. Nobody say anything.

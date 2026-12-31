@@ -1,7 +1,7 @@
 🔥 {who} **{player}** est à **{remaining} LP** de **{target}**. Lock in !
 🔥 {who} **{remaining} LP** avant **{target}**. **{player}**, choke pas.
 🔥 {who} **{player}**, **{target}** dans **{remaining} LP**. Pas de first time.
-🔥 {who} Plus que **{remaining} LP** pour **{target}**. **{player}** cuisine.
+🔥 {who} Plus que **{remaining} LP** pour **{target}**. **{player}**, ça chauffe.
 🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Interdit de flop.
 🔥 {who} **{target}** à **{remaining} LP**. **{player}**, c'est maintenant.
 🔥 {who} **{player}**, encore **{remaining} LP** et c'est **{target}**. Go.
@@ -13,7 +13,7 @@
 🔥 {who} **{player}** est à **{remaining} LP** de **{target}**. On regarde.
 🔥 {who} **{target}** arrive : **{remaining} LP**. **{player}**, respire.
 🔥 {who} **{player}**, **{remaining} LP** pour **{target}**. Try hard.
-🔥 {who} Une ou deux wins et **{player}** est **{target}** (**{remaining} LP**).
+🔥 {who} Une bonne série et **{player}** est **{target}** (**{remaining} LP**).
 🔥 {who} **{player}** à **{remaining} LP** de **{target}**. Ça va choke ?
 🔥 {who} **{remaining} LP** avant **{target}**. Dodge les trolls, **{player}**.
 🔥 {who} **{player}**, **{target}** est là : **{remaining} LP**. Finis le taf.

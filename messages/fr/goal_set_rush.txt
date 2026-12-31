@@ -1,25 +1,25 @@
-~{wins} en {days} j pour {target}. Dors pas.
-{target} en {days} j ? ~{wins}. No shot.
-~{wins} en {days} j pour {target}. T'as une vie ? Plus maintenant.
-{target}, {days} j, ~{wins}. C'est mort, mais go.
-~{wins} en {days} j. Pour {target}, faut queue en dormant.
-{target} en {days} j ? T'as vu le nombre de games ?
-~{wins} en {days} j pour {target}. Speedrun any%.
-{target} en {days} j. ~{wins}. Appelle ton patron.
-~{wins} en {days} j pour {target}. Zéro lose autorisée.
-{target}, {days} j. ~{wins}. Le mental va exploser.
-~{wins} en {days} j. {target}, c'est cuit d'avance.
-{target} en {days} j ? ~{wins}. Copium.
-~{wins} en {days} j pour {target}. Même un bot tient pas.
-{target} en {days} j. ~{wins}. Achète du Red Bull.
-~{wins} en {days} j pour {target}. Mode no life.
-{target}, {days} j, ~{wins}. Tu sais compter ?
-~{wins} en {days} j. {target} ou burn-out.
-{target} en {days} j ? ~{wins}. Recule la date, vite.
-~{wins} en {days} j pour {target}. Streame ça, au moins.
-{target} en {days} j. ~{wins}. Adieu l'école, adieu le taf.
-~{wins} en {days} j pour {target}. On te regarde craquer.
-{target}, {days} j. ~{wins}. Le tilt va être légendaire.
-~{wins} en {days} j. Pour {target}, faut cheat.
-{target} en {days} j ? ~{wins}. Audacieux de fou.
-~{wins} en {days} j pour {target}. Queue up, là, maintenant.
+~{wins} en {days} pour {target}. Dors pas.
+{target} en {days} ? ~{wins}. No shot.
+~{wins} en {days} pour {target}. T'as une vie ? Plus maintenant.
+{target}, {days}, ~{wins}. C'est mort, mais go.
+~{wins} en {days}. Pour {target}, faut queue en dormant.
+{target} en {days} ? T'as vu le nombre de games ?
+~{wins} en {days} pour {target}. Speedrun any%.
+{target} en {days}. ~{wins}. Appelle ton patron.
+~{wins} en {days} pour {target}. Zéro lose autorisée.
+{target}, {days}. ~{wins}. Le mental va exploser.
+~{wins} en {days}. {target}, c'est cuit d'avance.
+{target} en {days} ? ~{wins}. Copium.
+~{wins} en {days} pour {target}. Même un bot tient pas.
+{target} en {days}. ~{wins}. Achète du Red Bull.
+~{wins} en {days} pour {target}. Mode no life.
+{target}, {days}, ~{wins}. Tu sais compter ?
+~{wins} en {days}. {target} ou burn-out.
+{target} en {days} ? ~{wins}. Recule la date, vite.
+~{wins} en {days} pour {target}. Streame ça, au moins.
+{target} en {days}. ~{wins}. Adieu l'école, adieu le taf.
+~{wins} en {days} pour {target}. On te regarde craquer.
+{target}, {days}. ~{wins}. Le tilt va être légendaire.
+~{wins} en {days}. Pour {target}, faut cheat.
+{target} en {days} ? ~{wins}. Audacieux de fou.
+~{wins} en {days} pour {target}. Queue up, là, maintenant.

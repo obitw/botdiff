@@ -1,25 +1,25 @@
 {wins}V-{losses}D. Dans le vert, on prend.
 {wins}V-{losses}D. Ça a cuisiné.
 {wins}V-{losses}D. C'est propre.
-{wins}V-{losses}D. Bonne soirée, GG.
+{wins}V-{losses}D. Bonne session, GG.
 {wins}V-{losses}D. Un W, c'est un W.
 {wins}V-{losses}D. Le mental tient.
 {wins}V-{losses}D. +300 aura.
-{wins}V-{losses}D. Arrête-toi là, stp.
+{wins}V-{losses}D. Stop au bon moment.
 {wins}V-{losses}D. Positif. Incroyable.
 {wins}V-{losses}D. Solide.
-{wins}V-{losses}D. Les mates étaient humains ce soir.
+{wins}V-{losses}D. Les mates étaient humains, pour une fois.
 {wins}V-{losses}D. Lock in réussi.
 {wins}V-{losses}D. Validé.
-{wins}V-{losses}D. On signe pour ça tous les soirs.
+{wins}V-{losses}D. On signe pour ça tous les jours.
 {wins}V-{losses}D. Ça passe crème.
 {wins}V-{losses}D. Diff, la plupart du temps.
-{wins}V-{losses}D. Requeue demain, pas ce soir.
+{wins}V-{losses}D. Partir sur du vert, c'est un skill.
 {wins}V-{losses}D. Pas une masterclass, mais ça paie.
 {wins}V-{losses}D. Clean.
 {wins}V-{losses}D. Les loses, on dira que c'était les mates.
-{wins}V-{losses}D. Dodo la tête haute.
+{wins}V-{losses}D. Déco la tête haute.
 {wins}V-{losses}D. Go next, dans le bon sens.
 {wins}V-{losses}D. Tranquille.
 {wins}V-{losses}D. On a vu pire. Souvent.
-{wins}V-{losses}D. Free soirée.
+{wins}V-{losses}D. Free session.

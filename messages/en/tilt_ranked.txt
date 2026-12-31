@@ -1,6 +1,6 @@
-🚨 **{player}**, {count} ranked losses. The LP is crying.
-🚨 {count} ranked losses in a row. **{player}** is hardstuck for life.
-🚨 **{player}**, {count} ranked losses. You are the elo hell.
-🚨 {count} ranked losses. **{player}** is giving out free LP.
-🚨 **{player}**, {count} ranked losses. Climbing downwards.
-🚨 {count} ranked losses. **{player}**, go play ARAM.
+🚨 **{player}**, {count} losses in a row. The LP is crying.
+🚨 {count} losses in a row. **{player}** is hardstuck for life.
+🚨 **{player}**, {count} losses. You are the elo hell.
+🚨 {count} losses in a row. **{player}** is giving out free LP.
+🚨 **{player}**, {count} losses. Climbing downwards.
+🚨 {count} losses in a row. **{player}**, go play ARAM.

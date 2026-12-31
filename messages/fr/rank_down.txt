@@ -15,7 +15,7 @@
 📉 {name} descend **{new}**. Le climb, c'est de l'autre côté.
 📉 {name} drop **{new}**. Mental boom en cours.
 📉 {name} est **{new}**. C'est là son vrai elo.
-📉 {name} retombe **{new}**. Fallait s'arrêter hier.
+📉 {name} retombe **{new}**. Fallait s'arrêter avant.
 📉 {old} ➔ **{new}**. {name}, c'est chaud là.
 📉 {name} drop **{new}**. Free LP pour tout le monde.
 📉 {name} descend **{new}**. Le flop est officiel.

@@ -816,6 +816,15 @@ class Database:
         ).fetchone()
         return row[0]
 
+    def last_game(self, puuid: str, guild_id: int) -> tuple[str, int] | None:
+        """(match, fin) de la dernière partie enregistrée : ni ARAM, ni Arène."""
+        row = self.conn.execute(
+            "SELECT match_id, ended_at FROM match_results WHERE puuid = ? AND guild_id = ?"
+            " ORDER BY ended_at DESC LIMIT 1",
+            (puuid, guild_id),
+        ).fetchone()
+        return (row["match_id"], row["ended_at"]) if row else None
+
     def session_recap_at(self, puuid: str, guild_id: int) -> int | None:
         row = self.conn.execute(
             "SELECT session_recap_at FROM tracked_players WHERE puuid = ? AND guild_id = ?",

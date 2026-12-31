@@ -1,11 +1,11 @@
 {wins_then}V-{losses_then}D après {stop}, {wins}V-{losses}D à la fin. Fallait stop.
 De {wins_then}V-{losses_then}D à {wins}V-{losses}D. « Une dernière », hein ?
 {wins_then}V-{losses_then}D, puis {wins}V-{losses}D. Gros choke.
-{wins}V-{losses}D. C'était parfait après {stop}.
+{wins}V-{losses}D. C'était bien après {stop}.
 {wins_then}V-{losses_then}D → {wins}V-{losses}D. Le go next de trop.
-Fallait dormir à {wins_then}V-{losses_then}D. Maintenant c'est {wins}V-{losses}D.
-{wins}V-{losses}D. Tout rendu, avec les intérêts.
-{wins_then}V-{losses_then}D : dodo. {wins}V-{losses}D : tilt.
+Fallait partir à {wins_then}V-{losses_then}D. Maintenant c'est {wins}V-{losses}D.
+{wins}V-{losses}D. Des wins rendues gratuitement.
+{wins_then}V-{losses_then}D : stop. {wins}V-{losses}D : tilt.
 De {wins_then}V-{losses_then}D à {wins}V-{losses}D. -1000 aura.
 {wins}V-{losses}D. Le mental a lâché après {stop}.
 {wins_then}V-{losses_then}D, et ça a requeue. {wins}V-{losses}D. Pourquoi ?
@@ -14,7 +14,7 @@ De {wins_then}V-{losses_then}D à {wins}V-{losses}D. -1000 aura.
 C'était {wins_then}V-{losses_then}D. C'est {wins}V-{losses}D. Aïe.
 {wins_then}V-{losses_then}D, puis le int. {wins}V-{losses}D.
 Main character à {wins_then}V-{losses_then}D, NPC à {wins}V-{losses}D.
-{wins}V-{losses}D. Après {stop}, c'était que du flop.
+{wins}V-{losses}D. Après {stop}, ça a flop.
 {wins_then}V-{losses_then}D → {wins}V-{losses}D. Skill issue : savoir s'arrêter.
 De {wins_then}V-{losses_then}D à {wins}V-{losses}D. Chute libre.
 {wins}V-{losses}D. Alt+F4 existait à {wins_then}V-{losses_then}D.

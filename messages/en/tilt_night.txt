@@ -1,0 +1,4 @@
+🚨 {count} losses in a row for **{player}**. Go to bed.
+🚨 **{player}**, {count} losses. Sleep. Seriously.
+🚨 {count} losses in a row. **{player}**, tonight is cooked.
+🚨 {count} losses for **{player}**. Bedtime.

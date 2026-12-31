@@ -1,6 +1,6 @@
 ❄️ {names} est en ARAM. Go full AP.
-❄️ {names} est en ARAM. Team full mêlée incoming.
-❄️ {names} est en ARAM. Le reroll va être claqué.
+❄️ {names} est en ARAM. Prédiction : team full mêlée.
+❄️ {names} est en ARAM. Le reroll était sûrement claqué.
 ❄️ {names} est en ARAM. Mark, dash, mort. On répète.
 ❄️ {names} lance une ARAM. « Juste pour chill ». Mytho.
 ❄️ {names} est en ARAM. Lâchez les packs de soin.

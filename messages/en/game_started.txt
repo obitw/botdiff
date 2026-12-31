@@ -1,28 +1,28 @@
 # Live alert: a tracked player starts a game. {names}: name already in bold.
 🎮 {names} is in game. Lock in.
-🎮 {names} queued again. Touching grass can wait.
 🎮 {names} is in game. Place your bets.
 🎮 {names} is in game. Hard carry or hard int, no in between.
 🎮 {names} is in game. Good luck to the mates.
-🎮 {names} said "last one". Cap.
-🎮 {names} is in game. No warm-up, obviously.
 🎮 {names} is in game. /mute all.
-🎮 {names} is in game. Mental still intact, for now.
 🎮 {names} queued up. Who let this happen?
-🎮 {names} is in game. ff15 or masterclass.
+🎮 {names} is in game. Carry or get carried.
 🎮 {names} is in game. Prediction: int.
 🎮 {names} is in game. Prediction: gap.
 🎮 {names} is in game. Tryhard mode on.
 🎮 {names} queued up. Aura is on the line.
 🎮 {names} is in game. Don't flop.
-🎮 {names} queued again. This is a full-time job now.
 🎮 {names} is in game. Clip everything.
 🎮 {names} is in game. Main character energy.
 🎮 {names} queued up. Someone's getting flamed.
 🎮 {names} is in game. Let them cook.
 🎮 {names} is in game. Trust. Or don't.
-🎮 {names} is in game. No trolling this time.
+🎮 {names} is in game. No trolling.
 🎮 {names} queued up. The "go next" is loading.
 🎮 {names} is in game. We're so back. Or so over.
 🎮 {names} is in game. Chat, is this a win?
-🎮 {names} is in game. Good luck to the other four.
+🎮 {names} is in game. Go get that W.
+🎮 {names} is in game. Make some noise.
+🎮 {names} is in game. The report is already typed.
+🎮 {names} is in game. Go cook.
+🎮 {names} is in game. We're watching.
+🎮 {names} queued up. Easy on the pings.

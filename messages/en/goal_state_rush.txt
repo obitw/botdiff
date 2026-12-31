@@ -1,25 +1,25 @@
-~{wins} in {days} days. Don't sleep.
-{days} days, ~{wins}. That's tough.
-~{wins} in {days} days. Queue up, now.
-{days} days left. ~{wins}. Panic.
-~{wins} in {days} days. Zero losses allowed.
-{days} days for ~{wins}. Copium.
-~{wins} in {days} days. Cancel your plans.
-{days} days left. ~{wins}. Tryhard.
-~{wins} in {days} days. Smells like ff.
-{days} days, ~{wins}. No life mode.
-~{wins} in {days} days. Speedrun.
-{days} days left for ~{wins}. Lock in or shame.
-~{wins} in {days} days. No shot, but go.
-{days} days. ~{wins}. Strong mental needed.
-~{wins} in {days} days. Should've started earlier.
-{days} days left. ~{wins}. Tick tock.
-~{wins} in {days} days. Find a duo, quick.
-{days} days for ~{wins}. Clutch time.
-~{wins} in {days} days. Grass comes later.
-{days} days left. ~{wins}. Get sweaty.
-~{wins} in {days} days. No room to int.
-{days} days, ~{wins}. Place your bets.
-~{wins} in {days} days. This ends in tilt.
-{days} days left for ~{wins}. It's now.
-~{wins} in {days} days. Energy drinks and mute all.
+~{wins} in {days}. Don't sleep.
+{days}, ~{wins}. That's tough.
+~{wins} in {days}. Queue up, now.
+{days} left. ~{wins}. Panic.
+~{wins} in {days}. Zero losses allowed.
+{days} for ~{wins}. Copium.
+~{wins} in {days}. Cancel your plans.
+{days} left. ~{wins}. Tryhard.
+~{wins} in {days}. Smells like ff.
+{days}, ~{wins}. No life mode.
+~{wins} in {days}. Speedrun.
+{days} left for ~{wins}. Lock in or shame.
+~{wins} in {days}. No shot, but go.
+{days}. ~{wins}. Strong mental needed.
+~{wins} in {days}. Should've started earlier.
+{days} left. ~{wins}. Tick tock.
+~{wins} in {days}. Find a duo, quick.
+{days} for ~{wins}. Clutch time.
+~{wins} in {days}. Grass comes later.
+{days} left. ~{wins}. Get sweaty.
+~{wins} in {days}. No room to int.
+{days}, ~{wins}. Place your bets.
+~{wins} in {days}. This ends in tilt.
+{days} left for ~{wins}. It's now.
+~{wins} in {days}. Energy drinks and mute all.

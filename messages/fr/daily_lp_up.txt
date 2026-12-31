@@ -1,15 +1,15 @@
-+{lp} LP aujourd'hui. Le serveur cuisine.
-+{lp} LP. C'est un W collectif.
-+{lp} LP pour le serveur. Free elo.
-+{lp} LP. On lâche rien.
++{lp} LP sur la journée. Ça a cuisiné.
++{lp} LP. Journée validée.
++{lp} LP. Free elo.
 +{lp} LP. Le grind paie.
-+{lp} LP aujourd'hui. Qui a carry ?
-+{lp} LP. Personne n'a int, incroyable.
-+{lp} LP. L'aura du serveur monte.
-+{lp} LP. Masterclass collective.
++{lp} LP. Ça climb.
++{lp} LP. L'aura monte.
 +{lp} LP. L'elo hell recule.
-+{lp} LP. Screen, ça durera pas.
++{lp} LP. Screen, ça va pas durer.
 +{lp} LP. C'est propre.
-+{lp} LP. Tout le monde a lock in.
-+{lp} LP. On prend, go next.
-+{lp} LP. Même les hardstuck ont grimpé.
++{lp} LP. On prend.
++{lp} LP. Lock in réussi.
++{lp} LP. Énorme W.
++{lp} LP. Winner queue confirmée.
++{lp} LP dans la poche. GG.
++{lp} LP. Les haters en PLS.

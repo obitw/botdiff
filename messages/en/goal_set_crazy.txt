@@ -7,7 +7,7 @@
 {target} in ~{wins}. Unhinged.
 ~{wins} for {target}. Even Faker would say no.
 {target}? ~{wins}. With that KDA?
-~{wins} for {target}. Go to bed.
+~{wins} for {target}. Come back down.
 {target} in ~{wins}. What was in that patch?
 ~{wins} for {target}. Straight to the screenshot folder.
 {target}? ~{wins}. In how many lifetimes?
@@ -15,7 +15,7 @@
 {target} in ~{wins}. Nobody signed off on this.
 ~{wins} for {target}. You can still change it.
 {target}? ~{wins}. That's not how normals work.
-~{wins} for {target}. 3 am idea.
+~{wins} for {target}. What is this idea?
 {target} in ~{wins}. No shot.
 ~{wins} for {target}. Touch grass first.
 {target}? ~{wins}. That's fanfic.

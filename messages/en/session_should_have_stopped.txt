@@ -1,11 +1,11 @@
 {wins_then}W-{losses_then}L after {stop}, {wins}W-{losses}L at the end. Should've stopped.
 From {wins_then}W-{losses_then}L to {wins}W-{losses}L. "One last game", huh?
 {wins_then}W-{losses_then}L, then {wins}W-{losses}L. Massive choke.
-{wins}W-{losses}L. It was perfect after {stop}.
+{wins}W-{losses}L. It was fine after {stop}.
 {wins_then}W-{losses_then}L → {wins}W-{losses}L. One "go next" too many.
-Should've slept at {wins_then}W-{losses_then}L. Now it's {wins}W-{losses}L.
-{wins}W-{losses}L. Gave it all back, with interest.
-{wins_then}W-{losses_then}L: bed. {wins}W-{losses}L: tilt.
+Should've left at {wins_then}W-{losses_then}L. Now it's {wins}W-{losses}L.
+{wins}W-{losses}L. Gave wins back for free.
+{wins_then}W-{losses_then}L: stop. {wins}W-{losses}L: tilt.
 From {wins_then}W-{losses_then}L to {wins}W-{losses}L. -1000 aura.
 {wins}W-{losses}L. The mental broke after {stop}.
 {wins_then}W-{losses_then}L, and they requeued. {wins}W-{losses}L. Why?
@@ -14,7 +14,7 @@ From {wins_then}W-{losses_then}L to {wins}W-{losses}L. -1000 aura.
 Was {wins_then}W-{losses_then}L. Now {wins}W-{losses}L. Ouch.
 {wins_then}W-{losses_then}L, then the int. {wins}W-{losses}L.
 Main character at {wins_then}W-{losses_then}L, NPC at {wins}W-{losses}L.
-{wins}W-{losses}L. After {stop}, pure flop.
+{wins}W-{losses}L. After {stop}, it flopped.
 {wins_then}W-{losses_then}L → {wins}W-{losses}L. Skill issue: stopping.
 From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Free fall.
 {wins}W-{losses}L. Alt+F4 existed at {wins_then}W-{losses_then}L.

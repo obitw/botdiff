@@ -3,13 +3,13 @@
 📉 {name} est **{new}**. Prochain arrêt : {below}.
 📉 {name} drop **{new}**. Ça sent {below}.
 📉 {old} ➔ **{new}**. {name}, regarde pas en bas, y a {below}.
-📉 {name} est **{new}**. Encore un flop et c'est {below}.
+📉 {name} est **{new}**. Encore quelques flops et c'est {below}.
 📉 {name} drop **{new}**. Coucou {below}.
 📉 {name} retombe **{new}**. Mode survie avant {below}.
-📉 {name} est **{new}**. Bientôt {below}, on le sent.
+📉 {name} est **{new}**. À ce rythme, bientôt {below}.
 📉 {old} ➔ **{new}**. {name} speedrun vers {below}.
 📉 {name} drop **{new}**. Dernière marche avant {below}.
 📉 {name} descend **{new}**. Lock in, sinon {below}.
-📉 {name} est **{new}**. Un mauvais draft et c'est {below}.
+📉 {name} est **{new}**. Une mauvaise série et c'est {below}.
 📉 {name} drop **{new}**. Y a plus que ça avant {below}.
 📉 {name} retombe **{new}**. Quelqu'un a commandé {below} ?

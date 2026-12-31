@@ -86,7 +86,9 @@ async def _game(
 ) -> Example:
     first = players[0].puuid
     embeds, files, _ = await build_match_embed(match, players, {first: streak}, {first: lp}, ctx.lang)
-    text = alert_text(match, players, ctx.picker, ctx.guild_id, ctx.lang, ctx.signed, {first: streak})
+    text = alert_text(
+        match, players, ctx.picker, ctx.guild_id, ctx.lang, ctx.signed, {first: streak}, {first: lp}
+    )
     view = None
     if details:  # le bouton montre la partie d'exemple : seulement si ses stats n'ont pas changé
         view = discord.ui.View(timeout=None)
@@ -130,7 +132,9 @@ async def _live(ctx: Context) -> Example:
     seat = LiveParticipant(ctx.player.puuid, AHRI_ID, 100)
     game = LiveGame(0, QUEUE_RANKED_SOLO, "MATCHED_GAME", "CLASSIC", (seat,), int(time.time()))
     embed, files = await build_live_card(game, [ctx.tracked(Rank("GOLD", "II", 54), 3)], ctx.lang)
-    text = ctx.pick(variant_key("game_started", game.mode), names=ctx.player.cited(ctx.signed))
+    text = ctx.pick(
+        variant_key("game_started", game.mode, "again", "winning"), names=ctx.player.cited(ctx.signed)
+    )
     # Partie inconnue du bot : cliquer répond que les votes sont fermés.
     return Example(text, [embed], files, prediction_view(0, {100}, ctx.lang))
 

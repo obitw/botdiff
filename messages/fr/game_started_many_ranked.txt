@@ -3,4 +3,5 @@
 🎮 {names} lancent une ranked. Les LP sont en danger.
 🎮 {names} sont en ranked. Pas de first time, hein ?
 🎮 {names} sont en ranked. Free LP, mais pour qui ?
-🎮 {names} retournent en elo hell.
+🎮 {names} sont en elo hell. Force.
+🎮 {names} sont en ranked. ff15 ou masterclass, pas d'entre-deux.

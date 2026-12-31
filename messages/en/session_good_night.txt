@@ -1,0 +1,4 @@
+{wins}W-{losses}L. Good evening, GG.
+{wins}W-{losses}L. Human teammates tonight.
+{wins}W-{losses}L. Go to bed proud.
+{wins}W-{losses}L. Free evening.

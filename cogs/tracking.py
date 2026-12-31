@@ -23,19 +23,19 @@ from embeds.alerts import Cards, build_goal_reached_card, build_rank_change_card
 from embeds.daily_lp import build_daily_lp_card
 from embeds.goals import build_goals_card
 from embeds.leaderboard import build_week_cards
-from embeds.live import build_live_card
+from embeds.live import build_live_card, live_key
 from embeds.match import alert_text, build_match_embed
 from embeds.message import card_message
 from embeds.predictions import prediction_result_text, prediction_view
 from embeds.session import build_session_card
 from goals import Goal, GoalStatus, State, evaluate, player_rank, target_label, total_lp
-from i18n import DEFAULT_LANGUAGE, t, variant_key
+from i18n import DEFAULT_LANGUAGE, t
 from leaderboard import TIMEZONE, Week, counts_for_leaderboard
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, LiveGame, Match, match_sort_key
 from predictions import predictable_teams, winning_team
 from ranks import LpChange, Rank, RankChange, detect_rank_change, ranks_from_entries, short_label
 from riot_api import RiotAPIError
-from sessions import finished_sessions, worth_a_recap
+from sessions import SESSION_GAP, finished_sessions, worth_a_recap
 from webhooks import Sender
 
 if TYPE_CHECKING:
@@ -64,6 +64,11 @@ IDLE_RECHECK_SECONDS = 10 * 60
 RIOT_ID_REFRESH_SECONDS = 24 * 3600
 RIOT_ID_REFRESH_PER_CYCLE = 5
 # Récap du classement de la semaine écoulée, chaque lundi à cette heure.
+# Phrase de l'alerte de début de partie : au-delà de cette pause, c'est la première partie ; en dessous de
+# SESSION_GAP, « ça relance ». Entre les deux, on ne dit rien.
+FIRST_GAME_GAP = 6 * 3600
+LOSING_STREAK, WINNING_STREAK = -2, 3
+
 WEEKLY_RECAP_TIME = dtime(hour=10, tzinfo=TIMEZONE)
 # Point quotidien sur les objectifs de rang.
 GOAL_REMINDER_TIME = dtime(hour=19, tzinfo=TIMEZONE)
@@ -84,6 +89,8 @@ class PlayerActivity:
         self.last_in_game: dict[str, float] = {}
         self.ids_checked: dict[str, float] = {}
         self.riot_id_checked: dict[str, float] = {}
+        # Dernière partie terminée (match, fin), tous modes : la base ne garde ni l'ARAM ni l'Arène.
+        self.last_game: dict[str, tuple[str, int]] = {}
 
     def riot_id_due(self, puuid: str, now: float) -> bool:
         return now - self.riot_id_checked.get(puuid, -math.inf) >= RIOT_ID_REFRESH_SECONDS
@@ -634,6 +641,9 @@ class TrackingCog(commands.Cog):
     ) -> None:
         lp_deltas = lp_deltas or {}
         guild_id = players[0].guild_id
+        if match.ended_at is not None:
+            for player in players:
+                self.activity.last_game[player.puuid] = match.match_id, match.ended_at
         # Pas d'alerte pour un remake : il ne compte nulle part.
         players = [
             p
@@ -661,7 +671,7 @@ class TrackingCog(commands.Cog):
             lang=lang,
         )
         sender = await self.bot.senders.get(channel, refs)
-        intro = alert_text(match, refs, self.bot.variants, guild_id, lang, sender is not None, streaks)
+        intro = alert_text(match, refs, self.bot.variants, guild_id, lang, sender is not None, streaks, lp)
         if game_id is not None:
             votes = self.bot.db.settle_predictions(guild_id, game_id, winning_team(match), match.ended_at)
             if votes:
@@ -721,11 +731,34 @@ class TrackingCog(commands.Cog):
             player.streak = min(player.streak, 0) - 1
         self.bot.db.update_streak(player.puuid, player.guild_id, player.streak)
 
+    def _moments(self, player: TrackedPlayer, game: LiveGame, now: float) -> list[str]:
+        """Ce qu'on sait du joueur quand il lance `game` : première partie, relance, série en cours
+        (i18n.VARIANT_MOMENTS). Vide dans le doute. `player.live_game_id` : encore la partie d'avant."""
+        counted = self.bot.db.last_game(player.puuid, player.guild_id)
+        last = self.activity.last_game.get(player.puuid) or counted
+        # Des parties inconnues depuis (bot arrêté, partie pas encore publiée par Riot) : on ne dit rien.
+        if last is None or last[0] != player.last_match_id:
+            return []
+        if player.live_game_id is not None and player.live_game_id > match_sort_key(last[0]):
+            return []
+        pause = (game.started_at or now) - last[1]
+        if pause >= FIRST_GAME_GAP:
+            return ["first"]
+        if pause > SESSION_GAP:
+            return []
+        # La série ne compte ni l'ARAM ni l'Arène : on n'en parle que juste après une partie qui compte.
+        if counted is None or counted[0] != last[0]:
+            return ["again"]
+        if player.streak <= LOSING_STREAK:
+            return ["again", "losing"]
+        return ["again", "winning"] if player.streak >= WINNING_STREAK else ["again"]
+
     async def _post_live_alerts(
         self, guild_id: int, players: list[TrackedPlayer], channel: Any, cache: CycleCache
     ) -> None:
         """Une alerte par partie qui vient de commencer (les joueurs suivis d'une même partie ensemble)."""
         games: dict[int, LiveGame] = {}
+        moments: dict[str, list[str]] = {}
         new_players: dict[int, list[TrackedPlayer]] = defaultdict(list)
         for player in players:
             try:
@@ -738,6 +771,7 @@ class TrackingCog(commands.Cog):
                 continue
             if game is None or game.game_id == player.live_game_id:
                 continue
+            moments[player.puuid] = self._moments(player, game, cache.now)
             # Retenue même sans alerte (partie personnalisée…) : on ne la redemande pas à Riot pour rien.
             self.bot.db.update_live_game(player.puuid, guild_id, game.game_id)
             player.live_game_id = game.game_id
@@ -756,7 +790,8 @@ class TrackingCog(commands.Cog):
             refs = [p.ref for p in game_players]
             sender = await self.bot.senders.get(channel, refs)
             names = ", ".join(ref.cited(signed=sender is not None) for ref in refs)
-            key = variant_key("game_started_many" if len(game_players) > 1 else "game_started", game.mode)
+            first, *others = (moments[p.puuid] for p in game_players)
+            key = live_key(game, game_players, [m for m in first if all(m in other for other in others)])
             intro = self.bot.variants.pick(guild_id, lang, key, names=names)
             embed, files = await build_live_card(game, game_players, lang)
             view = None

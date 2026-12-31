@@ -14,12 +14,12 @@
 💀 {name} tombe **{new}**. Mental boom total.
 💀 Tier down pour {name} : **{new}**. Énorme L.
 💀 {name} drop **{new}**. Go normales.
-💀 {name} est **{new}**. Faut arrêter de requeue à 3 h.
+💀 {name} est **{new}**. Faut lâcher la ranked.
 💀 {old} ➔ **{new}**. {name}, on t'avait dit de dodge.
 💀 {name} tombe **{new}**. Le vrai elo, enfin.
 💀 {name} drop **{new}**. Screen pour le dossier.
 💀 {name} est **{new}**. Quelqu'un lui fait un câlin ?
 💀 Fini {old}. {name} est **{new}**, on repart de zéro.
-💀 {name} tombe **{new}**. Fallait accepter le ff15.
+💀 {name} tombe **{new}**. Ça se voyait venir.
 💀 {old} ➔ **{new}**. {name} a perdu le badge.
 💀 {name} drop **{new}**. Y a plus de mots.

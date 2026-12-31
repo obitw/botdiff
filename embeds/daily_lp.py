@@ -7,7 +7,7 @@ from datetime import date
 import discord
 
 from daily_lp import DayLp
-from i18n import DEFAULT_LANGUAGE, VariantPicker, format_day, t
+from i18n import DEFAULT_LANGUAGE, VariantPicker, format_day, t, variant_key
 
 from . import draw
 from .pictures import LpRow, draw_daily_lp
@@ -25,6 +25,7 @@ def build_daily_lp_embed(
         comment = t(lang, "daily_lp_even")
     else:
         key = "daily_lp_up" if total > 0 else "daily_lp_down"
+        key = variant_key(key, "group" if len(days) > 1 else None)
         comment = picker.pick(guild_id, lang, key, lp=abs(total))
     lines = [comment]  # il donne déjà le total du serveur
     for d in days[:MAX_LINES]:

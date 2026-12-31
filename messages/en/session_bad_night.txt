@@ -1,0 +1,4 @@
+{wins}W-{losses}L. We forget this evening.
+{wins}W-{losses}L. Go to sleep.
+{wins}W-{losses}L. Not the night.
+{wins}W-{losses}L. Alt+F4, bed.

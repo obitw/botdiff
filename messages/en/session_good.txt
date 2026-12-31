@@ -1,25 +1,25 @@
 {wins}W-{losses}L. In the green, we take those.
 {wins}W-{losses}L. They cooked.
 {wins}W-{losses}L. Clean.
-{wins}W-{losses}L. Good evening, GG.
+{wins}W-{losses}L. Good session, GG.
 {wins}W-{losses}L. A W is a W.
 {wins}W-{losses}L. Mental still standing.
 {wins}W-{losses}L. +300 aura.
-{wins}W-{losses}L. Stop there, please.
+{wins}W-{losses}L. Stopped at the right time.
 {wins}W-{losses}L. Positive. Wild.
 {wins}W-{losses}L. Solid.
-{wins}W-{losses}L. Human teammates tonight.
+{wins}W-{losses}L. Human teammates, for once.
 {wins}W-{losses}L. Lock in successful.
 {wins}W-{losses}L. Approved.
-{wins}W-{losses}L. We'd sign for that every night.
+{wins}W-{losses}L. We'd sign for that every day.
 {wins}W-{losses}L. Light work.
 {wins}W-{losses}L. Diff, most of the time.
-{wins}W-{losses}L. Requeue tomorrow, not tonight.
+{wins}W-{losses}L. Leaving on a green day is a skill.
 {wins}W-{losses}L. Not a masterclass, but it pays.
-{wins}W-{losses}L. We're so back.
+{wins}W-{losses}L. Certified W.
 {wins}W-{losses}L. The losses were the team, sure.
-{wins}W-{losses}L. Go to bed proud.
+{wins}W-{losses}L. Log off proud.
 {wins}W-{losses}L. Go next, the good way.
 {wins}W-{losses}L. Chill.
 {wins}W-{losses}L. Seen worse. Often.
-{wins}W-{losses}L. Free evening.
+{wins}W-{losses}L. Free session.

@@ -2,7 +2,7 @@
 🎮 {names} finished. Let's see the damage.
 🎮 GG {names}. Or not.
 🎮 {names} finished a game. Verdict below.
-🎮 Game over for {names}. Go next.
+🎮 Game over for {names}. Who's flaming who?
 🎮 {names} finished. Stats don't lie.
 🎮 {names} finished a game. We're judging.
 🎮 Game over for {names}. Flame time.
@@ -24,6 +24,6 @@
 🎮 {names} finished. Another one.
 🎮 {names} finished a game. You decide.
 🎮 {names} were on opposite teams. Someone's talking.
-🎮 {names} were on opposite teams. Only one gets to flame.
+🎮 {names} were on opposite teams. Only one side gets to flame.
 🎮 {names} were on opposite teams. The friendship took damage.
 🎮 {names} were on opposite teams. Official diff below.

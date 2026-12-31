@@ -1,0 +1,4 @@
+{wins}V-{losses}D. On oublie cette soirée.
+{wins}V-{losses}D. Va dormir.
+{wins}V-{losses}D. C'était pas la soirée.
+{wins}V-{losses}D. Alt+F4, dodo.

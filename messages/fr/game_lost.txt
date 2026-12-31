@@ -2,11 +2,11 @@
 💀 {names} lose. Team diff, il paraît.
 💀 {names} a perdu. Skill issue.
 💀 {names} lose. Ça va trouver une excuse dans 3, 2, 1.
-💀 {names} a perdu. Fallait ff15.
+💀 {names} a perdu. Fallait dodge.
 💀 {names} lose. L'équipe d'en face dit merci.
 💀 {names} a perdu. -100 aura.
 💀 {names} lose. Le report est déjà parti.
-💀 {names} a perdu. C'était cuit au draft.
+💀 {names} a perdu. C'était cuit dès le chargement.
 💀 {names} lose. Gros flop.
 💀 {names} a perdu. Gap, mais dans le mauvais sens.
 💀 {names} lose. Ça ragequit en silence.
@@ -21,6 +21,6 @@
 💀 {names} a perdu. Diff.
 💀 {names} lose. Mental à 10 HP.
 💀 {names} a perdu. Next time. Ou pas.
-💀 {names} lose. Trente minutes pour ça.
+💀 {names} lose. Tout ce temps pour ça.
 💀 {names} a perdu. On n'a rien vu, promis.
 💀 {names} lose. Alt+F4 et on en parle plus.

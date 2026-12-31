@@ -62,7 +62,8 @@ def _state_message(progress: Progress, lang: str, picker: VariantPicker) -> str:
         return picker.pick(progress.goal.guild_id, lang, key, remaining=progress.remaining_lp, wins=wins)
     if progress.days_left is not None and progress.days_left <= DEADLINE_WARNING_DAYS:
         key = "goal_state_rush"
-        return picker.pick(progress.goal.guild_id, lang, key, wins=wins, days=max(progress.days_left, 1))
+        days = plural(lang, max(progress.days_left, 1), "goal_day")
+        return picker.pick(progress.goal.guild_id, lang, key, wins=wins, days=days)
     key = "goal_state_on_track" if progress.state is State.ON_TRACK else "goal_state_far"
     return picker.pick(progress.goal.guild_id, lang, key, wins=wins)
 

@@ -1,4 +1,4 @@
-{wins_then}W-{losses_then}L → {wins}W-{losses}L. The LP gained? Gone.
-{wins}W-{losses}L. All the LP given back. Generous.
-From {wins_then}W-{losses_then}L to {wins}W-{losses}L. Climb cancelled.
+{wins_then}W-{losses_then}L → {wins}W-{losses}L. LP gained, LP returned.
+{wins}W-{losses}L. LP given back. Generous.
+From {wins_then}W-{losses_then}L to {wins}W-{losses}L. The climb stalled.
 {wins_then}W-{losses_then}L, then elo hell. {wins}W-{losses}L.

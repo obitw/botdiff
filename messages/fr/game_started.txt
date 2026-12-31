@@ -1,23 +1,17 @@
 # Alerte « en game » : un joueur suivi lance une partie. {names} : pseudo déjà en gras.
 🎮 {names} est en game. Go lock in.
-🎮 {names} relance. L'addiction est réelle.
 🎮 {names} est en game. Les paris sont ouverts.
 🎮 {names} est en game. 1v9 ou gros int, on verra.
 🎮 {names} lance une game. Force aux mates.
-🎮 {names} lance « la dernière ». Mytho.
-🎮 {names} est en game. Zéro warm-up, évidemment.
-🎮 {names} relance. L'herbe attendra.
 🎮 {names} est en game. Mute all direct.
-🎮 {names} est en game. Le mental tient encore, là.
 🎮 {names} lance une game. Qui a dit que c'était une bonne idée ?
-🎮 {names} est en game. ff15 ou masterclass, pas d'entre-deux.
+🎮 {names} est en game. Carry ou se faire carry, au choix.
 🎮 {names} est en game. Prédiction : int.
 🎮 {names} est en game. Prédiction : diff.
 🎮 {names} est en game. Try hard activé.
 🎮 {names} lance une game. Ça va flame.
 🎮 {names} est en game. On veut du sale.
 🎮 {names} est en game. Pas le droit de flop.
-🎮 {names} queue encore. C'est plus un jeu, c'est un CDI.
 🎮 {names} lance une game. L'aura est en jeu.
 🎮 {names} est en game. Interdit de troll.
 🎮 {names} est en game. Trouvez-vous un stream.
@@ -25,4 +19,10 @@
 🎮 {names} lance une game. Le go next arrive vite.
 🎮 {names} est en game. Mode main character.
 🎮 {names} est en game. À tout de suite pour le flame.
-🎮 {names} est en game. Bonne chance aux quatre autres.
+🎮 {names} est en game. Go chercher le W.
+🎮 {names} est en game. Faites du bruit.
+🎮 {names} lance une game. On suit ça de près.
+🎮 {names} est en game. Aucun droit à l'erreur.
+🎮 {names} est en game. Le report est déjà prêt.
+🎮 {names} lance une game. Calmos sur les pings.
+🎮 {names} est en game. Go cook.

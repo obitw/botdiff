@@ -14,7 +14,7 @@
 💀 {name} dropped to **{new}**. Full mental boom.
 💀 Tier down for {name}: **{new}**. Massive L.
 💀 {name} dropped to **{new}**. Go play normals.
-💀 {name} is **{new}**. Stop queuing at 3 am.
+💀 {name} is **{new}**. Put the ranked down.
 💀 {old} ➔ **{new}**. {name}, we told you to dodge.
 💀 {name} dropped to **{new}**. The real elo, finally.
 💀 {name} is **{new}**. Screenshotted for later.

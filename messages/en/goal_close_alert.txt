@@ -1,7 +1,7 @@
 🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Lock in!
 🔥 {who} **{remaining} LP** to **{target}**. **{player}**, don't choke.
 🔥 {who} **{player}**, **{target}** in **{remaining} LP**. No first timing.
-🔥 {who} Only **{remaining} LP** to **{target}**. **{player}** is cooking.
+🔥 {who} Only **{remaining} LP** to **{target}**. **{player}**, stay focused.
 🔥 {who} **{player}** is **{remaining} LP** off **{target}**. No flopping.
 🔥 {who} **{target}** in **{remaining} LP**. **{player}**, it's time.
 🔥 {who} **{player}**, **{remaining} LP** and it's **{target}**. Go.
@@ -13,7 +13,7 @@
 🔥 {who} **{player}** is **{remaining} LP** from **{target}**. We're watching.
 🔥 {who} **{target}** is coming: **{remaining} LP**. **{player}**, breathe.
 🔥 {who} **{player}**, **{remaining} LP** to **{target}**. Tryhard time.
-🔥 {who} One or two wins and **{player}** is **{target}** (**{remaining} LP**).
+🔥 {who} One good streak and **{player}** is **{target}** (**{remaining} LP**).
 🔥 {who} **{player}** is **{remaining} LP** from **{target}**. Choke incoming?
 🔥 {who} **{remaining} LP** to **{target}**. Dodge the trolls, **{player}**.
 🔥 {who} **{player}**, **{target}** is right there: **{remaining} LP**. Finish it.

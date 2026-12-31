@@ -9,10 +9,10 @@
 🏆 {names} won. Still -200 aura.
 🏆 {names} won. Well, the others did.
 🏆 {names} won. No "gg ez" for this one.
-🏆 {names} inted and still won. Talent.
+🏆 {names} did nothing and still won. Talent.
 🏆 {names} won. The team's back hurts.
 🏆 {names} tried to lose. Failed.
-🏆 {names} won. We don't talk about the KDA.
+🏆 {names} won. We don't talk about the stats.
 🏆 Free win for {names}. Literally free.
 🏆 {names} won. It was a 4v5 and it worked.
 🏆 {names} won. NPC of the match.

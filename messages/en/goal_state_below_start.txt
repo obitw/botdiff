@@ -1,7 +1,7 @@
 Goal {target}, now {current}. Wrong way.
 {current}. {target} is in the other direction.
 Aimed for {target}, got {current}. Skill issue.
-{current}, and dropping. {target}? Forget it.
+{current}, after a nice drop. {target}? Forget it.
 Goal {target}. Result: {current}. Big L.
 {current}. {target} is leaving, so is the aura.
 Ordered {target}, got {current}.
@@ -18,7 +18,7 @@ Goal {target}, reality {current}. Ouch.
 {current}. {target} needs different hands.
 {current} instead of {target}. Flop.
 {target} in the bio, {current} in the client.
-{current}. Demotion deserved. {target}, later.
+{current}. Deserved. {target}, later.
 Goal {target}. {current} wasn't in the plan.
 {current}. It was better before. {target}, still?
 {target} was the goal, {current} is the vibe.

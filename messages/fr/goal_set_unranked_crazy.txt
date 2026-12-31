@@ -1,12 +1,12 @@
 Unranked et ça vise {target}. Mdr.
-{target} sans un seul placement. L'audace.
+{target} sans même un rang. L'audace.
 Unranked → {target}. No shot.
-Objectif {target}, zéro ranked. Le mytho est réel.
+Objectif {target}, zéro rang. Le mytho est réel.
 {target} ? T'as même pas de rang.
 Unranked → {target}. Copium de compétition.
 Objectif {target}. Smurf ou gros mytho ?
 {target} depuis rien. Dinguerie.
-Unranked → {target}. Commence par finir une game.
+Unranked → {target}. Commence par avoir un rang.
 Objectif {target}. Les placements vont faire mal.
 {target} ? Et pourquoi pas pro, tant qu'à faire.
 Unranked → {target}. On a screen, t'inquiète.
@@ -14,7 +14,7 @@ Objectif {target}. C'est de la fanfic.
 {target} sans rang. La confiance d'un main Yasuo.
 Unranked → {target}. T'as regardé trop de montages.
 Objectif {target}. Ok Faker.
-{target} ? Montre une game, une seule.
+{target} ? Montre une win, déjà.
 Unranked → {target}. Le réveil va être violent.
 Objectif {target}. Avec quelles mains ?
 {target}, direct. Sans passer par l'elo hell. Mdr.

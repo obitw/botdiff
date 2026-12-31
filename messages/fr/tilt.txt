@@ -10,7 +10,7 @@
 🚨 **{player}**, {count} loses. La cinquième arrive, on la sent.
 🚨 {count} loses de suite. **{player}** est officiellement en loser queue.
 🚨 **{player}**, {count} loses. -4000 aura.
-🚨 {count} loses d'affilée pour **{player}**. Go dodo.
+🚨 {count} loses d'affilée pour **{player}**. Pause. Obligatoire.
 🚨 **{player}**, {count} loses. Change de perso, de rôle, de jeu.
 🚨 {count} loses de suite. **{player}** joue avec les pieds ?
 🚨 **{player}** en est à {count} loses. Personne ose lui parler.

@@ -3,4 +3,5 @@
 🎮 {names} queued ranked. The LP is in danger.
 🎮 {names} is in ranked. No first timing, right?
 🎮 {names} is in ranked. Free LP, but for who?
-🎮 {names} is back in elo hell.
+🎮 {names} is in elo hell. Stay strong.
+🎮 {names} is in ranked. ff15 or masterclass.

@@ -16,7 +16,7 @@
 🏆 {name} passe **{new}** ! Les haters, un mot ?
 🏆 {name} est **{new}** ! C'est chokbar.
 🏆 {old} ➔ **{new}** ! {name}, masterclass.
-🏆 {name} passe **{new}** ! Interdit de requeue ce soir.
+🏆 {name} passe **{new}** ! Interdit de requeue, là.
 🏆 {name} est **{new}** ! Main character confirmé.
 🏆 Nouveau tier : {name} passe **{new}** ! GG.
 🏆 {name} grimpe en **{new}** ! Ça va être insupportable.

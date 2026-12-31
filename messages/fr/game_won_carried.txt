@@ -9,10 +9,10 @@
 🏆 {names} win. -200 aura quand même.
 🏆 {names} a gagné. Surtout les autres, en fait.
 🏆 {names} win. Pas de GG EZ ce coup-ci.
-🏆 {names} a int et gagné. Talent.
+🏆 {names} a servi à rien et gagné. Talent.
 🏆 {names} win. Les mates ont mal au dos.
 🏆 {names} a tout fait pour perdre. Raté.
-🏆 {names} win. Le KDA, on en parle pas.
+🏆 {names} win. Ses stats, on en parle pas.
 🏆 Free win pour {names}. Littéralement free.
 🏆 {names} win. C'était un 4v5 et c'est passé.
 🏆 {names} win. NPC de la victoire.

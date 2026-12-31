@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import logging
+import time
 
 import pytest
 
 from cogs.tracking import TrackingCog
+from embeds.live import live_key
 from models import LiveGame
 from riot_api import RiotAPI, RiotAPIError
 
@@ -82,7 +84,7 @@ async def test_joueurs_suivis_dans_la_meme_partie(tracked_bot, tracking, riot, c
 
     (alert,) = channel.sent
     intro, queue = alert["content"].split("\n")
-    assert intro in variants_of("game_started_many_ranked", names="**Alice#EUW**, **Bob#EUW**")
+    assert intro in variants_of("game_started_versus", names="**Alice#EUW**, **Bob#EUW**")
     assert queue == "-# Classée Solo/Duo · Dans des équipes opposées"
     assert embeds_of(alert)[0].description == (
         "🔹 **Alice#EUW** · Ahri · Non classé\n"
@@ -297,3 +299,96 @@ def test_anciennes_alertes_de_debut_oubliees(db) -> None:
     db.save_live_alert(GUILD_ID, 2, CHANNEL_ID, 20)
     assert db.live_alert(GUILD_ID, 1, CHANNEL_ID) is None
     assert db.live_alert(GUILD_ID, 2, CHANNEL_ID) == 20
+
+
+# ── Phrase selon le moment ──────────────────────────────────
+HOUR = 3600
+
+
+@pytest.mark.parametrize(
+    ("pause", "streak", "moments"),
+    [
+        (10 * 60, 1, ["again"]),
+        (10 * 60, -1, ["again"]),
+        (10 * 60, -2, ["again", "losing"]),
+        (10 * 60, 3, ["again", "winning"]),
+        (3 * HOUR, -4, []),  # ni « première », ni « relance »
+        (9 * HOUR, -4, ["first"]),
+    ],
+)
+async def test_moment_de_la_partie(tracked_bot, tracking, db, pause, streak, moments) -> None:
+    now = int(time.time())
+    db.record_match_result(PA, GUILD_ID, "EUW1_100", streak > 0, now - pause)
+    db.update_last_match_id(PA, GUILD_ID, "EUW1_100")
+    db.update_live_game(PA, GUILD_ID, 100)
+    db.update_streak(PA, GUILD_ID, streak)
+    alice = db.player_by_puuid(PA, GUILD_ID)
+    game = LiveGame.from_api({**make_live_game(101, [(PA, AHRI, 100)]), "gameStartTime": now * 1000})
+    assert tracking._moments(alice, game, now) == moments
+
+
+async def test_moment_inconnu(tracked_bot, tracking, db) -> None:
+    """Sans certitude, ni « première game » ni « relance »."""
+    now = int(time.time())
+    game = LiveGame.from_api(make_live_game(103, [(PA, AHRI, 100)]))
+
+    def moments() -> list[str]:
+        return tracking._moments(db.player_by_puuid(PA, GUILD_ID), game, now)
+
+    assert moments() == []  # tout juste ajouté
+    db.record_match_result(PA, GUILD_ID, "EUW1_100", True, now - 9 * HOUR)
+    db.update_last_match_id(PA, GUILD_ID, "EUW1_101")  # une ARAM que la base ne garde pas
+    assert moments() == []
+    db.update_last_match_id(PA, GUILD_ID, "EUW1_100")
+    db.update_live_game(PA, GUILD_ID, 102)  # partie finie, pas encore publiée par Riot
+    assert moments() == []
+
+
+async def test_relance_apres_une_aram(tracked_bot, tracking, db) -> None:
+    """L'ARAM compte comme une partie, mais pas dans la série : pas de « winstreak » juste après."""
+    now = int(time.time())
+    db.record_match_result(PA, GUILD_ID, "EUW1_100", True, now - 9 * HOUR)
+    db.update_last_match_id(PA, GUILD_ID, "EUW1_101")
+    db.update_streak(PA, GUILD_ID, 5)
+    tracking.activity.last_game[PA] = "EUW1_101", now - 600
+    game = LiveGame.from_api({**make_live_game(102, [(PA, AHRI, 100)]), "gameStartTime": now * 1000})
+    assert tracking._moments(db.player_by_puuid(PA, GUILD_ID), game, now) == ["again"]
+
+
+async def test_premiere_partie_puis_relance(tracked_bot, tracking, riot, channel, db, monkeypatch) -> None:
+    """Le parcours complet : la partie finie est retenue, la suivante est une relance."""
+    from . import conftest
+
+    now = int(time.time())
+    match = conftest.make_match("EUW1_500", [conftest.make_participant(PA, 100, True)])
+    match["info"]["gameEndTimestamp"] = (now - 300) * 1000
+    monkeypatch.setitem(conftest.MATCHES, "EUW1_500", match)
+    await tracking.run_cycle()
+    riot.match_ids[PA] = ["EUW1_500", "EUW1_100"]
+    await tracking.run_cycle()
+    keys = []
+    real_pick = tracked_bot.variants.pick
+
+    def pick(scope, lang, key, **values):
+        keys.append(key)
+        return real_pick(scope, lang, key, **values)
+
+    monkeypatch.setattr(tracked_bot.variants, "pick", pick)
+    riot.live_games[PA] = {**make_live_game(501, [(PA, AHRI, 100)]), "gameStartTime": now * 1000}
+    await tracking.run_cycle()
+    assert keys == ["game_started_ranked_again"]
+
+
+def test_phrase_de_debut_selon_la_partie(tracked_bot, db) -> None:
+    alice, bob = db.list_players(GUILD_ID)
+    alice.solo_tier, alice.solo_rank = "GOLD", "I"
+
+    def key(players, sides=(100, 100), queue=420) -> str:
+        seats = [(p.puuid, AHRI, side) for p, side in zip(players, sides, strict=False)]
+        return live_key(LiveGame.from_api(make_live_game(1, seats, queue=queue)), players, ["again"])
+
+    assert key([alice]) == "game_started_ranked_again"
+    assert key([bob]) == "game_started_again"  # en placements : pas encore de LP
+    assert key([alice, bob]) == "game_started_many_ranked_again"
+    assert key([alice, bob], (100, 200)) == "game_started_versus"
+    assert key([alice, bob], (100, 200), queue=1700) == "game_started_many_arena_again"

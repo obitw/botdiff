@@ -15,7 +15,7 @@
 📉 {name} is **{new}**. The climb is the other way.
 📉 {name} dropped to **{new}**. Mental boom in progress.
 📉 {name} is **{new}**. That's the real elo.
-📉 {name} is back in **{new}**. Should've stopped yesterday.
+📉 {name} is back in **{new}**. Should've stopped earlier.
 📉 {old} ➔ **{new}**. {name}, you good?
 📉 {name} dropped to **{new}**. Free LP for everyone.
 📉 {name} is **{new}**. The flop is official.

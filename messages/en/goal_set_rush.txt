@@ -1,25 +1,25 @@
-~{wins} in {days} days for {target}. Don't sleep.
-{target} in {days} days? ~{wins}. No shot.
-~{wins} in {days} days for {target}. Had a life? Not anymore.
-{target}, {days} days, ~{wins}. It's over, but go.
-~{wins} in {days} days. For {target}, queue in your sleep.
-{target} in {days} days? Did you count the games?
-~{wins} in {days} days for {target}. Speedrun any%.
-{target} in {days} days. ~{wins}. Call in sick.
-~{wins} in {days} days for {target}. Zero losses allowed.
-{target}, {days} days. ~{wins}. Mental boom scheduled.
-~{wins} in {days} days. {target} is already cooked.
-{target} in {days} days? ~{wins}. Copium.
-~{wins} in {days} days for {target}. Not even a bot could.
-{target} in {days} days. ~{wins}. Buy energy drinks.
-~{wins} in {days} days for {target}. No life mode.
-{target}, {days} days, ~{wins}. The math isn't mathing.
-~{wins} in {days} days. {target} or burnout.
-{target} in {days} days? ~{wins}. Move the date, quick.
-~{wins} in {days} days for {target}. At least stream it.
-{target} in {days} days. ~{wins}. Bye school, bye job.
-~{wins} in {days} days for {target}. We'll watch the crash out.
-{target}, {days} days. ~{wins}. The tilt will be legendary.
-~{wins} in {days} days. {target} needs cheats at this point.
-{target} in {days} days? ~{wins}. Very bold.
-~{wins} in {days} days for {target}. Queue up. Now.
+~{wins} in {days} for {target}. Don't sleep.
+{target} in {days}? ~{wins}. No shot.
+~{wins} in {days} for {target}. Had a life? Not anymore.
+{target}, {days}, ~{wins}. It's over, but go.
+~{wins} in {days}. For {target}, queue in your sleep.
+{target} in {days}? Did you count the games?
+~{wins} in {days} for {target}. Speedrun any%.
+{target} in {days}. ~{wins}. Call in sick.
+~{wins} in {days} for {target}. Zero losses allowed.
+{target}, {days}. ~{wins}. Mental boom scheduled.
+~{wins} in {days}. {target} is already cooked.
+{target} in {days}? ~{wins}. Copium.
+~{wins} in {days} for {target}. Not even a bot could.
+{target} in {days}. ~{wins}. Buy energy drinks.
+~{wins} in {days} for {target}. No life mode.
+{target}, {days}, ~{wins}. The math isn't mathing.
+~{wins} in {days}. {target} or burnout.
+{target} in {days}? ~{wins}. Move the date, quick.
+~{wins} in {days} for {target}. At least stream it.
+{target} in {days}. ~{wins}. Bye school, bye job.
+~{wins} in {days} for {target}. We'll watch the crash out.
+{target}, {days}. ~{wins}. The tilt will be legendary.
+~{wins} in {days}. {target} needs cheats at this point.
+{target} in {days}? ~{wins}. Very bold.
+~{wins} in {days} for {target}. Queue up. Now.

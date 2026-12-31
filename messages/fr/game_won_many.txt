@@ -6,7 +6,7 @@
 🏆 {names} ont gagné. On prend.
 🏆 {names} win. Free win.
 🏆 {names} ont gagné. +100 aura.
-🏆 {names} win. C'était plié au draft.
+🏆 {names} win. C'était plié dès le chargement.
 🏆 {names} ont gagné. Rien à dire, c'est validé.
 🏆 {names} win. En face, ça flame déjà.
 🏆 {names} ont gagné. Le GG EZ est autorisé.
@@ -15,9 +15,9 @@
 🏆 {names} win. Gap.
 🏆 {names} ont gagné. Win deserved.
 🏆 {names} win. Quelqu'un a clip ?
-🏆 {names} ont gagné. Et sans ff15, incroyable.
+🏆 {names} ont gagné. Comme quoi, fallait pas ff.
 🏆 {names} win. Requeue direct.
-🏆 {names} ont gagné. Le mental remonte.
+🏆 {names} ont gagné. Mental au max.
 🏆 {names} win. No diff.
 🏆 {names} ont gagné. Ça a cuisiné.
 🏆 {names} win. Calculé.
@@ -25,5 +25,5 @@
 🏆 {names} win. En face, ils font leurs excuses en /all.
 🏆 {names} ont gagné. Ça, c'est du W.
 🏆 {names} win. Report l'équipe d'en face, ils ont rien fait.
-🏆 {names} win. Le duo est validé.
+🏆 {names} win. La team est validée.
 🏆 {names} ont gagné. La synergie existe.

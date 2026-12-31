@@ -2,7 +2,7 @@
 🎮 {names} ont fini. On regarde les dégâts.
 🎮 GG {names}. Ou pas.
 🎮 {names} sortent de game. Verdict en dessous.
-🎮 Fin de game pour {names}. Go next.
+🎮 Fin de game pour {names}. Qui flame qui ?
 🎮 {names} ont fini. Les stats parlent.
 🎮 {names} sortent de game. On juge.
 🎮 Game terminée pour {names}. Place au flame.
@@ -24,6 +24,6 @@
 🎮 {names} ont fini. Une de plus.
 🎮 {names} sortent de game. À vous de juger.
 🎮 {names} s'affrontaient. Ça va parler.
-🎮 {names} s'affrontaient. Un seul a le droit de flame.
+🎮 {names} s'affrontaient. Un seul camp a le droit de flame.
 🎮 {names} s'affrontaient. L'amitié a pris cher.
 🎮 {names} s'affrontaient. Diff officielle en dessous.

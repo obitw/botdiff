@@ -1,7 +1,7 @@
 Only {remaining} LP (~{wins}). Lock in.
 {remaining} LP, ~{wins}. Don't choke.
 {remaining} LP to go. ~{wins} and it's done.
-{remaining} LP. ~{wins}. Tonight's the night.
+{remaining} LP. ~{wins}. Any day now.
 Only {remaining} LP. No flopping.
 {remaining} LP. Mute all and go.
 ~{wins} to go. No first timing.
@@ -17,7 +17,7 @@ Only ~{wins}. Go queue.
 Only {remaining} LP. We're all watching.
 ~{wins}. That's nothing.
 {remaining} LP to go. Don't queue at 3 am.
-{remaining} LP. One good evening.
+{remaining} LP. One good session.
 Only {remaining} LP. Last push.
 {remaining} LP. Don't shake.
 ~{wins} to go. Dodge if it smells bad.

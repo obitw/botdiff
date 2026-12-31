@@ -1,6 +1,6 @@
-🚨 **{player}**, {count} loses en ranked. Les LP pleurent.
-🚨 {count} ranked perdues d'affilée. **{player}** est hardstuck à vie.
-🚨 **{player}**, {count} loses en ranked. Même l'elo hell n'en veut plus.
-🚨 {count} loses en ranked. **{player}** distribue des LP gratos.
-🚨 **{player}**, {count} loses en ranked. Le climb se fait vers le bas.
-🚨 {count} ranked perdues. **{player}**, passe en ARAM.
+🚨 **{player}**, {count} loses d'affilée. Les LP pleurent.
+🚨 {count} loses d'affilée. **{player}** est hardstuck à vie.
+🚨 **{player}**, {count} loses. Même l'elo hell n'en veut plus.
+🚨 {count} loses de suite. **{player}** distribue des LP gratos.
+🚨 **{player}**, {count} loses. Le climb se fait vers le bas.
+🚨 {count} loses de suite. **{player}**, passe en ARAM.
