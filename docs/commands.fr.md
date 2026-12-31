@@ -169,7 +169,9 @@ Sans paramètre, affiche les réglages.
 ### `/test_alert` — tester une alerte
 
 ```
-/test_alert [riot_id:Faker] [tag:T1] [alert:Fin de partie|Récap de session]
+/test_alert [riot_id:Faker] [tag:T1] [alert:Pentakill]
 ```
 
-Sans joueur, poste un exemple fictif. Avec un joueur, reprend sa dernière partie ou sa dernière session, sans rien compter dans le classement.
+Simule n'importe quelle alerte : victoire, défaite, pentakill, début de partie, montée, descente, objectif, tilt, récaps, classement… **Toutes les animations** les envoie à la suite.
+
+Sans joueur, l'exemple est fictif. Avec un joueur, « Fin de partie » et « Récap de session » reprennent sa dernière partie ou session ; les autres alertes sont fictives, à son nom. Rien n'est compté dans le classement.

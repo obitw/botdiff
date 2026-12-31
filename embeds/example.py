@@ -1,4 +1,4 @@
-"""Alertes d'exemple de /test_alert : joueur et parties fictifs, rendus par le vrai code, sans l'API Riot."""
+"""Joueur, partie et session fictifs de /test_alert (les alertes elles-mêmes : example_alerts.py)."""
 
 from __future__ import annotations
 
@@ -9,12 +9,9 @@ import discord
 from database import TrackedPlayer
 from i18n import DEFAULT_LANGUAGE, VariantPicker
 from models import QUEUE_RANKED_SOLO, Match, Participant, PlayerRef
-from ranks import LpChange, Rank
 from sessions import Session, SessionGame
 
-from .match import alert_text, build_match_embed
 from .session import build_session_card
-from .views import MatchDetailsButton
 
 EXAMPLE_PLAYER = PlayerRef("BotDiff", "DEMO", "example")
 EXAMPLE_ICON_ID = 29  # icône de profil donnée à tous les nouveaux comptes
@@ -73,7 +70,9 @@ EXAMPLE_MATCH = Match(
             items=(6655, 3020, 3089, 3157, 3135, 3340),
             puuid=EXAMPLE_PLAYER.puuid,
         ),
-        _participant("Jinx", "BOTTOM", 100, (8, 3, 7), 26100, 231, 15),
+        _participant(
+            "Jinx", "BOTTOM", 100, (8, 3, 7), 26100, 231, 15, items=(6672, 3006, 3031, 3094, 3036, 3363)
+        ),
         _participant("Thresh", "UTILITY", 100, (1, 4, 19), 6900, 31, 71),
         _participant("Garen", "TOP", 200, (3, 6, 2), 15300, 187, 14),
         _participant("Zed", "JUNGLE", 200, (6, 7, 3), 18900, 162, 21),
@@ -112,29 +111,13 @@ def example_session(now: float | None = None) -> Session:
     )
 
 
-async def build_example_alert(
-    guild_id: int, picker: VariantPicker, lang: str = DEFAULT_LANGUAGE, signed: bool = False
-) -> tuple[str, list[discord.Embed], list[discord.File], discord.ui.View]:
-    """Phrase, carte, image et bouton d'une alerte de fin de partie fictive."""
-    puuid = EXAMPLE_PLAYER.puuid
-    embeds, files, _ = await build_match_embed(
-        EXAMPLE_MATCH,
-        [EXAMPLE_PLAYER],
-        streaks={puuid: 4},
-        lp={puuid: LpChange(Rank("GOLD", "II", 33), Rank("GOLD", "II", 54))},
-        lang=lang,
-    )
-    intro = alert_text(EXAMPLE_MATCH, [EXAMPLE_PLAYER], picker, guild_id, lang, signed)
-    # Ni Profil ni DPM.LOL : ce joueur n'existe pas. Détails marche (voir MatchDetailsButton.callback).
-    view = discord.ui.View(timeout=None)
-    view.add_item(MatchDetailsButton(EXAMPLE_MATCH_ID, lang))
-    return intro, embeds, files, view
-
-
 async def build_example_session(
-    guild_id: int, picker: VariantPicker, lang: str = DEFAULT_LANGUAGE, signed: bool = False
+    guild_id: int,
+    picker: VariantPicker,
+    lang: str = DEFAULT_LANGUAGE,
+    signed: bool = False,
+    player: PlayerRef = EXAMPLE_PLAYER,
 ) -> tuple[discord.Embed, list[discord.File]]:
-    player = EXAMPLE_PLAYER
     tracked = TrackedPlayer(
         player.riot_id, player.tag, player.puuid, guild_id, None, solo_tier="GOLD", solo_rank="II", solo_lp=54
     )
