@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 from . import draw
 from .draw import AMBER, BOLD, LOSS, MARGIN, MUTED, TEXT, TITLE, WHITE, WIDTH, WIN, Color, write
@@ -635,33 +635,4 @@ def draw_profile(
         title, changes, chart = lp
         _lp_line(img, title.upper(), changes, base + 38)
         img.paste(chart.convert("RGB"), (0, (chart_top - 14) * draw.SCALE), chart.getchannel("A"))
-    return img
-
-
-# ── Changement de tier ──────────────────────────────────────
-def draw_rank_change(
-    old: tuple[str, Image.Image, Color], new: tuple[str, Image.Image, Color], promoted: bool
-) -> Image.Image:
-    """Ancien rang en petit et éteint, nouveau rang en grand sur son halo."""
-    img = draw.canvas(400)
-    label, emblem, color = new
-    draw.glow(img, (690, 170), 420, color, 0.55)
-    faded = old[1].copy()
-    faded.putalpha(faded.getchannel("A").point(lambda v: v * 6 // 10))
-    draw.paste_emblem(img, faded, (230, 170), 170)
-    draw.paste_emblem(img, emblem, (690, 165), 270)
-    write(img, (230, 350), old[0].upper(), 44, MUTED, TITLE, "m")
-    write(img, (690, 362), label.upper(), 82, color, TITLE, "m", stroke=3)
-    # Chevrons à la couleur du sens : vers le haut ou vers le bas du classement.
-    tint = WIN if promoted else LOSS
-    left, top, width, height = 370, 120, 130, 100
-    scale = draw.SCALE * draw.SMOOTH
-    big = Image.new("L", (width * scale, height * scale))
-    pen = ImageDraw.Draw(big)
-    for i in range(3):
-        x = 15 + i * 34
-        points = [(px * scale, py * scale) for px, py in ((x, 15), (x + 28, 50), (x, 85))]
-        pen.line(points, fill=110 + i * 72, width=13 * scale, joint="curve")
-    mask = big.resize((width * draw.SCALE, height * draw.SCALE), Image.LANCZOS)
-    img.paste(tint, (left * draw.SCALE, top * draw.SCALE), mask)
     return img

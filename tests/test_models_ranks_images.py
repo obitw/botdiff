@@ -10,7 +10,9 @@ from PIL import Image
 import embeds.images as images
 from embeds import cards
 from embeds.cards import game_badges
+from embeds.draw import TIER_COLORS
 from embeds.match import alert_text, intro_key
+from embeds.rank_animation import Side, render_frames
 from i18n import VariantPicker
 from models import Match, PlayerRef, match_sort_key
 from ranks import TIER_ORDER, Rank, detect_rank_change, find_solo_queue, rank_value, tier_name
@@ -133,7 +135,17 @@ async def test_banniere_seulement_si_le_tier_change() -> None:
     assert await detect_rank_change(ALICE, Rank("GOLD", "II"), Rank("GOLD", "I")).banner() is None
     banner = await detect_rank_change(ALICE, Rank("GOLD", "I"), Rank("PLATINUM", "IV")).banner()
     img = Image.open(banner)
-    assert img.format == "PNG" and img.size == (2000, 800)
+    assert img.format == "WEBP" and img.size == (1000, 400) and img.n_frames > 40
+    assert len(banner.getvalue()) < 2_000_000
+
+
+@pytest.mark.parametrize("promoted", [True, False])
+def test_animation_de_rang_commence_par_l_etat_final(promoted) -> None:
+    """La première image est la seule visible quand les animations sont coupées dans Discord."""
+    old, new = (Side(tier, images.rank_emblem(tier), TIER_COLORS[tier]) for tier in ("GOLD", "SILVER"))
+    frames, durations = render_frames(old, new, promoted, (255, 215, 0))
+    assert frames[0].tobytes() == frames[-1].tobytes() != frames[len(frames) // 3].tobytes()
+    assert len(frames) == len(durations) and durations[-1] > 3000
 
 
 # ── Cache d'images ──────────────────────────────────────────

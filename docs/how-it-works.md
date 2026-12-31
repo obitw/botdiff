@@ -44,7 +44,7 @@ Under the alert, buttons open the player's **profile**, the **details** of the 1
 
 ## Ranks
 
-The bot announces every division gained or lost, in Solo/Duo and Flex. A tier change gets a banner.
+The bot announces every division gained or lost, in Solo/Duo and Flex. A tier change gets an animated banner.
 
 ![Tier change](images/rang.png){ width="520" }
 

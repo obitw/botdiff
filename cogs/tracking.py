@@ -887,8 +887,8 @@ class TrackingCog(commands.Cog):
             await self._send_as(sender, channel, what, content=text, allowed_mentions=no_ping)
             return
         embed = discord.Embed(description=text)
-        embed.set_image(url="attachment://rank_change.png")
-        files = [discord.File(banner, filename="rank_change.png")]
+        embed.set_image(url="attachment://rank_change.webp")
+        files = [discord.File(banner, filename="rank_change.webp")]
         await self._send_as(sender, channel, what, **card_message([embed], files))
 
 
