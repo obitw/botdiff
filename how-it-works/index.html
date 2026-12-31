@@ -866,17 +866,17 @@
 <p>A right call earns <strong>1 point</strong>, or <strong>2</strong> if the majority was wrong. Nothing is staked: a wrong call costs nothing. Remakes and Arena don't count, and a player linked with <code>/link</code> can't vote on their own game.</p>
 <p><code>/pronos</code> shows the server's ranking. <a href="../commands/#settings"><code>/settings</code></a> turns predictions off.</p>
 <h2 id="end-of-game-alert">End-of-game alert<a class="headerlink" href="#end-of-game-alert" title="Permanent link">&para;</a></h2>
-<p>At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position.</p>
+<p>At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position. A pentakill gets an animated card.</p>
 <p><img alt="End-of-game alert" src="../images/alerte.png" width="560" /></p>
 <p><strong>The rating out of 10</strong> is inspired by the DPM Score: KDA, farm, gold, damage, vision, matchup against the direct opponent and objectives. In ARAM, it compares the player with their team. An average player is around 5. The <strong>place</strong> (1st to 10th) is the ranking of these ratings, both teams included. If the worst player of the game is tracked on the server, the bot teases them.</p>
 <p>No rating or place in Arena or co-op modes. Remakes are ignored everywhere.</p>
 <p>Under the alert, buttons open the player's <strong>profile</strong>, the <strong>details</strong> of the 10 players and their <strong>DPM.LOL</strong> page.</p>
 <p><img alt="Details button" src="../images/details.png" width="520" /></p>
 <h2 id="ranks">Ranks<a class="headerlink" href="#ranks" title="Permanent link">&para;</a></h2>
-<p>The bot announces every division gained or lost, in Solo/Duo and Flex. A tier change gets a banner.</p>
+<p>The bot announces every division gained or lost, in Solo/Duo and Flex. A tier change gets an animated banner.</p>
 <p><img alt="Tier change" src="../images/rang.png" width="520" /></p>
 <h2 id="tilt-alert">Tilt alert<a class="headerlink" href="#tilt-alert" title="Permanent link">&para;</a></h2>
-<p>On the <strong>4th loss in a row</strong>, the bot posts a tilt alert, only once per streak. Only ranked and normal games count for streaks.</p>
+<p>On the <strong>4th loss in a row</strong>, the bot posts a tilt alert, only once per streak, with an animation. Only ranked and normal games count for streaks.</p>
 <p><img alt="Tilt alert" src="../images/tilt.png" width="560" /></p>
 <h2 id="session-recap">Session recap<a class="headerlink" href="#session-recap" title="Permanent link">&para;</a></h2>
 <p>Two hours after a player's last ranked or normal game, the bot sums up their session: games, LP, time played and a verdict ("should have stopped", comeback…).</p>
@@ -888,7 +888,7 @@
 <p>Every <strong>Monday at 10:00</strong>, the bot posts last week's leaderboard: most games played and most wins. <code>/leaderboard</code> shows it at any time.</p>
 <p>Only ranked and normal games count, from the moment the player is tracked.</p>
 <h2 id="rank-goals">Rank goals<a class="headerlink" href="#rank-goals" title="Permanent link">&para;</a></h2>
-<p>With <code>/goal</code>, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with <code>/link</code> first.</p>
+<p>With <code>/goal</code>, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with <code>/link</code> first. A goal reached gets its own animation.</p>
 <p>Every day at <strong>19:00</strong>, the bot posts everyone's progress. It mentions players when they get close to their goal and when they reach it.</p>
 <h2 id="accounts-linked-to-discord-members">Accounts linked to Discord members<a class="headerlink" href="#accounts-linked-to-discord-members" title="Permanent link">&para;</a></h2>
 <p>Linking an account to a member with <code>/link</code> lets you:</p>

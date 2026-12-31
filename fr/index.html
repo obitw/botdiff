@@ -45,7 +45,7 @@
 
     
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap">
   <link rel="stylesheet" href="../stylesheets/home.css">
 
     
@@ -112,7 +112,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#demarrer-en-3-etapes" class="md-skip">
+        <a href="#questions-frequentes" class="md-skip">
           Aller au contenu
         </a>
       
@@ -273,6 +273,7 @@
     <div class="md-container" data-md-component="container">
       
   <section class="bd-hero">
+    <img class="bd-hero__art" src="../images/home-yasuo.webp" alt="" width="1280" height="720">
     <div class="bd-wrap bd-hero__grid">
       <div class="bd-hero__text">
         <h1><span>Vos amis feedent.</span> <span>Tout le serveur est au courant.</span> </h1>
@@ -284,127 +285,218 @@
   </a>
 
           <a class="bd-button" href="commands/">Voir les commandes</a>
-          <a class="bd-button" href="https://top.gg/bot/1483480810429485146">Top.gg</a>
         </p>
-        <p class="bd-note">Gratuit et open source, en français et en anglais.</p>
+        <p class="bd-note">Gratuit et open source, en français et en anglais. <a href="https://top.gg/bot/1483480810429485146">Top.gg</a></p>
       </div>
-
-      
-      <div class="bd-discord" role="group" aria-label="Exemple de messages de BotDiff dans un salon Discord">
-        <div class="bd-discord__channel"><span>#</span> alertes-lol</div>
-        <ul>
-          
-  <li class="bd-message">
-    <img class="bd-message__avatar" src="../images/home-avatar.png" alt="" width="40" height="40">
-    <div class="bd-message__body">
-      <div class="bd-message__author">Tobi#EUW <span class="bd-message__app">APP</span> <small>Aujourd'hui à 21:12</small></div>
-      
-            <p>🎮 <b>Tobi</b> lance une game. Le LP, ça ne se gagne pas tout seul.</p>
-            <img class="bd-shot" src="images/home-live.jpg" alt="Yasuo, Argent I, 3 défaites d'affilée" width="1000" height="230">
-          
-    </div>
-  </li>
-
-          
-  <li class="bd-message">
-    <img class="bd-message__avatar" src="../images/home-avatar.png" alt="" width="40" height="40">
+      <div class="bd-discord bd-hero__alert">
+        
+  <div class="bd-message">
+    <img class="bd-message__avatar" src="../images/home-tobi.webp" alt="" width="40" height="40">
     <div class="bd-message__body">
       <div class="bd-message__author">Tobi#EUW <span class="bd-message__app">APP</span> <small>Aujourd'hui à 21:40</small></div>
+      <p>💀 <b>Tobi</b> a tout donné. Surtout des golds.</p>
       
-            <p>💀 <b>Tobi</b> a tout donné. Surtout des golds.</p>
-            <img class="bd-shot" src="images/home-end.jpg" alt="Yasuo, défaite, 1 / 11 / 3, −18 LP, 4 défaites d'affilée" width="1000" height="492">
-          
-    </div>
-  </li>
+  <img class="bd-shot" src="images/home-end.webp" alt="Yasuo, défaite, 1 / 11 / 3, −18 LP, 4 défaites d'affilée" width="1200" height="590">
 
-          
-  <li class="bd-message">
-    <img class="bd-message__avatar" src="../images/home-avatar.png" alt="" width="40" height="40">
-    <div class="bd-message__body">
-      <div class="bd-message__author">Tobi#EUW <span class="bd-message__app">APP</span> <small>Aujourd'hui à 21:40</small></div>
-      
-            <p>🚨 4 défaites d'affilée : <b>Tobi</b>, la file classée te dit d'aller dormir.</p>
-          
     </div>
-  </li>
+  </div>
 
-        </ul>
       </div>
     </div>
   </section>
 
-  <section class="bd-wrap bd-features">
-    <h2>Tout ce qu'il faut pour juger vos amis</h2>
-    <div class="bd-features__grid">
+  
+  <section class="bd-section">
+    <div class="bd-wrap bd-split">
+      <div class="bd-split__text">
+        <h2>Chaque game finit dans le salon</h2>
+        <dl class="bd-points">
+          <div><dt>La game se lance</dt><dd>Le serveur vote Win ou Lose. Un bon prono rapporte 1 point, 2 si la majorité s'est trompée.</dd></div><div><dt>La game se termine</dt><dd>KDA, note, objets, LP et adversaire de lane. Un bouton ouvre les stats des dix joueurs.</dd></div><div><dt>Les loses s'enchaînent</dt><dd>L'alerte tilt part toute seule. Tout le monde la voit.</dd></div>
+        </dl>
+      </div>
+      <div class="bd-discord" role="group" aria-label="Exemple de messages de BotDiff dans un salon Discord">
+        <div class="bd-discord__channel"><span>#</span> alertes-lol</div>
+        
+  <div class="bd-message">
+    <img class="bd-message__avatar" src="../images/home-tobi.webp" alt="" width="40" height="40">
+    <div class="bd-message__body">
+      <div class="bd-message__author">Tobi#EUW <span class="bd-message__app">APP</span> <small>Aujourd'hui à 21:12</small></div>
+      <p>🎮 <b>Tobi</b> lance une game. Le LP, ça ne se gagne pas tout seul.</p>
       
-        <div>
           
-            <article class="bd-card">
-              <h3>Une alerte à chaque partie</h3>
-              <p>Champion, KDA, note, objets et LP. Les amis qui jouent ensemble partagent la même alerte.</p>
-              <img src="images/alerte.png" alt="Alerte de fin de partie pour deux joueurs qui ont gagné ensemble" loading="lazy">
-            </article>
+  <img class="bd-shot" src="images/home-live.webp" alt="Yasuo, Argent I, 3 défaites d'affilée" width="1200" height="276" loading="lazy">
+
+          <div class="bd-votes" aria-hidden="true"><span class="is-win">Win</span><span class="is-lose">Lose</span></div>
+        
+    </div>
+  </div>
+
+        
+  <div class="bd-message">
+    <img class="bd-message__avatar" src="../images/home-kaelis.webp" alt="" width="40" height="40">
+    <div class="bd-message__body">
+      <div class="bd-message__author">Kaelis#EUW <span class="bd-message__app">APP</span> <small>Aujourd'hui à 21:31</small></div>
+      <p>🏆 <b>Kaelis</b> win. Free LP.</p>
+      
+  <img class="bd-shot" src="images/home-alerte.webp" alt="Ahri, victoire, 11 / 3 / 9, +41 LP, 4 victoires d'affilée" width="1200" height="590" loading="lazy">
+
+    </div>
+  </div>
+
+        
+  <div class="bd-message">
+    <img class="bd-message__avatar" src="../images/home-tobi.webp" alt="" width="40" height="40">
+    <div class="bd-message__body">
+      <div class="bd-message__author">Tobi#EUW <span class="bd-message__app">APP</span> <small>Aujourd'hui à 21:40</small></div>
+      <p>🚨 4 loses d'affilée. <b>Tobi</b> est en plein mental boom.</p>
+      
+    </div>
+  </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  
+  <section class="bd-rank">
+    <div class="bd-wrap bd-rank__grid">
+      <div class="bd-rank__stage" aria-hidden="true">
+        <i class="bd-rank__rays"></i><i class="bd-rank__pull"></i><i class="bd-rank__ring"></i><i class="bd-rank__ring"></i>
+        <i class="bd-rank__spark" style="--a:0deg;--d:9rem"></i><i class="bd-rank__spark" style="--a:137deg;--d:16rem"></i><i class="bd-rank__spark" style="--a:274deg;--d:12rem"></i><i class="bd-rank__spark" style="--a:51deg;--d:19rem"></i><i class="bd-rank__spark" style="--a:188deg;--d:15rem"></i><i class="bd-rank__spark" style="--a:325deg;--d:11rem"></i><i class="bd-rank__spark" style="--a:102deg;--d:18rem"></i><i class="bd-rank__spark" style="--a:239deg;--d:14rem"></i><i class="bd-rank__spark" style="--a:16deg;--d:10rem"></i><i class="bd-rank__spark" style="--a:153deg;--d:17rem"></i><i class="bd-rank__spark" style="--a:290deg;--d:13rem"></i><i class="bd-rank__spark" style="--a:67deg;--d:9rem"></i><i class="bd-rank__spark" style="--a:204deg;--d:16rem"></i><i class="bd-rank__spark" style="--a:341deg;--d:12rem"></i><i class="bd-rank__spark" style="--a:118deg;--d:19rem"></i><i class="bd-rank__spark" style="--a:255deg;--d:15rem"></i><i class="bd-rank__spark" style="--a:32deg;--d:11rem"></i><i class="bd-rank__spark" style="--a:169deg;--d:18rem"></i><i class="bd-rank__spark" style="--a:306deg;--d:14rem"></i><i class="bd-rank__spark" style="--a:83deg;--d:10rem"></i><i class="bd-rank__spark" style="--a:220deg;--d:17rem"></i><i class="bd-rank__spark" style="--a:357deg;--d:13rem"></i><i class="bd-rank__spark" style="--a:134deg;--d:9rem"></i><i class="bd-rank__spark" style="--a:271deg;--d:16rem"></i><i class="bd-rank__spark" style="--a:48deg;--d:12rem"></i><i class="bd-rank__spark" style="--a:185deg;--d:19rem"></i><i class="bd-rank__spark" style="--a:322deg;--d:15rem"></i><i class="bd-rank__spark" style="--a:99deg;--d:11rem"></i>
+        <i class="bd-rank__flash"></i>
+        <img class="bd-rank__old" src="../images/home-gold.webp" alt="" width="520" height="520">
+        <img class="bd-rank__new" src="../images/home-platinum.webp" alt="" width="520" height="520">
+      </div>
+      <div class="bd-rank__text">
+        <h2>La montée a son annonce</h2>
+        <p>La chute aussi.</p>
+        <div class="bd-rank__name"><b class="bd-rank__old">Or I</b><b class="bd-rank__new">Platine IV</b></div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  <section class="bd-section">
+    <div class="bd-wrap">
+      <div class="bd-intro"><h2>Le soir, on fait les comptes</h2><p>Un récap quand un joueur s'arrête, puis le bilan LP de tout le serveur dans la nuit.</p></div>
+      <div class="bd-pair">
+        
+          <figure style="--r:2.380952380952381">
+            
+  <img class="bd-shot" src="images/home-session.webp" alt="Récap de session : 2 victoires, 4 défaites" width="1200" height="504" loading="lazy">
+
+            <figcaption><b>Récap de session.</b> 2V-0D après 2 parties, 2V-4D à la fin.</figcaption>
+          </figure>
+        
+          <figure style="--r:1.8720748829953198">
+            
+  <img class="bd-shot" src="images/home-daily_lp.webp" alt="LP gagnés et perdus dans la journée par quatre joueurs" width="1200" height="641" loading="lazy">
+
+            <figcaption><b>Bilan LP du jour.</b> Qui en a gagné, qui en a offert.</figcaption>
+          </figure>
+        
+      </div>
+    </div>
+  </section>
+  
+  <section class="bd-section bd-section--next">
+    <div class="bd-wrap">
+      <div class="bd-intro"><h2>Chaque semaine, le classement</h2><p>Qui a le plus joué, qui a le plus gagné, et qui aurait dû s'arrêter.</p></div>
+      <div class="bd-pair">
+        
+          <figure style="--r:1.9230769230769231">
+            
+  <img class="bd-shot" src="images/home-leaderboard1.webp" alt="Classement de la semaine, par parties et par victoires" width="1200" height="624" loading="lazy">
+
+            <figcaption><b>Le podium.</b> Par parties et par victoires.</figcaption>
+          </figure>
+        
+          <figure style="--r:1.5978695073235685">
+            
+  <img class="bd-shot" src="images/home-leaderboard2.webp" alt="Awards de la semaine : plus grosse chute, duo maudit, plus de morts…" width="1200" height="751" loading="lazy">
+
+            <figcaption><b>Les awards.</b> Le duo maudit a le sien.</figcaption>
+          </figure>
+        
+      </div>
+    </div>
+  </section>
+  
+
+  
+  
+  <section class="bd-section bd-explore">
+    <div class="bd-wrap">
+      <div class="bd-intro"><h2>De quoi régler tous les débats</h2><p>Une commande, et les chiffres sont là.</p></div>
+      <div class="bd-tabs">
+        
+          <input type="radio" name="bd-tab" id="bd-tab-1" checked>
+        
+          <input type="radio" name="bd-tab" id="bd-tab-2">
+        
+          <input type="radio" name="bd-tab" id="bd-tab-3">
+        
+          <input type="radio" name="bd-tab" id="bd-tab-4">
+        
+          <input type="radio" name="bd-tab" id="bd-tab-5">
+        
+          <input type="radio" name="bd-tab" id="bd-tab-6">
+        
+        <div class="bd-tabs__list">
           
-            <article class="bd-card">
-              <h3>Les montées et les descentes</h3>
-              <p>La montée a droit à son annonce. La chute aussi.</p>
-              <img src="images/rang.png" alt="Annonce d'un passage d'Or I à Platine IV" loading="lazy">
-            </article>
+            <label for="bd-tab-1"><b>/compare</b><span>Deux joueurs face à face</span></label>
           
-            <article class="bd-card">
-              <h3>Le récap de session</h3>
-              <p>Quand un joueur s'arrête, BotDiff raconte comment s'est passée la soirée.</p>
-              <img src="images/session.png" alt="Récap de session : 2 victoires, 4 défaites" loading="lazy">
-            </article>
+            <label for="bd-tab-2"><b>/profile</b><span>Rangs, courbe des LP, champions favoris</span></label>
           
-            <article class="bd-card">
-              <h3>Toute la partie en un clic</h3>
-              <p>Le bouton Détails, sous chaque alerte, montre les dix joueurs.</p>
-              <img src="images/details.png" alt="Champions, KDA et dégâts des dix joueurs d'une partie" loading="lazy">
-            </article>
+            <label for="bd-tab-3"><b>/champion</b><span>Vos stats face à la moyenne de votre rang</span></label>
           
-            <article class="bd-card">
-              <h3>Le bilan LP du jour</h3>
-              <p>Chaque nuit, qui a gagné des LP, qui en a offert.</p>
-              <img src="images/daily_lp.png" alt="LP gagnés et perdus dans la journée par quatre joueurs" loading="lazy">
-            </article>
+            <label for="bd-tab-4"><b>/goal</b><span>Les objectifs de rang du serveur</span></label>
+          
+            <label for="bd-tab-5"><b>/history</b><span>Les cinq dernières parties</span></label>
+          
+            <label for="bd-tab-6"><b>Bouton Détails</b><span>Les dix joueurs de la game</span></label>
           
         </div>
-      
-        <div>
-          
-            <article class="bd-card">
-              <h3>Le classement de la semaine</h3>
-              <p>Qui a le plus joué, qui a le plus gagné, et qui aurait dû s'arrêter.</p>
-              <img src="images/leaderboard.png" alt="Classement de la semaine, par parties et par victoires" loading="lazy">
-            </article>
-          
-            <article class="bd-card">
-              <h3>Les objectifs de rang</h3>
-              <p>Chacun annonce son objectif avec /goal, et le serveur suit sa progression.</p>
-              <img src="images/goals.png" alt="Progression de trois joueurs vers leur objectif de rang" loading="lazy">
-            </article>
-          
-            <article class="bd-card">
-              <h3>Vos stats face à votre rang</h3>
-              <p>/champion compare vos parties à la moyenne des joueurs de votre niveau.</p>
-              <img src="images/champion.png" alt="Stats sur Ahri comparées à la moyenne du rang" loading="lazy">
-            </article>
-          
-            <article class="bd-card">
-              <h3>Deux joueurs face à face</h3>
-              <p>/compare règle les débats, chiffres à l'appui.</p>
-              <img src="images/compare.png" alt="Comparaison de deux joueurs sur sept points" loading="lazy">
-            </article>
-          
-            <article class="bd-card">
-              <h3>Les dernières parties</h3>
-              <p>/history affiche les cinq dernières parties d'un joueur.</p>
-              <img src="images/history.png" alt="Les cinq dernières parties d'un joueur" loading="lazy">
-            </article>
-          
+        <div class="bd-tabs__view">
+          <div>
+  <img class="bd-shot" src="images/home-compare.webp" alt="Comparaison de deux joueurs sur sept points" width="1200" height="890">
+</div><div>
+  <img class="bd-shot" src="images/home-profile.webp" alt="Profil d'un joueur, avec la courbe de ses LP" width="1200" height="900">
+</div><div>
+  <img class="bd-shot" src="images/home-champion.webp" alt="Stats sur Ahri comparées à la moyenne du rang" width="1200" height="896">
+</div><div>
+  <img class="bd-shot" src="images/home-goals.webp" alt="Progression de trois joueurs vers leur objectif de rang" width="1200" height="790">
+</div><div>
+  <img class="bd-shot" src="images/home-history.webp" alt="Les cinq dernières parties d'un joueur" width="1200" height="893">
+</div><div>
+  <img class="bd-shot" src="images/home-details.webp" alt="Champions, KDA et dégâts des dix joueurs d'une partie" width="1200" height="893">
+</div>
         </div>
-      
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="bd-start">
+    <div class="bd-wrap">
+      <h2>Prêt en trois commandes</h2>
+      <ol>
+        
+          <li><h3>Choisissez le salon</h3><p>Une fois le bot invité, tapez ceci là où vous voulez les alertes.</p><code>/setup_channel</code></li>
+        
+          <li><h3>Ajoutez vos amis</h3><p>Un pseudo et un tag par joueur, 25 joueurs maximum.</p><code>/add riot_id:Faker tag:T1</code></li>
+        
+          <li><h3>Testez</h3><p>Une fausse alerte, pour voir le résultat tout de suite.</p><code>/test_alert</code></li>
+        
+      </ol>
+      <p class="bd-actions">
+  <a class="bd-button bd-button--primary" href="https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2684406784&integration_type=0&scope=bot+applications.commands">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg><span>Ajouter à Discord</span>
+  </a>
+</p>
+      <p class="bd-note">Pour inviter le bot, il faut la permission « Gérer le serveur ».</p>
     </div>
   </section>
 
@@ -512,17 +604,6 @@
       Table des matières
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#demarrer-en-3-etapes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Démarrer en 3 étapes
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#questions-frequentes" class="md-nav__link">
@@ -716,17 +797,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#demarrer-en-3-etapes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Démarrer en 3 étapes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#questions-frequentes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -761,14 +831,7 @@
               
               <article class="md-content__inner md-typeset">
                 
-  <h2 id="demarrer-en-3-etapes">Démarrer en 3 étapes<a class="headerlink" href="#demarrer-en-3-etapes" title="Permanent link">&para;</a></h2>
-<ol>
-<li><a href="https://discord.com/oauth2/authorize?client_id=1483480810429485146&amp;permissions=2684406784&amp;integration_type=0&amp;scope=bot+applications.commands"><strong>Invitez BotDiff</strong></a> sur votre serveur (il faut la permission « Gérer le serveur »).</li>
-<li>Dans le salon où vous voulez les alertes, tapez <strong><code>/setup_channel</code></strong>.</li>
-<li>Ajoutez chaque joueur à suivre avec <strong><code>/add</code></strong>, par exemple <code>/add riot_id:Hide on bush tag:KR1</code>.</li>
-</ol>
-<p>C'est tout : la prochaine partie terminée d'un joueur suivi apparaîtra dans le salon. Pour voir tout de suite à quoi ressemble une alerte, tapez <strong><code>/test_alert</code></strong>. Un doute ? Tapez <strong><code>/help</code></strong>.</p>
-<div class="admonition warning">
+  <div class="admonition warning">
 <p class="admonition-title">Salon privé : ajoutez le rôle BotDiff</p>
 <p>Dans <em>Modifier le salon → Permissions</em>, ajoutez le rôle <strong>BotDiff</strong>, avec « Voir le salon »,
 « Envoyer des messages », « Intégrer des liens », « Joindre des fichiers » et « Gérer les webhooks ».
@@ -801,11 +864,6 @@ Sans ça, les commandes répondent mais les alertes n'arrivent jamais.</p>
 <li><a href="how-it-works/"><strong>Fonctionnement</strong></a> : alertes, rangs, tilt, récap de session, classement, objectifs.</li>
 <li><a href="installation/"><strong>Héberger le bot</strong></a> : faire tourner votre propre instance de BotDiff avec Docker, si vous préférez ne pas utiliser le bot public.</li>
 </ul>
-  <p class="bd-actions bd-actions--end">
-  <a class="bd-button bd-button--primary" href="https://discord.com/oauth2/authorize?client_id=1483480810429485146&permissions=2684406784&integration_type=0&scope=bot+applications.commands">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg><span>Ajouter à Discord</span>
-  </a>
-</p>
 
               </article>
             </div>
@@ -885,8 +943,32 @@ Sans ça, les commandes répondent mais les alertes n'arrivent jamais.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tracking", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
     
     
+  
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
+  <script>
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const blocks = document.querySelectorAll(
+        ".bd-section h2, .bd-intro p, .bd-points > div, .bd-section .bd-discord, .bd-section .bd-message, " +
+        ".bd-pair figure, .bd-tabs, .bd-start h2, .bd-start li, .bd-start .bd-actions"
+      )
+      const observer = new IntersectionObserver(entries => {
+        entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
+          entry.target.style.transitionDelay = `${i * 0.12}s`
+          entry.target.classList.add("is-shown")
+          observer.unobserve(entry.target)
+        })
+      }, { rootMargin: "0px 0px -12% 0px" })
+      blocks.forEach(block => {
+        if (block.getBoundingClientRect().top < innerHeight) return
+        block.classList.add("bd-reveal")
+        observer.observe(block)
+      })
+      const rank = document.querySelector(".bd-rank")
+      new IntersectionObserver(([entry]) => rank.classList.toggle("is-live", entry.isIntersecting), { threshold: 0.45 }).observe(rank)
+    }
+  </script>
+
   </body>
 </html>

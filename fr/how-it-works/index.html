@@ -866,17 +866,17 @@
 <p>Un bon prono rapporte <strong>1 point</strong>, ou <strong>2</strong> si la majorité s'est trompée. Il n'y a pas de mise : une erreur ne coûte rien. Les remakes et l'Arène ne comptent pas, et un joueur lié avec <code>/link</code> ne peut pas voter sur sa propre partie.</p>
 <p><code>/pronos</code> affiche le classement du serveur. <a href="../commands/#settings"><code>/settings</code></a> permet de couper les pronos.</p>
 <h2 id="alerte-de-fin-de-partie">Alerte de fin de partie<a class="headerlink" href="#alerte-de-fin-de-partie" title="Permanent link">&para;</a></h2>
-<p>À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste.</p>
+<p>À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste. Un pentakill a droit à une carte animée.</p>
 <p><img alt="Alerte de fin de partie" src="../images/alerte.png" width="560" /></p>
 <p><strong>La note sur 10</strong> s'inspire du DPM Score : KDA, farm, or, dégâts, vision, duel avec l'adversaire direct et objectifs. En ARAM, elle compare le joueur à son équipe. Un joueur moyen est autour de 5. La <strong>place</strong> (1er à 10e) est le classement de ces notes, les deux équipes confondues. Si le pire joueur de la partie est suivi sur le serveur, le bot le chambre.</p>
 <p>Pas de note ni de place en Arène ni dans les modes coopératifs. Les remakes sont ignorés partout.</p>
 <p>Sous l'alerte, des boutons ouvrent le <strong>profil</strong> du joueur, les <strong>détails</strong> des 10 joueurs et sa page <strong>DPM.LOL</strong>.</p>
 <p><img alt="Bouton Détails" src="../images/details.png" width="520" /></p>
 <h2 id="rangs">Rangs<a class="headerlink" href="#rangs" title="Permanent link">&para;</a></h2>
-<p>Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. Un changement de tier a droit à une bannière.</p>
+<p>Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. Un changement de tier a droit à une bannière animée.</p>
 <p><img alt="Changement de tier" src="../images/rang.png" width="520" /></p>
 <h2 id="alerte-tilt">Alerte tilt<a class="headerlink" href="#alerte-tilt" title="Permanent link">&para;</a></h2>
-<p>À la <strong>4ᵉ défaite d'affilée</strong>, le bot poste une alerte tilt, une seule fois par série. Seules les parties classées et normales comptent dans les séries.</p>
+<p>À la <strong>4ᵉ défaite d'affilée</strong>, le bot poste une alerte tilt, une seule fois par série, avec une animation. Seules les parties classées et normales comptent dans les séries.</p>
 <p><img alt="Alerte tilt" src="../images/tilt.png" width="560" /></p>
 <h2 id="recap-de-session">Récap de session<a class="headerlink" href="#recap-de-session" title="Permanent link">&para;</a></h2>
 <p>Deux heures après sa dernière partie classée ou normale, le bot résume la session du joueur : ses parties, ses LP, son temps de jeu et un verdict (« il fallait s'arrêter », remontada…).</p>
@@ -888,7 +888,7 @@
 <p>Chaque <strong>lundi à 10 h</strong>, le bot poste le classement de la semaine écoulée : le plus de parties jouées et le plus de victoires. <code>/leaderboard</code> l'affiche à tout moment.</p>
 <p>Seules les classées et les normales comptent, à partir du moment où le joueur est suivi.</p>
 <h2 id="objectifs-de-rang">Objectifs de rang<a class="headerlink" href="#objectifs-de-rang" title="Permanent link">&para;</a></h2>
-<p>Avec <code>/goal</code>, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec <code>/link</code>.</p>
+<p>Avec <code>/goal</code>, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec <code>/link</code>. Un objectif atteint a droit à son animation.</p>
 <p>Chaque jour à <strong>19 h</strong>, le bot fait le point sur la progression de tout le monde. Il mentionne le joueur quand il est tout près de son objectif et quand il l'atteint.</p>
 <h2 id="comptes-lies-aux-membres-discord">Comptes liés aux membres Discord<a class="headerlink" href="#comptes-lies-aux-membres-discord" title="Permanent link">&para;</a></h2>
 <p>Lier un compte à un membre avec <code>/link</code> permet de :</p>
