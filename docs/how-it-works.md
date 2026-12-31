@@ -30,7 +30,7 @@ A right call earns **1 point**, or **2** if the majority was wrong. Nothing is s
 
 ## End-of-game alert
 
-At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position. A pentakill gets an animated card.
+At the end of each game, the bot posts a sentence, more or less mocking depending on the performance, and one card per tracked player: result, place among the 10 players, best multikill, KDA, rating, CS, damage, vision, items and, in ranked, LP gained or lost. At the bottom of the card: the opponent in the same position.
 
 ![End-of-game alert](images/alerte.png){ width="560" }
 
@@ -42,17 +42,21 @@ Under the alert, buttons open the player's **profile**, the **details** of the 1
 
 ![Details button](images/details.png){ width="520" }
 
+A pentakill gets an animated card.
+
+![Pentakill](images/penta.webp){ width="560" loading="lazy" }
+
 ## Ranks
 
 The bot announces every division gained or lost, in Solo/Duo and Flex. A tier change gets an animated banner.
 
-![Tier change](images/rang.png){ width="520" }
+![Tier change](images/rang.webp){ width="520" loading="lazy" }
 
 ## Tilt alert
 
 On the **4th loss in a row**, the game alert opens with a tilt animation, only once per streak. Only ranked and normal games count for streaks.
 
-![Tilt alert](images/tilt.png){ width="560" }
+![Tilt alert](images/tilt.webp){ width="560" loading="lazy" }
 
 ## Session recap
 
@@ -72,11 +76,15 @@ Every **Monday at 10:00**, the bot posts last week's leaderboard: most games pla
 
 Only ranked and normal games count, from the moment the player is tracked.
 
+![Weekly podium](images/podium.webp){ width="560" loading="lazy" }
+
 ## Rank goals
 
 With `/goal`, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with `/link` first. A goal reached gets its own animation, which replaces the promotion alert.
 
 Every day at **19:00**, the bot posts everyone's progress. It mentions players when they get close to their goal and when they reach it.
+
+![Goal reached](images/goal_reached.webp){ width="520" loading="lazy" }
 
 ## Accounts linked to Discord members
 

@@ -59,7 +59,7 @@ Dans les tests, `embeds_of(message)` donne la version texte des cartes, `texts_o
 python -m tools.apercus
 ```
 
-Chaque capture existe en anglais (`x.png`) et en français (`x.fr.png`). Les pages citent toujours `x.png`.
+Chaque capture existe en anglais (`x.png`) et en français (`x.fr.png`). Les pages citent toujours `x.png`. Les alertes animées sont en `x.webp`.
 
 ## Ajouter une commande
 

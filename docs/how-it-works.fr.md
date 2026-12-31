@@ -30,7 +30,7 @@ Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n
 
 ## Alerte de fin de partie
 
-À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste. Un pentakill a droit à une carte animée.
+À la fin de chaque partie, le bot poste une phrase, plus ou moins moqueuse selon la performance, et une carte par joueur suivi : résultat, place parmi les 10 joueurs, meilleur multikill, KDA, note, CS, dégâts, vision, objets et, en classée, LP gagnés ou perdus. En bas de la carte : l'adversaire au même poste.
 
 ![Alerte de fin de partie](images/alerte.png){ width="560" }
 
@@ -42,17 +42,21 @@ Sous l'alerte, des boutons ouvrent le **profil** du joueur, les **détails** des
 
 ![Bouton Détails](images/details.png){ width="520" }
 
+Un pentakill a droit à une carte animée.
+
+![Pentakill](images/penta.webp){ width="560" loading="lazy" }
+
 ## Rangs
 
 Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. Un changement de tier a droit à une bannière animée.
 
-![Changement de tier](images/rang.png){ width="520" }
+![Changement de tier](images/rang.webp){ width="520" loading="lazy" }
 
 ## Alerte tilt
 
 À la **4ᵉ défaite d'affilée**, l'alerte de la partie commence par une animation de tilt, une seule fois par série. Seules les parties classées et normales comptent dans les séries.
 
-![Alerte tilt](images/tilt.png){ width="560" }
+![Alerte tilt](images/tilt.webp){ width="560" loading="lazy" }
 
 ## Récap de session
 
@@ -72,11 +76,15 @@ Chaque **lundi à 10 h**, le bot poste le classement de la semaine écoulée : l
 
 Seules les classées et les normales comptent, à partir du moment où le joueur est suivi.
 
+![Podium de la semaine](images/podium.webp){ width="560" loading="lazy" }
+
 ## Objectifs de rang
 
 Avec `/goal`, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec `/link`. Un objectif atteint a droit à son animation, qui remplace l'annonce de la montée.
 
 Chaque jour à **19 h**, le bot fait le point sur la progression de tout le monde. Il mentionne le joueur quand il est tout près de son objectif et quand il l'atteint.
+
+![Objectif atteint](images/goal_reached.webp){ width="520" loading="lazy" }
 
 ## Comptes liés aux membres Discord
 

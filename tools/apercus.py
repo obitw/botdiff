@@ -9,6 +9,7 @@ avec Firefox (headless). Les icônes viennent de Data Dragon (accès réseau req
 
 Chaque capture existe en anglais (docs/images/x.png, pages anglaises de la doc et README)
 et en français (docs/images/x.fr.png, pages françaises : choisie par mkdocs-static-i18n).
+Les alertes animées sont en x.webp : l'animation joue dans le message.
 À relancer quand l'affichage d'un message change.
 """
 
@@ -24,16 +25,17 @@ import subprocess
 import sys
 import tempfile
 import time
+from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import discord
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw, ImageSequence
 
 from daily_lp import DayLp
 from database import PlayedGame, PlayerResults, TrackedPlayer
 from embeds import utils as eutils
-from embeds.alerts import build_rank_change_card
+from embeds.alerts import build_goal_reached_card, build_rank_change_card
 from embeds.champion import PlayerAverages, build_champion_card
 from embeds.compare import Form, build_compare_embed
 from embeds.daily_lp import build_daily_lp_card
@@ -51,7 +53,7 @@ from leaderboard import TIMEZONE, Week
 from lolalytics import ChampionAverages
 from lp_history import LpHistory, LpPoint
 from models import LiveGame, Match, PlayerRef
-from ranks import LpChange, Rank, RankChange
+from ranks import LpChange, Rank, RankChange, short_label
 from sessions import Session, SessionGame
 from webhooks import sender_name
 
@@ -79,6 +81,11 @@ HOME_CARDS = {
     "alerte", "details", "profile", "champion", "compare", "history",
     "goals", "session", "daily_lp", "leaderboard",
 }  # fmt: skip
+
+FILMS: dict[tuple[str, str], Path] = {}  # (langue, capture) → son animation, jouée dans la capture
+FILM_COLOR = (255, 0, 255)  # sa place dans la page capturée
+CARD_RADIUS = 8  # voir CSS
+ONLY: set[str] = set()  # captures demandées ; vide : toutes
 
 PROFILE_ICONS = {K.puuid: 5367, T.puuid: 4568}  # joueurs au nom de qui une alerte est envoyée
 
@@ -361,6 +368,11 @@ a { color:#00a8fc; }
 """
 
 
+def wanted(name: str) -> bool:
+    """Une animation prend plusieurs secondes : on ne la dessine que si sa capture est demandée."""
+    return not ONLY or name in ONLY
+
+
 async def icon_url(player: PlayerRef) -> str:
     version = await eutils.get_ddragon_version()
     return eutils.DDRAGON_PROFILE_ICON.format(version=version, icon_id=PROFILE_ICONS[player.puuid])
@@ -384,11 +396,12 @@ async def page(
     for f in files:
         path = out / f"{name}-{f.filename}"
         f.fp.seek(0)
-        if path.suffix == ".webp":  # animation : la première image montre l'état final
+        path.write_bytes(f.fp.read())
+        if path.suffix == ".webp":  # animation : mise à sa place après la capture (voir animate)
+            FILMS[LANG, name] = path
+            size = Image.open(path).size
             path = path.with_suffix(".png")
-            Image.open(f.fp).convert("RGB").save(path)
-        else:
-            path.write_bytes(f.fp.read())
+            Image.new("RGB", size, FILM_COLOR).save(path)
         mapping[f.filename] = path.name
     body = "".join(embed_html(e, mapping) for e in embeds)
     text = f'<div class="content">{md(content)}</div>' if content else ""
@@ -456,16 +469,6 @@ async def tilted_game(lang: str) -> tuple[list[discord.Embed], list[discord.File
     )
     lp = {T.puuid: LpChange(Rank("SILVER", "I", 88), Rank("SILVER", "I", 70))}
     return await build_match_embed(game, [T], streaks={T.puuid: -4}, lp=lp, lang=lang)
-
-
-def still(file: discord.File, share: float) -> discord.File:
-    """Une image d'une animation, à cette part de sa durée (de 0 à 1) : les captures sont fixes."""
-    film = Image.open(file.fp)
-    film.seek(round(share * (film.n_frames - 1)))
-    buf = io.BytesIO()
-    film.convert("RGB").save(buf, "PNG")
-    buf.seek(0)
-    return discord.File(buf, filename=file.filename)
 
 
 async def home_cards(lang: str) -> None:
@@ -593,15 +596,50 @@ async def generate(lang: str) -> None:
     await page("goals", None, [embed], files)
 
     # 7. Changement de tier, avec bannière.
-    change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
-    text = change.message(LANG, signed=True)
-    cards, files = await build_rank_change_card(text, change.old, change.new, change.promoted, LANG, "Ahri")
-    await page("rang", None, cards, files, players=[K])
+    if wanted("rang"):
+        change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
+        text = change.message(LANG, signed=True)
+        cards, files = await build_rank_change_card(
+            text, change.old, change.new, change.promoted, LANG, "Ahri"
+        )
+        await page("rang", None, cards, files, players=[K])
 
-    # 8. Alerte tilt.
-    text = variant(LANG, "tilt", 0, player=T.label(signed=True), count=4)
-    embeds, (film,), view = await tilted_game(LANG)
-    await page("tilt", text, embeds, [still(film, 0.8)], view, [T])
+    # 8. Alerte tilt, pentakill, objectif atteint et podium du lundi.
+    if wanted("tilt"):
+        text = variant(LANG, "tilt", 0, player=T.label(signed=True), count=4)
+        embeds, films, view = await tilted_game(LANG)
+        await page("tilt", text, embeds, films, view, [T])
+    if wanted("penta"):
+        game = replace(
+            MAIN,
+            participants=tuple(
+                replace(p, largest_multi_kill=5) if p.puuid == K.puuid else p for p in MAIN.participants
+            ),
+        )
+        embeds, films, view = await build_match_embed(
+            game, [K], streaks={K.puuid: 4}, lp={K.puuid: lp[K.puuid]}, lang=LANG
+        )
+        await page(
+            "penta", alert_text(game, [K], OnlyFirst(), 1, LANG, signed=True), embeds, films, view, [K]
+        )
+    if wanted("goal_reached"):
+        target = Rank("PLATINUM", "IV")
+        text = variant(
+            LANG,
+            "goal_reached_alert",
+            0,
+            who="",
+            player=K.label(signed=True),
+            target=short_label(target, LANG),
+        )
+        cards, films = await build_goal_reached_card(text.replace("  ", " "), target, LANG, "Ahri")
+        await page("goal_reached", None, cards, films, players=[K])
+    if wanted("podium"):
+        last_week = Week.containing(datetime.now(TIMEZONE), weeks_ago=1)
+        embeds, films = await build_week_cards(
+            results, week_games(), last_week, t(LANG, "leaderboard_last"), LANG, animated=True
+        )
+        await page("podium", None, embeds[:1], films[:1])
 
     # 9. Récap de session : 2 victoires, puis 4 défaites.
     end = int(now.timestamp())
@@ -685,6 +723,7 @@ async def generate(lang: str) -> None:
 
 
 async def main(only: list[str]) -> None:
+    ONLY.update(only)
     if only and "home" not in only:
         HOME_CARDS.clear()
     for lang in LANGUAGES:
@@ -694,6 +733,37 @@ async def main(only: list[str]) -> None:
     if not only or "home" in only:
         await home_art()
     await eutils.close_session()
+
+
+def animate(image: Image.Image, film: Path, path: Path) -> None:
+    """Joue `film` à sa place (FILM_COLOR) dans la capture."""
+    place = Image.new("RGB", image.size, FILM_COLOR)
+    gaps = ImageChops.difference(image, place).convert("L").point(lambda v: 0 if v else 255)
+    box = gaps.getbbox()
+    assert box is not None, path.name
+    left, top, right, bottom = box
+    size = (right - left, bottom - top)
+    # Coins arrondis, dessinés en quatre fois plus grand pour des bords lisses.
+    mask = Image.new("L", (size[0] * 4, size[1] * 4))
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, mask.width - 1, mask.height - 1), CARD_RADIUS * 4, 255)
+    mask = mask.resize(size, Image.Resampling.LANCZOS)
+    image.paste(image.getpixel((image.width - 1, image.height - 1)), box)
+    frames, durations = [], []
+    for picture in ImageSequence.Iterator(Image.open(film)):
+        frame = image.copy()
+        frame.paste(picture.convert("RGB").resize(size, Image.Resampling.LANCZOS), (left, top), mask)
+        frames.append(frame)
+        durations.append(picture.info["duration"])
+    frames[0].save(
+        path,
+        "WEBP",
+        save_all=True,
+        append_images=frames[1:],
+        duration=durations,
+        loop=0,
+        quality=78,
+        method=4,
+    )
 
 
 def capture(only: list[str]) -> None:
@@ -720,8 +790,13 @@ def capture(only: list[str]) -> None:
         box = ImageChops.difference(image, background).getbbox()
         assert box is not None, page_path.name
         image = image.crop((0, 0, min(image.width, box[2] + 16), min(image.height, box[3] + 16)))
-        image.save(IMAGES / f"{name}.png", optimize=True)
-        print(f"docs/images/{name}.png")
+        if film := FILMS.get((lang, page_path.stem)):
+            name += ".webp"
+            animate(image, film, IMAGES / name)
+        else:
+            name += ".png"
+            image.save(IMAGES / name, optimize=True)
+        print(f"docs/images/{name}")
 
 
 if __name__ == "__main__":
