@@ -328,21 +328,26 @@ async def illustrate(
     Pas de texte de remplacement : Discord afficherait un badge « ALT » sur l'image.
     """
 
-    def draw_card() -> io.BytesIO:
+    def draw_card() -> tuple[io.BytesIO, str]:
         img = render()
         if embed.color is not None:
             paint_edge(img, embed.color.to_rgb())
-        return draw_animation(lambda: animate(img)) if animate else to_png(img)
+        if animate:
+            try:
+                return draw_animation(lambda: animate(img)), "webp"
+            except Exception:
+                logger.exception("Animation %s impossible à dessiner : carte fixe envoyée", name)
+        return to_png(img), "png"
 
     try:
         # Dans un fil à part : le dessin prend un moment, et le bot doit continuer à répondre.
-        data = await asyncio.to_thread(draw_card)
+        data, extension = await asyncio.to_thread(draw_card)
     except Exception:
         logger.exception("Carte %s impossible à dessiner : version texte envoyée", name)
         if text and text not in (embed.title, (embed.description or "").split("\n")[0]):
             embed.description = f"{text}\n\n{embed.description or ''}".strip()
         return embed, []
-    file = f"{name}.webp" if animate else f"{name}.png"
+    file = f"{name}.{extension}"
     picture = discord.Embed(description=text, color=embed.color)
     picture.set_image(url=f"attachment://{file}")
     return picture, [discord.File(data, filename=file)]

@@ -312,10 +312,27 @@ async def test_alerte_tilt_a_4_defaites(tracked_bot, tracking, riot, db, channel
 
     await tracking.run_cycle()
 
-    alert, tilt = channel.sent
+    (alert,) = channel.sent  # un seul message : l'animation finit sur la carte de la partie
     assert alert.get("view") is not None
-    assert tilt["content"] in variants_of("tilt_ranked", player="Bob#EUW", count=4)
-    assert files_of(tilt) == ["tilt.webp"]
+    assert alert["content"] in variants_of("tilt_ranked", player="Bob#EUW", count=4)
+    assert files_of(alert) == ["match_0.webp"]
+
+
+async def test_tilt_dans_une_partie_a_plusieurs(
+    tracked_bot, tracking, riot, db, channel, monkeypatch
+) -> None:
+    """Seul le joueur en série a l'animation, et la phrase de tilt s'ajoute au résultat."""
+    lost = [make_participant(PA, 100, False), make_participant(PB, 100, False, "Lux")]
+    monkeypatch.setitem(MATCHES, "EUW1_300", make_match("EUW1_300", lost))
+    await tracking.run_cycle()
+    db.update_streak(PB, GUILD_ID, -3)
+    riot.match_ids = {PA: ["EUW1_300", "EUW1_100"], PB: ["EUW1_300", "EUW1_100"]}
+    await tracking.run_cycle()
+    (alert,) = channel.sent
+    lines = alert["content"].split("\n")
+    assert "**Alice#EUW**" in lines[0] and "**Bob#EUW**" in lines[0]
+    assert lines[1] in variants_of("tilt_ranked", player="Bob#EUW", count=4)
+    assert files_of(alert) == ["match_0.png", "match_1.webp"]
 
 
 async def test_alerte_tilt_une_seule_fois_par_serie(tracked_bot, tracking, riot, db, channel) -> None:
@@ -327,6 +344,7 @@ async def test_alerte_tilt_une_seule_fois_par_serie(tracked_bot, tracking, riot,
 
     tilts = variants_of("tilt_ranked", player="Bob#EUW", count=4)
     assert not any(m["content"] in tilts for m in channel.sent)
+    assert files_of(channel.sent[0]) == ["match_0.png"]
     assert players_by_puuid(tracked_bot)[PB].streak == -5
 
 

@@ -19,7 +19,7 @@ from discord.ext import commands, tasks
 
 from daily_lp import compute_day, day_bounds
 from database import Database, GameStats, TrackedPlayer
-from embeds.alerts import Cards, build_goal_reached_card, build_rank_change_card, build_tilt_card
+from embeds.alerts import Cards, build_goal_reached_card, build_rank_change_card
 from embeds.daily_lp import build_daily_lp_card
 from embeds.goals import build_goals_card
 from embeds.leaderboard import build_week_cards
@@ -29,7 +29,7 @@ from embeds.message import card_message
 from embeds.predictions import prediction_result_text, prediction_view
 from embeds.session import build_session_card
 from goals import Goal, GoalStatus, State, evaluate, player_rank, target_label, total_lp
-from i18n import DEFAULT_LANGUAGE, t, variant, variant_key
+from i18n import DEFAULT_LANGUAGE, t, variant_key
 from leaderboard import TIMEZONE, Week, counts_for_leaderboard
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, LiveGame, Match, match_sort_key
 from predictions import predictable_teams, winning_team
@@ -63,8 +63,6 @@ IDLE_RECHECK_SECONDS = 10 * 60
 # d'un coup au démarrage.
 RIOT_ID_REFRESH_SECONDS = 24 * 3600
 RIOT_ID_REFRESH_PER_CYCLE = 5
-# Nombre de défaites d'affilée qui déclenche l'alerte tilt.
-TILT_STREAK = 4
 # Récap du classement de la semaine écoulée, chaque lundi à cette heure.
 WEEKLY_RECAP_TIME = dtime(hour=10, tzinfo=TIMEZONE)
 # Point quotidien sur les objectifs de rang.
@@ -649,20 +647,21 @@ class TrackingCog(commands.Cog):
             return
         # ARAM, Arène et modes spéciaux : alerte seule, sans toucher aux stats ni aux séries.
         counted = counts_for_leaderboard(match)
-        tilted: list[TrackedPlayer] = []
         if counted:
-            tilted = [p for p in players if self._record_result(match, p, lp_deltas.get(p.puuid))]
+            for player in players:
+                self._record_result(match, player, lp_deltas.get(player.puuid))
+        streaks = {p.puuid: p.streak for p in players} if counted else {}
 
         refs = [p.ref for p in players]
         embeds, files, view = await build_match_embed(
             match,
             refs,
-            streaks={p.puuid: p.streak for p in players} if counted else {},
+            streaks=streaks,
             lp=lp,
             lang=lang,
         )
         sender = await self.bot.senders.get(channel, refs)
-        intro = alert_text(match, refs, self.bot.variants, guild_id, lang, signed=sender is not None)
+        intro = alert_text(match, refs, self.bot.variants, guild_id, lang, sender is not None, streaks)
         if game_id is not None:
             votes = self.bot.db.settle_predictions(guild_id, game_id, winning_team(match), match.ended_at)
             if votes:
@@ -681,13 +680,6 @@ class TrackingCog(commands.Cog):
             guild_id=players[0].guild_id,
             players=[p.ref.display for p in players],
         )
-        for player in tilted:
-            key = variant_key("tilt", match.mode)
-            index = self.bot.variants.index(player.guild_id, lang, key)
-            sender = await self.bot.senders.get(channel, [player.ref])
-            text = tilt_message(player, lang, index, key, signed=sender is not None)
-            cards = await build_tilt_card(text, TILT_STREAK, lang)
-            await self._send_as(sender, channel, "l'alerte tilt", **_animated_message(cards, text))
 
     def _live_alert_reference(
         self, match: Match, guild_id: int, channel: Any
@@ -701,8 +693,8 @@ class TrackingCog(commands.Cog):
             message_id=message_id, channel_id=channel.id, guild_id=guild_id, fail_if_not_exists=False
         )
 
-    def _record_result(self, match: Match, player: TrackedPlayer, lp_change: int | None) -> bool:
-        """Enregistre la partie et la série du joueur. True s'il vient d'atteindre la série de l'alerte tilt."""
+    def _record_result(self, match: Match, player: TrackedPlayer, lp_change: int | None) -> None:
+        """Enregistre la partie et la série du joueur."""
         participant = match.participant(player.puuid)
         assert participant is not None
         self.bot.db.record_match_result(
@@ -728,7 +720,6 @@ class TrackingCog(commands.Cog):
         else:
             player.streak = min(player.streak, 0) - 1
         self.bot.db.update_streak(player.puuid, player.guild_id, player.streak)
-        return player.streak == -TILT_STREAK
 
     async def _post_live_alerts(
         self, guild_id: int, players: list[TrackedPlayer], channel: Any, cache: CycleCache
@@ -942,16 +933,6 @@ def _save_rank(db: Database, player: TrackedPlayer, queue_id: int, rank: Rank) -
     else:
         db.update_rank(player.puuid, player.guild_id, rank.tier, rank.division, rank.lp)
         player.solo_tier, player.solo_rank, player.solo_lp = rank.tier, rank.division, rank.lp
-
-
-def tilt_message(
-    player: TrackedPlayer,
-    lang: str = DEFAULT_LANGUAGE,
-    index: int = 0,
-    key: str = "tilt",
-    signed: bool = False,
-) -> str:
-    return variant(lang, key, index, player=player.ref.label(signed), count=TILT_STREAK)
 
 
 async def setup(bot: BotDiff) -> None:

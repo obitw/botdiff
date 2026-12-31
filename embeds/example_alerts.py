@@ -17,7 +17,8 @@ from leaderboard import TIMEZONE, Week
 from models import QUEUE_RANKED_SOLO, LiveGame, LiveParticipant, Match, PlayerRef
 from ranks import LpChange, Rank, RankChange
 
-from .alerts import Cards, build_goal_reached_card, build_rank_change_card, build_tilt_card
+from .alerts import Cards, build_goal_reached_card, build_rank_change_card
+from .cards import TILT_STREAK
 from .daily_lp import build_daily_lp_card
 from .example import EXAMPLE_MATCH, EXAMPLE_MATCH_ID, EXAMPLE_PLAYER, build_example_session
 from .goals import build_goals_card
@@ -29,7 +30,6 @@ from .views import MatchDetailsButton
 
 FRIENDS = (PlayerRef("Kaelis", "DEMO", "example-Jinx"), PlayerRef("Tobi", "DEMO", "example-Thresh"))
 AHRI_ID = 103
-LOSSES = 4  # comme une vraie alerte tilt
 
 
 @dataclass(frozen=True)
@@ -86,7 +86,7 @@ async def _game(
 ) -> Example:
     first = players[0].puuid
     embeds, files, _ = await build_match_embed(match, players, {first: streak}, {first: lp}, ctx.lang)
-    text = alert_text(match, players, ctx.picker, ctx.guild_id, ctx.lang, ctx.signed)
+    text = alert_text(match, players, ctx.picker, ctx.guild_id, ctx.lang, ctx.signed, {first: streak})
     view = None
     if details:  # le bouton montre la partie d'exemple : seulement si ses stats n'ont pas changé
         view = discord.ui.View(timeout=None)
@@ -99,7 +99,7 @@ async def _win(ctx: Context) -> Example:
     return await _game(ctx, _match_for([ctx.player]), [ctx.player], 4, lp, details=True)
 
 
-async def _loss(ctx: Context) -> Example:
+async def _loss(ctx: Context, streak: int = -3) -> Example:
     match = _match_for(
         [ctx.player], champion="Yasuo", name="Yasuo", kills=1, deaths=11, assists=3,
         damage=9800, cs=141, vision=9, items=(6673, 3006, 3031, 3340), gold=7920,
@@ -107,7 +107,11 @@ async def _loss(ctx: Context) -> Example:
     # La partie d'exemple est gagnée par l'équipe du joueur : on inverse le résultat.
     match = replace(match, participants=tuple(replace(p, win=not p.win) for p in match.participants))
     lp = LpChange(Rank("SILVER", "I", 88), Rank("SILVER", "I", 70))
-    return await _game(ctx, match, [ctx.player], -3, lp)
+    return await _game(ctx, match, [ctx.player], streak, lp)
+
+
+async def _tilt(ctx: Context) -> Example:
+    return await _loss(ctx, -TILT_STREAK)
 
 
 async def _duo(ctx: Context) -> Example:
@@ -136,7 +140,7 @@ async def _session(ctx: Context) -> Example:
     return Example(None, [embed], files)
 
 
-# ── Rangs, objectifs et tilt ────────────────────────────────
+# ── Rangs et objectifs ────────────────────────────────
 def _with_text(text: str, cards: Cards) -> Example:
     """La phrase est déjà dans la carte, sauf si elle n'a pas pu être dessinée."""
     embeds, files = cards
@@ -171,11 +175,6 @@ async def _goal_reached(ctx: Context) -> Example:
 
 async def _goal_close(ctx: Context) -> Example:
     return Example(_goal_text(ctx, "goal_close_alert", Rank("DIAMOND", "IV"), 22))
-
-
-async def _tilt(ctx: Context) -> Example:
-    text = ctx.pick("tilt_ranked", player=ctx.player.label(ctx.signed), count=LOSSES)
-    return _with_text(text, await build_tilt_card(text, LOSSES, ctx.lang))
 
 
 # ── Messages du serveur ─────────────────────────────────────

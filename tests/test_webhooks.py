@@ -73,7 +73,7 @@ async def test_tilt_sans_notifier(tracked_bot, tracking, riot, hooked, db) -> No
     db.update_streak(PB, GUILD_ID, -3)
     riot.match_ids[PB] = ["EUW1_300", "EUW1_100"]
     await TrackingCog(tracked_bot).run_cycle()  # même après un redémarrage
-    tilt = hooked.sent[-1]
+    (tilt,) = hooked.sent
     assert tilt["username"] == "Bob#EUW"
     assert tilt["content"] in variants_of("tilt_ranked", player="<@43>", count=4)
     assert tilt["allowed_mentions"].users is False

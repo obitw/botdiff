@@ -1,4 +1,4 @@
-"""Alertes animées, avec leur phrase : changement de tier (ex : Silver → Gold), objectif atteint et tilt."""
+"""Alertes animées, avec leur phrase : changement de tier (ex : Silver → Gold) et objectif atteint."""
 
 from __future__ import annotations
 
@@ -9,11 +9,9 @@ from ranks import Rank, short_label
 
 from . import draw, images
 from .animation import animated_card
-from .highlights import animate_tilt
 from .rank_animation import Side, animate_goal, animate_rank_change
 
 EDGE_COLOR = (255, 215, 0)
-TILT_COLOR = draw.LOSS
 
 type Cards = tuple[list[discord.Embed], list[discord.File]]
 
@@ -44,8 +42,3 @@ async def build_goal_reached_card(text: str, target: Rank, lang: str, champion: 
         return [], []
     title, art = t(lang, "goal_reached_title"), await images.champion_art(champion)
     return await animated_card(text, "goal_reached", lambda: animate_goal(side, title, EDGE_COLOR, art))
-
-
-async def build_tilt_card(text: str, count: int, lang: str) -> Cards:
-    letter, caption = t(lang, "tilt_loss"), t(lang, "lose_streak", count=count)
-    return await animated_card(text, "tilt", lambda: animate_tilt(letter, caption, count, TILT_COLOR))

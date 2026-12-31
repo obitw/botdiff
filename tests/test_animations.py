@@ -14,9 +14,10 @@ from PIL import Image
 
 import embeds.alerts as alerts
 import embeds.animation as animation
+import embeds.cards as cards
 from database import PlayerResults
 from embeds import images
-from embeds.alerts import build_goal_reached_card, build_rank_change_card, build_tilt_card
+from embeds.alerts import build_goal_reached_card, build_rank_change_card
 from embeds.cards import build_game_card
 from embeds.draw import draw_animation
 from embeds.leaderboard import build_week_cards
@@ -58,10 +59,27 @@ async def test_phrase_seule_si_le_dessin_echoue(monkeypatch) -> None:
     def broken(*_args) -> None:
         raise ValueError("dessin impossible")
 
-    monkeypatch.setattr(alerts, "animate_tilt", broken)
-    embeds, files = await build_tilt_card("4 loses", 4, "fr")
+    monkeypatch.setattr(alerts, "animate_goal", broken)
+    embeds, files = await build_goal_reached_card("Bravo", PLATINUM, "fr")
     assert (embeds, files) == ([], [])
-    assert card_message(embeds, files, content="4 loses")["content"] == "4 loses"
+    assert card_message(embeds, files, content="Bravo")["content"] == "Bravo"
+
+
+async def test_carte_fixe_si_l_animation_echoue(monkeypatch) -> None:
+    def broken(*_args, **_kwargs) -> None:
+        raise ValueError("dessin impossible")
+
+    monkeypatch.setattr(cards, "animate_tilt", broken)
+    match = Match.from_api(MATCHES["EUW1_300"])
+    _, (file,) = await build_game_card(match, match.participant(PB), "match_0", streak=-4)
+    assert file.filename == "match_0.png" and Image.open(file.fp).format == "PNG"
+
+
+@pytest.mark.parametrize("streak, name", [(-3, "png"), (-4, "webp"), (-5, "png"), (4, "png")])
+async def test_carte_animee_a_la_4e_defaite(streak, name) -> None:
+    match = Match.from_api(MATCHES["EUW1_300"])
+    _, (file,) = await build_game_card(match, match.participant(PB), "match_0", streak=streak)
+    assert file.filename == f"match_0.{name}"
 
 
 @pytest.mark.parametrize("kills, name", [(4, "match_0.png"), (5, "match_0.webp"), (8, "match_0.webp")])

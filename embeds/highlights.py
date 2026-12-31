@@ -14,6 +14,17 @@ from .draw import GOLD, LOSS, MUTED, WHITE, Color
 from .pictures import podium_row_area
 from .rank_animation import BLOOD
 
+
+def _art_backdrop(art: Image.Image | None, size: tuple[int, int], dark: float) -> Image.Image:
+    """Illustration du champion sur toute la carte, assombrie de `dark` (0 à 1)."""
+    ink = Image.new("RGB", size, draw.INK)
+    if art is None:
+        return ink
+    return Image.blend(
+        ImageOps.fit(art.convert("RGB"), size, Image.LANCZOS, centering=(0.5, 0.22)), ink, dark
+    )
+
+
 # ── Pentakill ───────────────────────────────────────────────
 SLASHES = (-24, 31, -47, 12, -8)  # angle de chaque coup, en degrés
 FIRST_KILL, KILL = 3, 7  # images
@@ -28,10 +39,7 @@ def animate_penta(card: Image.Image, art: Image.Image | None, names: list[str], 
     final = fx.shrink(card)
     size = final.size
     center = (size[0] / fx.SHARP / 2, size[1] / fx.SHARP / 2)
-    back = Image.new("RGB", size, draw.INK)
-    if art is not None:
-        back = ImageOps.fit(art.convert("RGB"), size, Image.LANCZOS, centering=(0.5, 0.22))
-    back = Image.blend(back, Image.new("RGB", size, draw.INK), 0.38)
+    back = _art_backdrop(art, size, 0.38)
 
     # À chaque kill, l'image se rapproche et rougit.
     @lru_cache(maxsize=1)
@@ -110,14 +118,21 @@ def _slash(img: Image.Image, angle: float, age: float) -> None:
 
 
 # ── Tilt ────────────────────────────────────────────────────
-TILT_SIZE = (1000, 340)
 FIRST_LOSS, LOSS_EVERY = 3, 8
+TILT_HOLD = 30
 
 
-def animate_tilt(letter: str, caption: str, count: int, edge: Color) -> io.BytesIO:
-    """Les défaites tombent une par une, tout se fissure, puis « TILT ». `letter` : une défaite."""
-    size, center = TILT_SIZE, (TILT_SIZE[0] / 2 + draw.EDGE / 2, 152)
-    back = fx.backdrop(size[1])
+def animate_tilt(
+    card: Image.Image, art: Image.Image | None, letter: str, caption: str, count: int
+) -> io.BytesIO:
+    """Les défaites tombent une par une, tout se fissure, « TILT », puis la carte de fin de partie.
+
+    `letter` : une défaite. Le champion est en gris derrière, comme sur l'écran de mort.
+    """
+    final = fx.shrink(card)
+    back = ImageOps.grayscale(_art_backdrop(art, final.size, 0.62)).convert("RGB")
+    size = (back.width / fx.SHARP, back.height / fx.SHARP)
+    center = (size[0] / 2, size[1] / 2 - 24)
     halo = fx.halo(600)
     side, gap = 168, 196
     (edges,) = fx.px(side)
@@ -147,9 +162,11 @@ def animate_tilt(letter: str, caption: str, count: int, edge: Color) -> io.Bytes
     burst = fx.sparks(80, 40)
     last = FIRST_LOSS + (count - 1) * LOSS_EVERY
     smash = last + 15
-    end = smash + 36
+    end = smash + TILT_HOLD + CARD_IN
 
     def frame(n: float) -> Image.Image:
+        if n >= end:
+            return final
         img = back.copy()
         down = min(int((n - FIRST_LOSS) // LOSS_EVERY), count - 1) if n >= FIRST_LOSS else -1
         since = n - FIRST_LOSS - down * LOSS_EVERY
@@ -184,11 +201,11 @@ def animate_tilt(letter: str, caption: str, count: int, edge: Color) -> io.Bytes
             at = (center[0] + dx, center[1] + dy)
             fx.put(img, word, at, scale, alpha=shown, white=0.9 - age / 7)
             fx.light(img, word_aura, LOSS, at, 0.3 * fx.clamp((age - 8) / 6))
-            fx.put(img, small, (center[0], 296), alpha=(age - 10) / 8)
-        fx.paint_edge(img, edge)
-        return img
+            fx.put(img, small, (center[0], center[1] + 150), alpha=(age - 10) / 8)
+        leaving = (n - (end - CARD_IN)) / CARD_IN
+        return Image.blend(img, final, leaving) if leaving > 0 else img
 
-    return fx.play(frame, end)
+    return fx.play(frame, end, hold=9000, quality=78)
 
 
 # ── Podium de la semaine ────────────────────────────────────

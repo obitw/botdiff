@@ -50,7 +50,7 @@ Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. U
 
 ## Alerte tilt
 
-À la **4ᵉ défaite d'affilée**, le bot poste une alerte tilt, une seule fois par série, avec une animation. Seules les parties classées et normales comptent dans les séries.
+À la **4ᵉ défaite d'affilée**, l'alerte de la partie commence par une animation de tilt, une seule fois par série. Seules les parties classées et normales comptent dans les séries.
 
 ![Alerte tilt](images/tilt.png){ width="560" }
 

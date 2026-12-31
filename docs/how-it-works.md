@@ -50,7 +50,7 @@ The bot announces every division gained or lost, in Solo/Duo and Flex. A tier ch
 
 ## Tilt alert
 
-On the **4th loss in a row**, the bot posts a tilt alert, only once per streak, with an animation. Only ranked and normal games count for streaks.
+On the **4th loss in a row**, the game alert opens with a tilt animation, only once per streak. Only ranked and normal games count for streaks.
 
 ![Tilt alert](images/tilt.png){ width="560" }
 
