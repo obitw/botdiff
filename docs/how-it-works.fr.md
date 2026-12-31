@@ -44,7 +44,7 @@ Sous l'alerte, des boutons ouvrent le **profil** du joueur, les **détails** des
 
 ## Rangs
 
-Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. Un changement de tier a droit à une bannière.
+Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. Un changement de tier a droit à une bannière animée.
 
 ![Changement de tier](images/rang.png){ width="520" }
 

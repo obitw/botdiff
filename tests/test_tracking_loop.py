@@ -58,7 +58,7 @@ async def test_premade_un_seul_message_et_changements_de_rang(tracked_bot, track
     assert button_labels(alert) == ["Alice", "Bob", "Détails"]
     # Changement de tier → bannière image.
     assert tier_up["content"] in variants_of("tier_up", name="**Alice#EUW**", old="Or I", new="Platine IV")
-    assert files_of(tier_up) == ["rank_change.png"]
+    assert files_of(tier_up) == ["rank_change.webp"]
     # Changement de division → simple texte.
     assert division_up["content"] in variants_of(
         "rank_up", name="**Bob#EUW**", old="Argent II", new="Argent I"

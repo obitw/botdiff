@@ -373,7 +373,11 @@ async def page(
     for f in files:
         path = out / f"{name}-{f.filename}"
         f.fp.seek(0)
-        path.write_bytes(f.fp.read())
+        if path.suffix == ".webp":  # animation : la première image montre l'état final
+            path = path.with_suffix(".png")
+            Image.open(f.fp).convert("RGB").save(path)
+        else:
+            path.write_bytes(f.fp.read())
         mapping[f.filename] = path.name
     body = "".join(embed_html(e, mapping) for e in embeds)
     text = f'<div class="content">{md(content)}</div>' if content else ""
@@ -549,8 +553,8 @@ async def generate(lang: str) -> None:
     embed = discord.Embed(description=change.message(LANG, signed=True))
     files = []
     if banner is not None:
-        embed.set_image(url="attachment://rank_change.png")
-        files = [discord.File(banner, filename="rank_change.png")]
+        embed.set_image(url="attachment://rank_change.webp")
+        files = [discord.File(banner, filename="rank_change.webp")]
     await page("rang", None, [embed], files, players=[K])
 
     # 8. Alerte tilt.
