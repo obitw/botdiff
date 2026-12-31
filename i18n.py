@@ -368,6 +368,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "🏳️ **{player}** abandonne son objectif **{target}**.",
         "en": "🏳️ **{player}** gives up on **{target}**.",
     },
+    "goal_reached_title": {"fr": "Objectif atteint", "en": "Goal reached"},
+    "tilt_loss": {"fr": "L", "en": "L"},  # une défaite, sur l'animation du tilt
     "goals_title": {"fr": "Objectifs du serveur", "en": "Server goals"},
     "goal_reminder_title": {"fr": "Objectifs du jour", "en": "Daily goal check"},
     # États (rappels et /goals)

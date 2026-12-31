@@ -1,0 +1,75 @@
+"""Tests des alertes animées : montée, descente, objectif atteint, tilt, pentakill et podium."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import datetime
+
+import pytest
+from PIL import Image
+
+import embeds.alerts as alerts
+import embeds.animation as animation
+from database import PlayerResults
+from embeds.alerts import build_goal_reached_card, build_rank_change_card, build_tilt_card
+from embeds.cards import build_game_card
+from embeds.leaderboard import build_week_cards
+from embeds.message import card_message
+from leaderboard import TIMEZONE, Week
+from models import Match
+from ranks import Rank
+
+from .conftest import MATCHES, PA, PB
+
+GOLD, PLATINUM = Rank("GOLD", "I"), Rank("PLATINUM", "IV")
+real_play = animation.play  # remplacé pendant les tests, voir no_network
+
+
+async def test_animation_complete(monkeypatch) -> None:
+    """La première image est la seule visible quand les animations sont coupées : c'est l'état final."""
+    monkeypatch.setattr(animation, "play", real_play)
+    (embed,), (file,) = await build_goal_reached_card("Bravo", PLATINUM, "fr")
+    assert embed.description == "Bravo" and embed.image.url == "attachment://goal_reached.webp"
+    img = Image.open(file.fp)
+    assert img.format == "WEBP" and img.size == (1000, 400) and img.n_frames > 40
+    assert file.fp.getbuffer().nbytes < 3_000_000
+    first = img.convert("RGB").getpixel((500, 309))  # au milieu de la barre
+    img.seek(img.n_frames - 1)
+    last = img.convert("RGB").getpixel((500, 309))
+    img.seek(4)
+    start = img.convert("RGB").getpixel((700, 309))
+    assert max(abs(a - b) for a, b in zip(first, last, strict=True)) < 12
+    assert sum(first) > sum(start) + 150  # pleine à la fin, vide au début
+
+
+@pytest.mark.parametrize("old, new, promoted", [(GOLD, PLATINUM, True), (PLATINUM, GOLD, False)])
+async def test_changement_de_tier(old, new, promoted) -> None:
+    _, (file,) = await build_rank_change_card("Texte", old, new, promoted, "fr")
+    assert file.filename == "rank_change.webp" and Image.open(file.fp).size == (1000, 400)
+
+
+async def test_phrase_seule_si_le_dessin_echoue(monkeypatch) -> None:
+    def broken(*_args) -> None:
+        raise ValueError("dessin impossible")
+
+    monkeypatch.setattr(alerts, "animate_tilt", broken)
+    embeds, files = await build_tilt_card("4 loses", 4, "fr")
+    assert (embeds, files) == ([], [])
+    assert card_message(embeds, files, content="4 loses")["content"] == "4 loses"
+
+
+@pytest.mark.parametrize("kills, name", [(4, "match_0.png"), (5, "match_0.webp"), (8, "match_0.webp")])
+async def test_carte_animee_pour_un_pentakill(kills, name) -> None:
+    match = Match.from_api(MATCHES["EUW1_200"])
+    player = replace(match.participant(PA), largest_multi_kill=kills)
+    _, (file,) = await build_game_card(match, player, "match_0")
+    assert file.filename == name
+
+
+@pytest.mark.parametrize("animated, name", [(True, "leaderboard.webp"), (False, "leaderboard.png")])
+async def test_podium_anime_seulement_dans_le_recap_du_lundi(animated, name) -> None:
+    """/leaderboard doit répondre vite : sa carte reste fixe. Moins de trois joueurs ne gêne pas."""
+    results = [PlayerResults("Alice", "EUW", PA, 5, 3), PlayerResults("Bob", "EUW", PB, 2, 0)]
+    week = Week.containing(datetime(2026, 12, 7, tzinfo=TIMEZONE))
+    _, (file,) = await build_week_cards(results, [], week, "Classement", "fr", animated=animated)
+    assert file.filename == name

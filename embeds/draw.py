@@ -290,11 +290,16 @@ def to_png(img: Image.Image) -> io.BytesIO:
 
 
 async def illustrate(
-    embed: discord.Embed, name: str, render: Callable[[], Image.Image], text: str | None = None
+    embed: discord.Embed,
+    name: str,
+    render: Callable[[], Image.Image],
+    text: str | None = None,
+    animate: Callable[[Image.Image], io.BytesIO] | None = None,
 ) -> tuple[discord.Embed, list[discord.File]]:
     """Remplace le contenu d'une carte par une image, bordée de sa couleur, et la phrase `text`.
 
     Si le dessin échoue, la version texte est envoyée : une alerte sans image vaut mieux que pas d'alerte.
+    `animate` : fait une animation (WebP) de la carte terminée, au lieu d'un PNG.
     Pas de texte de remplacement : Discord afficherait un badge « ALT » sur l'image.
     """
 
@@ -302,7 +307,7 @@ async def illustrate(
         img = render()
         if embed.color is not None:
             paint_edge(img, embed.color.to_rgb())
-        return to_png(img)
+        return animate(img) if animate else to_png(img)
 
     try:
         # Dans un fil à part : le dessin prend un moment, et le bot doit continuer à répondre.
@@ -312,6 +317,7 @@ async def illustrate(
         if text and text not in (embed.title, (embed.description or "").split("\n")[0]):
             embed.description = f"{text}\n\n{embed.description or ''}".strip()
         return embed, []
+    file = f"{name}.webp" if animate else f"{name}.png"
     picture = discord.Embed(description=text, color=embed.color)
-    picture.set_image(url=f"attachment://{name}.png")
-    return picture, [discord.File(data, filename=f"{name}.png")]
+    picture.set_image(url=f"attachment://{file}")
+    return picture, [discord.File(data, filename=file)]

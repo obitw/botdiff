@@ -19,6 +19,7 @@ from discord.ext import commands, tasks
 
 from daily_lp import compute_day, day_bounds
 from database import Database, GameStats, TrackedPlayer
+from embeds.alerts import Cards, build_goal_reached_card, build_rank_change_card, build_tilt_card
 from embeds.daily_lp import build_daily_lp_card
 from embeds.goals import build_goals_card
 from embeds.leaderboard import build_week_cards
@@ -302,7 +303,9 @@ class TrackingCog(commands.Cog):
                 continue
             lang = self.bot.db.get_language(guild_id)
             games = self.bot.db.games_between(guild_id, week.start, week.end)
-            embeds, files = await build_week_cards(results, games, week, t(lang, "leaderboard_last"), lang)
+            embeds, files = await build_week_cards(
+                results, games, week, t(lang, "leaderboard_last"), lang, animated=True
+            )
             if await _send(channel, f"le classement (serveur {guild_id})", **card_message(embeds, files)):
                 log_event("weekly_recap", guild_id=guild_id, players=len(results))
 
@@ -676,13 +679,9 @@ class TrackingCog(commands.Cog):
             key = variant_key("tilt", match.mode)
             index = self.bot.variants.index(player.guild_id, lang, key)
             sender = await self.bot.senders.get(channel, [player.ref])
-            await self._send_as(
-                sender,
-                channel,
-                "l'alerte tilt",
-                content=tilt_message(player, lang, index, key, signed=sender is not None),
-                allowed_mentions=discord.AllowedMentions.none(),
-            )
+            text = tilt_message(player, lang, index, key, signed=sender is not None)
+            cards = await build_tilt_card(text, TILT_STREAK, lang)
+            await self._send_as(sender, channel, "l'alerte tilt", **_animated_message(cards, text))
 
     def _live_alert_reference(
         self, match: Match, guild_id: int, channel: Any
@@ -868,28 +867,32 @@ class TrackingCog(commands.Cog):
             target=target_label(goal.target_tier, goal.target_division, lang),
             remaining=progress.remaining_lp,
         )
-        await self._send_as(
-            sender,
-            channel,
-            "l'alerte d'objectif",
-            content=message.replace("  ", " "),
-            allowed_mentions=discord.AllowedMentions(users=True),
-        )
+        text = message.replace("  ", " ")
+        cards: Cards = ([], [])
+        if progress.state is State.REACHED:
+            target = Rank(goal.target_tier, goal.target_division)
+            cards = await build_goal_reached_card(text, target, lang)
+        alert = _animated_message(cards, text)
+        alert["allowed_mentions"] = discord.AllowedMentions(users=True)
+        await self._send_as(sender, channel, "l'alerte d'objectif", **alert)
 
     async def _send_rank_change(
         self, change: RankChange, channel: Any, lang: str = DEFAULT_LANGUAGE, index: int = 0
     ) -> None:
         sender = await self.bot.senders.get(channel, [change.player])
         what, text = "le changement de rang", change.message(lang, index, signed=sender is not None)
-        banner = await change.banner(lang)
-        if banner is None:
+        if not change.tier_changed:
             no_ping = discord.AllowedMentions.none()
             await self._send_as(sender, channel, what, content=text, allowed_mentions=no_ping)
             return
-        embed = discord.Embed(description=text)
-        embed.set_image(url="attachment://rank_change.webp")
-        files = [discord.File(banner, filename="rank_change.webp")]
-        await self._send_as(sender, channel, what, **card_message([embed], files))
+        cards = await build_rank_change_card(text, change.old, change.new, change.promoted, lang)
+        await self._send_as(sender, channel, what, **_animated_message(cards, text))
+
+
+def _animated_message(cards: Cards, text: str) -> dict[str, Any]:
+    """Phrase et animation ; la phrase seule si l'animation n'a pas pu être dessinée."""
+    embeds, files = cards
+    return card_message(embeds, files, content=None if embeds else text)
 
 
 def _stored_rank(player: TrackedPlayer, queue_id: int = QUEUE_RANKED_SOLO) -> Rank | None:
