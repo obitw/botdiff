@@ -33,6 +33,7 @@ from .conftest import (
     USER_ID,
     FakeInteraction,
     embeds_of,
+    files_of,
     invoke,
     variants_of,
 )
@@ -340,6 +341,7 @@ async def test_objectif_atteint_apres_une_classee(tracked_bot, tracking, riot, d
         "goal_reached_alert", who="<@42>", player="Alice#EUW", target="Platine IV"
     )
     assert goal_alert["allowed_mentions"].users is True
+    assert files_of(goal_alert) == ["goal_reached.webp"]
     goal = Goal.from_row(db.get_goal(PA, GUILD_ID))
     assert goal.status == GoalStatus.ACHIEVED and goal.achieved_at is not None
 

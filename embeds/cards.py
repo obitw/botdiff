@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from functools import partial
 
 import discord
 
@@ -11,6 +12,7 @@ from models import Match, Participant
 from ranks import LpChange, short_label
 
 from . import draw, images, utils
+from .highlights import animate_penta
 from .pictures import (
     MULTI_KILL_COLORS,
     Badge,
@@ -139,4 +141,8 @@ async def build_game_card(
         badges=badges,
         opponent=opponent,
     )
-    return await draw.illustrate(embed, image_name, lambda: draw_game(picture))
+    animate = None
+    if not match.is_remake(p) and p.largest_multi_kill >= 5:
+        names = [t(lang, f"multi_kill_{kills}") for kills in range(2, 6)]
+        animate = partial(animate_penta, art=art, names=names, color=MULTI_KILL_COLORS[5])
+    return await draw.illustrate(embed, image_name, lambda: draw_game(picture), None, animate)

@@ -17,12 +17,8 @@ from cogs.accounts import RIOT_ID_OR_SELF_DESC, TAG_OPTIONAL_DESC, can_manage_gu
 from cogs.goals import GoalCommands
 from database import GUILD_OPTIONS, TrackedPlayer
 from embeds import utils as embed_utils
-from embeds.example import (
-    EXAMPLE_ICON_ID,
-    EXAMPLE_PLAYER,
-    build_example_alert,
-    build_example_session,
-)
+from embeds.example import EXAMPLE_ICON_ID, EXAMPLE_PLAYER
+from embeds.example_alerts import ANIMATED_ALERTS, SERVER_ALERTS, Context, build_example
 from embeds.help import HelpView, build_help_embed
 from embeds.leaderboard import build_week_cards
 from embeds.match import alert_text, build_match_embed
@@ -376,18 +372,33 @@ class CommandsCog(GoalCommands, commands.Cog):
     @app_commands.guild_only()
     @app_commands.command(
         name="test_alert",
-        description=_("Simulate an end-of-game alert (to check how it looks)."),
+        description=_("Simulate an alert (to check how it looks)."),
     )
     @app_commands.rename(alerte=_("alert"))
     @app_commands.describe(
-        riot_id=_("Riot name of the player (empty: example with a made-up game)"),
+        riot_id=_("Riot name of the player (empty: made-up player)"),
         tag=TAG_OPTIONAL_DESC,
         alerte=_("Alert to simulate (end of game by default)"),
     )
     @app_commands.choices(
         alerte=[
             app_commands.Choice(name=_("End of game"), value="game"),
+            app_commands.Choice(name=_("Defeat"), value="loss"),
+            app_commands.Choice(name=_("Game with a friend"), value="duo"),
+            app_commands.Choice(name=_("Pentakill"), value="penta"),
+            app_commands.Choice(name=_("Game started"), value="live"),
+            app_commands.Choice(name=_("Promotion (Gold → Platinum)"), value="tier_up"),
+            app_commands.Choice(name=_("Demotion (Gold → Silver)"), value="tier_down"),
+            app_commands.Choice(name=_("Division gained"), value="rank_up"),
+            app_commands.Choice(name=_("Division lost"), value="rank_down"),
+            app_commands.Choice(name=_("Goal reached"), value="goal"),
+            app_commands.Choice(name=_("Goal almost reached"), value="goal_close"),
+            app_commands.Choice(name=_("Tilt"), value="tilt"),
             app_commands.Choice(name=_("Session recap"), value="session"),
+            app_commands.Choice(name=_("Daily LP recap"), value="daily_lp"),
+            app_commands.Choice(name=_("Weekly leaderboard"), value="leaderboard"),
+            app_commands.Choice(name=_("Daily goal check"), value="goals"),
+            app_commands.Choice(name=_("All animations"), value="animations"),
         ]
     )
     @app_commands.default_permissions(manage_guild=True)
@@ -400,27 +411,29 @@ class CommandsCog(GoalCommands, commands.Cog):
     ) -> None:
         assert interaction.guild_id is not None
         lang = self.lang(interaction)
-        session = alerte is not None and alerte.value == "session"
+        kind = alerte.value if alerte is not None else "game"
         if not riot_id:
             await interaction.response.defer(thinking=True)
-            await self._send_example(interaction, t(lang, "test_alert_example"), session, lang)
+            await self._send_example(interaction, t(lang, "test_alert_example"), kind, lang)
             return
         account = self._account(interaction, riot_id, tag)
         await interaction.response.defer(thinking=True)
         player = await self._player(account)
-        if session:
+        # Lié à un membre : il est cité comme dans une vraie alerte.
+        tracked = self.bot.db.player_by_puuid(player.puuid, interaction.guild_id)
+        player = replace(player, discord_id=tracked.discord_id if tracked else None)
+        if kind == "session":
             await self._test_session(interaction, player, lang)
+            return
+        if kind != "game":  # rien à reprendre chez Riot : l'alerte est fictive, mais au nom du joueur
+            await self._send_example(interaction, t(lang, "test_alert_example"), kind, lang, player)
             return
         match_ids = await self.bot.riot.recent_match_ids(player.puuid, 1, COMMAND_CACHE_S)
         if not match_ids:
             notice = t(lang, "test_alert_no_game", player=player.display)
-            await self._send_example(interaction, notice, False, lang)
+            await self._send_example(interaction, notice, kind, lang)
             return
         match = await self.bot.riot.get_match(match_ids[0])
-        if interaction.guild_id is not None:
-            # Lié à un membre : il est cité comme dans une vraie alerte.
-            tracked = self.bot.db.player_by_puuid(player.puuid, interaction.guild_id)
-            player = replace(player, discord_id=tracked.discord_id if tracked else None)
         sender = await self._test_sender(interaction, player)
         embeds, files, view = await build_match_embed(match, [player], lang=lang)
         intro = alert_text(
@@ -441,30 +454,46 @@ class CommandsCog(GoalCommands, commands.Cog):
         sender: Sender | None,
         message: dict[str, Any],
         lang: str,
-        notice: str = "",
     ) -> None:
         """L'alerte au nom du joueur, puis la réponse à la commande ; sinon l'alerte sert de réponse."""
         if sender is not None and await self.bot.senders.send(sender, "l'alerte de test", **message):
-            await interaction.followup.send(notice or t(lang, "test_alert_sent"))
+            await interaction.followup.send(t(lang, "test_alert_sent"))
             return
         await interaction.followup.send(**message)
 
     async def _send_example(
-        self, interaction: discord.Interaction, notice: str, session: bool, lang: str
+        self,
+        interaction: discord.Interaction,
+        notice: str,
+        kind: str,
+        lang: str,
+        player: PlayerRef | None = None,
     ) -> None:
-        """Alerte d'exemple (joueur et partie fictifs, sans appel à Riot), précédée d'une ligne qui le dit."""
+        """Alerte d'exemple (partie fictive, et joueur aussi par défaut), précédée d'une ligne qui le dit.
+
+        `kind` : une des alertes de example_alerts.py, ou « animations » pour toutes celles qui bougent.
+        """
         assert interaction.guild_id is not None
-        sender = await self._test_sender(interaction, EXAMPLE_PLAYER, EXAMPLE_ICON_ID)
-        signed = sender is not None  # la ligne part alors à part, en réponse à la commande
-        if session:
-            embed, files = await build_example_session(interaction.guild_id, self.bot.variants, lang, signed)
-            message = card_message([embed], files, content=None if signed else notice)
-        else:
-            intro, embeds, files, view = await build_example_alert(
-                interaction.guild_id, self.bot.variants, lang, signed
+        icon_id = EXAMPLE_ICON_ID if player is None else None
+        ref = player or EXAMPLE_PLAYER
+        player_sender = await self._test_sender(interaction, ref, icon_id)
+        answered = False
+        for name in ANIMATED_ALERTS if kind == "animations" else (kind,):
+            sender = None if name in SERVER_ALERTS else player_sender
+            signed = sender is not None  # la ligne part alors à part, en réponse à la commande
+            example = await build_example(
+                name, Context(ref, interaction.guild_id, self.bot.variants, lang, signed)
             )
-            message = card_message(embeds, files, view, intro if signed else f"{notice}\n\n{intro}")
-        await self._send_test(interaction, sender, message, lang, notice)
+            text = example.text
+            if not signed:
+                text = f"{notice}\n\n{text}" if text else notice
+            message = card_message(example.embeds, example.files, example.view, text)
+            if sender is not None and await self.bot.senders.send(sender, "l'alerte de test", **message):
+                continue
+            await interaction.followup.send(**message)
+            answered = True
+        if not answered:
+            await interaction.followup.send(notice)
 
     async def _test_session(self, interaction: discord.Interaction, player: PlayerRef, lang: str) -> None:
         """Récap de la dernière session du joueur (même en cours), d'après ses parties chez Riot."""
@@ -473,7 +502,7 @@ class CommandsCog(GoalCommands, commands.Cog):
         sessions = split_sessions(games_from_matches(matches, player.puuid, COUNTED_QUEUES))
         if not sessions:
             notice = t(lang, "test_alert_no_game", player=player.display)
-            await self._send_example(interaction, notice, True, lang)
+            await self._send_example(interaction, notice, "session", lang)
             return
         tracked = TrackedPlayer(player.riot_id, player.tag, player.puuid, interaction.guild_id, None)
         sender = await self._test_sender(interaction, player)

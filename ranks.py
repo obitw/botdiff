@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import io
 from dataclasses import dataclass
 from typing import Any
 
@@ -181,14 +180,6 @@ class RankChange:
             new=self.label(self.new, lang),
             below=t(lang, f"tier_below_{self.below.lower()}") if self.below else "",
         )
-
-    async def banner(self, lang: str = DEFAULT_LANGUAGE) -> io.BytesIO | None:
-        """Bannière image, uniquement pour un changement de tier."""
-        if not self.tier_changed:
-            return None
-        from embeds.rank_banner import build_rank_change_image
-
-        return await build_rank_change_image(self.old, self.new, self.promoted, lang)
 
 
 def detect_rank_change(

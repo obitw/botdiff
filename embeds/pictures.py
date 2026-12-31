@@ -394,6 +394,13 @@ class PodiumRow:
     detail: str
 
 
+def podium_row_area(column: int, place: int) -> tuple[float, float, float, float]:
+    """Ligne d'un podium : gauche, haut, droite, bas (aussi pour l'animation, voir highlights.py)."""
+    width = (RIGHT - MARGIN - 28) / 2
+    left, top = MARGIN + column * (width + 28), 234 + place * 82
+    return left + 10, top, left + width - 10, top + 78
+
+
 def draw_leaderboard(
     title: str,
     week: str,

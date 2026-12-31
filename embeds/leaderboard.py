@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import io
 from collections import Counter
 
 import discord
+from PIL import Image
 
 from database import PlayedGame, PlayerResults
 from i18n import DEFAULT_LANGUAGE, format_day, t
 from leaderboard import Award, Week, compute_awards, rank_by_games, rank_by_wins
 
 from . import draw, images
+from .highlights import animate_podium
 from .pictures import PodiumRow, draw_awards, draw_leaderboard
 from .utils import COLOR_INFO
 
@@ -88,8 +91,9 @@ async def build_week_cards(
     week: Week,
     title: str,
     lang: str = DEFAULT_LANGUAGE,
+    animated: bool = False,
 ) -> tuple[list[discord.Embed], list[discord.File]]:
-    """Classement de la semaine, suivi des awards s'il y en a."""
+    """Classement de la semaine, suivi des awards s'il y en a. `animated` : le podium se dévoile place par place."""
 
     def record(r: PlayerResults) -> str:
         return t(lang, "record", wins=r.wins, losses=r.losses)
@@ -105,9 +109,17 @@ async def build_week_cards(
     art = await images.champion_art(champions.most_common(1)[0][0] if champions else None)
     embed = build_leaderboard_embed(results, week, title, lang)
     empty = t(lang, "leaderboard_empty" if not results else "no_wins")
-    card, files = await draw.illustrate(
-        embed, "leaderboard", lambda: draw_leaderboard(title, format_week(week, lang), podiums, empty, art)
-    )
+
+    def render(shown: list[tuple[str, list[PodiumRow]]]) -> Image.Image:
+        return draw_leaderboard(title, format_week(week, lang), shown, empty if shown is podiums else "", art)
+
+    def reveal(card: Image.Image) -> io.BytesIO:
+        bare = render([(label, []) for label, _ in podiums])
+        draw.paint_edge(bare, discord.Color(COLOR_INFO).to_rgb())
+        return animate_podium(card, bare, [len(rows) for _, rows in podiums])
+
+    animate = reveal if animated and results else None
+    card, files = await draw.illustrate(embed, "leaderboard", lambda: render(podiums), None, animate)
     embeds = [card]
     if awards := compute_awards(games, lang):
         rows = [(a.label, _short(a.winner), a.value) for a in awards]

@@ -296,6 +296,7 @@ async def test_alerte_tilt_a_4_defaites(tracked_bot, tracking, riot, db, channel
     alert, tilt = channel.sent
     assert alert.get("view") is not None
     assert tilt["content"] in variants_of("tilt_ranked", player="Bob#EUW", count=4)
+    assert files_of(tilt) == ["tilt.webp"]
 
 
 async def test_alerte_tilt_une_seule_fois_par_serie(tracked_bot, tracking, riot, db, channel) -> None:

@@ -6,6 +6,7 @@ Aucun test ne touche au réseau : l'API Riot, Discord et Data Dragon sont simul�
 from __future__ import annotations
 
 import copy
+import io
 import os
 import sys
 import tempfile
@@ -22,6 +23,7 @@ from PIL import Image
 os.environ.setdefault("BOTDIFF_DATA_DIR", tempfile.mkdtemp(prefix="botdiff-tests-"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import embeds.animation  # noqa: E402
 import embeds.images  # noqa: E402
 import embeds.utils  # noqa: E402
 from bot import BotDiff  # noqa: E402
@@ -404,6 +406,14 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
         _TEXTS[id(files[0])] = (files[0], embed)
         return card, files
 
+    # Une animation demande des secondes de calcul : ici, seulement la première image et l'état final.
+    def still(frame: Any, end: int, **_: Any) -> io.BytesIO:
+        buf = io.BytesIO()
+        frame(end).save(buf, "WEBP", save_all=True, append_images=[frame(0)])
+        buf.seek(0)
+        return buf
+
+    monkeypatch.setattr(embeds.animation, "play", still)
     _TEXTS.clear()
     monkeypatch.setattr(embeds.draw, "illustrate", recorded)
     monkeypatch.setattr(embeds.utils, "get_ddragon_version", fake_version)

@@ -10,9 +10,7 @@ from PIL import Image
 import embeds.images as images
 from embeds import cards
 from embeds.cards import game_badges
-from embeds.draw import TIER_COLORS
 from embeds.match import alert_text, intro_key
-from embeds.rank_animation import Side, render_frames
 from i18n import VariantPicker
 from models import Match, PlayerRef, match_sort_key
 from ranks import TIER_ORDER, Rank, detect_rank_change, find_solo_queue, rank_value, tier_name
@@ -129,23 +127,6 @@ def test_noms_des_rangs_dans_chaque_langue() -> None:
     change = detect_rank_change(ALICE, Rank("GOLD", "III"), Rank("GOLD", "IV"))
     assert change.message("fr").endswith("d'Or III à **Or IV**. Juste en dessous, c'est l'Argent.")
     assert change.message("en").endswith("from Gold III to **Gold IV**. Right below: Silver.")
-
-
-async def test_banniere_seulement_si_le_tier_change() -> None:
-    assert await detect_rank_change(ALICE, Rank("GOLD", "II"), Rank("GOLD", "I")).banner() is None
-    banner = await detect_rank_change(ALICE, Rank("GOLD", "I"), Rank("PLATINUM", "IV")).banner()
-    img = Image.open(banner)
-    assert img.format == "WEBP" and img.size == (1000, 400) and img.n_frames > 40
-    assert len(banner.getvalue()) < 2_000_000
-
-
-@pytest.mark.parametrize("promoted", [True, False])
-def test_animation_de_rang_commence_par_l_etat_final(promoted) -> None:
-    """La première image est la seule visible quand les animations sont coupées dans Discord."""
-    old, new = (Side(tier, images.rank_emblem(tier), TIER_COLORS[tier]) for tier in ("GOLD", "SILVER"))
-    frames, durations = render_frames(old, new, promoted, (255, 215, 0))
-    assert frames[0].tobytes() == frames[-1].tobytes() != frames[len(frames) // 3].tobytes()
-    assert len(frames) == len(durations) and durations[-1] > 3000
 
 
 # ── Cache d'images ──────────────────────────────────────────
@@ -391,7 +372,7 @@ def test_badges_de_la_carte(multi, badges) -> None:
 async def test_carte_avec_adversaire_et_place(monkeypatch) -> None:
     match = _full_match((9, 1, 5, 30000, "TOP"), enemies=((0, 15, 0, 2000, "TOP"),))
 
-    async def text_and_picture(embed, name, render):
+    async def text_and_picture(embed, name, render, *_):
         return embed, render()
 
     monkeypatch.setattr(cards.draw, "illustrate", text_and_picture)

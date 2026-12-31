@@ -169,7 +169,9 @@ Without parameters, shows the settings.
 ### `/test_alert` — preview an alert
 
 ```
-/test_alert [riot_id:Faker] [tag:T1] [alert:End of game|Session recap]
+/test_alert [riot_id:Faker] [tag:T1] [alert:Pentakill]
 ```
 
-Without a player, posts a made-up example. With a player, uses their last game or session, without counting anything in the leaderboard.
+Simulates any alert: win, defeat, pentakill, game started, promotion, demotion, goal, tilt, recaps, leaderboard… **All animations** sends them one after the other.
+
+Without a player, the example is made up. With a player, "End of game" and "Session recap" use their last game or session; the other alerts are made up, under their name. Nothing counts in the leaderboard.

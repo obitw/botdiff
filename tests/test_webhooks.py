@@ -193,7 +193,16 @@ async def test_test_alert_exemple_au_nom_du_joueur(
     (sent,) = hooked.sent
     assert sent["username"] == "BotDiff#DEMO" and sent["avatar_url"].endswith("/29.png")
     assert "🧪" not in sent["content"]
-    assert [m["content"] for m in it.sent] == ["🧪 Exemple, avec une partie fictive."]
+    assert [m["content"] for m in it.sent] == ["🧪 Exemple, avec des données fictives."]
+
+
+async def test_test_alert_toutes_les_animations(tracked_bot, cmds, hooked) -> None:
+    """Au nom du joueur, sauf le classement, qui vient du bot (et sert de réponse)."""
+    it = FakeInteraction(tracked_bot)
+    choice = app_commands.Choice(name="All animations", value="animations")
+    await invoke(cmds, cmds.test_alert, it, None, None, choice)
+    assert len(hooked.sent) == 5
+    assert [files_of(m)[0] for m in it.sent] == ["leaderboard.webp"]
 
 
 async def test_test_alert_webhook_refuse(tracked_bot, cmds, hooked) -> None:

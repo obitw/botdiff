@@ -33,6 +33,7 @@ from PIL import Image, ImageChops
 from daily_lp import DayLp
 from database import PlayedGame, PlayerResults, TrackedPlayer
 from embeds import utils as eutils
+from embeds.alerts import build_rank_change_card, build_tilt_card
 from embeds.champion import PlayerAverages, build_champion_card
 from embeds.compare import Form, build_compare_embed
 from embeds.daily_lp import build_daily_lp_card
@@ -578,16 +579,13 @@ async def generate(lang: str) -> None:
 
     # 7. Changement de tier, avec bannière.
     change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
-    banner = await change.banner(LANG)
-    embed = discord.Embed(description=change.message(LANG, signed=True))
-    files = []
-    if banner is not None:
-        embed.set_image(url="attachment://rank_change.webp")
-        files = [discord.File(banner, filename="rank_change.webp")]
-    await page("rang", None, [embed], files, players=[K])
+    text = change.message(LANG, signed=True)
+    cards, files = await build_rank_change_card(text, change.old, change.new, change.promoted, LANG)
+    await page("rang", None, cards, files, players=[K])
 
     # 8. Alerte tilt.
-    await page("tilt", variant(LANG, "tilt", 0, player=T.label(signed=True), count=4), [], [], players=[T])
+    text = variant(LANG, "tilt", 0, player=T.label(signed=True), count=4)
+    await page("tilt", None, *await build_tilt_card(text, 4, LANG), players=[T])
 
     # 9. Récap de session : 2 victoires, puis 4 défaites.
     end = int(now.timestamp())

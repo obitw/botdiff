@@ -210,8 +210,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "Several tracked players are named **{name}** ({tags}): please give the tag.",
     },
     "test_alert_example": {
-        "fr": "🧪 Exemple, avec une partie fictive.",
-        "en": "🧪 Example, with a made-up game.",
+        "fr": "🧪 Exemple, avec des données fictives.",
+        "en": "🧪 Example, with made-up data.",
     },
     "test_alert_sent": {"fr": "🧪 Alerte de test envoyée.", "en": "🧪 Test alert sent."},
     "test_alert_no_game": {
@@ -368,6 +368,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "🏳️ **{player}** abandonne son objectif **{target}**.",
         "en": "🏳️ **{player}** gives up on **{target}**.",
     },
+    "goal_reached_title": {"fr": "Objectif atteint", "en": "Goal reached"},
+    "tilt_loss": {"fr": "L", "en": "L"},  # une défaite, sur l'animation du tilt
     "goals_title": {"fr": "Objectifs du serveur", "en": "Server goals"},
     "goal_reminder_title": {"fr": "Objectifs du jour", "en": "Daily goal check"},
     # États (rappels et /goals)
@@ -660,12 +662,24 @@ COMMAND_TEXTS_FR = {
     "This week": "Cette semaine",
     "Last week": "Semaine dernière",
     "Use this channel for end-of-game alerts.": "Définir ce salon comme canal d'alertes de fin de partie.",
-    "Simulate an end-of-game alert (to check how it looks).": (
-        "Simuler une alerte de fin de partie (pour tester le rendu)."
-    ),
+    "Simulate an alert (to check how it looks).": "Simuler une alerte (pour tester le rendu).",
     "alert": "alerte",
     "Alert to simulate (end of game by default)": "Alerte à simuler (fin de partie par défaut)",
     "End of game": "Fin de partie",
+    "Defeat": "Défaite",
+    "Game with a friend": "Partie avec un ami",
+    "Pentakill": "Pentakill",
+    "Game started": "Début de partie",
+    "Promotion (Gold → Platinum)": "Montée (Or → Platine)",
+    "Demotion (Gold → Silver)": "Descente (Or → Argent)",
+    "Division gained": "Division gagnée",
+    "Division lost": "Division perdue",
+    "Goal reached": "Objectif atteint",
+    "Goal almost reached": "Objectif tout proche",
+    "Tilt": "Tilt",
+    "Weekly leaderboard": "Classement de la semaine",
+    "Daily goal check": "Objectifs du jour",
+    "All animations": "Toutes les animations",
     "Session recap": "Récap de session",
     "Show a player's last 5 games.": "Afficher les 5 dernières parties d'un joueur.",
     "Show a player's full profile and stats.": "Afficher le profil complet et les statistiques d'un joueur.",
@@ -680,9 +694,7 @@ COMMAND_TEXTS_FR = {
     "language": "langue",
     "Language of the bot's messages": "Langue des messages du bot",
     "Riot name of the player (e.g. Faker or Faker#T1)": "Nom Riot du joueur (ex : Faker ou Faker#T1)",
-    "Riot name of the player (empty: example with a made-up game)": (
-        "Nom Riot du joueur (vide : exemple avec une partie fictive)"
-    ),
+    "Riot name of the player (empty: made-up player)": "Nom Riot du joueur (vide : joueur fictif)",
     "Riot name of the player (empty: your linked account)": "Nom Riot du joueur (vide : ton compte lié)",
     "Rank goals: set yours and see where everyone stands.": (
         "Objectifs de rang : fixe le tien et vois où chacun en est."
