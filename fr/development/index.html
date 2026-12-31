@@ -692,7 +692,7 @@ tools/apercus.py      captures d'écran de la doc
 <p>À relancer quand l'affichage d'un message change (il faut Firefox et un accès réseau) :</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>tools.apercus
 </code></pre></div>
-<p>Chaque capture existe en anglais (<code>x.png</code>) et en français (<code>x.fr.png</code>). Les pages citent toujours <code>x.png</code>.</p>
+<p>Chaque capture existe en anglais (<code>x.png</code>) et en français (<code>x.fr.png</code>). Les pages citent toujours <code>x.png</code>. Les alertes animées sont en <code>x.webp</code>.</p>
 <h2 id="ajouter-une-commande">Ajouter une commande<a class="headerlink" href="#ajouter-une-commande" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Écris-la dans <code>cogs/commands.py</code>, avec <code>@app_commands.default_permissions(manage_guild=True)</code> si elle est réservée. Pour plusieurs actions, préfère un paramètre à choix (comme <code>/goal</code>) à un groupe de sous-commandes.</li>
