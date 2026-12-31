@@ -50,7 +50,7 @@ async def test_deux_joueurs_suivis(tracked_bot, cmds) -> None:
 async def test_compte_lie_par_defaut(tracked_bot, cmds, db) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob")
-    assert "/link" in it.sent[0]["content"]
+    assert "C'est mon compte" in it.sent[0]["content"]
     db.link_discord(PA, it.guild_id, it.user.id)
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.compare, it, "Bob")

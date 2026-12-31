@@ -4,7 +4,7 @@ description: Ce que BotDiff enregistre, pourquoi, combien de temps, et comment l
 
 # Politique de confidentialité
 
-*Dernière mise à jour : 29 décembre 2026*
+*Dernière mise à jour : 31 décembre 2026*
 
 Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses contributeurs (« nous »). Son [code source](https://github.com/obitw/botdiff) est public : tout ce qui suit peut être vérifié. Si quelqu'un héberge sa propre copie du bot, c'est cette personne qui en est responsable, pas nous.
 
@@ -18,11 +18,11 @@ Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses
 - ce qu'il faut pour les alertes : série en cours, dernière partie vue, partie en cours, dernier récap de session ;
 - l'objectif de rang, s'il y en a un : rang visé, date limite, progression.
 
-**Sur les membres Discord** : l'ID Discord d'un membre lié à un compte suivi (`/link`, ou `/add` avec un membre), et celui d'un membre qui vote sur une partie : son choix, la date et le résultat. Rien n'est enregistré dans la base pour les autres membres.
+**Sur les membres Discord** : l'ID Discord d'un membre lié à un compte suivi (bouton « C'est mon compte », ou `/add` avec un membre), et celui d'un membre qui vote sur une partie : son choix, la date et le résultat. Rien n'est enregistré dans la base pour les autres membres.
 
 **Sur chaque serveur Discord** : son ID, l'ID du salon des alertes, la langue et les réglages.
 
-Toute personne qui peut utiliser `/add` ou `/link` sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec `/settings`.
+Toute personne qui peut utiliser `/add` sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec `/settings`.
 
 ## Messages et logs
 

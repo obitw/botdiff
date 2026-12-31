@@ -30,8 +30,20 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "✅ **{player}** is now being tracked!",
     },
     "already_tracked": {
-        "fr": "⚠️ **{player}** est déjà dans la liste de surveillance.",
-        "en": "⚠️ **{player}** is already being tracked.",
+        "fr": "👀 **{player}** est déjà suivi, mais lié à personne.",
+        "en": "👀 **{player}** is already tracked, but not linked to anyone.",
+    },
+    "already_tracked_linked": {
+        "fr": "👀 **{player}** est déjà suivi, et lié à <@{member}>.",
+        "en": "👀 **{player}** is already tracked, and linked to <@{member}>.",
+    },
+    "added_linked": {
+        "fr": "✅ **{player}** est maintenant surveillé !\n🔗 Lié à <@{member}>.",
+        "en": "✅ **{player}** is now being tracked!\n🔗 Linked to <@{member}>.",
+    },
+    "claim_not_tracked": {
+        "fr": "Ce joueur n'est plus suivi sur ce serveur : ajoute-le avec `/add`.",
+        "en": "This player is no longer tracked on this server: add them with `/add`.",
     },
     "player_limit": {
         "fr": (
@@ -61,7 +73,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": " · ⚠️ introuvable chez Riot, alertes en pause",
         "en": " · ⚠️ not found by Riot, alerts paused",
     },
-    "linked_to": {"fr": "🔗 Lié à <@{member}>.", "en": "🔗 Linked to <@{member}>."},
     "linked": {
         "fr": "🔗 **{player}** est maintenant lié à <@{member}>.",
         "en": "🔗 **{player}** is now linked to <@{member}>.",
@@ -195,8 +206,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": 'On this server, adding or removing a player requires the "Manage Server" permission.',
     },
     "no_linked_account": {
-        "fr": "Aucun compte n'est lié à toi sur ce serveur : précise un pseudo, ou lie ton compte avec `/link`.",
-        "en": "No account is linked to you on this server: give a name, or link your account with `/link`.",
+        "fr": "Aucun compte n'est lié à toi sur ce serveur : précise un pseudo, ou lie ton compte : `/add` avec ton pseudo, puis « C'est mon compte ».",
+        "en": "No account is linked to you on this server: give a name, or link your account: `/add` with your name, then “That's my account”.",
     },
     "several_linked_accounts": {
         "fr": "Plusieurs comptes sont liés à toi ({players}) : précise le pseudo.",
@@ -279,6 +290,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     # ── Boutons ────────────────────────────────────────────
     "button_profile": {"fr": "Profil", "en": "Profile"},
     "button_details": {"fr": "Détails", "en": "Details"},
+    "button_claim": {"fr": "C'est mon compte", "en": "That's my account"},
     "button_vote": {"fr": "Voter sur Top.gg", "en": "Vote on Top.gg"},
     "team_details": {"fr": "Détails des équipes", "en": "Team details"},
     # ── Classement ─────────────────────────────────────────
@@ -316,12 +328,12 @@ MESSAGES: dict[str, dict[str, str]] = {
     "goal_win": {"fr": "victoire", "en": "win"},
     "goal_day": {"fr": "jour", "en": "day"},
     "goal_need_link": {
-        "fr": "Pour fixer un objectif, lie d'abord ton compte avec `/link`.",
-        "en": "To set a goal, first link your account with `/link`.",
+        "fr": "Pour fixer un objectif, lie d'abord ton compte : `/add` avec ton pseudo, puis « C'est mon compte ».",
+        "en": "To set a goal, first link your account: `/add` with your name, then “That's my account”.",
     },
     "goal_account_not_linked": {
-        "fr": "**{player}** n'est lié à aucun membre : lie-le d'abord avec `/link`.",
-        "en": "**{player}** is not linked to any member: link it first with `/link`.",
+        "fr": "**{player}** n'est lié à aucun membre : refais `/add` avec son pseudo pour le lier.",
+        "en": "**{player}** is not linked to any member: run `/add` with their name again to link them.",
     },
     "goal_forbidden": {
         "fr": (
@@ -684,7 +696,9 @@ COMMAND_TEXTS_FR = {
     "How the bot works: getting started and list of commands.": (
         "Comment marche le bot : démarrage et liste des commandes."
     ),
-    "Track a LoL player.": "Ajouter un joueur LoL à la surveillance.",
+    "Track a LoL player, and link them to a Discord member.": (
+        "Suivre un joueur LoL, et le lier à un membre Discord."
+    ),
     "Stop tracking a player.": "Retirer un joueur de la surveillance.",
     "Show the tracked players.": "Afficher la liste des joueurs surveillés.",
     "This week's leaderboard: who played and won the most games.": (
@@ -717,12 +731,8 @@ COMMAND_TEXTS_FR = {
     "Show a player's last 5 games.": "Afficher les 5 dernières parties d'un joueur.",
     "Show a player's full profile and stats.": "Afficher le profil complet et les statistiques d'un joueur.",
     "Change the bot's language on this server.": "Changer la langue du bot sur ce serveur.",
-    "Link a LoL account to a Discord member (tracks it if needed).": (
-        "Lier un compte LoL à un membre Discord (le suit si besoin)."
-    ),
     "Unlink a tracked LoL account from its Discord member.": "Délier un compte LoL suivi de son membre Discord.",
     "member": "membre",
-    "Discord member to link (defaults to you)": "Membre Discord à lier (par défaut, toi)",
     "Discord member to link (optional)": "Membre Discord à lier (facultatif)",
     "language": "langue",
     "Language of the bot's messages": "Langue des messages du bot",

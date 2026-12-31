@@ -37,7 +37,7 @@ async def test_refus_une_fois_la_limite_atteinte(tracked_bot, cmds, db, riot) ->
 async def test_joueur_deja_suivi_et_autre_serveur(tracked_bot, cmds) -> None:
     tracked_bot.max_players = 2
     it = await add(cmds, tracked_bot, "Alice", "EUW")
-    assert it.sent[0]["content"].startswith("⚠️")  # déjà suivi, pas « limite atteinte »
+    assert it.sent[0]["content"].startswith("👀")  # déjà suivi, pas « limite atteinte »
     it = await add(cmds, tracked_bot, "Alice", "EUW", guild_id=GUILD_2)
     assert it.sent[0]["content"].startswith("✅")
 

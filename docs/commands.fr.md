@@ -9,11 +9,10 @@ Un Riot ID, c'est un pseudo et un tag : `Faker#T1`. Pour un joueur **déjà suiv
 | Commande | À quoi ça sert | Qui peut |
 | --- | --- | --- |
 | `/help` | Aide et liste des commandes | tout le monde |
-| `/add` | Suivre un joueur | tout le monde ([peut être réservé](#settings)) |
+| `/add` | Suivre un joueur et lier son compte | tout le monde ([peut être réservé](#settings)) |
 | `/remove` | Ne plus suivre un joueur | tout le monde ([peut être réservé](#settings)) |
 | `/list` | Liste des joueurs suivis | tout le monde |
-| `/link` | Lier un compte à un membre Discord | tout le monde (soi-même) |
-| `/unlink` | Retirer cette liaison | le membre lié, ou un gestionnaire |
+| `/unlink` | Délier un compte de son membre | le membre lié, ou un gestionnaire |
 | `/history` | 5 dernières parties | tout le monde |
 | `/profile` | Rangs, courbe des LP, moyennes, champions favoris | tout le monde |
 | `/champion` | Tes stats sur un champion face à la moyenne de ton rang | tout le monde |
@@ -30,13 +29,21 @@ Un Riot ID, c'est un pseudo et un tag : `Faker#T1`. Pour un joueur **déjà suiv
 
 ## Joueurs suivis
 
-### `/add` — suivre un joueur
+### `/add` — suivre un joueur et lier son compte
 
 ```
 /add riot_id:Faker tag:T1 [member:@Quelqu'un]
 ```
 
-Ses prochaines parties seront annoncées dans le salon des alertes. Avec un membre, le compte lui est aussi lié. Chaque serveur peut suivre jusqu'à **25 joueurs**.
+Ses prochaines parties seront annoncées dans le salon des alertes. Chaque serveur peut suivre jusqu'à **25 joueurs**.
+
+![/add](images/add.png){ width="420" }
+
+**Lier son compte** : clique sur « C'est mon compte ». Plus besoin ensuite de taper ton pseudo dans les autres commandes. Un membre peut avoir plusieurs comptes.
+
+**Plus tard** : le bouton reste sous le message. S'il est introuvable, refais `/add` avec le même pseudo.
+
+**Lier quelqu'un d'autre** : remplis `member`. Il faut la permission « Gérer le serveur ».
 
 ### `/remove` — ne plus suivre un joueur
 
@@ -50,16 +57,13 @@ Efface aussi ses résultats du classement.
 
 ![/list](images/list.png){ width="340" }
 
-### `/link` et `/unlink` — lier un compte à un membre Discord
+### `/unlink` — délier un compte
 
 ```
-/link riot_id:Faker [tag:T1] [member:@Quelqu'un]
 /unlink riot_id:Faker [tag:T1]
 ```
 
-Une fois ton compte lié, plus besoin de taper ton pseudo dans les autres commandes. Si le compte n'est pas encore suivi, `/link` l'ajoute.
-
-Lier un compte à quelqu'un d'autre demande la permission « Gérer le serveur ». Un membre peut avoir plusieurs comptes.
+Le joueur reste suivi.
 
 ## Stats
 
@@ -126,7 +130,7 @@ Les dix meilleurs du serveur : points, taux de réussite et meilleure série. Vo
 /goal action:Abandonner mon objectif
 ```
 
-Il faut d'abord **lier son compte** avec `/link`. Le rang va de Fer à Maître ; sans division, c'est IV. Un nouvel objectif remplace l'ancien.
+Il faut d'abord **lier son compte** avec [`/add`](#add-suivre-un-joueur-et-lier-son-compte). Le rang va de Fer à Maître ; sans division, c'est IV. Un nouvel objectif remplace l'ancien.
 
 Tout le monde peut voir les objectifs. Un gestionnaire peut aussi fixer ou retirer celui d'un autre membre. Voir [le point quotidien](how-it-works.md#objectifs-de-rang).
 

@@ -1,4 +1,4 @@
-"""Tests de la liaison entre comptes suivis et membres Discord (/link, /unlink, /add membre, /list)."""
+"""Tests de la liaison entre comptes suivis et membres Discord (/add, son bouton, /unlink, /list)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import types
 import discord
 import pytest
 
+from embeds.views import ClaimButton
 from models import split_riot_id
 
 from .conftest import (
@@ -18,6 +19,7 @@ from .conftest import (
     USER_ID,
     FakeInteraction,
     button_labels,
+    buttons_of,
     embeds_of,
     invoke,
 )
@@ -31,54 +33,105 @@ def linked_id(db, puuid=PA, guild_id=GUILD_ID):
     return next(p.discord_id for p in db.list_players(guild_id) if p.puuid == puuid)
 
 
-async def test_link_soi_meme(tracked_bot, cmds, db) -> None:
-    it = FakeInteraction(tracked_bot)
-    await invoke(cmds, cmds.link, it, "alice", None, None)
+async def add(bot, cmds, *args, **kwargs) -> dict:
+    it = FakeInteraction(bot, **kwargs)
+    await invoke(cmds, cmds.add, it, *args)
+    (reply,) = it.sent
+    return reply
 
-    assert it.sent[0]["content"] == f"🔗 **Alice#EUW** est maintenant lié à <@{USER_ID}>."
-    assert it.sent[0]["allowed_mentions"].users is False  # pas de notification
+
+async def click(bot, reply: dict, user_id: int = USER_ID, **kwargs) -> FakeInteraction:
+    """Clic sur « C'est mon compte », après un redémarrage : le bouton est refait depuis son custom_id."""
+    (button,) = buttons_of(reply)
+    custom_id = button.item.custom_id if hasattr(button, "item") else button.custom_id
+    it = FakeInteraction(bot, user_id=user_id, **kwargs)
+    match = ClaimButton.__discord_ui_compiled_template__.fullmatch(custom_id)
+    await (await ClaimButton.from_custom_id(it, None, match)).callback(it)
+    return it
+
+
+# ── Bouton « C'est mon compte » ─────────────────────────────
+async def test_add_puis_c_est_mon_compte(bot, cmds, db) -> None:
+    reply = await add(bot, cmds, "Alice", "EUW")
+    assert reply["content"] == "✅ **Alice#EUW** est maintenant surveillé !"
+    assert button_labels(reply) == ["C'est mon compte"]
+    assert linked_id(db) is None  # celui qui ajoute n'est pas lié à la place du joueur
+
+    it = await click(bot, reply, OTHER_USER_ID)  # sans permission : c'est son compte
+    assert linked_id(db) == OTHER_USER_ID
+    (edited,) = it.edited
+    assert edited["content"] == f"🔗 **Alice#EUW** est maintenant lié à <@{OTHER_USER_ID}>."
+    assert edited["view"] is None  # le bouton disparaît
+    assert edited["allowed_mentions"].users is False  # pas de notification
+
+
+async def test_bouton_perime(bot, cmds, db) -> None:
+    reply = await add(bot, cmds, "Alice", "EUW")
+    db.link_discord(PA, GUILD_ID, OTHER_USER_ID)
+    it = await click(bot, reply, manage_guild=True)  # même un gestionnaire ne prend pas le compte par erreur
+    assert it.sent[0]["content"] == f"❌ **Alice#EUW** est déjà lié à <@{OTHER_USER_ID}>."
+    assert it.sent[0]["ephemeral"] is True and it.edited == []
+    assert linked_id(db) == OTHER_USER_ID
+
+    db.remove_player("Alice", "EUW", GUILD_ID)
+    it = await click(bot, reply)
+    assert "n'est plus suivi" in it.sent[0]["content"] and it.sent[0]["ephemeral"] is True
+    assert db.list_players(GUILD_ID) == []
+
+
+async def test_refaire_add_pour_se_lier_plus_tard(tracked_bot, cmds, db) -> None:
+    db.set_option(GUILD_ID, "managers_only", True)  # rien à ajouter : ouvert à tous
+    tracked_bot.max_players = 1
+    reply = await add(tracked_bot, cmds, "alice")
+    assert reply["content"] == "👀 **Alice#EUW** est déjà suivi, mais lié à personne."
+    await click(tracked_bot, reply)
+    assert linked_id(db) == USER_ID
+
+    reply = await add(tracked_bot, cmds, "alice")
+    assert reply["content"] == f"👀 **Alice#EUW** est déjà suivi, et lié à <@{USER_ID}>."
+    assert reply.get("view") is None and reply["allowed_mentions"].users is False
+    assert len(db.list_players(GUILD_ID)) == 2
+
+
+async def test_bouton_en_anglais(bot, cmds, db) -> None:
+    db.set_language(GUILD_ID, "en")
+    assert button_labels(await add(bot, cmds, "Alice", "EUW")) == ["That's my account"]
+
+
+# ── /add avec un membre ─────────────────────────────────────
+async def test_add_joueur_deja_suivi_avec_un_membre(tracked_bot, cmds, db) -> None:
+    db.set_option(GUILD_ID, "managers_only", True)
+    reply = await add(tracked_bot, cmds, "alice", None, member(USER_ID))
+    assert reply["content"] == f"🔗 **Alice#EUW** est maintenant lié à <@{USER_ID}>."
+    assert reply["allowed_mentions"].users is False and reply.get("view") is None
     assert linked_id(db) == USER_ID
 
 
-async def test_link_un_autre_membre_demande_gerer_le_serveur(tracked_bot, cmds, db) -> None:
-    it = FakeInteraction(tracked_bot)
-    await invoke(cmds, cmds.link, it, "Alice", "EUW", member(OTHER_USER_ID))
-    assert "Gérer le serveur" in it.sent[0]["content"]
-    assert it.sent[0]["ephemeral"] is True
+async def test_lier_un_autre_membre_demande_gerer_le_serveur(tracked_bot, cmds, db) -> None:
+    reply = await add(tracked_bot, cmds, "Alice", "EUW", member(OTHER_USER_ID))
+    assert "Gérer le serveur" in reply["content"] and reply["ephemeral"] is True
     assert linked_id(db) is None
 
-    it = FakeInteraction(tracked_bot, manage_guild=True)
-    await invoke(cmds, cmds.link, it, "Alice", "EUW", member(OTHER_USER_ID))
+    await add(tracked_bot, cmds, "Alice", "EUW", member(OTHER_USER_ID), manage_guild=True)
     assert linked_id(db) == OTHER_USER_ID
 
 
-async def test_link_compte_deja_lie_a_quelqu_un_d_autre(tracked_bot, cmds, db) -> None:
+async def test_compte_deja_lie_a_quelqu_un_d_autre(tracked_bot, cmds, db) -> None:
     db.link_discord(PA, GUILD_ID, OTHER_USER_ID)
-
-    it = FakeInteraction(tracked_bot)
-    await invoke(cmds, cmds.link, it, "Alice", None, None)
-    assert it.sent[0]["content"] == f"❌ **Alice#EUW** est déjà lié à <@{OTHER_USER_ID}>."
+    reply = await add(tracked_bot, cmds, "Alice", None, member(USER_ID))
+    assert reply["content"] == f"❌ **Alice#EUW** est déjà lié à <@{OTHER_USER_ID}>."
     assert linked_id(db) == OTHER_USER_ID
 
-    # Un admin peut réattribuer le compte.
-    await invoke(cmds, cmds.link, FakeInteraction(tracked_bot, manage_guild=True), "Alice", None, None)
+    # Un gestionnaire peut réattribuer le compte.
+    await add(tracked_bot, cmds, "Alice", None, member(USER_ID), manage_guild=True)
     assert linked_id(db) == USER_ID
 
 
-async def test_link_ajoute_un_compte_pas_encore_suivi(bot, cmds, db) -> None:
-    it = FakeInteraction(bot)
-    await invoke(cmds, cmds.link, it, "Alice", "EUW", None)
-    assert it.sent[0]["content"] == f"✅ **Alice#EUW** est maintenant surveillé !\n🔗 Lié à <@{USER_ID}>."
-    assert linked_id(db) == USER_ID
-
-
-async def test_link_non_suivi_respecte_les_regles_d_add(tracked_bot, cmds, db, riot) -> None:
+async def test_add_refuse(tracked_bot, cmds, db, riot) -> None:
     riot.accounts["puuid-C"] = ("Carol", "EUW")
 
-    async def refused(*args, **kwargs) -> str:
-        it = FakeInteraction(tracked_bot, **kwargs)
-        await invoke(cmds, cmds.link, it, *args)
-        (reply,) = it.sent
+    async def refused(*args) -> str:
+        reply = await add(tracked_bot, cmds, *args)
         assert reply["ephemeral"] is True
         assert len(db.list_players(GUILD_ID)) == 2  # rien n'est ajouté
         return reply["content"]
@@ -86,23 +139,28 @@ async def test_link_non_suivi_respecte_les_regles_d_add(tracked_bot, cmds, db, r
     assert "précise son tag" in await refused("Carol")
     assert "à quelqu'un d'autre" in await refused("Carol", "EUW", member(OTHER_USER_ID))
     tracked_bot.max_players = 2
-    assert "la limite est de 2" in await refused("Carol", "EUW")
+    assert "la limite est de 2" in await refused("Carol", "EUW", member(USER_ID))
     tracked_bot.max_players = 25
     db.set_option(GUILD_ID, "managers_only", True)
-    assert "ajouter ou retirer un joueur" in await refused("Carol", "EUW")
-    # Lier un compte déjà suivi reste possible.
-    await invoke(cmds, cmds.link, FakeInteraction(tracked_bot), "Alice", "EUW", None)
-    assert linked_id(db) == USER_ID
+    assert "ajouter ou retirer un joueur" in await refused("Carol", "EUW", member(USER_ID))
 
 
-async def test_link_compte_renomme_et_deja_lie(tracked_bot, cmds, db, riot) -> None:
+async def test_compte_renomme_et_deja_lie(tracked_bot, cmds, db, riot) -> None:
     """Le nouveau pseudo n'est pas encore connu du bot, mais le compte est celui d'un autre membre."""
     db.link_discord(PA, GUILD_ID, OTHER_USER_ID)
     riot.accounts[PA] = ("NouveauNom", "EUW")
-    it = FakeInteraction(tracked_bot)
-    await invoke(cmds, cmds.link, it, "NouveauNom", "EUW", None)
-    assert "est déjà lié à" in it.sent[0]["content"]
+    reply = await add(tracked_bot, cmds, "NouveauNom", "EUW", member(USER_ID))
+    assert "est déjà lié à" in reply["content"]
     assert linked_id(db) == OTHER_USER_ID
+
+
+async def test_pseudo_repris_par_un_autre_compte(tracked_bot, cmds, db, riot) -> None:
+    """« Alice » suivie a changé de pseudo, quelqu'un d'autre l'a pris : c'est un ajout, réservé ici."""
+    db.set_option(GUILD_ID, "managers_only", True)
+    riot.accounts[PA] = ("NouveauNom", "EUW")
+    riot.accounts["puuid-C"] = ("Alice", "EUW")
+    assert "ajouter ou retirer un joueur" in (await add(tracked_bot, cmds, "Alice", "EUW"))["content"]
+    assert len(db.list_players(GUILD_ID)) == 2
 
 
 @pytest.mark.parametrize(
@@ -127,7 +185,7 @@ async def test_riot_id_complet_dans_le_pseudo(bot, cmds, db) -> None:
         return it.sent[0]
 
     assert (await run(cmds.add, "Alice#EUW"))["content"].startswith("✅ **Alice#EUW**")
-    assert (await run(cmds.link, "Alice#EUW"))["content"].startswith("🔗 **Alice#EUW**")
+    assert (await run(cmds.add, "Alice#EUW", None, member(USER_ID)))["content"].startswith("🔗 **Alice#EUW**")
     assert embeds_of(await run(cmds.history, "Alice#EUW"))
     assert embeds_of(await run(cmds.profile, "Alice#EUW"))
     assert embeds_of(await run(cmds.history, "Bob#EUW"))  # pas suivi : demandé à Riot
@@ -192,11 +250,11 @@ def test_liaison_conservee_par_serveur(db) -> None:
     assert db.find_player("Bob", "EUW", GUILD_ID) is None
 
 
-def test_autocompletion_sur_link_et_unlink(cmds) -> None:
-    for command in (cmds.link, cmds.unlink):
+def test_autocompletion_sur_add_et_unlink(cmds) -> None:
+    for command in (cmds.add, cmds.unlink):
         params = {p.name: p for p in command.parameters}
         assert params["riot_id"].autocomplete and params["tag"].autocomplete, command.name
-    membre = {p.name: p for p in cmds.link.parameters}["membre"]
+    membre = {p.name: p for p in cmds.add.parameters}["membre"]
     assert membre.type is discord.AppCommandOptionType.user and not membre.required
 
 
@@ -225,7 +283,8 @@ async def test_sans_pseudo_ni_compte_lie(tracked_bot, cmds, db) -> None:
         it = FakeInteraction(tracked_bot)
         await invoke(cmds, command, it, None, None)
         assert it.sent[0]["content"] == (
-            "❌ Aucun compte n'est lié à toi sur ce serveur : précise un pseudo, ou lie ton compte avec `/link`."
+            "❌ Aucun compte n'est lié à toi sur ce serveur : précise un pseudo, ou lie ton compte : "
+            "`/add` avec ton pseudo, puis « C'est mon compte »."
         )
         assert it.sent[0]["ephemeral"] is True
 

@@ -94,4 +94,4 @@ def test_details_embed_barres_de_degats() -> None:
 
 def test_boutons_enregistres_au_demarrage() -> None:
     src = inspect.getsource(botmod.BotDiff.setup_hook)
-    assert "add_dynamic_items(ProfileButton, MatchDetailsButton, PredictionButton)" in src
+    assert "add_dynamic_items(ProfileButton, MatchDetailsButton, PredictionButton, ClaimButton)" in src

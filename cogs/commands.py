@@ -27,6 +27,7 @@ from embeds.players import build_list_embed
 from embeds.predictions import build_predictions_embed
 from embeds.session import build_session_card
 from embeds.utils import Champion, champion_choices, find_champion
+from embeds.views import ClaimView
 from i18n import LANGUAGES, t
 from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
 from models import PlayerRef, name_key, split_riot_id
@@ -60,7 +61,6 @@ ALERT_PERMISSIONS = ("view_channel", "send_messages", "embed_links", "attach_fil
 # Textes des commandes : en anglais, traduits pour les clients Discord en français (i18n.CommandTranslator).
 RIOT_ID_DESC = _("Riot name of the player (e.g. Faker or Faker#T1)")
 TAG_DESC = _("Tagline, e.g. T1 (empty if already in the name: Faker#T1)")
-MEMBER_DESC = _("Discord member to link (defaults to you)")
 
 # Noms des réglages de /settings (clés de database.GUILD_OPTIONS).
 SETTING_NAMES = {
@@ -114,7 +114,7 @@ class CommandsCog(GoalCommands, commands.Cog):
 
     # ── Gestion des joueurs suivis ──────────────────────────
     @app_commands.guild_only()
-    @app_commands.command(name="add", description=_("Track a LoL player."))
+    @app_commands.command(name="add", description=_("Track a LoL player, and link them to a Discord member."))
     @app_commands.rename(membre=_("member"))
     @app_commands.describe(riot_id=RIOT_ID_DESC, tag=TAG_DESC, membre=_("Discord member to link (optional)"))
     async def add(
@@ -124,42 +124,47 @@ class CommandsCog(GoalCommands, commands.Cog):
         tag: str | None = None,
         membre: discord.Member | None = None,
     ) -> None:
+        """Suit un joueur et le lie à `membre`. Sans membre, un bouton permet à chacun de se lier lui-même."""
         assert interaction.guild_id is not None
-        riot_id, tag = self._full_riot_id(interaction.guild_id, riot_id, tag)
-        await self._track(interaction, riot_id, tag, membre.id if membre else None)
-
-    async def _track(
-        self, interaction: discord.Interaction, riot_id: str, tag: str, member_id: int | None
-    ) -> None:
-        """Suit un joueur (/add, ou /link d'un compte pas encore suivi) et le lie à un membre s'il y en a un."""
-        assert interaction.guild_id is not None
-        self._check_can_track(interaction)
-        if member_id is not None:
-            self._check_can_link(interaction, None, member_id)
+        guild_id, member_id = interaction.guild_id, membre.id if membre else None
+        riot_id, tag = self._full_riot_id(guild_id, riot_id, tag)
         # Avant de répondre « réfléchit… » : refus visible seulement par la personne, et sans requête à Riot.
-        self._check_player_limit(interaction.guild_id, riot_id, tag)
+        known = self.bot.db.find_player(riot_id, tag, guild_id)
+        if known is None:  # déjà suivi : ouvert à tous, pour pouvoir lier son compte
+            self._check_can_track(interaction)
+            self._check_player_limit(guild_id)
+        if member_id is not None:
+            self._check_can_link(interaction, known, member_id)
         await interaction.response.defer(thinking=True)
         player = await self.bot.riot.get_player(riot_id, tag)
         lang = self.lang(interaction)
-        tracked = self.bot.db.player_by_puuid(player.puuid, interaction.guild_id)
+        tracked = self.bot.db.player_by_puuid(player.puuid, guild_id)
         if tracked is None:
-            # Revérifié : d'autres joueurs ont pu être ajoutés pendant la recherche du compte.
-            self._check_player_limit(interaction.guild_id, player.riot_id, player.tag)
-            self.bot.db.add_player(player.riot_id, player.tag, player.puuid, interaction.guild_id)
-            message = t(lang, "added", player=player.display)
+            # Revérifié : le pseudo a pu changer de compte, et d'autres joueurs être ajoutés entre-temps.
+            self._check_can_track(interaction)
+            self._check_player_limit(guild_id)
+            self.bot.db.add_player(player.riot_id, player.tag, player.puuid, guild_id)
+        # Enregistré avec une autre casse : corrigé. Un nom vraiment différent est laissé à la boucle de
+        # suivi, car celui de /add peut venir du cache et être plus ancien.
+        elif tracked.ref.same_name(player):
+            self.bot.db.rename_player(player.puuid, player.riot_id, player.tag)
         else:
-            # Enregistré avec une autre casse : corrigé. Un nom vraiment différent est laissé à la boucle de
-            # suivi, car celui de /add peut venir du cache et être plus ancien.
-            if tracked.ref.same_name(player):
-                self.bot.db.rename_player(player.puuid, player.riot_id, player.tag)
-            else:
-                player = tracked.ref
-            message = t(lang, "already_tracked", player=player.display)
+            player = tracked.ref
+
         if member_id is not None:
             self._check_can_link(interaction, tracked, member_id)
-            self.bot.db.link_discord(player.puuid, interaction.guild_id, member_id)
-            message += "\n" + t(lang, "linked_to", member=member_id)
-        await interaction.followup.send(message, allowed_mentions=NO_PING)
+            self.bot.db.link_discord(player.puuid, guild_id, member_id)
+            key = "added_linked" if tracked is None else "linked"
+        elif tracked is None:
+            key = "added"
+        else:
+            member_id = tracked.discord_id
+            key = "already_tracked" if member_id is None else "already_tracked_linked"
+        message = t(lang, key, player=player.display, member=member_id)
+        if member_id is None:
+            await interaction.followup.send(message, view=ClaimView(player.puuid, lang))
+        else:
+            await interaction.followup.send(message, allowed_mentions=NO_PING)
 
     @app_commands.guild_only()
     @app_commands.command(name="remove", description=_("Stop tracking a player."))
@@ -174,7 +179,7 @@ class CommandsCog(GoalCommands, commands.Cog):
         await interaction.response.send_message(t(self.lang(interaction), key, player=shown))
 
     def _check_can_track(self, interaction: discord.Interaction) -> None:
-        """/add et /remove : ouverts à tous, sauf si le serveur les réserve (/settings)."""
+        """Ajouter et retirer un joueur : ouverts à tous, sauf si le serveur les réserve (/settings)."""
         assert interaction.guild_id is not None
         if self.bot.db.get_option(interaction.guild_id, "managers_only") and not can_manage_guild(
             interaction
@@ -182,33 +187,6 @@ class CommandsCog(GoalCommands, commands.Cog):
             raise UserFacingError("tracking_restricted")
 
     # ── Liaison avec les membres Discord ────────────────────
-    @app_commands.guild_only()
-    @app_commands.command(
-        name="link", description=_("Link a LoL account to a Discord member (tracks it if needed).")
-    )
-    @app_commands.rename(membre=_("member"))
-    @app_commands.describe(riot_id=RIOT_ID_DESC, tag=TAG_OPTIONAL_DESC, membre=MEMBER_DESC)
-    async def link(
-        self,
-        interaction: discord.Interaction,
-        riot_id: str,
-        tag: str | None = None,
-        membre: discord.Member | None = None,
-    ) -> None:
-        assert interaction.guild_id is not None
-        member_id = (membre or interaction.user).id
-        riot_id, tag = self._full_riot_id(interaction.guild_id, riot_id, tag)
-        player = self.bot.db.find_player(riot_id, tag, interaction.guild_id)
-        if player is None:
-            await self._track(interaction, riot_id, tag, member_id)
-            return
-        self._check_can_link(interaction, player, member_id)
-        self.bot.db.link_discord(player.puuid, interaction.guild_id, member_id)
-        await interaction.response.send_message(
-            t(self.lang(interaction), "linked", player=player.ref.display, member=member_id),
-            allowed_mentions=NO_PING,
-        )
-
     @app_commands.guild_only()
     @app_commands.command(
         name="unlink", description=_("Unlink a tracked LoL account from its Discord member.")
@@ -238,10 +216,10 @@ class CommandsCog(GoalCommands, commands.Cog):
         if player is not None and player.discord_id not in (None, member_id):
             raise UserFacingError("already_linked", player=player.ref.display, member=player.discord_id)
 
-    def _check_player_limit(self, guild_id: int, riot_id: str, tag: str) -> None:
-        """Limite de joueurs suivis. Un joueur déjà suivi passe : /add répond alors qu'il l'est déjà."""
+    def _check_player_limit(self, guild_id: int) -> None:
+        """Limite de joueurs suivis, avant d'en ajouter un."""
         limit, count = self.bot.max_players, len(self.bot.db.list_players(guild_id))
-        if limit and count >= limit and self.bot.db.find_player(riot_id, tag, guild_id) is None:
+        if limit and count >= limit:
             raise UserFacingError("player_limit", count=count, limit=limit)
 
     @app_commands.guild_only()
@@ -626,7 +604,7 @@ class CommandsCog(GoalCommands, commands.Cog):
 
     # ── Autocomplétion : joueurs suivis sur le serveur ─────
     @remove.autocomplete("riot_id")
-    @link.autocomplete("riot_id")
+    @add.autocomplete("riot_id")
     @unlink.autocomplete("riot_id")
     @history.autocomplete("riot_id")
     @profile.autocomplete("riot_id")
@@ -644,7 +622,7 @@ class CommandsCog(GoalCommands, commands.Cog):
         ]
 
     @remove.autocomplete("tag")
-    @link.autocomplete("tag")
+    @add.autocomplete("tag")
     @unlink.autocomplete("tag")
     @history.autocomplete("tag")
     @profile.autocomplete("tag")

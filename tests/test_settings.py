@@ -65,9 +65,10 @@ async def test_add_et_remove_ouverts_par_defaut(bot, cmds, db) -> None:
 
 async def test_add_et_remove_reserves(tracked_bot, cmds, db, riot) -> None:
     db.set_option(GUILD_ID, "managers_only", True)
-    for command in (cmds.add, cmds.remove):
+    riot.accounts["puuid-C"] = ("Carol", "EUW")
+    for command, name in ((cmds.add, "Carol"), (cmds.remove, "Alice")):
         it = FakeInteraction(tracked_bot)
-        await invoke(cmds, command, it, "Alice", "EUW")
+        await invoke(cmds, command, it, name, "EUW")
         (reply,) = it.sent
         assert reply["content"] == REFUSED and reply["ephemeral"] is True
     assert len(db.list_players(GUILD_ID)) == 2

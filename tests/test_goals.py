@@ -190,7 +190,10 @@ def test_stockage_des_objectifs(db) -> None:
 async def test_goal_set_sans_compte_lie(tracked_bot, cmds) -> None:
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.goal, it, action("set"), choice("PLATINUM"), None, None, None, None)
-    assert it.sent[0]["content"] == "❌ Pour fixer un objectif, lie d'abord ton compte avec `/link`."
+    assert (
+        it.sent[0]["content"]
+        == "❌ Pour fixer un objectif, lie d'abord ton compte : `/add` avec ton pseudo, puis « C'est mon compte »."
+    )
     assert it.sent[0]["ephemeral"] is True
 
 
@@ -271,7 +274,10 @@ async def test_goal_set_pour_un_autre_compte(tracked_bot, cmds, db) -> None:
     # Compte lié à personne : refusé, même pour un admin.
     it = FakeInteraction(tracked_bot, manage_guild=True)
     await invoke(cmds, cmds.goal, it, action("set"), choice("PLATINUM"), None, None, "Bob", None)
-    assert it.sent[0]["content"] == "❌ **Bob#EUW** n'est lié à aucun membre : lie-le d'abord avec `/link`."
+    assert (
+        it.sent[0]["content"]
+        == "❌ **Bob#EUW** n'est lié à aucun membre : refais `/add` avec son pseudo pour le lier."
+    )
 
     # Compte lié à un autre membre : réservé à ce membre ou à « Gérer le serveur ».
     db.link_discord(PB, GUILD_ID, OTHER_USER_ID)

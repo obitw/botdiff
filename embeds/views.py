@@ -1,6 +1,6 @@
-"""Boutons des alertes de fin de partie.
+"""Boutons des alertes de fin de partie et de /add.
 
-Les boutons Profil et Détails sont persistants (DynamicItem) : toute l'information
+Les boutons Profil, Détails et « C'est mon compte » sont persistants (DynamicItem) : toute l'information
 nécessaire est dans leur custom_id, ils fonctionnent donc après un redémarrage.
 """
 
@@ -107,6 +107,57 @@ class MatchDetailsButton(
             tracked = {p.puuid: p.riot_id for p in bot.db.list_players(interaction.guild_id)}
         embed, files = await build_team_details_card(match, tracked, lang)
         await interaction.followup.send(**card_message([embed], files))
+
+
+class ClaimButton(
+    discord.ui.DynamicItem[discord.ui.Button],
+    template=r"claim:(?P<puuid>[A-Za-z0-9_-]+)",
+):
+    """« C'est mon compte », sous /add : lie le compte à la personne qui clique."""
+
+    def __init__(self, puuid: str, lang: str = DEFAULT_LANGUAGE) -> None:
+        super().__init__(
+            discord.ui.Button(
+                label=t(lang, "button_claim"),
+                emoji="🙋",
+                style=discord.ButtonStyle.primary,
+                custom_id=f"claim:{puuid}",
+            )
+        )
+        self.puuid = puuid
+
+    @classmethod
+    async def from_custom_id(
+        cls, interaction: discord.Interaction, item: discord.ui.Button, match: re.Match[str], /
+    ) -> ClaimButton:
+        return cls(match["puuid"])
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        from services import UserFacingError, user_error_message
+
+        bot: BotDiff = interaction.client  # type: ignore[assignment]
+        guild_id, user_id = interaction.guild_id, interaction.user.id
+        if guild_id is None:
+            return
+        lang, no_ping = bot.language_for(interaction), discord.AllowedMentions.none()
+        player = bot.db.player_by_puuid(bot.db.current_puuid(self.puuid), guild_id)
+        if player is None:  # retiré depuis
+            error = UserFacingError("claim_not_tracked")
+        elif player.discord_id not in (None, user_id):  # même pour un gestionnaire : /add sert à réattribuer
+            error = UserFacingError("already_linked", player=player.ref.display, member=player.discord_id)
+        else:
+            bot.db.link_discord(player.puuid, guild_id, user_id)
+            text = t(lang, "linked", player=player.ref.display, member=user_id)
+            await interaction.response.edit_message(content=text, view=None, allowed_mentions=no_ping)
+            return
+        message = user_error_message(error, lang)
+        await interaction.response.send_message(message, ephemeral=True, allowed_mentions=no_ping)
+
+
+class ClaimView(discord.ui.View):
+    def __init__(self, puuid: str, lang: str = DEFAULT_LANGUAGE) -> None:
+        super().__init__(timeout=None)
+        self.add_item(ClaimButton(puuid, lang))
 
 
 class MatchDetailsView(discord.ui.View):

@@ -9,11 +9,10 @@ A Riot ID is a name and a tag: `Faker#T1`. For a player who is **already tracked
 | Command | What it does | Who can use it |
 | --- | --- | --- |
 | `/help` | Help and list of commands | everyone |
-| `/add` | Track a player | everyone ([can be restricted](#settings)) |
+| `/add` | Track a player and link their account | everyone ([can be restricted](#settings)) |
 | `/remove` | Stop tracking a player | everyone ([can be restricted](#settings)) |
 | `/list` | List the tracked players | everyone |
-| `/link` | Link an account to a Discord member | everyone (to themselves) |
-| `/unlink` | Remove that link | the linked member, or a manager |
+| `/unlink` | Unlink an account from its member | the linked member, or a manager |
 | `/history` | Last 5 games | everyone |
 | `/profile` | Ranks, LP graph, averages, favorite champions | everyone |
 | `/champion` | Your stats on a champion against the average at your rank | everyone |
@@ -30,13 +29,21 @@ A Riot ID is a name and a tag: `Faker#T1`. For a player who is **already tracked
 
 ## Tracked players
 
-### `/add` — track a player
+### `/add` — track a player and link their account
 
 ```
 /add riot_id:Faker tag:T1 [member:@Someone]
 ```
 
-Their next games will be announced in the alert channel. With a member, the account is also linked to them. Each server can track up to **25 players**.
+Their next games will be announced in the alert channel. Each server can track up to **25 players**.
+
+![/add](images/add.png){ width="420" }
+
+**Link your account**: click "That's my account". You then no longer need to type your name in the other commands. A member can have several accounts.
+
+**Later on**: the button stays under the message. If you can't find it, run `/add` again with the same name.
+
+**Link someone else**: fill in `member`. This requires the "Manage Server" permission.
 
 ### `/remove` — stop tracking a player
 
@@ -50,16 +57,13 @@ Also deletes their results from the leaderboard.
 
 ![/list](images/list.png){ width="340" }
 
-### `/link` and `/unlink` — link an account to a Discord member
+### `/unlink` — unlink an account
 
 ```
-/link riot_id:Faker [tag:T1] [member:@Someone]
 /unlink riot_id:Faker [tag:T1]
 ```
 
-Once your account is linked, you no longer need to type your name in the other commands. If the account isn't tracked yet, `/link` adds it.
-
-Linking an account to someone else requires the "Manage Server" permission. A member can have several accounts.
+The player stays tracked.
 
 ## Stats
 
@@ -126,7 +130,7 @@ The server's top ten: points, success rate and best streak. See [predictions](ho
 /goal action:Give up my goal
 ```
 
-**Link your account** with `/link` first. Ranks go from Iron to Master; without a division, it's IV. The deadline is written day first. A new goal replaces the old one.
+**Link your account** with [`/add`](#add-track-a-player-and-link-their-account) first. Ranks go from Iron to Master; without a division, it's IV. The deadline is written day first. A new goal replaces the old one.
 
 Everyone can see the goals. A manager can also set or remove another member's goal. See [the daily check](how-it-works.md#rank-goals).
 
