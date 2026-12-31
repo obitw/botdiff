@@ -11,7 +11,7 @@ from models import PERF_BAD, PERF_GOOD, Match, PlayerRef
 from ranks import LpChange
 
 from . import draw, images, utils
-from .cards import build_game_card
+from .cards import TILT_STREAK, build_game_card, is_tilt
 from .pictures import Team, TeamRow, draw_teams
 from .utils import COLOR_NEUTRAL, TEAM_CONFIG
 
@@ -54,13 +54,26 @@ def alert_text(
     guild_id: int,
     lang: str = DEFAULT_LANGUAGE,
     signed: bool = False,
+    streaks: dict[str, int] | None = None,
 ) -> str:
     """Texte au-dessus de l'alerte : phrase sur le résultat, puis le pire joueur de la partie s'il est suivi.
 
-    `signed` : voir PlayerRef.label.
+    `signed` : voir PlayerRef.label. `streaks` : à la 4e défaite d'affilée, la phrase de tilt s'ajoute au
+    résultat, ou le remplace quand le joueur est seul (elle dit déjà qu'il a perdu).
     """
-    names = ", ".join(p.cited(signed) for p in players)
-    text = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
+    tilts = [
+        picker.pick(
+            guild_id, lang, variant_key("tilt", match.mode), player=p.label(signed), count=TILT_STREAK
+        )
+        for p in players
+        if is_tilt((streaks or {}).get(p.puuid, 0))
+    ]
+    if tilts and len(players) == 1:
+        text = tilts[0]
+    else:
+        names = ", ".join(p.cited(signed) for p in players)
+        intro = picker.pick(guild_id, lang, intro_key(match, [p.puuid for p in players]), names=names)
+        text = "\n".join([intro, *tilts])
     worst = match.worst_player()
     # On ne chambre que les joueurs suivis : un inconnu n'intéresse personne sur le serveur.
     tracked = next((p for p in players if worst and p.puuid == worst.puuid), None)

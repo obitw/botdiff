@@ -135,7 +135,7 @@ FILES = {
     "tier_up": ["rank_change.webp"],
     "tier_down": ["rank_change.webp"],
     "goal": ["goal_reached.webp"],
-    "tilt": ["tilt.webp"],
+    "tilt": ["match_0.webp"],
     "leaderboard": ["leaderboard.webp", "awards.png"],
 }
 

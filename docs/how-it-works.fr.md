@@ -50,7 +50,7 @@ Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. U
 
 ## Alerte tilt
 
-À la **4ᵉ défaite d'affilée**, le bot poste une alerte tilt, une seule fois par série, avec une animation. Seules les parties classées et normales comptent dans les séries.
+À la **4ᵉ défaite d'affilée**, l'alerte de la partie commence par une animation de tilt, une seule fois par série. Seules les parties classées et normales comptent dans les séries.
 
 ![Alerte tilt](images/tilt.png){ width="560" }
 
@@ -74,7 +74,7 @@ Seules les classées et les normales comptent, à partir du moment où le joueur
 
 ## Objectifs de rang
 
-Avec `/goal`, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec `/link`. Un objectif atteint a droit à son animation.
+Avec `/goal`, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec `/link`. Un objectif atteint a droit à son animation, qui remplace l'annonce de la montée.
 
 Chaque jour à **19 h**, le bot fait le point sur la progression de tout le monde. Il mentionne le joueur quand il est tout près de son objectif et quand il l'atteint.
 

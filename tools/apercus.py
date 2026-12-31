@@ -33,7 +33,7 @@ from PIL import Image, ImageChops
 from daily_lp import DayLp
 from database import PlayedGame, PlayerResults, TrackedPlayer
 from embeds import utils as eutils
-from embeds.alerts import build_rank_change_card, build_tilt_card
+from embeds.alerts import build_rank_change_card
 from embeds.champion import PlayerAverages, build_champion_card
 from embeds.compare import Form, build_compare_embed
 from embeds.daily_lp import build_daily_lp_card
@@ -442,6 +442,32 @@ async def home_art() -> None:
         save_home(tier, (ROOT / "assets" / "rank" / f"{tier}.png").read_bytes(), width=520)
 
 
+async def tilted_game(lang: str) -> tuple[list[discord.Embed], list[discord.File], discord.ui.View]:
+    """La 4e défaite d'affilée de Tobi : son alerte commence par l'animation de tilt."""
+    others = [c for c in FILLERS if c != "Lux"] + ["Ahri"]
+    game = match(
+        "EUW1_1",
+        [participant(T.puuid, "Tobi", 100, False, "Yasuo", 1, 11, 3, 9800, 141, 9)]
+        + [
+            participant(f"x{i}", "", 100 if i < 4 else 200, i >= 4, c, 6, 4, 8, 21000, 150, 20)
+            for i, c in enumerate(others)
+        ],
+        duration=1570,
+    )
+    lp = {T.puuid: LpChange(Rank("SILVER", "I", 88), Rank("SILVER", "I", 70))}
+    return await build_match_embed(game, [T], streaks={T.puuid: -4}, lp=lp, lang=lang)
+
+
+def still(file: discord.File, share: float) -> discord.File:
+    """Une image d'une animation, à cette part de sa durée (de 0 à 1) : les captures sont fixes."""
+    film = Image.open(file.fp)
+    film.seek(round(share * (film.n_frames - 1)))
+    buf = io.BytesIO()
+    film.convert("RGB").save(buf, "PNG")
+    buf.seek(0)
+    return discord.File(buf, filename=file.filename)
+
+
 async def home_cards(lang: str) -> None:
     """Cartes de la page d'accueil du site : la game de Tobi, au début et à la fin."""
     start = LiveGame.from_api(
@@ -456,18 +482,7 @@ async def home_cards(lang: str) -> None:
     tobi = tracked(T, "SILVER", "I", 88)
     tobi.streak = -3
     _, (live,) = await build_live_card(start, [tobi], lang)
-    others = [c for c in FILLERS if c != "Lux"] + ["Ahri"]
-    game = match(
-        "EUW1_1",
-        [participant(T.puuid, "Tobi", 100, False, "Yasuo", 1, 11, 3, 9800, 141, 9)]
-        + [
-            participant(f"x{i}", "", 100 if i < 4 else 200, i >= 4, c, 6, 4, 8, 21000, 150, 20)
-            for i, c in enumerate(others)
-        ],
-        duration=1570,
-    )
-    lp = {T.puuid: LpChange(Rank("SILVER", "I", 88), Rank("SILVER", "I", 70))}
-    _, (end,), _ = await build_match_embed(game, [T], streaks={T.puuid: -4}, lp=lp, lang=lang)
+    _, (end,), _ = await tilted_game(lang)
     for name, file in (("live", live), ("end", end)):
         save_home(name, file.fp.read(), lang)
 
@@ -580,12 +595,13 @@ async def generate(lang: str) -> None:
     # 7. Changement de tier, avec bannière.
     change = RankChange(K, Rank("GOLD", "I", 95), Rank("PLATINUM", "IV", 14))
     text = change.message(LANG, signed=True)
-    cards, files = await build_rank_change_card(text, change.old, change.new, change.promoted, LANG)
+    cards, files = await build_rank_change_card(text, change.old, change.new, change.promoted, LANG, "Ahri")
     await page("rang", None, cards, files, players=[K])
 
     # 8. Alerte tilt.
     text = variant(LANG, "tilt", 0, player=T.label(signed=True), count=4)
-    await page("tilt", None, *await build_tilt_card(text, 4, LANG), players=[T])
+    embeds, (film,), view = await tilted_game(LANG)
+    await page("tilt", text, embeds, [still(film, 0.8)], view, [T])
 
     # 9. Récap de session : 2 victoires, puis 4 défaites.
     end = int(now.timestamp())

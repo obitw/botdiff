@@ -53,7 +53,7 @@ Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte
 | `rank_down_last` | Descente en division IV : le tier d'en dessous approche (Emerald III → Emerald IV ; au moins 15 formulations) | `{name}` (en gras), `{old}`, `{new}`, `{below}` (« le Platine », « l'Or » : article compris, donc jamais en début de phrase ni après « de ») |
 | `tier_up` / `tier_down` | Changement de tier (Gold I → Platinum IV) | `{name}` (en gras), `{old}`, `{new}` |
 | `daily_lp_up` / `daily_lp_down` | Commentaire du bilan LP du jour : total du serveur positif / négatif (au moins 15 formulations, une fois par jour au plus) | `{lp}` (nombre de LP, sans signe) |
-| `tilt` | 4ᵉ défaite d'affilée | `{player}`, `{count}` (nombre de défaites) |
+| `tilt` | 4ᵉ défaite d'affilée, à la place de la phrase de défaite (ou en dessous, à plusieurs) | `{player}`, `{count}` (nombre de défaites) |
 | `goal_set_easy` | Réponse à `/goal set` : objectif à moins d'une division | `{target}` (« Gold II »), `{wins}` (« 4 victoires ») |
 | `goal_set_reasonable` | … moins de 4 divisions | `{target}`, `{wins}` |
 | `goal_set_ambitious` | … moins de 8 divisions | `{target}`, `{wins}` |

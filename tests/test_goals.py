@@ -336,7 +336,7 @@ async def test_objectif_atteint_apres_une_classee(tracked_bot, tracking, riot, d
 
     await tracking.run_cycle()
 
-    goal_alert = channel.sent[-1]
+    _, goal_alert = channel.sent  # la partie, puis l'objectif : pas de montée de rang en double
     assert goal_alert["content"] in one_of(
         "goal_reached_alert", who="<@42>", player="Alice#EUW", target="Platine IV"
     )
@@ -344,6 +344,27 @@ async def test_objectif_atteint_apres_une_classee(tracked_bot, tracking, riot, d
     assert files_of(goal_alert) == ["goal_reached.webp"]
     goal = Goal.from_row(db.get_goal(PA, GUILD_ID))
     assert goal.status == GoalStatus.ACHIEVED and goal.achieved_at is not None
+
+
+@pytest.mark.parametrize(
+    "target, status, alerts",
+    [
+        (("GOLD", "I"), GoalStatus.ACTIVE, ["rank_change.webp", "goal_reached.webp"]),  # dépassé : les deux
+        (("DIAMOND", "IV"), GoalStatus.ACTIVE, ["rank_change.webp"]),  # pas encore atteint
+        (("PLATINUM", "IV"), GoalStatus.ACHIEVED, ["rank_change.webp"]),  # déjà fêté
+    ],
+)
+async def test_montee_de_rang_gardee(
+    tracked_bot, tracking, riot, db, channel, target, status, alerts
+) -> None:
+    riot.ranks[PA] = ("GOLD", "II")
+    await tracking.run_cycle()
+    db.set_goal(PA, GUILD_ID, *target, 1450, None, 0)
+    db.update_goal(PA, GUILD_ID, status=status)
+    riot.match_ids[PA] = ["EUW1_200", "EUW1_100"]
+    riot.ranks[PA] = ("PLATINUM", "IV")
+    await tracking.run_cycle()
+    assert [files_of(message)[0] for message in channel.sent[1:]] == alerts
 
 
 async def test_alerte_tout_proche_une_seule_fois(tracked_bot, tracking, riot, db, channel) -> None:

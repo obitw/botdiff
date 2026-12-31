@@ -50,7 +50,7 @@ The bot announces every division gained or lost, in Solo/Duo and Flex. A tier ch
 
 ## Tilt alert
 
-On the **4th loss in a row**, the bot posts a tilt alert, only once per streak, with an animation. Only ranked and normal games count for streaks.
+On the **4th loss in a row**, the game alert opens with a tilt animation, only once per streak. Only ranked and normal games count for streaks.
 
 ![Tilt alert](images/tilt.png){ width="560" }
 
@@ -74,7 +74,7 @@ Only ranked and normal games count, from the moment the player is tracked.
 
 ## Rank goals
 
-With `/goal`, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with `/link` first. A goal reached gets its own animation.
+With `/goal`, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with `/link` first. A goal reached gets its own animation, which replaces the promotion alert.
 
 Every day at **19:00**, the bot posts everyone's progress. It mentions players when they get close to their goal and when they reach it.
 

@@ -12,7 +12,7 @@ from models import Match, Participant
 from ranks import LpChange, short_label
 
 from . import draw, images, utils
-from .highlights import animate_penta
+from .highlights import animate_penta, animate_tilt
 from .pictures import (
     MULTI_KILL_COLORS,
     Badge,
@@ -27,6 +27,7 @@ from .pictures import (
 from .utils import COLOR_LOSS, COLOR_REMAKE, COLOR_WIN
 
 STREAK_DISPLAY_MIN = 3
+TILT_STREAK = 4  # à la 4e défaite d'affilée, l'alerte de la partie devient une alerte tilt
 
 
 def streak_text(streak: int, lang: str = DEFAULT_LANGUAGE) -> str | None:
@@ -56,6 +57,11 @@ def game_badges(match: Match, participant: Participant, lang: str = DEFAULT_LANG
     if (multi := min(participant.largest_multi_kill, 5)) >= 2:
         badges.append(Badge(t(lang, f"multi_kill_{multi}"), MULTI_KILL_COLORS[multi]))
     return badges
+
+
+def is_tilt(streak: int) -> bool:
+    """La défaite qui vient d'atteindre la série : une seule alerte tilt par série."""
+    return streak == -TILT_STREAK
 
 
 async def build_game_card(
@@ -145,4 +151,7 @@ async def build_game_card(
     if not match.is_remake(p) and p.largest_multi_kill >= 5:
         names = [t(lang, f"multi_kill_{kills}") for kills in range(2, 6)]
         animate = partial(animate_penta, art=art, names=names, color=MULTI_KILL_COLORS[5])
+    elif is_tilt(streak):
+        letter, caption = t(lang, "tilt_loss"), t(lang, "lose_streak", count=TILT_STREAK)
+        animate = partial(animate_tilt, art=art, letter=letter, caption=caption, count=TILT_STREAK)
     return await draw.illustrate(embed, image_name, lambda: draw_game(picture), None, animate)
