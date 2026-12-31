@@ -49,12 +49,26 @@ home:
       player: Tobi#EUW
       time: Today at 21:40
       text: "🚨 4 losses in a row. <b>Tobi</b> is fully mental boomed."
+      alt: "Animation: four losses stack up, the screen shatters, TILT"
   rank:
     title: The climb gets its moment
     text: So does the fall.
     from: Gold I
     to: Platinum IV
   recaps:
+    - title: Big moments get an animation
+      text: Nobody in the channel can miss them.
+      cards:
+        - title: Pentakill.
+          text: Five kills, zero modesty.
+          film: penta
+          height: 590
+          alt: "Animation: double, triple, quadra, penta, then the game card"
+        - title: Goal reached.
+          text: The rank set with /goal is in the bag.
+          film: goal_reached
+          height: 480
+          alt: "Animation: the bar fills up, then the Platinum IV emblem appears"
     - title: At night, the bill comes in
       text: A recap when a player stops, then the whole server's LP count overnight.
       cards:
@@ -73,12 +87,12 @@ home:
       cards:
         - title: The podium.
           text: By games and by wins.
-          image: leaderboard1
+          film: podium
           height: 624
           alt: Weekly leaderboard, by games and by wins
         - title: The awards.
           text: The cursed duo gets one too.
-          image: leaderboard2
+          image: awards
           height: 751
           alt: "Weekly awards: biggest drop, cursed duo, most deaths…"
   explore:

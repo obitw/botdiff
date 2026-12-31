@@ -18,6 +18,14 @@
   <img class="bd-shot" src="images/home-{{ name }}.webp" alt="{{ alt }}" width="1200" height="{{ height }}"{% if lazy %} loading="lazy"{% endif %}>
 {% endmacro %}
 
+{# Animation du bot ; image fixe pour qui a réduit les animations. #}
+{% macro film(name, alt, height) %}
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="images/home-{{ name }}-still.webp">
+    {{ card(name, alt, height) }}
+  </picture>
+{% endmacro %}
+
 {% macro message(m) %}
   <div class="bd-message">
     <img class="bd-message__avatar" src="{{ ('images/home-' ~ m.avatar ~ '.webp') | url }}" alt="" width="40" height="40">
@@ -50,7 +58,7 @@
         <p class="bd-note">{{ home.note }} <a href="{{ config.extra.topgg_url }}">Top.gg</a></p>
       </div>
       <div class="bd-discord bd-hero__alert">
-        {% call message(home.alert) %}{{ card("end", home.alert.alt, 590, false) }}{% endcall %}
+        {% call message(home.alert) %}{{ card("tilt-still", home.alert.alt, 590, false) }}{% endcall %}
       </div>
     </div>
   </section>
@@ -71,7 +79,7 @@
           <div class="bd-votes" aria-hidden="true"><span class="is-win">{{ s.start.win }}</span><span class="is-lose">{{ s.start.lose }}</span></div>
         {% endcall %}
         {% call message(s.end) %}{{ card("alerte", s.end.alt, 590) }}{% endcall %}
-        {% call message(s.tilt) %}{% endcall %}
+        {% call message(s.tilt) %}{{ film("tilt", s.tilt.alt, 590) }}{% endcall %}
       </div>
     </div>
   </section>
@@ -103,7 +111,8 @@
       <div class="bd-pair">
         {% for c in s.cards %}
           <figure style="--r:{{ 1200 / c.height }}">
-            {{ card(c.image, c.alt, c.height) }}
+            {% if c.film %}{{ film(c.film, c.alt, c.height) }}{% else %}{{ card(c.image, c.alt, c.height) }}{% endif %}
+
             <figcaption><b>{{ c.title }}</b> {{ c.text }}</figcaption>
           </figure>
         {% endfor %}
