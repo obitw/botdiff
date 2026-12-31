@@ -1,7 +1,8 @@
 {#
   Accueil du site (docs/index.md et index.fr.md, « template: home.html »).
   Les textes sont dans l'en-tête des pages (home:), la mise en forme dans docs/stylesheets/home.css.
-  Le Markdown des pages s'affiche sous les fonctions : étapes, FAQ, liens.
+  Le Markdown des pages s'affiche tout en bas : salon privé, FAQ, liens.
+  Les images home-*.webp viennent de « python -m tools.apercus home ».
 #}
 {% extends "main.html" %}
 {% set home = page.meta.home %}
@@ -12,25 +13,32 @@
   </a>
 {% endmacro %}
 
-{% macro message(time) %}
-  <li class="bd-message">
-    <img class="bd-message__avatar" src="{{ 'images/home-avatar.png' | url }}" alt="" width="40" height="40">
+{# Image traduite : le plugin i18n choisit home-x.webp ou home-x.fr.webp. #}
+{% macro card(name, alt, height, lazy=true) %}
+  <img class="bd-shot" src="images/home-{{ name }}.webp" alt="{{ alt }}" width="1200" height="{{ height }}"{% if lazy %} loading="lazy"{% endif %}>
+{% endmacro %}
+
+{% macro message(m) %}
+  <div class="bd-message">
+    <img class="bd-message__avatar" src="{{ ('images/home-' ~ m.avatar ~ '.webp') | url }}" alt="" width="40" height="40">
     <div class="bd-message__body">
-      <div class="bd-message__author">{{ home.demo.player }} <span class="bd-message__app">APP</span> <small>{{ time }}</small></div>
+      <div class="bd-message__author">{{ m.player }} <span class="bd-message__app">APP</span> <small>{{ m.time }}</small></div>
+      <p>{{ m.text }}</p>
       {{ caller() }}
     </div>
-  </li>
+  </div>
 {% endmacro %}
 
 {% block styles %}
   {{ super() }}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap">
   <link rel="stylesheet" href="{{ 'stylesheets/home.css' | url }}">
 {% endblock %}
 
 {% block hero %}
   <section class="bd-hero">
+    <img class="bd-hero__art" src="{{ 'images/home-yasuo.webp' | url }}" alt="" width="1280" height="720">
     <div class="bd-wrap bd-hero__grid">
       <div class="bd-hero__text">
         <h1>{% for line in home.title %}<span>{{ line }}</span> {% endfor %}</h1>
@@ -38,50 +46,135 @@
         <p class="bd-actions">
           {{ invite(home.invite) }}
           <a class="bd-button" href="commands/">{{ home.commands }}</a>
-          <a class="bd-button" href="{{ config.extra.topgg_url }}">Top.gg</a>
         </p>
-        <p class="bd-note">{{ home.note }}</p>
+        <p class="bd-note">{{ home.note }} <a href="{{ config.extra.topgg_url }}">Top.gg</a></p>
       </div>
-
-      {% set demo = home.demo %}
-      <div class="bd-discord" role="group" aria-label="{{ demo.label }}">
-        <div class="bd-discord__channel"><span>#</span> {{ demo.channel }}</div>
-        <ul>
-          {% call message(demo.start.time) %}
-            <p>{{ demo.start.text }}</p>
-            <img class="bd-shot" src="images/home-live.jpg" alt="{{ demo.start.alt }}" width="1000" height="230">
-          {% endcall %}
-          {% call message(demo.end.time) %}
-            <p>{{ demo.end.text }}</p>
-            <img class="bd-shot" src="images/home-end.jpg" alt="{{ demo.end.alt }}" width="1000" height="492">
-          {% endcall %}
-          {% call message(demo.tilt.time) %}
-            <p>{{ demo.tilt.text }}</p>
-          {% endcall %}
-        </ul>
+      <div class="bd-discord bd-hero__alert">
+        {% call message(home.alert) %}{{ card("end", home.alert.alt, 590, false) }}{% endcall %}
       </div>
     </div>
   </section>
 
-  <section class="bd-wrap bd-features">
-    <h2>{{ home.features_title }}</h2>
-    <div class="bd-features__grid">
-      {% for column in home.features %}
-        <div>
-          {% for feature in column %}
-            <article class="bd-card">
-              <h3>{{ feature.title }}</h3>
-              <p>{{ feature.text }}</p>
-              <img src="images/{{ feature.image }}.png" alt="{{ feature.alt }}" loading="lazy">
-            </article>
+  {% set s = home.games %}
+  <section class="bd-section">
+    <div class="bd-wrap bd-split">
+      <div class="bd-split__text">
+        <h2>{{ s.title }}</h2>
+        <dl class="bd-points">
+          {% for point in s.points %}<div><dt>{{ point.title }}</dt><dd>{{ point.text }}</dd></div>{% endfor %}
+        </dl>
+      </div>
+      <div class="bd-discord" role="group" aria-label="{{ s.label }}">
+        <div class="bd-discord__channel"><span>#</span> {{ s.channel }}</div>
+        {% call message(s.start) %}
+          {{ card("live", s.start.alt, 276) }}
+          <div class="bd-votes" aria-hidden="true"><span class="is-win">{{ s.start.win }}</span><span class="is-lose">{{ s.start.lose }}</span></div>
+        {% endcall %}
+        {% call message(s.end) %}{{ card("alerte", s.end.alt, 590) }}{% endcall %}
+        {% call message(s.tilt) %}{% endcall %}
+      </div>
+    </div>
+  </section>
+
+  {# La même scène que la bannière animée du bot (embeds/rank_animation.py), jouée quand elle est à l'écran. #}
+  {% set s = home.rank %}
+  <section class="bd-rank">
+    <div class="bd-wrap bd-rank__grid">
+      <div class="bd-rank__stage" aria-hidden="true">
+        <i class="bd-rank__rays"></i><i class="bd-rank__pull"></i><i class="bd-rank__ring"></i><i class="bd-rank__ring"></i>
+        {% for i in range(28) %}<i class="bd-rank__spark" style="--a:{{ (i * 137) % 360 }}deg;--d:{{ 9 + (i * 7) % 11 }}rem"></i>{% endfor %}
+        <i class="bd-rank__flash"></i>
+        <img class="bd-rank__old" src="{{ 'images/home-gold.webp' | url }}" alt="" width="520" height="520">
+        <img class="bd-rank__new" src="{{ 'images/home-platinum.webp' | url }}" alt="" width="520" height="520">
+      </div>
+      <div class="bd-rank__text">
+        <h2>{{ s.title }}</h2>
+        <p>{{ s.text }}</p>
+        <div class="bd-rank__name"><b class="bd-rank__old">{{ s.from }}</b><b class="bd-rank__new">{{ s.to }}</b></div>
+      </div>
+    </div>
+  </section>
+
+  {# Deux cartes de même hauteur : la largeur de chacune suit son format (--r). #}
+  {% for s in home.recaps %}
+  <section class="bd-section{% if not loop.first %} bd-section--next{% endif %}">
+    <div class="bd-wrap">
+      <div class="bd-intro"><h2>{{ s.title }}</h2><p>{{ s.text }}</p></div>
+      <div class="bd-pair">
+        {% for c in s.cards %}
+          <figure style="--r:{{ 1200 / c.height }}">
+            {{ card(c.image, c.alt, c.height) }}
+            <figcaption><b>{{ c.title }}</b> {{ c.text }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+
+  {# Une commande à la fois : des boutons radio, sans JavaScript. #}
+  {% set s = home.explore %}
+  <section class="bd-section bd-explore">
+    <div class="bd-wrap">
+      <div class="bd-intro"><h2>{{ s.title }}</h2><p>{{ s.text }}</p></div>
+      <div class="bd-tabs">
+        {% for tab in s.tabs %}
+          <input type="radio" name="bd-tab" id="bd-tab-{{ loop.index }}"{% if loop.first %} checked{% endif %}>
+        {% endfor %}
+        <div class="bd-tabs__list">
+          {% for tab in s.tabs %}
+            <label for="bd-tab-{{ loop.index }}"><b>{{ tab.name }}</b><span>{{ tab.text }}</span></label>
           {% endfor %}
         </div>
-      {% endfor %}
+        <div class="bd-tabs__view">
+          {% for tab in s.tabs %}<div>{{ card(tab.image, tab.alt, tab.height, false) }}</div>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% set s = home.start %}
+  <section class="bd-start">
+    <div class="bd-wrap">
+      <h2>{{ s.title }}</h2>
+      <ol>
+        {% for step in s.steps %}
+          <li><h3>{{ step.title }}</h3><p>{{ step.text }}</p><code>{{ step.command }}</code></li>
+        {% endfor %}
+      </ol>
+      <p class="bd-actions">{{ invite(home.invite) }}</p>
+      <p class="bd-note">{{ s.after }}</p>
     </div>
   </section>
 {% endblock %}
 
 {% block content %}
   {{ page.content }}
-  <p class="bd-actions bd-actions--end">{{ invite(home.invite) }}</p>
+{% endblock %}
+
+{# Les blocs apparaissent quand on descend. Sans JavaScript, tout est visible d'office. #}
+{% block scripts %}
+  {{ super() }}
+  <script>
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const blocks = document.querySelectorAll(
+        ".bd-section h2, .bd-intro p, .bd-points > div, .bd-section .bd-discord, .bd-section .bd-message, " +
+        ".bd-pair figure, .bd-tabs, .bd-start h2, .bd-start li, .bd-start .bd-actions"
+      )
+      const observer = new IntersectionObserver(entries => {
+        entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
+          entry.target.style.transitionDelay = `${i * 0.12}s`
+          entry.target.classList.add("is-shown")
+          observer.unobserve(entry.target)
+        })
+      }, { rootMargin: "0px 0px -12% 0px" })
+      blocks.forEach(block => {
+        if (block.getBoundingClientRect().top < innerHeight) return
+        block.classList.add("bd-reveal")
+        observer.observe(block)
+      })
+      const rank = document.querySelector(".bd-rank")
+      new IntersectionObserver(([entry]) => rank.classList.toggle("is-live", entry.isIntersecting), { threshold: 0.45 }).observe(rank)
+    }
+  </script>
 {% endblock %}

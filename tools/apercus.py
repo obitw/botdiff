@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import asyncio
 import html
+import io
 import random
 import re
 import shutil
@@ -71,6 +72,12 @@ T = PlayerRef("Tobi", "EUW", "p-tobi", 34567)
 Z = PlayerRef("Zephyr", "EUW", "p-zephyr")
 N = PlayerRef("Nyx", "EUW", "p-nyx")
 
+
+# Cartes reprises seules (sans le cadre Discord) sur la page d'accueil du site : docs/images/home-*.webp.
+HOME_CARDS = {
+    "alerte", "details", "profile", "champion", "compare", "history",
+    "goals", "session", "daily_lp", "leaderboard",
+}  # fmt: skip
 
 PROFILE_ICONS = {K.puuid: 5367, T.puuid: 4568}  # joueurs au nom de qui une alerte est envoyée
 
@@ -370,6 +377,9 @@ async def page(
     out = OUT / LANG
     out.mkdir(exist_ok=True)
     mapping = {}
+    if name in HOME_CARDS:
+        for i, f in enumerate(files[:1] if name == "alerte" else files):  # alerte : le premier joueur suffit
+            save_home(f"{name}{i + 1 if name == 'leaderboard' else ''}", f.fp.read(), LANG)
     for f in files:
         path = out / f"{name}-{f.filename}"
         f.fp.seek(0)
@@ -404,6 +414,29 @@ def lp_history(now: int) -> LpHistory:
     return LpHistory(points, now)
 
 
+def save_home(name: str, data: bytes, lang: str = "en", width: int = 1200) -> None:
+    """Image de la page d'accueil, allégée : docs/images/home-<name>.webp (ou .fr.webp)."""
+    image = Image.open(io.BytesIO(data))
+    image.thumbnail((width, width))
+    suffix = "" if lang == "en" else f".{lang}"
+    image.save(IMAGES / f"home-{name}{suffix}.webp", quality=84, method=6)
+
+
+async def home_art() -> None:
+    """Images de l'accueil sans texte : fond, avatars des joueurs et emblèmes de rang."""
+    urls = {
+        "yasuo": eutils.DDRAGON_CHAMPION_ART.format(champion="Yasuo"),
+        "tobi": await icon_url(T),
+        "kaelis": await icon_url(K),
+    }
+    for name, url in urls.items():
+        async with eutils.get_session().get(url) as response:
+            response.raise_for_status()
+            save_home(name, await response.read(), width=1280 if name == "yasuo" else 96)
+    for tier in ("gold", "platinum"):
+        save_home(tier, (ROOT / "assets" / "rank" / f"{tier}.png").read_bytes(), width=520)
+
+
 async def home_cards(lang: str) -> None:
     """Cartes de la page d'accueil du site : la game de Tobi, au début et à la fin."""
     start = LiveGame.from_api(
@@ -431,11 +464,7 @@ async def home_cards(lang: str) -> None:
     lp = {T.puuid: LpChange(Rank("SILVER", "I", 88), Rank("SILVER", "I", 70))}
     _, (end,), _ = await build_match_embed(game, [T], streaks={T.puuid: -4}, lp=lp, lang=lang)
     for name, file in (("live", live), ("end", end)):
-        path = IMAGES / f"home-{name}{'' if lang == 'en' else f'.{lang}'}.jpg"
-        path.write_bytes(file.fp.read())
-    async with eutils.get_session().get(await icon_url(T)) as response:
-        response.raise_for_status()
-        (IMAGES / "home-avatar.png").write_bytes(await response.read())
+        save_home(name, file.fp.read(), lang)
 
 
 async def generate(lang: str) -> None:
@@ -638,10 +667,14 @@ async def generate(lang: str) -> None:
 
 
 async def main(only: list[str]) -> None:
+    if only and "home" not in only:
+        HOME_CARDS.clear()
     for lang in LANGUAGES:
         await generate(lang)
         if not only or "home" in only:
             await home_cards(lang)
+    if not only or "home" in only:
+        await home_art()
     await eutils.close_session()
 
 
