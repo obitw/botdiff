@@ -76,21 +76,21 @@
     </div>
   </section>
 
+  {# La même scène que la bannière animée du bot (embeds/rank_animation.py), jouée quand elle est à l'écran. #}
   {% set s = home.rank %}
   <section class="bd-rank">
     <div class="bd-wrap bd-rank__grid">
-      <div class="bd-rank__from">
-        <img src="{{ 'images/home-gold.webp' | url }}" alt="" width="520" height="520" loading="lazy">
-        <b>{{ s.from }}</b>
+      <div class="bd-rank__stage" aria-hidden="true">
+        <i class="bd-rank__rays"></i><i class="bd-rank__pull"></i><i class="bd-rank__ring"></i><i class="bd-rank__ring"></i>
+        {% for i in range(28) %}<i class="bd-rank__spark" style="--a:{{ (i * 137) % 360 }}deg;--d:{{ 9 + (i * 7) % 11 }}rem"></i>{% endfor %}
+        <i class="bd-rank__flash"></i>
+        <img class="bd-rank__old" src="{{ 'images/home-gold.webp' | url }}" alt="" width="520" height="520">
+        <img class="bd-rank__new" src="{{ 'images/home-platinum.webp' | url }}" alt="" width="520" height="520">
       </div>
       <div class="bd-rank__text">
         <h2>{{ s.title }}</h2>
         <p>{{ s.text }}</p>
-        <svg viewBox="0 0 120 40" aria-hidden="true"><path d="M8 4l16 16L8 36M46 4l16 16-16 16M84 4l16 16-16 16"/></svg>
-      </div>
-      <div class="bd-rank__to">
-        <img src="{{ 'images/home-platinum.webp' | url }}" alt="" width="520" height="520" loading="lazy">
-        <b>{{ s.to }}</b>
+        <div class="bd-rank__name"><b class="bd-rank__old">{{ s.from }}</b><b class="bd-rank__new">{{ s.to }}</b></div>
       </div>
     </div>
   </section>
@@ -159,7 +159,7 @@
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const blocks = document.querySelectorAll(
         ".bd-section h2, .bd-intro p, .bd-points > div, .bd-section .bd-discord, .bd-section .bd-message, " +
-        ".bd-rank__grid > div, .bd-pair figure, .bd-tabs, .bd-start h2, .bd-start li, .bd-start .bd-actions"
+        ".bd-pair figure, .bd-tabs, .bd-start h2, .bd-start li, .bd-start .bd-actions"
       )
       const observer = new IntersectionObserver(entries => {
         entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
@@ -173,6 +173,8 @@
         block.classList.add("bd-reveal")
         observer.observe(block)
       })
+      const rank = document.querySelector(".bd-rank")
+      new IntersectionObserver(([entry]) => rank.classList.toggle("is-live", entry.isIntersecting), { threshold: 0.45 }).observe(rank)
     }
   </script>
 {% endblock %}
