@@ -79,12 +79,13 @@ N = PlayerRef("Nyx", "EUW", "p-nyx")
 # Cartes reprises seules (sans le cadre Discord) sur la page d'accueil du site : docs/images/home-*.webp.
 HOME_CARDS = {
     "alerte", "details", "profile", "champion", "compare", "history",
-    "goals", "session", "daily_lp", "leaderboard",
+    "goals", "session", "daily_lp", "leaderboard", "tilt", "penta", "goal_reached", "podium",
 }  # fmt: skip
 
 FILMS: dict[tuple[str, str], Path] = {}  # (langue, capture) → son animation, jouée dans la capture
 FILM_COLOR = (255, 0, 255)  # sa place dans la page capturée
 CARD_RADIUS = 8  # voir CSS
+HOME_FILM_WIDTH = 800  # animations de la page d'accueil : assez net, et 1 Mo environ
 ONLY: set[str] = set()  # captures demandées ; vide : toutes
 
 PROFILE_ICONS = {K.puuid: 5367, T.puuid: 4568}  # joueurs au nom de qui une alerte est envoyée
@@ -370,7 +371,7 @@ a { color:#00a8fc; }
 
 def wanted(name: str) -> bool:
     """Une animation prend plusieurs secondes : on ne la dessine que si sa capture est demandée."""
-    return not ONLY or name in ONLY
+    return not ONLY or name in ONLY or name in HOME_CARDS
 
 
 async def icon_url(player: PlayerRef) -> str:
@@ -391,8 +392,9 @@ async def page(
     out.mkdir(exist_ok=True)
     mapping = {}
     if name in HOME_CARDS:
-        for i, f in enumerate(files[:1] if name == "alerte" else files):  # alerte : le premier joueur suffit
-            save_home(f"{name}{i + 1 if name == 'leaderboard' else ''}", f.fp.read(), LANG)
+        # Alerte : le premier joueur suffit. Classement : les awards, le podium a son animation.
+        file = files[1] if name == "leaderboard" else files[0]
+        save_home("awards" if name == "leaderboard" else name, file.fp.read(), LANG)
     for f in files:
         path = out / f"{name}-{f.filename}"
         f.fp.seek(0)
@@ -432,11 +434,34 @@ def lp_history(now: int) -> LpHistory:
     return LpHistory(points, now)
 
 
+def save_film(path: Path, frames: list[Image.Image], durations: list[int]) -> None:
+    frames[0].save(
+        path,
+        "WEBP",
+        save_all=True,
+        append_images=frames[1:],
+        duration=durations,
+        loop=0,
+        quality=78,
+        method=4,
+    )
+
+
 def save_home(name: str, data: bytes, lang: str = "en", width: int = 1200) -> None:
-    """Image de la page d'accueil, allégée : docs/images/home-<name>.webp (ou .fr.webp)."""
+    """Image de la page d'accueil, allégée : docs/images/home-<name>.webp (ou .fr.webp).
+    Une animation a aussi son image fixe (home-<name>-still), pour qui a réduit les animations."""
     image = Image.open(io.BytesIO(data))
-    image.thumbnail((width, width))
     suffix = "" if lang == "en" else f".{lang}"
+    if getattr(image, "is_animated", False):
+        size = (HOME_FILM_WIDTH, round(image.height * HOME_FILM_WIDTH / image.width))
+        frames, durations = [], []
+        for picture in ImageSequence.Iterator(image):
+            frames.append(picture.convert("RGB").resize(size, Image.Resampling.LANCZOS))
+            durations.append(picture.info["duration"])
+        save_film(IMAGES / f"home-{name}{suffix}.webp", frames, durations)
+        image.seek(0)
+        name += "-still"
+    image.thumbnail((width, width))
     image.save(IMAGES / f"home-{name}{suffix}.webp", quality=84, method=6)
 
 
@@ -472,7 +497,7 @@ async def tilted_game(lang: str) -> tuple[list[discord.Embed], list[discord.File
 
 
 async def home_cards(lang: str) -> None:
-    """Cartes de la page d'accueil du site : la game de Tobi, au début et à la fin."""
+    """Carte de la page d'accueil du site : la game de Tobi, au début (la fin vient de l'alerte tilt)."""
     start = LiveGame.from_api(
         {
             "gameId": 1,
@@ -485,9 +510,7 @@ async def home_cards(lang: str) -> None:
     tobi = tracked(T, "SILVER", "I", 88)
     tobi.streak = -3
     _, (live,) = await build_live_card(start, [tobi], lang)
-    _, (end,), _ = await tilted_game(lang)
-    for name, file in (("live", live), ("end", end)):
-        save_home(name, file.fp.read(), lang)
+    save_home("live", live.fp.read(), lang)
 
 
 async def generate(lang: str) -> None:
@@ -754,16 +777,7 @@ def animate(image: Image.Image, film: Path, path: Path) -> None:
         frame.paste(picture.convert("RGB").resize(size, Image.Resampling.LANCZOS), (left, top), mask)
         frames.append(frame)
         durations.append(picture.info["duration"])
-    frames[0].save(
-        path,
-        "WEBP",
-        save_all=True,
-        append_images=frames[1:],
-        duration=durations,
-        loop=0,
-        quality=78,
-        method=4,
-    )
+    save_film(path, frames, durations)
 
 
 def capture(only: list[str]) -> None:

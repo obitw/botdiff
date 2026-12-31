@@ -49,12 +49,26 @@ home:
       player: Tobi#EUW
       time: Aujourd'hui à 21:40
       text: "🚨 4 loses d'affilée. <b>Tobi</b> est en plein mental boom."
+      alt: "Animation : quatre défaites s'empilent, l'écran se brise, TILT"
   rank:
     title: La montée a son annonce
     text: La chute aussi.
     from: Or I
     to: Platine IV
   recaps:
+    - title: Les gros moments ont leur animation
+      text: Le salon ne peut pas les rater.
+      cards:
+        - title: Pentakill.
+          text: Cinq kills, zéro modestie.
+          film: penta
+          height: 590
+          alt: "Animation : doublé, triplé, quadra, penta, puis la carte de la partie"
+        - title: Objectif atteint.
+          text: Le rang fixé avec /goal est tombé.
+          film: goal_reached
+          height: 480
+          alt: "Animation : la barre se remplit, puis l'emblème Platine IV apparaît"
     - title: Le soir, on fait les comptes
       text: Un récap quand un joueur s'arrête, puis le bilan LP de tout le serveur dans la nuit.
       cards:
@@ -73,12 +87,12 @@ home:
       cards:
         - title: Le podium.
           text: Par parties et par victoires.
-          image: leaderboard1
+          film: podium
           height: 624
           alt: Classement de la semaine, par parties et par victoires
         - title: Les awards.
           text: Le duo maudit a le sien.
-          image: leaderboard2
+          image: awards
           height: 751
           alt: "Awards de la semaine : plus grosse chute, duo maudit, plus de morts…"
   explore:
