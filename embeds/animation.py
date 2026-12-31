@@ -31,19 +31,46 @@ HOLD = 6000  # ms sur l'état final avant de rejouer
 type Point = tuple[float, float]
 
 
+class _Film(Image.Image):
+    """Animation dont chaque image est dessinée au moment d'être encodée, puis oubliée.
+
+    Toutes ensemble, elles prendraient plus de 100 Mo : le conteneur du bot n'en a que 256.
+    """
+
+    def __init__(self, frame: Callable[[int], Image.Image], count: int) -> None:
+        super().__init__()
+        self.n_frames = count
+        self._frame = frame
+        self._shown = -1
+        self.seek(0)
+
+    def seek(self, n: int) -> None:
+        if n != self._shown:
+            shown = self._frame(n)
+            self.im, self._mode, self._size = shown.im, shown.mode, shown.size
+            self._shown = n
+
+    def tell(self) -> int:
+        return self._shown
+
+
 def play(frame: Callable[[int], Image.Image], end: int, hold: int = HOLD, quality: int = 90) -> io.BytesIO:
     """WebP de `frame(0)` à `frame(end)`, l'état final, montré aussi en premier."""
-    final, start = frame(end), frame(0)
-    fade = [Image.blend(final, start, share) for share in (0.35, 0.7)]
-    frames = [final, *fade, start, *(frame(n) for n in range(1, end)), final]
-    durations = [FRAME] * (len(frames) - 1) + [hold]
+    final, fade = frame(end), (0.35, 0.7)
+
+    def shown(i: int) -> Image.Image:
+        n = i - 1 - len(fade)  # image de l'animation, après l'état final et son fondu
+        if i == 0 or n >= end:
+            return final
+        return Image.blend(final, frame(0), fade[i - 1]) if n < 0 else frame(n)
+
+    count = 2 + len(fade) + end
     buf = io.BytesIO()
-    final.save(
+    _Film(shown, count).save(
         buf,
         "WEBP",
         save_all=True,
-        append_images=frames[1:],
-        duration=durations,
+        duration=[FRAME] * (count - 1) + [hold],
         loop=0,
         quality=quality,
         method=2,
@@ -58,7 +85,7 @@ async def animated_card(
     """Phrase et animation, pour card_message. Rien si le dessin échoue : la phrase part alors seule."""
     try:
         # Dans un fil à part : le bot doit continuer à répondre pendant le dessin.
-        data = await asyncio.to_thread(render)
+        data = await asyncio.to_thread(draw.draw_animation, render)
     except Exception:
         logger.exception("Animation %s impossible à dessiner : texte seul envoyé", name)
         return [], []
