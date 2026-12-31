@@ -10,8 +10,10 @@ Positions et tailles sont toutes en unités ; l'image, elle, a SCALE pixels par 
 from __future__ import annotations
 
 import asyncio
+import ctypes
 import io
 import logging
+import threading
 from collections.abc import Callable
 from functools import lru_cache
 from itertools import groupby
@@ -289,6 +291,29 @@ def to_png(img: Image.Image) -> io.BytesIO:
     return buf
 
 
+_animating = threading.Lock()
+
+
+def draw_animation(render: Callable[[], io.BytesIO]) -> io.BytesIO:
+    """Dessine une animation : une seule à la fois, et la mémoire est rendue au système juste après.
+
+    Sinon, le conteneur du bot (256 Mo) risque d'être tué par manque de mémoire.
+    """
+    with _animating:
+        try:
+            return render()
+        finally:
+            _release_memory()
+
+
+def _release_memory() -> None:
+    """Python garde pour lui la mémoire des images effacées ; la glibc sait la rendre (rien à faire ailleurs)."""
+    try:
+        ctypes.CDLL(None).malloc_trim(0)
+    except (AttributeError, OSError, TypeError):
+        pass
+
+
 async def illustrate(
     embed: discord.Embed,
     name: str,
@@ -307,7 +332,7 @@ async def illustrate(
         img = render()
         if embed.color is not None:
             paint_edge(img, embed.color.to_rgb())
-        return animate(img) if animate else to_png(img)
+        return draw_animation(lambda: animate(img)) if animate else to_png(img)
 
     try:
         # Dans un fil à part : le dessin prend un moment, et le bot doit continuer à répondre.

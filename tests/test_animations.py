@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import io
+import time
+import weakref
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import datetime
 
@@ -13,6 +17,7 @@ import embeds.animation as animation
 from database import PlayerResults
 from embeds.alerts import build_goal_reached_card, build_rank_change_card, build_tilt_card
 from embeds.cards import build_game_card
+from embeds.draw import draw_animation
 from embeds.leaderboard import build_week_cards
 from embeds.message import card_message
 from leaderboard import TIMEZONE, Week
@@ -73,3 +78,39 @@ async def test_podium_anime_seulement_dans_le_recap_du_lundi(animated, name) -> 
     week = Week.containing(datetime(2026, 12, 7, tzinfo=TIMEZONE))
     _, (file,) = await build_week_cards(results, [], week, "Classement", "fr", animated=animated)
     assert file.filename == name
+
+
+def test_images_dessinees_une_par_une() -> None:
+    """Gardées toutes ensemble, elles rempliraient la mémoire du conteneur."""
+    drawn: list[weakref.ref[Image.Image]] = []
+    most = 0
+
+    def frame(n: int) -> Image.Image:
+        nonlocal most
+        img = Image.new("RGB", (40, 20), (n * 8, 0, 0))
+        drawn.append(weakref.ref(img))
+        most = max(most, sum(ref() is not None for ref in drawn))
+        return img
+
+    film = Image.open(real_play(frame, 30))
+    assert film.n_frames == 34 and most <= 4
+    film.seek(0)
+    assert film.convert("RGB").getpixel((20, 10))[0] > 200  # l'état final d'abord
+    film.seek(3)
+    assert film.convert("RGB").getpixel((20, 10))[0] < 20  # puis le début
+
+
+def test_une_animation_a_la_fois() -> None:
+    running = most = 0
+
+    def render() -> io.BytesIO:
+        nonlocal running, most
+        running += 1
+        most = max(most, running)
+        time.sleep(0.02)
+        running -= 1
+        return io.BytesIO()
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(draw_animation, [render] * 4))
+    assert most == 1
