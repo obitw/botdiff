@@ -33,7 +33,7 @@ from i18n import DEFAULT_LANGUAGE, t, variant, variant_key
 from leaderboard import TIMEZONE, Week, counts_for_leaderboard
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, LiveGame, Match, match_sort_key
 from predictions import predictable_teams, winning_team
-from ranks import LpChange, Rank, RankChange, detect_rank_change, ranks_from_entries
+from ranks import LpChange, Rank, RankChange, detect_rank_change, ranks_from_entries, short_label
 from riot_api import RiotAPIError
 from sessions import finished_sessions, worth_a_recap
 from webhooks import Sender
@@ -827,12 +827,24 @@ class TrackingCog(commands.Cog):
         old = _stored_rank(player, queue_id)
 
         change = detect_rank_change(player.ref, old, new, queue_id)
-        if change is not None:
+        # Le rang visé : l'alerte d'objectif, juste après, dit la même chose en mieux.
+        if change is not None and not self._reaches_goal(player, change, lang):
             index = self.bot.variants.index(player.guild_id, lang, change.key)
             await self._send_rank_change(change, channel, lang, index, champion)
 
         if old != new:
             _save_rank(self.bot.db, player, queue_id, new)
+
+    def _reaches_goal(self, player: TrackedPlayer, change: RankChange, lang: str) -> bool:
+        """La montée mène exactement au rang de l'objectif en cours (au-delà, les deux alertes sont utiles)."""
+        if not change.promoted or change.queue_id != QUEUE_RANKED_SOLO:
+            return False
+        row = self.bot.db.get_goal(player.puuid, player.guild_id)
+        if row is None:
+            return False
+        goal = Goal.from_row(row)
+        target = Rank(goal.target_tier, goal.target_division)
+        return goal.status == GoalStatus.ACTIVE and short_label(target, lang) == short_label(change.new, lang)
 
     async def _check_goal(
         self, player: TrackedPlayer, channel: Any, lang: str = DEFAULT_LANGUAGE, champion: str | None = None

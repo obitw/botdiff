@@ -74,7 +74,7 @@ Seules les classées et les normales comptent, à partir du moment où le joueur
 
 ## Objectifs de rang
 
-Avec `/goal`, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec `/link`. Un objectif atteint a droit à son animation.
+Avec `/goal`, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec `/link`. Un objectif atteint a droit à son animation, qui remplace l'annonce de la montée.
 
 Chaque jour à **19 h**, le bot fait le point sur la progression de tout le monde. Il mentionne le joueur quand il est tout près de son objectif et quand il l'atteint.
 

@@ -74,7 +74,7 @@ Only ranked and normal games count, from the moment the player is tracked.
 
 ## Rank goals
 
-With `/goal`, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with `/link` first. A goal reached gets its own animation.
+With `/goal`, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with `/link` first. A goal reached gets its own animation, which replaces the promotion alert.
 
 Every day at **19:00**, the bot posts everyone's progress. It mentions players when they get close to their goal and when they reach it.
 
