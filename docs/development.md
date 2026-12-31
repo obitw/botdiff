@@ -59,7 +59,7 @@ Run again when the look of a message changes (requires Firefox and network acces
 python -m tools.apercus
 ```
 
-Each screenshot is made in English (`x.png`) and in French (`x.fr.png`). Pages always reference `x.png`.
+Each screenshot is made in English (`x.png`) and in French (`x.fr.png`). Pages always reference `x.png`. Animated alerts are `x.webp`.
 
 ## Add a command
 

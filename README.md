@@ -48,11 +48,11 @@ It speaks English and French.
   </tr>
   <tr>
     <td align="center"><img src="docs/images/details.png" alt="Details button"><br>Details button</td>
-    <td align="center"><img src="docs/images/rang.png" alt="Rank change"><br>Rank change</td>
+    <td align="center"><img src="docs/images/rang.webp" alt="Rank change"><br>Rank change</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/images/session.png" alt="Session recap"><br>Session recap</td>
-    <td align="center"><img src="docs/images/tilt.png" alt="Tilt alert"><br>Tilt alert</td>
+    <td align="center"><img src="docs/images/tilt.webp" alt="Tilt alert"><br>Tilt alert</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/images/compare.png" alt="/compare"><br><code>/compare</code></td>
