@@ -228,12 +228,14 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "C'est ta game. Joue au lieu de voter.",
         "en": "This is your game. Play it instead of voting.",
     },
-    "prediction_right": {"fr": "🔮 Bien vu : {names} (+{points})", "en": "🔮 Called it: {names} (+{points})"},
-    "prediction_upset": {
-        "fr": "🔮 Contre tout le monde : {names} (+{points})",
-        "en": "🔮 Against the crowd: {names} (+{points})",
+    "prediction_right": {
+        "fr": "✅ {names} (+{points}) · {comment}",
+        "en": "✅ {names} (+{points}) · {comment}",
     },
-    "prediction_wrong": {"fr": "🤡 À côté : {names}", "en": "🤡 Way off: {names}"},
+    "prediction_wrong": {
+        "fr": "🤡 {names} · {comment}",
+        "en": "🤡 {names} · {comment}",
+    },
     "predictions_title": {"fr": "Classement des pronos", "en": "Prediction ranking"},
     "predictions_line": {
         "fr": "**{place}.** {member} · **{points}** pts · {right}/{total} ({rate} %) · meilleure série : {streak}",
