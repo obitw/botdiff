@@ -338,12 +338,14 @@ class CommandsCog(GoalCommands, commands.Cog):
         if alerts is None or self.bot.get_channel(alerts) is None:  # salon supprimé : serveur plus suivi
             raise UserFacingError("panel_needs_channel")
         target_id = interaction.channel_id if channel is None else channel.id
+        target = self.bot.get_channel(target_id)
+        if isinstance(target, discord.Thread):  # modifier un message n'empêche pas un fil de s'archiver
+            raise UserFacingError("panel_no_thread")
         perms = interaction.app_permissions if channel is None else channel.permissions_for(channel.guild.me)
         missing = [t(lang, f"perm_{name}") for name in PANEL_PERMISSIONS if not getattr(perms, name)]
         if missing:
             raise UserFacingError("panel_missing_perms", channel=target_id, perms=", ".join(missing))
         await interaction.response.defer(ephemeral=True, thinking=True)
-        target = self.bot.get_channel(target_id)
         try:
             if target is None:
                 raise UserFacingError("panel_failed", channel=target_id)

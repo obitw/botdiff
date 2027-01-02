@@ -188,6 +188,10 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "Choisis d'abord le salon des alertes avec `/setup_channel`.",
         "en": "Choose the alert channel first, with `/setup_channel`.",
     },
+    "panel_no_thread": {
+        "fr": "Pas de panneau dans un fil : il se figerait quand le fil s'archive. Choisis un salon.",
+        "en": "No panel in a thread: it would freeze once the thread is archived. Pick a channel.",
+    },
     "panel_missing_perms": {
         "fr": "Je ne peux pas poster dans <#{channel}> : il me manque {perms}.",
         "en": "I can't post in <#{channel}>: I'm missing {perms}.",

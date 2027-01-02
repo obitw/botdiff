@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import types
 from datetime import datetime
+from unittest.mock import Mock
 
 import discord
 import pytest
@@ -238,6 +239,16 @@ async def test_refus(bot, cmds, db, channel, channel_2, monkeypatch) -> None:
     it = await panel(bot, cmds)
     assert it.sent[0]["content"] == f"❌ Impossible de poster dans <#{CHANNEL_ID}>."
     assert db.get_panel(GUILD_ID) is None and channel_2.sent == []
+
+
+async def test_refuse_dans_un_fil(tracked_bot, cmds, db, monkeypatch) -> None:
+    channels = {CHANNEL_ID: tracked_bot.get_channel(CHANNEL_ID), 77: Mock(spec=discord.Thread)}
+    monkeypatch.setattr(tracked_bot, "get_channel", channels.get)
+    it = FakeInteraction(tracked_bot)
+    it.channel_id = 77
+    await invoke(cmds, cmds.setup_panel, it)
+    assert it.sent[0]["content"].startswith("❌ Pas de panneau dans un fil")
+    assert db.get_panel(GUILD_ID) is None
 
 
 async def test_spectator_en_panne(tracked_bot, cmds, tracking, riot, channel) -> None:
