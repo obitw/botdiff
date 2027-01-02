@@ -23,6 +23,8 @@ Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses
 
 **Sur chaque serveur Discord** : son ID, l'ID du salon des alertes, ceux du salon et du message du panneau en direct, la langue et les réglages.
 
+Quand le bot est ajouté ou retiré d'un serveur, le nom du serveur, son ID, son nombre de membres et sa langue sont envoyés dans un salon Discord privé. La liste des serveurs, avec leur nombre de joueurs suivis, y est aussi envoyée à chaque démarrage.
+
 Toute personne qui peut utiliser `/add` sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec `/settings`.
 
 ## Messages et logs
@@ -64,7 +66,7 @@ La base de données du bot se trouve sur le serveur qui le fait tourner.
 | Réglages du serveur | pas de suppression automatique |
 | Détail des parties terminées (cache) | pas de suppression automatique |
 | Riot ID et région (cache) | utilisés 24 heures, puis actualisés à la demande suivante ; l'ancienne entrée n'est pas toujours effacée tout de suite |
-| Sauvegardes | pas de suppression automatique |
+| Sauvegardes, messages sur les serveurs du bot | pas de suppression automatique |
 | Logs techniques | pas de durée fixée par le bot |
 
 **Sauvegardes** : une copie de la base (pas du cache) est envoyée chaque nuit, et à chaque démarrage du bot, dans un salon Discord privé. Une autre est faite quand le bot change de clé Riot, et reste aussi sur son serveur. Une donnée qui vient d'être supprimée reste donc dans les sauvegardes précédentes.

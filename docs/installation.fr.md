@@ -36,6 +36,7 @@ Ensuite, sur le serveur Discord : `/setup_channel` dans le salon des alertes, pu
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Fuseau horaire du classement et des messages quotidiens |
 | `BOTDIFF_FORCE_SYNC` | | `1` pour renvoyer les commandes slash à Discord au démarrage |
 | `BACKUP_WEBHOOK` | | Webhook Discord des [sauvegardes](#sauvegardes-de-la-base) (facultatif) |
+| `GUILDS_WEBHOOK` | | Webhook Discord prévenu quand le bot est ajouté ou retiré d'un serveur, avec la liste des serveurs à chaque démarrage (facultatif) |
 
 ## Docker
 
