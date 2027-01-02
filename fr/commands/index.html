@@ -426,10 +426,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#add-suivre-un-joueur" class="md-nav__link">
+  <a href="#add-suivre-un-joueur-et-lier-son-compte" class="md-nav__link">
     <span class="md-ellipsis">
       
-        /add — suivre un joueur
+        /add — suivre un joueur et lier son compte
       
     </span>
   </a>
@@ -459,10 +459,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#link-et-unlink-lier-un-compte-a-un-membre-discord" class="md-nav__link">
+  <a href="#unlink-delier-un-compte" class="md-nav__link">
     <span class="md-ellipsis">
       
-        /link et /unlink — lier un compte à un membre Discord
+        /unlink — délier un compte
       
     </span>
   </a>
@@ -795,10 +795,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#add-suivre-un-joueur" class="md-nav__link">
+  <a href="#add-suivre-un-joueur-et-lier-son-compte" class="md-nav__link">
     <span class="md-ellipsis">
       
-        /add — suivre un joueur
+        /add — suivre un joueur et lier son compte
       
     </span>
   </a>
@@ -828,10 +828,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#link-et-unlink-lier-un-compte-a-un-membre-discord" class="md-nav__link">
+  <a href="#unlink-delier-un-compte" class="md-nav__link">
     <span class="md-ellipsis">
       
-        /link et /unlink — lier un compte à un membre Discord
+        /unlink — délier un compte
       
     </span>
   </a>
@@ -1038,7 +1038,7 @@
 </tr>
 <tr>
 <td><code>/add</code></td>
-<td>Suivre un joueur</td>
+<td>Suivre un joueur et lier son compte</td>
 <td>tout le monde (<a href="#settings">peut être réservé</a>)</td>
 </tr>
 <tr>
@@ -1052,13 +1052,8 @@
 <td>tout le monde</td>
 </tr>
 <tr>
-<td><code>/link</code></td>
-<td>Lier un compte à un membre Discord</td>
-<td>tout le monde (soi-même)</td>
-</tr>
-<tr>
 <td><code>/unlink</code></td>
-<td>Retirer cette liaison</td>
+<td>Délier un compte de son membre</td>
 <td>le membre lié, ou un gestionnaire</td>
 </tr>
 <tr>
@@ -1120,22 +1115,24 @@
 </table>
 <p>« Gestionnaires » : membres qui ont la permission <strong>Gérer le serveur</strong>.</p>
 <h2 id="joueurs-suivis">Joueurs suivis<a class="headerlink" href="#joueurs-suivis" title="Permanent link">&para;</a></h2>
-<h3 id="add-suivre-un-joueur"><code>/add</code> — suivre un joueur<a class="headerlink" href="#add-suivre-un-joueur" title="Permanent link">&para;</a></h3>
+<h3 id="add-suivre-un-joueur-et-lier-son-compte"><code>/add</code> — suivre un joueur et lier son compte<a class="headerlink" href="#add-suivre-un-joueur-et-lier-son-compte" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/add riot_id:Faker tag:T1 [member:@Quelqu'un]
 </code></pre></div>
-<p>Ses prochaines parties seront annoncées dans le salon des alertes. Avec un membre, le compte lui est aussi lié. Chaque serveur peut suivre jusqu'à <strong>25 joueurs</strong>.</p>
+<p>Ses prochaines parties seront annoncées dans le salon des alertes. Chaque serveur peut suivre jusqu'à <strong>25 joueurs</strong>.</p>
+<p><img alt="/add" src="../images/add.png" width="420" /></p>
+<p><strong>Lier son compte</strong> : clique sur « C'est mon compte ». Plus besoin ensuite de taper ton pseudo dans les autres commandes. Un membre peut avoir plusieurs comptes.</p>
+<p><strong>Plus tard</strong> : le bouton reste sous le message. S'il est introuvable, refais <code>/add</code> avec le même pseudo.</p>
+<p><strong>Lier quelqu'un d'autre</strong> : remplis <code>member</code>. Il faut la permission « Gérer le serveur ».</p>
 <h3 id="remove-ne-plus-suivre-un-joueur"><code>/remove</code> — ne plus suivre un joueur<a class="headerlink" href="#remove-ne-plus-suivre-un-joueur" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/remove riot_id:Faker [tag:T1]
 </code></pre></div>
 <p>Efface aussi ses résultats du classement.</p>
 <h3 id="list-joueurs-suivis"><code>/list</code> — joueurs suivis<a class="headerlink" href="#list-joueurs-suivis" title="Permanent link">&para;</a></h3>
 <p><img alt="/list" src="../images/list.png" width="340" /></p>
-<h3 id="link-et-unlink-lier-un-compte-a-un-membre-discord"><code>/link</code> et <code>/unlink</code> — lier un compte à un membre Discord<a class="headerlink" href="#link-et-unlink-lier-un-compte-a-un-membre-discord" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>/link riot_id:Faker [tag:T1] [member:@Quelqu'un]
-/unlink riot_id:Faker [tag:T1]
+<h3 id="unlink-delier-un-compte"><code>/unlink</code> — délier un compte<a class="headerlink" href="#unlink-delier-un-compte" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/unlink riot_id:Faker [tag:T1]
 </code></pre></div>
-<p>Une fois ton compte lié, plus besoin de taper ton pseudo dans les autres commandes. Si le compte n'est pas encore suivi, <code>/link</code> l'ajoute.</p>
-<p>Lier un compte à quelqu'un d'autre demande la permission « Gérer le serveur ». Un membre peut avoir plusieurs comptes.</p>
+<p>Le joueur reste suivi.</p>
 <h2 id="stats">Stats<a class="headerlink" href="#stats" title="Permanent link">&para;</a></h2>
 <p>Sans pseudo, ces commandes prennent <strong>ton compte lié</strong>. Elles marchent aussi pour un joueur non suivi, à condition de donner son tag.</p>
 <h3 id="history-5-dernieres-parties"><code>/history</code> — 5 dernières parties<a class="headerlink" href="#history-5-dernieres-parties" title="Permanent link">&para;</a></h3>
@@ -1170,7 +1167,7 @@
 /goal action:Tout le serveur
 /goal action:Abandonner mon objectif
 </code></pre></div>
-<p>Il faut d'abord <strong>lier son compte</strong> avec <code>/link</code>. Le rang va de Fer à Maître ; sans division, c'est IV. Un nouvel objectif remplace l'ancien.</p>
+<p>Il faut d'abord <strong>lier son compte</strong> avec <a href="#add-suivre-un-joueur-et-lier-son-compte"><code>/add</code></a>. Le rang va de Fer à Maître ; sans division, c'est IV. Un nouvel objectif remplace l'ancien.</p>
 <p>Tout le monde peut voir les objectifs. Un gestionnaire peut aussi fixer ou retirer celui d'un autre membre. Voir <a href="../how-it-works/#objectifs-de-rang">le point quotidien</a>.</p>
 <p><img alt="/goal" src="../images/goals.png" width="460" /></p>
 <h2 id="administration-gestionnaires">Administration (gestionnaires)<a class="headerlink" href="#administration-gestionnaires" title="Permanent link">&para;</a></h2>
