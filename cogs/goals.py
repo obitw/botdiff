@@ -115,6 +115,8 @@ class GoalCommands(AccountLookup):
             self.bot.db.update_rank(
                 player.puuid, interaction.guild_id, current.tier, current.division, current.lp
             )
+        else:  # rang de la saison d'avant : il ne compte plus
+            self.bot.db.update_rank(player.puuid, interaction.guild_id, None, None)
         current_lp = total_lp(current)
         target_lp = total_lp(Rank(tier, target_division, 0))
         assert target_lp is not None

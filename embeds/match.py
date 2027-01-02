@@ -26,9 +26,11 @@ PERFORMANCE_SUFFIXES = {
 
 
 def _message_mode(match: Match, lp: dict[str, LpChange] | None) -> str | None:
-    """Mode de la partie pour les phrases. Classée sans aucun LP connu (`lp` vide : placements) : pas de
-    phrase qui parle de LP."""
-    return None if match.mode == MODE_RANKED and lp is not None and not lp else match.mode
+    """Mode de la partie pour les phrases. Classée sans LP gagnés ni perdus (placements, nouvelle saison) :
+    pas de phrase qui parle de LP."""
+    if match.mode == MODE_RANKED and lp is not None and all(change.delta is None for change in lp.values()):
+        return None
+    return match.mode
 
 
 def intro_key(match: Match, puuids: list[str], lp: dict[str, LpChange] | None = None) -> str:

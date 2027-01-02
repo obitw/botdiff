@@ -134,6 +134,7 @@ class FakeRiot(RiotAPI):
         self.ranks: dict[str, tuple[str, str]] = {PA: ("GOLD", "I"), PB: ("SILVER", "II")}
         self.lps: dict[str, int] = {}
         self.flex_ranks: dict[str, tuple[str, str, int]] = {}  # puuid → (tier, division, LP) en Flex
+        self.season_games: dict[str, int] = {}  # puuid → classées Solo/Duo de la saison (18 si absent)
         self.fail_match_ids: dict[str, Exception] = {}
         self.accounts = {PA: ("Alice", "EUW"), PB: ("Bob", "EUW")}
         self.calls: Counter[str] = Counter()
@@ -169,8 +170,8 @@ class FakeRiot(RiotAPI):
                 "tier": tier,
                 "rank": rank,
                 "leaguePoints": self.lps.get(puuid, 50),
-                "wins": 10,
-                "losses": 8,
+                "wins": (games := self.season_games.get(puuid, 18)) - games * 4 // 9,
+                "losses": games * 4 // 9,
             }
         ]
         if puuid in self.flex_ranks:

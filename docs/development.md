@@ -32,7 +32,7 @@ panel.py              live panel, edited on every cycle
 webhooks.py           alerts sent under the player's name
 key_change.py         Riot API key change
 models.py             game data
-ranks.py, goals.py, sessions.py, leaderboard.py, daily_lp.py, lp_history.py
+ranks.py, seasons.py, goals.py, sessions.py, leaderboard.py, daily_lp.py, lp_history.py
                       calculations, without Discord or network
 database.py           SQLite database and migrations
 i18n.py, messages/    texts in French and English
