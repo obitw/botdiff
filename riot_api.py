@@ -197,6 +197,12 @@ class RateLimiter:
         self._lock = asyncio.Lock()
         self._max_window = max((w for _, w in limits), default=0.0)
 
+    def load(self) -> float:
+        """Part déjà utilisée de la limite la plus proche : 0 (rien) à 1 (pleine)."""
+        now = time.monotonic()
+        shares = (sum(now - t < window for t in self._calls) / limit for limit, window in self.limits)
+        return max(shares, default=0.0)
+
     async def acquire(self) -> float:
         """Attend une place dans les fenêtres ; renvoie le temps attendu (secondes)."""
         waited = 0.0
@@ -391,12 +397,20 @@ class RiotAPI:
 
     # ── Match-V5 ────────────────────────────────────────────
     async def get_match_ids(
-        self, puuid: str, count: int = 5, start: int = 0, queue: int | None = None
+        self,
+        puuid: str,
+        count: int = 5,
+        start: int = 0,
+        queue: int | None = None,
+        start_time: int | None = None,
+        end_time: int | None = None,
     ) -> list[str]:
+        """`start_time` et `end_time` : parties commencées entre ces deux instants (secondes Unix)."""
         url = MATCH_V5_IDS_URL.format(region=await self.region_of(puuid), puuid=puuid)
         params: dict[str, Any] = {"start": start, "count": count}
-        if queue is not None:
-            params["queue"] = queue
+        for name, value in (("queue", queue), ("startTime", start_time), ("endTime", end_time)):
+            if value is not None:
+                params[name] = value
         return await self._request(url, params=params)
 
     async def get_match_detail(self, match_id: str) -> dict[str, Any]:
@@ -437,6 +451,10 @@ class RiotAPI:
         if len(self._match_cache) > self.MATCH_CACHE_SIZE:
             self._match_cache.popitem(last=False)
         return match
+
+    def known_match(self, match_id: str) -> Match | None:
+        """Partie déjà en cache, sans requête."""
+        return self._match_cache.get(match_id) or self._match_from_disk(match_id)
 
     def _match_from_disk(self, match_id: str) -> Match | None:
         if self.disk is None or (data := self.disk.get_match(match_id)) is None:

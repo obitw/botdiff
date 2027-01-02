@@ -29,6 +29,8 @@ disk_cache.py         disk cache (cache.db)
 lolalytics.py         averages per champion
 predictions.py        predictions: points and ranking
 panel.py              live panel, edited on every cycle
+year_history.py, year_recap.py
+                      yearly recap: games fetched at night, then calculations
 webhooks.py           alerts sent under the player's name
 key_change.py         Riot API key change
 models.py             game data

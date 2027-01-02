@@ -46,6 +46,7 @@ from embeds.live import build_live_card
 from embeds.match import alert_text, build_match_embed, build_team_details_card
 from embeds.players import build_list_embed
 from embeds.profile import build_profile_embed
+from embeds.recap import build_recap_cards
 from embeds.session import build_session_card
 from embeds.views import ClaimView
 from goals import Goal, evaluate
@@ -57,6 +58,7 @@ from models import LiveGame, Match, PlayerRef
 from ranks import LpChange, Rank, RankChange, short_label
 from sessions import Session, SessionGame
 from webhooks import sender_name
+from year_recap import Duo, PlayerYear, Recap, TopChampion
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "docs" / "images"
@@ -748,6 +750,18 @@ async def generate(lang: str) -> None:
     days = [DayLp(K, 41, 3, 1), DayLp(Z, 18, 2, 1), DayLp(M, -4, 1, 1), DayLp(T, -61, 0, 3)]
     embed, files = await build_daily_lp_card(days, now.date(), 1, OnlyFirst(), LANG)
     await page("daily_lp", None, [embed], files)
+
+    # 15. Récap de l'année.
+    players = [
+        PlayerYear(K, Rank("PLATINUM", "IV", 14), Rank("GOLD", "II", 30), 812, 431, 4702, 3, 421 * 3600, 9),
+        PlayerYear(M, Rank("GOLD", "IV", 62), None, 604, 313, 3120, 1, 312 * 3600, 7),
+        PlayerYear(T, Rank("SILVER", "I", 88), Rank("SILVER", "III", 5), 1243, 590, 9120, 0, 655 * 3600, 14),
+        PlayerYear(Z, Rank("SILVER", "III", 41), None, 388, 201, 1804, 2, 200 * 3600, 6),
+        PlayerYear(N, None, None, 92, 40, 510, 0, 46 * 3600, 5),
+    ]
+    year = Recap(players, TopChampion("Ahri", 612, 318), Duo((K, T), 21, 48))
+    cards, files = await build_recap_cards(year, 2026, LANG)
+    await page("recap", None, cards, files)
 
 
 async def main(only: list[str]) -> None:

@@ -142,6 +142,7 @@ class Participant:
     crabs: int = 0
     ally_kills: int = 0  # kills faits avec un allié
     largest_multi_kill: int = 0  # 3 = triple, 5 = penta
+    pentas: int = 0
 
     @property
     def kda(self) -> float:
@@ -184,6 +185,7 @@ class Participant:
             crabs=challenges.get("scuttleCrabKills", 0),
             ally_kills=challenges.get("pickKillWithAlly", 0),
             largest_multi_kill=p.get("largestMultiKill", 0),
+            pentas=p.get("pentaKills", 0),
         )
 
 

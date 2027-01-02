@@ -25,15 +25,17 @@ from embeds.match import alert_text, build_match_embed
 from embeds.message import card_message
 from embeds.players import build_list_embed
 from embeds.predictions import build_predictions_embed
+from embeds.recap import build_recap_cards
 from embeds.session import build_session_card
 from embeds.utils import Champion, champion_choices, find_champion
 from embeds.views import ClaimView
 from i18n import LANGUAGES, t
 from leaderboard import COUNTED_QUEUES, TIMEZONE, Week
-from models import PlayerRef, name_key, split_riot_id
+from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, PlayerRef, name_key, split_riot_id
 from predictions import ranking
 from ranks import TIER_ORDER
 from riot_api import RiotAPIError
+from seasons import SEASON
 from services import (
     COMMAND_CACHE_S,
     UserFacingError,
@@ -45,6 +47,8 @@ from services import (
 )
 from sessions import games_from_matches, split_sessions
 from webhooks import Sender
+from year_history import YEAR, YEAR_END, YEAR_START
+from year_recap import compute_recap
 
 if TYPE_CHECKING:
     from bot import BotDiff
@@ -260,6 +264,33 @@ class CommandsCog(GoalCommands, commands.Cog):
         title = t(lang, "leaderboard_current" if weeks_ago == 0 else "leaderboard_last")
         await interaction.response.defer(thinking=True)
         embeds, files = await build_week_cards(results, games, week, title, lang)
+        await interaction.followup.send(**card_message(embeds, files))
+
+    @app_commands.guild_only()
+    @app_commands.command(
+        name="recap", description=_("The server's 2026 recap: games, awards and final ranks.")
+    )
+    async def recap(self, interaction: discord.Interaction) -> None:
+        assert interaction.guild_id is not None
+        guild_id, lang, db = interaction.guild_id, self.lang(interaction), self.bot.db
+        progress = db.year_progress(guild_id, YEAR)
+        if not progress:
+            raise UserFacingError("list_empty")
+        known = {puuid: games for puuid, games in progress.items() if games is not None}
+        pending = sum(left for _, left in known.values())
+        if pending or not known:
+            total = pending + sum(done for done, _ in known.values())
+            percent = 100 * (total - pending) // total if total else 0
+            raise UserFacingError("recap_not_ready", year=YEAR, percent=percent)
+        # Ajoutés depuis la dernière nuit, ou introuvables chez Riot : le récap se fait sans eux.
+        players = [p.ref for p in db.list_players(guild_id) if p.puuid in known]
+        queues = QUEUE_RANKED_SOLO, QUEUE_RANKED_FLEX
+        ranks = {p.puuid: tuple(db.season_rank(SEASON, p.puuid, q) for q in queues) for p in players}
+        result = compute_recap(players, db.year_games(guild_id, YEAR_START, YEAR_END), ranks)
+        if not result.games:
+            raise UserFacingError("recap_empty", year=YEAR)
+        await interaction.response.defer(thinking=True)
+        embeds, files = await build_recap_cards(result, YEAR, lang, missing=len(progress) - len(known))
         await interaction.followup.send(**card_message(embeds, files))
 
     @app_commands.guild_only()

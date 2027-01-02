@@ -147,7 +147,9 @@ class FakeRiot(RiotAPI):
         self.calls["active_region"] += 1
         return {"puuid": puuid, "game": "lol", "region": self.platforms.get(puuid, "euw1")}
 
-    async def get_match_ids(self, puuid: str, count: int = 5, start: int = 0, queue: int | None = None):
+    async def get_match_ids(
+        self, puuid: str, count: int = 5, start: int = 0, queue: int | None = None, **_: Any
+    ):
         self.calls["match_ids"] += 1
         self.platform_calls.append(("ids", await self.region_of(puuid)))
         if puuid in self.fail_match_ids:

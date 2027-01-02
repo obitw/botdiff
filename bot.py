@@ -30,7 +30,7 @@ from webhooks import PlayerSenders
 
 logger = logging.getLogger("botdiff.bot")
 
-EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.mention", "cogs.backup")
+EXTENSIONS = ("cogs.tracking", "cogs.commands", "cogs.mention", "cogs.backup", "cogs.year")
 RIOT_STATS_INTERVAL_S = 60
 STORAGE_INTERVAL_S = 600
 KEY_CHANGE_RETRY_S = 600

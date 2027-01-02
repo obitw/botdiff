@@ -432,11 +432,23 @@ def draw_leaderboard(
 
 def draw_awards(title: str, awards: list[tuple[str, str, str]]) -> Image.Image:
     """`awards` : (récompense, gagnant, valeur)."""
-    top, height = 118, 122
-    lines = math.ceil(len(awards) / 2)
-    img = draw.canvas(top + lines * height + 20, draw.GOLD)
+    top = 118
+    img = draw.canvas(top + _awards_height(awards) + 20, draw.GOLD)
     _header(img, title)
-    width = (RIGHT - MARGIN - 20) / 2
+    _award_boxes(img, awards, top)
+    return img
+
+
+AWARD_HEIGHT = 122
+
+
+def _awards_height(awards: list[tuple[str, str, str]]) -> int:
+    return math.ceil(len(awards) / 2) * AWARD_HEIGHT
+
+
+def _award_boxes(img: Image.Image, awards: list[tuple[str, str, str]], top: int) -> None:
+    """Deux cases par ligne."""
+    height, width = AWARD_HEIGHT, (RIGHT - MARGIN - 20) / 2
     for i, (label, winner, value) in enumerate(awards):
         x = MARGIN + (i % 2) * (width + 20)
         y = top + (i // 2) * height
@@ -444,6 +456,56 @@ def draw_awards(title: str, awards: list[tuple[str, str, str]]) -> Image.Image:
         write(img, (x + 22, y + 40), label.upper(), 27, draw.GOLD, BOLD, max_width=width - 44)
         used = write(img, (x + width - 22, y + 84), value, 36, MUTED, BOLD, "r", max_width=width * 0.5)
         write(img, (x + 22, y + 84), winner, 40, WHITE, BOLD, max_width=width - used - 62)
+
+
+# ── Récap de l'année ────────────────────────────────────────
+@dataclass(frozen=True)
+class SeasonRow:
+    name: str
+    rank: str
+    flex: str
+    record: str
+    emblem: Image.Image | None
+    color: Color
+
+
+def draw_recap(
+    title: str,
+    subtitle: str,
+    stats: list[Stat],
+    awards: list[tuple[str, str, str]],
+    art: Image.Image | None,
+) -> Image.Image:
+    top = 306
+    img = draw.canvas(top + _awards_height(awards) + 12, draw.GOLD)
+    draw.paste_art(img, art, (WIDTH * 40 // 100, 0, WIDTH, 300), 0.8)
+    write(img, (MARGIN, 92), title.upper(), 78, WHITE, TITLE)
+    write(img, (MARGIN, 138), subtitle, 34, MUTED)
+    _stats(img, stats, 168, 118, 62)
+    _award_boxes(img, awards, top)
+    return img
+
+
+def draw_season(title: str, rows: list[SeasonRow]) -> Image.Image:
+    """Rang final de chacun : une ligne par joueur, deux colonnes au-delà de 7."""
+    top, max_one = 116, 7
+    columns, lines, height, width = _grid(len(rows), top, 88, max_one, 46)
+    img = draw.canvas(top + lines * height + 20, draw.GOLD)
+    _header(img, title, "Solo/Duo")
+    for i, row in enumerate(rows):
+        x = MARGIN + (i // lines) * (width + 28)
+        y = top + (i % lines) * height
+        draw.box(img, (x, y, x + width, y + height - 8), draw.PANEL, 0.05, 14)
+        middle, icon = y + (height - 8) / 2, min(height - 14, 64)
+        draw.paste_emblem(img, row.emblem, (x + 14 + icon / 2, middle), icon)
+        left, right = x + icon + 28, x + width - 18
+        big, small = (36, 27) if height >= 74 else (30, 0)  # longue liste : le rang seulement
+        base = middle - 3 if small else middle + big * 0.35
+        used = write(img, (right, base), row.rank, big, row.color, BOLD, "r", max_width=(right - left) * 0.6)
+        write(img, (left, base), row.name, big, WHITE, BOLD, max_width=right - left - used - 16)
+        if small:
+            side = write(img, (right, base + 31), row.flex, small, MUTED, align="r")
+            write(img, (left, base + 31), row.record, small, MUTED, max_width=right - left - side - 16)
     return img
 
 
