@@ -48,7 +48,7 @@ async def test_joueur_deja_suivi_avec_une_autre_casse(bot, cmds, db) -> None:
 
     reply = await add(bot, cmds, "REBEU2KONOHA", "Har")
 
-    assert reply == "⚠️ **Rebeu2Konoha#HAR** est déjà dans la liste de surveillance."
+    assert reply == "👀 **Rebeu2Konoha#HAR** est déjà suivi, mais lié à personne."
     assert names(db) == names(db, GUILD_2) == ["Rebeu2Konoha#HAR"]  # corrigé, sans doublon
     assert db.list_players(GUILD_ID)[0].streak == 4  # suivi conservé
 
@@ -124,12 +124,12 @@ async def test_add_puis_remove(bot, cmds, db, riot, typed, with_tag) -> None:
 
 
 @pytest.mark.parametrize("with_tag", [True, False])
-async def test_add_puis_link_et_unlink(bot, cmds, db, typed, with_tag) -> None:
+async def test_add_puis_lier_et_unlink(bot, cmds, db, typed, with_tag) -> None:
     await add(bot, cmds, *typed)
     args = (typed[0], typed[1] if with_tag else None)
 
     it = FakeInteraction(bot)
-    await invoke(cmds, cmds.link, it, *args)
+    await invoke(cmds, cmds.add, it, *args, types.SimpleNamespace(id=USER_ID))
     assert it.sent[0]["content"].startswith("🔗 **")
     assert db.player_by_puuid(PA, GUILD_ID).discord_id == USER_ID
 

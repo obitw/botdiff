@@ -20,7 +20,6 @@ async def test_chargement_des_extensions(bot) -> None:
             "history",
             "language",
             "leaderboard",
-            "link",
             "list",
             "profile",
             "pronos",

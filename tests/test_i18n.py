@@ -88,7 +88,7 @@ async def test_commandes_traduites_en_francais(bot) -> None:
     finally:
         for ext in EXTENSIONS:
             await bot.unload_extension(ext)
-    assert COMMAND_TEXTS_FR["Track a LoL player."] == "Ajouter un joueur LoL à la surveillance."
+    assert COMMAND_TEXTS_FR["Stop tracking a player."].startswith("Retirer")
 
 
 def test_les_cles_utilisees_existent() -> None:

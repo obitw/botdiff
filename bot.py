@@ -19,7 +19,7 @@ from disk_cache import DiskCache
 from embeds import images
 from embeds import utils as embed_utils
 from embeds.predictions import PredictionButton
-from embeds.views import MatchDetailsButton, ProfileButton
+from embeds.views import ClaimButton, MatchDetailsButton, ProfileButton
 from i18n import DEFAULT_LANGUAGE, CommandTranslator, VariantPicker, language_of_locale
 from lolalytics import Lolalytics
 from riot_api import RiotAPI
@@ -64,7 +64,7 @@ class BotDiff(commands.Bot):
         for extension in EXTENSIONS:
             await self.load_extension(extension)
         # Boutons persistants : fonctionnent encore après un redémarrage.
-        self.add_dynamic_items(ProfileButton, MatchDetailsButton, PredictionButton)
+        self.add_dynamic_items(ProfileButton, MatchDetailsButton, PredictionButton, ClaimButton)
         await self.tree.set_translator(CommandTranslator())
         self.tree.interaction_check = self._mark_received  # type: ignore[method-assign]
         await sync_if_changed(self.tree, DATA_DIR / "commands.sha256")

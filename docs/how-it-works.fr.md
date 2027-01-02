@@ -24,7 +24,7 @@ Pas d'alerte pour les parties personnalisées, l'entraînement et les tutoriels.
 
 Sous l'alerte en game, deux boutons permettent de voter : **Win** ou **Lose** (**Bleus** ou **Rouges** si les joueurs suivis s'affrontent). Un seul vote par personne et par partie, jusqu'à la fin de la partie. L'alerte de fin dit qui avait raison.
 
-Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n'y a pas de mise : une erreur ne coûte rien. Les remakes et l'Arène ne comptent pas, et un joueur lié avec `/link` ne peut pas voter sur sa propre partie.
+Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n'y a pas de mise : une erreur ne coûte rien. Les remakes et l'Arène ne comptent pas, et un membre lié à son compte ne peut pas voter sur sa propre partie.
 
 `/pronos` affiche le classement du serveur. [`/settings`](commands.md#settings) permet de couper les pronos.
 
@@ -80,7 +80,7 @@ Seules les classées et les normales comptent, à partir du moment où le joueur
 
 ## Objectifs de rang
 
-Avec `/goal`, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec `/link`. Un objectif atteint a droit à son animation, qui remplace l'annonce de la montée.
+Avec `/goal`, chacun peut se fixer un rang Solo/Duo à atteindre, jusqu'à Maître, avec ou sans date limite. Il faut d'abord lier son compte avec `/add`. Un objectif atteint a droit à son animation, qui remplace l'annonce de la montée.
 
 Chaque jour à **19 h**, le bot fait le point sur la progression de tout le monde. Il mentionne le joueur quand il est tout près de son objectif et quand il l'atteint.
 
@@ -88,7 +88,7 @@ Chaque jour à **19 h**, le bot fait le point sur la progression de tout le mond
 
 ## Comptes liés aux membres Discord
 
-Lier un compte à un membre avec `/link` permet de :
+Sous la réponse de `/add`, chacun peut cliquer sur « C'est mon compte » pour lier son compte. Ça permet de :
 
 - lancer `/history`, `/profile` ou `/champion` sans taper son pseudo ;
 - se fixer un objectif de rang ;

@@ -47,6 +47,7 @@ from embeds.match import alert_text, build_match_embed, build_team_details_card
 from embeds.players import build_list_embed
 from embeds.profile import build_profile_embed
 from embeds.session import build_session_card
+from embeds.views import ClaimView
 from goals import Goal, evaluate
 from i18n import VariantPicker, t, variant
 from leaderboard import TIMEZONE, Week
@@ -686,7 +687,8 @@ async def generate(lang: str) -> None:
     )
     await page("session", None, [embed], files, players=[T])
 
-    # 10. /list.
+    # 10. /add et /list.
+    await page("add", t(LANG, "added", player=K.display), [], [], ClaimView(K.puuid, LANG))
     players = [
         tracked(K, discord_id=12345),
         tracked(M, discord_id=23456),

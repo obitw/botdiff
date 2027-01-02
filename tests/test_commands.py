@@ -35,7 +35,7 @@ async def test_add_doublon(bot, cmds) -> None:
     await invoke(cmds, cmds.add, FakeInteraction(bot), "Alice", "EUW")
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.add, it, "Alice", "EUW")
-    assert "déjà dans la liste" in it.sent[0]["content"]
+    assert "est déjà suivi" in it.sent[0]["content"]
 
 
 async def test_add_joueur_inconnu_message_lisible(bot, cmds, db) -> None:

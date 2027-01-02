@@ -24,7 +24,7 @@ No alert for custom games, the practice tool and tutorials. [`/settings`](comman
 
 Two buttons under the game started alert let you vote: **Win** or **Lose** (**Blue** or **Red** if the tracked players face each other). One vote per person and per game, until the game ends. The end-of-game alert says who was right.
 
-A right call earns **1 point**, or **2** if the majority was wrong. Nothing is staked: a wrong call costs nothing. Remakes and Arena don't count, and a player linked with `/link` can't vote on their own game.
+A right call earns **1 point**, or **2** if the majority was wrong. Nothing is staked: a wrong call costs nothing. Remakes and Arena don't count, and a member linked to their account can't vote on their own game.
 
 `/pronos` shows the server's ranking. [`/settings`](commands.md#settings) turns predictions off.
 
@@ -80,7 +80,7 @@ Only ranked and normal games count, from the moment the player is tracked.
 
 ## Rank goals
 
-With `/goal`, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with `/link` first. A goal reached gets its own animation, which replaces the promotion alert.
+With `/goal`, anyone can set themselves a Solo/Duo rank to reach, up to Master, with or without a deadline. Link your account with `/add` first. A goal reached gets its own animation, which replaces the promotion alert.
 
 Every day at **19:00**, the bot posts everyone's progress. It mentions players when they get close to their goal and when they reach it.
 
@@ -88,7 +88,7 @@ Every day at **19:00**, the bot posts everyone's progress. It mentions players w
 
 ## Accounts linked to Discord members
 
-Linking an account to a member with `/link` lets you:
+Under the reply to `/add`, anyone can click "That's my account" to link their account. This lets you:
 
 - run `/history`, `/profile` or `/champion` without typing your name;
 - set a rank goal;

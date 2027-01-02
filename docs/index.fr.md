@@ -136,7 +136,7 @@ home:
         text: Une fois le bot invité, tapez ceci là où vous voulez les alertes.
         command: /setup_channel
       - title: Ajoutez vos amis
-        text: Un pseudo et un tag par joueur, 25 joueurs maximum.
+        text: Un pseudo et un tag par joueur. Chacun lie son compte à son Discord d'un clic.
         command: "/add riot_id:Faker tag:T1"
       - title: Testez
         text: Une fausse alerte, pour voir le résultat tout de suite.

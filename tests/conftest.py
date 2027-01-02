@@ -304,11 +304,11 @@ class FakeInteraction:
             async def send_message(self, content: str | None = None, **kwargs: Any) -> None:
                 it.sent.append(_received(content, kwargs))
 
-            async def edit_message(self, view: Any) -> None:
+            async def edit_message(self, view: Any, content: str | None = None, **kwargs: Any) -> None:
                 if it.edit_error is not None:
                     raise it.edit_error
-                assert view.to_components()
-                it.edited.append(view)
+                assert view is None or view.to_components()
+                it.edited.append(view if content is None else {"content": content, "view": view, **kwargs})
                 it.deferred = True
 
         class _Followup:

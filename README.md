@@ -95,11 +95,10 @@ See [Installation](docs/installation.md) for the settings.
 | Command | What it does |
 | --- | --- |
 | `/help` | How the bot works and list of commands |
-| `/add` | Track a player |
+| `/add` | Track a player, and link them to a Discord member |
 | `/remove` | Stop tracking a player |
 | `/list` | List the tracked players |
-| `/link` | Link an account to a Discord member (tracks it if needed) |
-| `/unlink` | Remove that link |
+| `/unlink` | Unlink an account from its member |
 | `/history` | Last 5 games (without a name: your linked account) |
 | `/profile` | Ranks, LP graph, averages, favorite champions |
 | `/champion` | Your stats on a champion against the average at your rank (lolalytics) |

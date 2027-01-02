@@ -16,6 +16,8 @@ from .conftest import CHANNEL_ID, GUILD_ID, USER_ID, FakeChannel, FakeInteractio
 
 BOT_ID = 777
 
+ADD_TEXT = "Track a LoL player, and link them to a Discord member."
+
 
 def message(content: str, from_bot: bool = False) -> Any:
     return types.SimpleNamespace(
@@ -66,7 +68,7 @@ async def test_help_sans_configuration(bot, cmds) -> None:
     assert reply["ephemeral"] is True
     text = _text(embeds_of(reply)[0])
     assert "Pour commencer" in text and DOCS_URL in text and "`/language`" in text
-    assert f"`/add` · {COMMAND_TEXTS_FR['Track a LoL player.']}" in text
+    assert f"`/add` · {COMMAND_TEXTS_FR[ADD_TEXT]}" in text
 
 
 async def test_help_en_anglais(bot, cmds, db) -> None:
@@ -74,7 +76,7 @@ async def test_help_en_anglais(bot, cmds, db) -> None:
     it = FakeInteraction(bot)
     await invoke(cmds, cmds.help, it)
     text = _text(embeds_of(it.sent[0])[0])
-    assert "Getting started" in text and "`/add` · Track a LoL player." in text
+    assert "Getting started" in text and f"`/add` · {ADD_TEXT}" in text
 
 
 @pytest.mark.parametrize(("lang", "label"), [("fr", "Voter sur Top.gg"), ("en", "Vote on Top.gg")])

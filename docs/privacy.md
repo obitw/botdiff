@@ -4,7 +4,7 @@ description: What BotDiff stores, why, for how long, and how to have it deleted.
 
 # Privacy Policy
 
-*Last updated: December 29, 2026*
+*Last updated: December 31, 2026*
 
 This page covers the public BotDiff bot and this website. BotDiff is run by its contributors ("we"). Its [source code](https://github.com/obitw/botdiff) is public, so everything below can be checked. If someone else hosts their own copy of the bot, they are responsible for it, not us.
 
@@ -18,11 +18,11 @@ This page covers the public BotDiff bot and this website. BotDiff is run by its 
 - what the alerts need: current streak, last game seen, game in progress, last session recap;
 - the rank goal, if there is one: target, deadline, progress.
 
-**About Discord members**: the Discord ID of a member linked to a tracked account (`/link`, or `/add` with a member), and of a member who votes on a game: their choice, the date and the result. Nothing is stored in the database for other members.
+**About Discord members**: the Discord ID of a member linked to a tracked account ("That's my account" button, or `/add` with a member), and of a member who votes on a game: their choice, the date and the result. Nothing is stored in the database for other members.
 
 **About each Discord server**: its ID, the alert channel's ID, the language and the settings.
 
-Anyone who can use `/add` or `/link` on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with `/settings`.
+Anyone who can use `/add` on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with `/settings`.
 
 ## Messages and logs
 
