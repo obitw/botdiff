@@ -133,6 +133,11 @@ class Participant:
     plates: int = 0
     cs_10: int = 0  # sbires à 10 minutes
     cs_lead: float = 0  # plus grande avance en CS sur l'adversaire direct
+    damage_taken: int = 0
+    jungle_10: float = 0  # CS de jungle à 10 minutes
+    first_crabs: int = 0  # carapateurs de l'apparition initiale
+    crabs: int = 0
+    ally_kills: int = 0  # kills faits avec un allié
     largest_multi_kill: int = 0  # 3 = triple, 5 = penta
 
     @property
@@ -170,6 +175,11 @@ class Participant:
             plates=challenges.get("turretPlatesTaken", 0),
             cs_10=challenges.get("laneMinionsFirst10Minutes", 0),
             cs_lead=challenges.get("maxCsAdvantageOnLaneOpponent", 0),
+            damage_taken=p.get("totalDamageTaken", 0),
+            jungle_10=challenges.get("jungleCsBefore10Minutes", 0),
+            first_crabs=challenges.get("initialCrabCount", 0),
+            crabs=challenges.get("scuttleCrabKills", 0),
+            ally_kills=challenges.get("pickKillWithAlly", 0),
             largest_multi_kill=p.get("largestMultiKill", 0),
         )
 

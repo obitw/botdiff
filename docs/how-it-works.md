@@ -34,7 +34,7 @@ At the end of each game, the bot posts a sentence, more or less mocking dependin
 
 ![End-of-game alert](images/alerte.png){ width="560" }
 
-**The rating out of 10** is inspired by the DPM Score: KDA, farm, gold, damage, vision, matchup against the direct opponent and objectives. In ARAM, it compares the player with their team. An average player is around 5. The **place** (1st to 10th) is the ranking of these ratings, both teams included. If the worst player of the game is tracked on the server, the bot teases them.
+**The rating out of 10** is inspired by the DPM Score: KDA, farm, gold, damage, vision, matchup against the direct opponent and objectives. Damage and vision are judged against the game length, and junglers have their own scale (early clear, scuttle crabs). In ARAM, it compares the player with their team. An average player is around 5. The **place** (1st to 10th) is the ranking of these ratings, both teams included. If the worst player of the game is tracked on the server, the bot teases them.
 
 No rating or place in Arena or co-op modes. Remakes are ignored everywhere.
 
