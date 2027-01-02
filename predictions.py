@@ -43,7 +43,9 @@ class Predictor:
 
 
 def predictable_teams(game: LiveGame, puuids: Iterable[str]) -> set[int]:
-    """Équipes des joueurs suivis de cette partie ; vide si l'on ne peut pas voter (Arène)."""
+    """Équipes des joueurs suivis de cette partie ; vide si l'on ne peut pas voter (Arène, résultat caché par Riot)."""
+    if game.result_hidden:
+        return set()
     teams = {part.team_id for puuid in puuids if (part := game.participant(puuid)) is not None}
     return teams if game.mode != "arena" and teams <= {BLUE, RED} else set()
 
