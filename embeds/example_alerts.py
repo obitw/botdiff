@@ -249,7 +249,6 @@ BUILDERS: dict[str, Callable[[Context], Awaitable[Example]]] = {
 }
 # Envoyés par le bot, pas au nom d'un joueur.
 SERVER_ALERTS = frozenset({"daily_lp", "leaderboard", "goals"})
-ANIMATED_ALERTS = ("penta", "tier_up", "tier_down", "goal", "tilt", "leaderboard")
 
 
 async def build_example(kind: str, ctx: Context) -> Example:

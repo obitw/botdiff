@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import io
 import time
 import weakref
@@ -9,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import datetime
 
+import discord
 import pytest
 from PIL import Image
 
@@ -16,7 +18,7 @@ import embeds.alerts as alerts
 import embeds.animation as animation
 import embeds.cards as cards
 from database import PlayerResults
-from embeds import images
+from embeds import draw, images
 from embeds.alerts import build_goal_reached_card, build_rank_change_card
 from embeds.cards import build_game_card
 from embeds.draw import draw_animation
@@ -155,3 +157,25 @@ async def test_champion_joue_dans_l_image(monkeypatch, promoted) -> None:
         assert with_art[1] > 150 > 60 > without[1]
     else:  # en gris après une descente
         assert with_art[1] > without[1] + 20 and max(with_art) - min(with_art) < 25
+
+
+async def test_une_seule_carte_dessinee_a_la_fois(monkeypatch) -> None:
+    """Et la mémoire est rendue après chacune : le conteneur du bot n'a que 256 Mo."""
+    drawing = most = released = 0
+
+    def render() -> Image.Image:
+        nonlocal drawing, most
+        drawing += 1
+        most = max(most, drawing)
+        time.sleep(0.02)
+        drawing -= 1
+        return Image.new("RGB", (40, 20))
+
+    def release() -> None:
+        nonlocal released
+        released += 1
+
+    monkeypatch.setattr(draw, "_release_memory", release)
+    cards = await asyncio.gather(*(draw.illustrate(discord.Embed(), "carte", render) for _ in range(4)))
+    assert most == 1 and released == 4
+    assert all(files for _, files in cards)

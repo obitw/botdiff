@@ -291,14 +291,14 @@ def to_png(img: Image.Image) -> io.BytesIO:
     return buf
 
 
+# Le conteneur du bot n'a que 256 Mo : une seule carte et une seule animation se dessinent à la fois. Deux
+# verrous, pour qu'une carte n'attende pas la fin d'une animation (plusieurs secondes).
+_drawing = threading.Lock()
 _animating = threading.Lock()
 
 
 def draw_animation(render: Callable[[], io.BytesIO]) -> io.BytesIO:
-    """Dessine une animation : une seule à la fois, et la mémoire est rendue au système juste après.
-
-    Sinon, le conteneur du bot (256 Mo) risque d'être tué par manque de mémoire.
-    """
+    """Dessine une animation : une seule à la fois, et la mémoire est rendue au système juste après."""
     with _animating:
         try:
             return render()
@@ -329,19 +329,28 @@ async def illustrate(
     """
 
     def draw_card() -> tuple[io.BytesIO, str]:
-        img = render()
-        if embed.color is not None:
-            paint_edge(img, embed.color.to_rgb())
-        if animate:
-            try:
-                return draw_animation(lambda: animate(img)), "webp"
-            except Exception:
-                logger.exception("Animation %s impossible à dessiner : carte fixe envoyée", name)
-        return to_png(img), "png"
+        with _drawing:
+            img = render()
+            if embed.color is not None:
+                paint_edge(img, embed.color.to_rgb())
+            if not animate:
+                return to_png(img), "png"
+        try:
+            return draw_animation(lambda: animate(img)), "webp"
+        except Exception:
+            logger.exception("Animation %s impossible à dessiner : carte fixe envoyée", name)
+        with _drawing:
+            return to_png(img), "png"
+
+    def draw_and_release() -> tuple[io.BytesIO, str]:
+        try:
+            return draw_card()
+        finally:
+            _release_memory()  # ici, l'image de la carte est déjà effacée
 
     try:
         # Dans un fil à part : le dessin prend un moment, et le bot doit continuer à répondre.
-        data, extension = await asyncio.to_thread(draw_card)
+        data, extension = await asyncio.to_thread(draw_and_release)
     except Exception:
         logger.exception("Carte %s impossible à dessiner : version texte envoyée", name)
         if text and text not in (embed.title, (embed.description or "").split("\n")[0]):

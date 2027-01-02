@@ -712,7 +712,6 @@ COMMAND_TEXTS_FR = {
     "Tilt": "Tilt",
     "Weekly leaderboard": "Classement de la semaine",
     "Daily goal check": "Objectifs du jour",
-    "All animations": "Toutes les animations",
     "Session recap": "Récap de session",
     "Show a player's last 5 games.": "Afficher les 5 dernières parties d'un joueur.",
     "Show a player's full profile and stats.": "Afficher le profil complet et les statistiques d'un joueur.",
