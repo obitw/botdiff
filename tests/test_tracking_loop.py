@@ -108,6 +108,7 @@ async def test_carte_de_partie(tracked_bot, tracking, riot, channel) -> None:
 
 
 async def test_remake_ignore(tracked_bot, tracking, riot, channel) -> None:
+    riot.ranks[PB] = ("SILVER", "IV")
     await tracking.run_cycle()
     riot.match_ids[PB] = ["EUW1_301", "EUW1_300", "EUW1_250", "EUW1_100"]
     riot.ranks[PB] = ("BRONZE", "I")
@@ -121,7 +122,7 @@ async def test_remake_ignore(tracked_bot, tracking, riot, channel) -> None:
     ]
     assert players_by_puuid(tracked_bot)[PB].streak == -2
     assert channel.sent[-1]["content"] in variants_of(
-        "tier_down", name="**Bob#EUW**", old="Argent II", new="Bronze I"
+        "tier_down", name="**Bob#EUW**", old="Argent IV", new="Bronze I"
     )
 
 

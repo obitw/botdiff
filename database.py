@@ -10,7 +10,9 @@ Tables :
   • live_alerts      – alertes de début de partie, auxquelles l'alerte de fin répond
   • predictions      – pronos des membres sur les parties en cours (voir predictions.py)
   • panels           – panneau de chaque serveur : salon et message (/setup_panel, voir panel.py)
-  • lp_history       – LP de chaque compte après ses classées Solo/Duo (courbe de /profile, voir lp_history.py)
+  • lp_history       – LP de chaque compte après ses classées Solo/Duo (courbe de /profile, voir lp_history.py) ;
+                       season_start : premier point d'une nouvelle saison, la courbe repart de là
+  • season_ranks     – rang final de chaque compte à la fin d'une saison (voir seasons.py)
 
 tracked_players.session_recap_at : fin de la dernière partie prise en compte par les récaps
 de session (voir sessions.py) ; match_results.duration sert à découper les sessions.
@@ -395,6 +397,25 @@ def _migration_19_panels(conn: sqlite3.Connection) -> None:
     )
 
 
+def _migration_20_seasons(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS season_ranks (
+            season   TEXT    NOT NULL,
+            puuid    TEXT    NOT NULL,
+            queue_id INTEGER NOT NULL,
+            tier     TEXT    NOT NULL,
+            division TEXT    NOT NULL,
+            lp       INTEGER,
+            games    INTEGER,
+            saved_at INTEGER NOT NULL,
+            PRIMARY KEY (season, puuid, queue_id)
+        )
+        """
+    )
+    conn.execute("ALTER TABLE lp_history ADD COLUMN season_start INTEGER NOT NULL DEFAULT 0")
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -416,12 +437,13 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_17_live_alerts,
     _migration_18_predictions,
     _migration_19_panels,
+    _migration_20_seasons,
 ]
 
 LIVE_ALERT_KEPT_S = 24 * 3600  # une partie est finie bien avant
 
 # Tables à mettre à jour quand un PUUID change (un test vérifie qu'il n'en manque pas).
-PUUID_TABLES = ("tracked_players", "match_results", "lp_history", "goals")
+PUUID_TABLES = ("tracked_players", "match_results", "lp_history", "season_ranks", "goals")
 
 _GOAL_COLUMNS = (
     "puuid, guild_id, target_tier, target_division, start_lp, last_lp, deadline,"
@@ -493,6 +515,7 @@ class Database:
             # LP communs à tous les serveurs : effacés quand plus aucun ne suit le compte.
             for table, column in (
                 ("lp_history", "puuid"),
+                ("season_ranks", "puuid"),
                 ("stale_puuids", "puuid"),
                 ("puuid_aliases", "current_puuid"),
             ):
@@ -714,7 +737,9 @@ class Database:
                 (streak, puuid, guild_id),
             )
 
-    def update_rank(self, puuid: str, guild_id: int, tier: str, rank: str, lp: int | None = None) -> None:
+    def update_rank(
+        self, puuid: str, guild_id: int, tier: str | None, rank: str | None, lp: int | None = None
+    ) -> None:
         with self.conn:
             self.conn.execute(
                 "UPDATE tracked_players SET solo_tier=?, solo_rank=?, solo_lp=? WHERE puuid=? AND guild_id=?",
@@ -731,8 +756,12 @@ class Database:
             )
 
     # ── Historique des LP ───────────────────────────────────
-    def record_lp(self, puuid: str, queue_id: int, total_lp: int, at: int) -> None:
-        """Ajoute un point à la courbe, sauf si les LP n'ont pas bougé (compte suivi sur deux serveurs)."""
+    def record_lp(
+        self, puuid: str, queue_id: int, total_lp: int, at: int, season_start: bool = False
+    ) -> None:
+        """Ajoute un point à la courbe, sauf si les LP n'ont pas bougé (compte suivi sur deux serveurs).
+
+        `season_start` : premier point d'une nouvelle saison."""
         last = self.conn.execute(
             "SELECT total_lp FROM lp_history WHERE puuid=? AND queue_id=? ORDER BY recorded_at DESC LIMIT 1",
             (puuid, queue_id),
@@ -741,16 +770,45 @@ class Database:
             return
         with self.conn:
             self.conn.execute(
-                "INSERT OR REPLACE INTO lp_history (puuid, queue_id, recorded_at, total_lp) VALUES (?, ?, ?, ?)",
-                (puuid, queue_id, at, total_lp),
+                "INSERT OR REPLACE INTO lp_history (puuid, queue_id, recorded_at, total_lp, season_start)"
+                " VALUES (?, ?, ?, ?, ?)",
+                (puuid, queue_id, at, total_lp, int(season_start)),
             )
 
     def lp_history(self, puuid: str, queue_id: int) -> list[LpPoint]:
+        """Points de la saison en cours."""
         rows = self.conn.execute(
-            "SELECT recorded_at, total_lp FROM lp_history WHERE puuid=? AND queue_id=? ORDER BY recorded_at",
+            "SELECT recorded_at, total_lp, season_start FROM lp_history WHERE puuid=? AND queue_id=?"
+            " ORDER BY recorded_at",
             (puuid, queue_id),
         ).fetchall()
-        return [LpPoint(r["recorded_at"], r["total_lp"]) for r in rows]
+        start = max((i for i, r in enumerate(rows) if r["season_start"]), default=0)
+        return [LpPoint(r["recorded_at"], r["total_lp"]) for r in rows[start:]]
+
+    # ── Rang de fin de saison (voir seasons.py) ─────────────
+    def season_rank(self, season: str, puuid: str, queue_id: int) -> Rank | None:
+        row = self.conn.execute(
+            "SELECT tier, division, lp, games FROM season_ranks WHERE season=? AND puuid=? AND queue_id=?",
+            (season, puuid, queue_id),
+        ).fetchone()
+        return Rank(*row) if row else None
+
+    def save_season_rank(self, season: str, puuid: str, queue_id: int, rank: Rank) -> None:
+        with self.conn:
+            self.conn.execute(
+                "INSERT OR REPLACE INTO season_ranks (season, puuid, queue_id, tier, division, lp, games, saved_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    season,
+                    puuid,
+                    queue_id,
+                    rank.tier,
+                    rank.division,
+                    rank.lp,
+                    rank.season_games,
+                    int(time.time()),
+                ),
+            )
 
     # ── Résultats (classement) ──────────────────────────────
     def record_match_result(

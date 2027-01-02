@@ -52,6 +52,10 @@ The bot announces every division gained or lost, in Solo/Duo and Flex. A tier ch
 
 ![Tier change](images/rang.webp){ width="520" loading="lazy" }
 
+### New season
+
+When Riot resets the ranks, it isn't a demotion: no alert, no LP lost, and the `/profile` graph and the goals start again from the new rank. The bot keeps everyone's final rank, in Solo/Duo and Flex.
+
 ## Tilt alert
 
 On the **4th loss in a row**, the game alert opens with a tilt animation, only once per streak. Only ranked and normal games count for streaks.

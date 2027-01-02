@@ -52,6 +52,10 @@ Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. U
 
 ![Changement de tier](images/rang.webp){ width="520" loading="lazy" }
 
+### Nouvelle saison
+
+Quand Riot remet les rangs à zéro, ce n'est pas une descente : pas d'alerte, pas de LP perdus, et la courbe de `/profile` et les objectifs repartent du nouveau rang. Le bot garde le rang final de chacun, en Solo/Duo et en Flex.
+
 ## Alerte tilt
 
 À la **4ᵉ défaite d'affilée**, l'alerte de la partie commence par une animation de tilt, une seule fois par série. Seules les parties classées et normales comptent dans les séries.

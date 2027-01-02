@@ -103,6 +103,10 @@ async def _lp_history(
     now = int(time.time())
     tracked = guild_id is not None and any(p.puuid == player.puuid for p in db.list_players(guild_id))
     recorded = db.lp_history(player.puuid, QUEUE_RANKED_SOLO) if tracked else []
+    if rank.season_games is not None and rank.season_games <= 1:
+        recorded = (
+            recorded[-1:] if recorded and recorded[-1].total == rank.total_lp else []
+        )  # nouvelle saison
     points = with_current(recorded, rank.total_lp, now)
     if count := missing_games(points, solo.get("wins", 0) + solo.get("losses", 0)):
         points = with_estimate(points, await _last_solo_games(riot, player.puuid, count))

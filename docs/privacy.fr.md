@@ -13,7 +13,7 @@ Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses
 **Sur chaque compte League of Legends suivi**, pour chaque serveur Discord :
 
 - le Riot ID (pseudo et tag) et le PUUID, l'identifiant que Riot donne au compte ;
-- le rang Solo/Duo et Flex, avec les LP, et l'historique des LP ;
+- le rang Solo/Duo et Flex, avec les LP, l'historique des LP et le rang de fin de saison ;
 - les parties jouées depuis l'ajout du compte : résultat, date, durée, file, champion, éliminations, morts, assistances, score de vision, équipe, LP gagnés ou perdus ;
 - ce qu'il faut pour les alertes : série en cours, dernière partie vue, partie en cours, dernier récap de session ;
 - l'objectif de rang, s'il y en a un : rang visé, date limite, progression.
@@ -57,7 +57,7 @@ La base de données du bot se trouve sur le serveur qui le fait tourner.
 | Données | Conservation |
 | --- | --- |
 | Compte suivi, parties, rang, objectif | jusqu'au retrait du compte avec `/remove` |
-| Historique des LP | jusqu'à ce que plus aucun serveur ne suive le compte |
+| Historique des LP, rang de fin de saison | jusqu'à ce que plus aucun serveur ne suive le compte |
 | Lien avec un membre Discord | jusqu'à `/unlink`, ou au retrait du compte |
 | Votes sur les parties | pas de suppression automatique |
 | Réglages du serveur | pas de suppression automatique |

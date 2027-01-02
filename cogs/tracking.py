@@ -6,9 +6,9 @@ import asyncio
 import logging
 import math
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Awaitable, Callable, Iterable
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from datetime import time as dtime
 from itertools import takewhile
@@ -33,8 +33,24 @@ from i18n import DEFAULT_LANGUAGE, t
 from leaderboard import TIMEZONE, Week, counts_for_leaderboard
 from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, LiveGame, Match, match_sort_key
 from predictions import predictable_teams, winning_team
-from ranks import LpChange, Rank, RankChange, detect_rank_change, ranks_from_entries, short_label
+from ranks import (
+    LpChange,
+    Rank,
+    RankChange,
+    detect_rank_change,
+    rank_from_total,
+    ranks_from_entries,
+    short_label,
+)
 from riot_api import RiotAPIError
+from seasons import (
+    SEASON,
+    SEASON_END,
+    SEASON_FORGOTTEN,
+    SEASON_SAVE_UNTIL,
+    is_newer_season,
+    season_reset,
+)
 from sessions import SESSION_GAP, finished_sessions, worth_a_recap
 from webhooks import Sender
 
@@ -77,8 +93,22 @@ GOAL_REMINDER_TIME = dtime(hour=19, tzinfo=TIMEZONE)
 DAILY_LP_TIME = dtime(hour=0, minute=15, tzinfo=TIMEZONE)
 
 
-# Par (PUUID, file) : le joueur, et le champion de sa dernière classée (pour l'image des alertes de rang).
-type RankedPlayers = dict[tuple[str, int], tuple[TrackedPlayer, str | None]]
+# Rang de fin de saison, relevé toutes les heures : il peut baisser sans partie jouée (decay). Une pause entre
+# deux comptes, pour laisser la place aux alertes.
+SEASON_SAVE_HOURS = 1
+SEASON_SAVE_PAUSE_S = 3
+
+
+@dataclass
+class RankedGames:
+    """Classées d'un joueur dans une file pendant un cycle."""
+
+    player: TrackedPlayer
+    champion: str | None  # de la dernière partie, pour l'image des alertes de rang
+    count: int
+
+
+type RankedPlayers = dict[tuple[str, int], RankedGames]  # par (PUUID, file)
 
 
 class PlayerActivity:
@@ -223,21 +253,23 @@ def _missing_companions(
     ]
 
 
-def _last_ranked_matches(
+def _ranked_matches(
     matches: list[Match], new_matches: dict[str, list[TrackedPlayer]]
-) -> dict[tuple[str, int], str]:
-    """Dernière classée de chaque joueur, par (PUUID, file).
+) -> tuple[dict[tuple[str, int], str], Counter[tuple[str, int]]]:
+    """Dernière classée de chaque joueur, et nombre de classées, par (PUUID, file).
 
     Les LP de Riot sont ceux d'après la dernière classée de chaque file (Solo/Duo, Flex) : on ne les
     affiche que sur celle-là.
     """
     last: dict[tuple[str, int], str] = {}
+    counts: Counter[tuple[str, int]] = Counter()
     for match in matches:
         for player in new_matches[match.match_id]:
             participant = match.participant(player.puuid)
             if match.is_ranked and participant and not match.is_remake(participant):
                 last[(player.puuid, match.queue_id)] = match.match_id
-    return last
+                counts[(player.puuid, match.queue_id)] += 1
+    return last, counts
 
 
 def _game_id(match: Match) -> int | None:
@@ -279,12 +311,14 @@ class TrackingCog(commands.Cog):
         self.weekly_recap.start()
         self.goal_reminder.start()
         self.daily_lp.start()
+        self.season_ranks.start()
 
     async def cog_unload(self) -> None:
         self.check_matches.cancel()
         self.weekly_recap.cancel()
         self.goal_reminder.cancel()
         self.daily_lp.cancel()
+        self.season_ranks.cancel()
 
     # ── Boucle ──────────────────────────────────────────────
     @tasks.loop(minutes=CHECK_INTERVAL_MINUTES)
@@ -401,6 +435,34 @@ class TrackingCog(commands.Cog):
             if await _send(channel, f"le bilan LP (serveur {guild_id})", **card_message([embed], files)):
                 log_event("daily_lp", guild_id=guild_id, players=len(days))
 
+    @tasks.loop(hours=SEASON_SAVE_HOURS)
+    async def season_ranks(self) -> None:
+        if datetime.now(TIMEZONE) >= SEASON_SAVE_UNTIL:
+            self.season_ranks.stop()
+            return
+        await self.save_season_ranks()
+
+    @season_ranks.before_loop
+    async def _before_season_ranks(self) -> None:
+        await self.bot.wait_until_ready()
+
+    async def save_season_ranks(self) -> None:
+        """Relève le rang Solo/Duo et Flex de chaque compte suivi, tant que la saison n'est pas finie."""
+        db, saved = self.bot.db, 0
+        stale = db.stale_puuids()
+        for puuid in dict.fromkeys(p.puuid for p in db.get_all_players() if p.puuid not in stale):
+            try:
+                ranks = ranks_from_entries(await self.bot.riot.league_entries(puuid))
+                for queue_id, rank in ranks.items():
+                    _save_season_rank(db, puuid, queue_id, rank)
+                saved += 1
+            except RiotAPIError as exc:
+                logger.warning("Rang de fin de saison non relevé pour %s : %s", puuid, exc)
+            except Exception:
+                logger.exception("Erreur inattendue (rang de fin de saison) pour %s", puuid)
+            await asyncio.sleep(SEASON_SAVE_PAUSE_S)
+        logger.info("Rangs de la saison %s relevés pour %d compte(s).", SEASON, saved)
+
     async def run_cycle(self, now: float | None = None) -> None:
         # PUUID d'une ancienne clé Riot, pas encore remplacé : Riot le refuserait à chaque requête.
         stale = self.bot.db.stale_puuids()
@@ -509,8 +571,8 @@ class TrackingCog(commands.Cog):
         cache: CycleCache,
         lang: str,
     ) -> RankedPlayers:
-        """Une alerte par match. Renvoie les joueurs qui ont joué une classée, avec leur dernier champion."""
-        last_ranked = _last_ranked_matches(matches, new_matches)
+        """Une alerte par match. Renvoie les joueurs qui ont joué une classée."""
+        last_ranked, ranked_counts = _ranked_matches(matches, new_matches)
         # Rangs nécessaires aux LP, demandés en même temps (gardés par le cache du cycle, erreurs comprises).
         puuids = {puuid for puuid, _ in last_ranked}
         await asyncio.gather(*(cache.ranks(puuid) for puuid in puuids), return_exceptions=True)
@@ -521,8 +583,9 @@ class TrackingCog(commands.Cog):
             lp: dict[str, LpChange] = {}
             lp_deltas: dict[str, int | None] = {}
             for player in players:
-                if last_ranked.get((player.puuid, match.queue_id)) == match.match_id:
-                    change = await self._lp_change(player, cache, match.queue_id)
+                ranked = player.puuid, match.queue_id
+                if last_ranked.get(ranked) == match.match_id:
+                    change = await self._lp_change(player, cache, match.queue_id, ranked_counts[ranked])
                     if change is not None:
                         lp[player.puuid] = change
                     # Les LP gardés (récap de session, classement de la semaine) sont ceux du Solo/Duo.
@@ -536,16 +599,22 @@ class TrackingCog(commands.Cog):
             if match.is_ranked:
                 for p in players:
                     part = match.participant(p.puuid)
-                    played_ranked[p.puuid, match.queue_id] = p, part.champion if part else None
+                    ranked = p.puuid, match.queue_id
+                    played_ranked[ranked] = RankedGames(
+                        p, part.champion if part else None, max(ranked_counts[ranked], 1)
+                    )
         return played_ranked
 
     async def _check_ranks_and_goals(
         self, played_ranked: RankedPlayers, channel: Any, cache: CycleCache, lang: str
     ) -> None:
         """Un rang ne peut changer qu'après une partie classée dans sa file (Solo/Duo ou Flex)."""
-        for (_, queue_id), (player, champion) in played_ranked.items():
+        for (_, queue_id), ranked in played_ranked.items():
+            player, champion, new_season = ranked.player, ranked.champion, False
             try:
-                await self._check_rank(player, channel, cache, lang, queue_id, champion)
+                new_season = await self._check_rank(
+                    player, channel, cache, lang, queue_id, champion, ranked.count
+                )
             except RiotAPIError as exc:
                 logger.error("Erreur récupération rang pour %s : %s", player.ref.display, exc)
             except Exception:
@@ -553,7 +622,7 @@ class TrackingCog(commands.Cog):
             if queue_id != QUEUE_RANKED_SOLO:
                 continue  # les objectifs portent sur le rang Solo/Duo
             try:
-                await self._check_goal(player, channel, lang, champion)
+                await self._check_goal(player, channel, lang, champion, new_season)
             except Exception:
                 logger.exception("Erreur inattendue (objectif) pour %s", player.ref.display)
 
@@ -615,6 +684,7 @@ class TrackingCog(commands.Cog):
                 ranks = {}
             for queue_id, rank in ranks.items():
                 _save_rank(db, player, queue_id, rank)
+                _save_season_rank(db, player.puuid, queue_id, rank)
             return []
 
         new = list(takewhile(lambda mid: mid != player.last_match_id, match_ids))
@@ -625,9 +695,10 @@ class TrackingCog(commands.Cog):
         return new
 
     async def _lp_change(
-        self, player: TrackedPlayer, cache: CycleCache, queue_id: int = QUEUE_RANKED_SOLO
+        self, player: TrackedPlayer, cache: CycleCache, queue_id: int, games: int
     ) -> LpChange | None:
-        """Rang actuel et variation de LP depuis le rang enregistré (None si inconnu)."""
+        """Rang actuel et variation de LP depuis le rang enregistré (None si inconnu). Pas de variation si les
+        rangs ont été remis à zéro entre-temps. `games` : classées jouées depuis ce rang."""
         try:
             new = await cache.rank(player.puuid, queue_id)
         except RiotAPIError as exc:
@@ -635,7 +706,8 @@ class TrackingCog(commands.Cog):
             return None
         if new is None:
             return None
-        return LpChange(_stored_rank(player, queue_id), new)
+        old = _stored_rank(player, queue_id)
+        return LpChange(None if season_reset(old, new, games) else old, new)
 
     async def _send_match_alert(
         self,
@@ -853,11 +925,29 @@ class TrackingCog(commands.Cog):
         lang: str = DEFAULT_LANGUAGE,
         queue_id: int = QUEUE_RANKED_SOLO,
         champion: str | None = None,
-    ) -> None:
+        games: int = 1,
+    ) -> bool:
+        """Annonce la montée ou la descente et enregistre le rang. True si les rangs ont été remis à zéro
+        (nouvelle saison) : ce n'est pas une descente, rien n'est annoncé."""
         new = await cache.rank(player.puuid, queue_id)
         if new is None:
-            return
+            return False
         old = _stored_rank(player, queue_id)
+        if old is not None and season_reset(old, new, games):
+            # Normalement déjà enregistré, sauf si le bot était arrêté à la fin de la saison.
+            missing = self.bot.db.season_rank(SEASON, player.puuid, queue_id) is None
+            if missing and datetime.now(TIMEZONE) < SEASON_FORGOTTEN:
+                self.bot.db.save_season_rank(SEASON, player.puuid, queue_id, old)
+            _save_rank(self.bot.db, player, queue_id, new, games)
+            log_event(
+                "season_reset",
+                guild_id=player.guild_id,
+                player=player.ref.display,
+                queue_id=queue_id,
+                old=f"{old.tier} {old.division}",
+                new=f"{new.tier} {new.division}",
+            )
+            return True
 
         change = detect_rank_change(player.ref, old, new, queue_id)
         # Le rang visé : l'alerte d'objectif, juste après, dit la même chose en mieux.
@@ -866,7 +956,9 @@ class TrackingCog(commands.Cog):
             await self._send_rank_change(change, channel, lang, index, champion)
 
         if old != new:
-            _save_rank(self.bot.db, player, queue_id, new)
+            _save_rank(self.bot.db, player, queue_id, new, games)
+        _save_season_rank(self.bot.db, player.puuid, queue_id, new)
+        return False
 
     def _reaches_goal(self, player: TrackedPlayer, change: RankChange, lang: str) -> bool:
         """La montée mène exactement au rang de l'objectif en cours (au-delà, les deux alertes sont utiles)."""
@@ -880,9 +972,16 @@ class TrackingCog(commands.Cog):
         return goal.status == GoalStatus.ACTIVE and short_label(target, lang) == short_label(change.new, lang)
 
     async def _check_goal(
-        self, player: TrackedPlayer, channel: Any, lang: str = DEFAULT_LANGUAGE, champion: str | None = None
+        self,
+        player: TrackedPlayer,
+        channel: Any,
+        lang: str = DEFAULT_LANGUAGE,
+        champion: str | None = None,
+        new_season: bool = False,
     ) -> None:
-        """Après une classée : objectif atteint ou tout proche → alerte (avec mention du membre lié)."""
+        """Après une classée : objectif atteint ou tout proche → alerte (avec mention du membre lié).
+
+        `new_season` : les rangs viennent d'être remis à zéro, la progression repart du nouveau rang."""
         db = self.bot.db
         row = db.get_goal(player.puuid, player.guild_id)
         if row is None:
@@ -893,10 +992,13 @@ class TrackingCog(commands.Cog):
         now = int(time.time())
         current = player_rank(player)
         updates: dict[str, object] = {"last_played_at": now}
-        if goal.start_lp is None and current is not None:
-            # Objectif fixé sans être classé : le départ est la première classée.
+        if (goal.start_lp is None or new_season) and current is not None:
+            # Objectif fixé sans être classé, ou nouvelle saison : le départ est la première classée.
             updates["start_lp"] = total_lp(current)
             goal = replace(goal, start_lp=total_lp(current))
+        if new_season:
+            updates.update(last_lp=total_lp(current), close_alert_sent=0)
+            goal = replace(goal, close_alert_sent=False)
 
         progress = evaluate(goal, current, datetime.now(TIMEZONE))
         key = None
@@ -965,10 +1067,21 @@ def _stored_rank(player: TrackedPlayer, queue_id: int = QUEUE_RANKED_SOLO) -> Ra
     return Rank(tier, division, lp)
 
 
-def _save_rank(db: Database, player: TrackedPlayer, queue_id: int, rank: Rank) -> None:
-    """Enregistre le rang d'une file, en base (et dans la courbe de /profile) et sur le joueur du cycle."""
+def _save_season_rank(db: Database, puuid: str, queue_id: int, rank: Rank) -> None:
+    """Met à jour le rang final de la saison, sauf avec un rang déjà remis à zéro."""
+    saved, now = db.season_rank(SEASON, puuid, queue_id), datetime.now(TIMEZONE)
+    # Jamais classé avant la fin : un rang relevé après est celui de la nouvelle saison.
+    if now < SEASON_END if saved is None else now < SEASON_SAVE_UNTIL and not is_newer_season(saved, rank):
+        db.save_season_rank(SEASON, puuid, queue_id, rank)
+
+
+def _save_rank(db: Database, player: TrackedPlayer, queue_id: int, rank: Rank, games: int = 1) -> None:
+    """Enregistre le rang d'une file, en base (et dans la courbe de /profile) et sur le joueur du cycle.
+    `games` : classées jouées depuis le rang précédent."""
     if queue_id == QUEUE_RANKED_SOLO and rank.total_lp is not None:
-        db.record_lp(player.puuid, queue_id, rank.total_lp, int(time.time()))
+        points = db.lp_history(player.puuid, queue_id)
+        new_season = bool(points) and season_reset(rank_from_total(points[-1].total), rank, games)
+        db.record_lp(player.puuid, queue_id, rank.total_lp, int(time.time()), new_season)
     if queue_id == QUEUE_RANKED_FLEX:
         db.update_flex_rank(player.puuid, player.guild_id, rank.tier, rank.division, rank.lp)
         player.flex_tier, player.flex_rank, player.flex_lp = rank.tier, rank.division, rank.lp

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from i18n import DEFAULT_LANGUAGE, has, t, variant
@@ -56,7 +56,10 @@ def ranks_from_entries(entries: list[dict[str, Any]]) -> dict[int, Rank]:
     ranks = {}
     for queue_id in LEAGUE_QUEUE_TYPES:
         if (entry := find_queue(entries, queue_id)) is not None:
-            ranks[queue_id] = Rank(entry.get("tier", ""), entry.get("rank", ""), entry.get("leaguePoints"))
+            games = entry["wins"] + entry["losses"] if "wins" in entry and "losses" in entry else None
+            ranks[queue_id] = Rank(
+                entry.get("tier", ""), entry.get("rank", ""), entry.get("leaguePoints"), games
+            )
     return ranks
 
 
@@ -65,6 +68,7 @@ class Rank:
     tier: str
     division: str
     lp: int | None = None
+    season_games: int | None = field(default=None, compare=False)  # classées jouées cette saison
 
     def label(self, lang: str) -> str:
         """« Or II » / « Gold II »."""

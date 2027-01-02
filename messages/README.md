@@ -18,7 +18,7 @@ Les messages qui reviennent souvent (alertes, objectifs, récaps de session) ont
 
 | Contexte | Quand | Exemple |
 | --- | --- | --- |
-| `_ranked` | Classée, joueur classé (pas en placements). `session_*` : que des classées, et des LP dans le sens du bilan | « Les LP sont partis » |
+| `_ranked` | Classée, LP gagnés ou perdus connus (pas en placements ni au début d'une saison). `session_*` : que des classées, et des LP dans le sens du bilan | « Les LP sont partis » |
 | `_aram` | ARAM | « Reroll claqué » |
 | `_arena` | Arène (« gagné » = top 4). **Remplace** `<clé>.txt` : ni équipe d'en face, ni mates. Au moins 15 formulations | « Augment diff » |
 | `_first` | `game_started*` : première partie depuis au moins 6 h | « Zéro warm-up » |
