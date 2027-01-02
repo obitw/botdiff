@@ -24,7 +24,7 @@ Pas d'alerte pour les parties personnalisées, l'entraînement et les tutoriels.
 
 Sous l'alerte en game, deux boutons permettent de voter : **Win** ou **Lose** (**Bleus** ou **Rouges** si les joueurs suivis s'affrontent). Un seul vote par personne et par partie, jusqu'à la fin de la partie. L'alerte de fin dit qui avait raison.
 
-Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n'y a pas de mise : une erreur ne coûte rien. Les remakes et l'Arène ne comptent pas, et un membre lié à son compte ne peut pas voter sur sa propre partie.
+Un bon prono rapporte **1 point**, ou **2** si la majorité s'est trompée. Il n'y a pas de mise : une erreur ne coûte rien. Les remakes et l'Arène ne comptent pas, pas plus que l'ARAM du chaos et League Classic, dont Riot cache le résultat (pas d'alerte de fin non plus), et un membre lié à son compte ne peut pas voter sur sa propre partie.
 
 `/pronos` affiche le classement du serveur. [`/settings`](commands.md#settings) permet de couper les pronos.
 

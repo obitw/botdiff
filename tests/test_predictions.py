@@ -64,6 +64,18 @@ def test_parties_ouvertes_aux_votes() -> None:
     assert prediction_view(1, set()) is None
 
 
+@pytest.mark.parametrize(("queue", "buttons"), [(450, 2), (2400, 0), (4310, 0)])
+async def test_pas_de_vote_si_riot_cache_le_resultat(
+    tracked_bot, tracking, riot, channel, queue, buttons
+) -> None:
+    """ARAM du chaos, League Classic : l'alerte de début part quand même, sans boutons."""
+    await tracking.run_cycle()
+    riot.live_games[PA] = make_live_game(GAME, [(PA, AHRI, 100)], queue=queue)
+    await tracking.run_cycle()
+    assert len(channel.sent) == 1
+    assert len(buttons_of(channel.sent[-1])) == buttons
+
+
 def test_vainqueur() -> None:
     assert winning_team(Match.from_api(MATCHES["EUW1_200"])) == 100
     assert winning_team(Match.from_api(MATCHES["EUW1_301"])) is None  # aucun gagnant connu

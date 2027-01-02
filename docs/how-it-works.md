@@ -24,7 +24,7 @@ No alert for custom games, the practice tool and tutorials. [`/settings`](comman
 
 Two buttons under the game started alert let you vote: **Win** or **Lose** (**Blue** or **Red** if the tracked players face each other). One vote per person and per game, until the game ends. The end-of-game alert says who was right.
 
-A right call earns **1 point**, or **2** if the majority was wrong. Nothing is staked: a wrong call costs nothing. Remakes and Arena don't count, and a member linked to their account can't vote on their own game.
+A right call earns **1 point**, or **2** if the majority was wrong. Nothing is staked: a wrong call costs nothing. Remakes and Arena don't count, nor do ARAM: Mayhem and League Classic, whose results Riot hides (no end-of-game alert either), and a member linked to their account can't vote on their own game.
 
 `/pronos` shows the server's ranking. [`/settings`](commands.md#settings) turns predictions off.
 

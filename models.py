@@ -17,6 +17,9 @@ RANKED_QUEUES = frozenset({QUEUE_RANKED_SOLO, QUEUE_RANKED_FLEX})
 MODE_RANKED, MODE_ARAM, MODE_ARENA = "ranked", "aram", "arena"
 ARAM_QUEUES = frozenset({100, 450, 720, 2400})  # ARAM, ARAM Clash, ARAM du chaos
 ARENA_QUEUES = frozenset({1700, 1710, 1750})
+# Riot ne publie jamais ces parties une fois finies (absentes de l'historique, 403 par leur ID) : ARAM du chaos
+# et League Classic. Le bot les voit commencer, mais ne saura pas qui a gagné.
+HIDDEN_RESULT_QUEUES = frozenset({2400, *range(4300, 4322)})
 # En Arène, les 4 premières places (sur 8 équipes) comptent comme une victoire.
 ARENA_WIN_PLACEMENT = 4
 
@@ -375,6 +378,10 @@ class LiveGame:
     @property
     def mode(self) -> str | None:
         return game_mode_of(self.queue_id, self.game_mode)
+
+    @property
+    def result_hidden(self) -> bool:
+        return self.queue_id in HIDDEN_RESULT_QUEUES
 
     @property
     def worth_an_alert(self) -> bool:
