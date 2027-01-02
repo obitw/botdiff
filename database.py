@@ -983,11 +983,14 @@ class Database:
         return [YearGame(**{**dict(r), "win": bool(r["win"])}) for r in rows]
 
     def year_progress(self, guild_id: int, year: int) -> dict[str, tuple[int, int] | None]:
-        """PUUID des joueurs du serveur → (parties récupérées, restantes), None si la liste n'est pas connue."""
+        """PUUID des joueurs du serveur → (parties récupérées, restantes), None si la liste n'est pas connue.
+
+        Une partie en échec n'est plus attendue : son nouvel essai passe après celles de tous les serveurs.
+        """
         rows = self.conn.execute(
             "SELECT p.puuid, l.puuid IS NOT NULL AS listed,"
             " (SELECT COUNT(*) FROM year_games g WHERE g.puuid = p.puuid) AS done,"
-            " (SELECT COUNT(*) FROM year_pending w WHERE w.puuid = p.puuid) AS pending"
+            " (SELECT COUNT(*) FROM year_pending w WHERE w.puuid = p.puuid AND w.attempts = 0) AS pending"
             " FROM tracked_players p LEFT JOIN year_listed l ON l.puuid = p.puuid AND l.year = ?"
             " WHERE p.guild_id=? ORDER BY p.rowid",
             (year, guild_id),

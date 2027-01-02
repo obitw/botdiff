@@ -69,7 +69,7 @@ def _row(player: PlayerYear, lang: str) -> SeasonRow:
 async def build_recap_cards(
     recap: Recap, year: int, lang: str = DEFAULT_LANGUAGE, missing: int = 0
 ) -> tuple[list[discord.Embed], list[discord.File]]:
-    """`missing` : joueurs ajoutés depuis, dont l'historique n'est pas encore récupéré."""
+    """`missing` : joueurs laissés de côté, dont l'historique n'est pas encore récupéré."""
     title, season = t(lang, "recap_title", year=year), t(lang, "recap_ranks_title")
     stats = [
         Stat(t(lang, "recap_games"), number(recap.games, lang)),

@@ -276,21 +276,21 @@ class CommandsCog(GoalCommands, commands.Cog):
         progress = db.year_progress(guild_id, YEAR)
         if not progress:
             raise UserFacingError("list_empty")
-        known = {puuid: games for puuid, games in progress.items() if games is not None}
-        pending = sum(left for _, left in known.values())
-        if pending or not known:
-            total = pending + sum(done for done, _ in known.values())
-            percent = 100 * (total - pending) // total if total else 0
-            raise UserFacingError("recap_not_ready", year=YEAR, percent=percent)
-        # Ajoutés depuis la dernière nuit, ou introuvables chez Riot : le récap se fait sans eux.
-        players = [p.ref for p in db.list_players(guild_id) if p.puuid in known]
+        # Le récap se fait sans les joueurs incomplets (ajoutés depuis peu, introuvables), s'ils sont minoritaires.
+        ready = {puuid for puuid, games in progress.items() if games is not None and not games[1]}
+        missing = len(progress) - len(ready)
+        players = [p.ref for p in db.list_players(guild_id) if p.puuid in ready]
         queues = QUEUE_RANKED_SOLO, QUEUE_RANKED_FLEX
         ranks = {p.puuid: tuple(db.season_rank(SEASON, p.puuid, q) for q in queues) for p in players}
         result = compute_recap(players, db.year_games(guild_id, YEAR_START, YEAR_END), ranks)
+        if missing > len(ready) or (missing and not result.games):
+            shares = [done / (done + left) if left else 1 for done, left in filter(None, progress.values())]
+            percent = int(100 * sum(shares) / len(progress))
+            raise UserFacingError("recap_not_ready", year=YEAR, percent=percent)
         if not result.games:
             raise UserFacingError("recap_empty", year=YEAR)
         await interaction.response.defer(thinking=True)
-        embeds, files = await build_recap_cards(result, YEAR, lang, missing=len(progress) - len(known))
+        embeds, files = await build_recap_cards(result, YEAR, lang, missing=missing)
         await interaction.followup.send(**card_message(embeds, files))
 
     @app_commands.guild_only()

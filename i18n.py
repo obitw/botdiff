@@ -463,8 +463,8 @@ MESSAGES: dict[str, dict[str, str]] = {
     "recap_ranks_title": {"fr": "Rangs de fin de saison", "en": "End-of-season ranks"},
     "recap_record": {"fr": "{games} games · {winrate}", "en": "{games} games · {winrate}"},
     "recap_missing": {
-        "fr": "Sans compter {count} joueur(s), dont les games arrivent la nuit prochaine.",
-        "en": "Not counting {count} player(s), whose games will be fetched tonight.",
+        "fr": "Sans compter {count} joueur(s), dont les games ne sont pas encore récupérées.",
+        "en": "Not counting {count} player(s), whose games aren't fetched yet.",
     },
     "recap_not_ready": {
         "fr": "Le récap {year} n'est pas prêt : {percent} % des games récupérées. Ça avance chaque nuit.",

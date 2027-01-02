@@ -202,9 +202,9 @@ async def test_moitie_du_quota(monkeypatch) -> None:
         pauses.append(seconds)
         shared._calls.clear()  # le suivi en direct s'est calmé
 
-    for _ in range(16):
+    for _ in range(19):
         await shared.acquire()
-    assert shared.load() == pytest.approx(0.8)
+    assert shared.load() == pytest.approx(0.95)
     monkeypatch.setattr(asyncio, "sleep", sleep)
     await quota.wait()
     assert pauses == [year_history.BUSY_PAUSE_S]
@@ -293,7 +293,18 @@ async def test_recap_pas_pret(tracked_bot, cmds, db, year_riot) -> None:
     for i in range(4):
         year_riot.add(f"EUW1_{i}", make_participant(PA, 100, True))
     await YearHistory(year_riot, db).run(steps(2 + 1))
-    assert "25 %" in (await recap(tracked_bot, cmds))["content"]
+    # Alice : 1 partie sur 4. Bob, sans partie, est complet, mais un récap vide n'aurait pas de sens.
+    assert "62 %" in (await recap(tracked_bot, cmds))["content"]
+
+
+async def test_partie_en_echec_n_est_pas_attendue(tracked_bot, cmds, db, year_riot) -> None:
+    for i in range(2):
+        year_riot.add(f"EUW1_{i}", make_participant(PA, 100, True))
+    year_riot.fail["EUW1_0"] = RiotAPIError(500, "boom")
+    await YearHistory(year_riot, db).run(steps(2 + 2))
+    assert db.year_pending_count() == 1  # sera réessayée
+    message = await recap(tracked_bot, cmds)
+    assert files_of(message) == ["recap.png", "season.png"] and texts_of(message) == []
 
 
 async def test_joueur_ajoute_apres_coup(tracked_bot, cmds, db, year_riot) -> None:
@@ -302,6 +313,14 @@ async def test_joueur_ajoute_apres_coup(tracked_bot, cmds, db, year_riot) -> Non
     db.add_player("Chloe", "EUW", "puuid-C", GUILD_ID)
     (footer,) = texts_of(await recap(tracked_bot, cmds))
     assert "Sans compter 1 joueur(s)" in footer
+
+    # Ses parties sont maintenant dans la file, derrière celles des autres serveurs.
+    year_riot.add("EUW1_2", make_participant("puuid-C", 100, True))
+    await YearHistory(year_riot, db).run(steps(1))
+    assert db.year_progress(GUILD_ID, YEAR)["puuid-C"] == (0, 1)
+    message = await recap(tracked_bot, cmds)
+    assert "Sans compter 1 joueur(s)" in texts_of(message)[0]
+    assert "1 games" in embeds_of(message)[0].description
 
 
 async def test_recap_vide(tracked_bot, cmds, db, year_riot) -> None:

@@ -30,7 +30,7 @@ YEAR_END = int(datetime(YEAR + 1, 1, 1, tzinfo=TIMEZONE).timestamp())
 NIGHT_HOURS = range(1, 8)  # de 1 h à 8 h
 PAGE = 100  # maximum de Riot
 QUOTA_SHARE = 2  # la moitié du quota de la clé
-BUSY = 0.8  # au-delà, le suivi en direct a besoin de ce qui reste
+BUSY = 0.95  # au-delà, le suivi en direct a besoin de ce qui reste (80 joueurs en prennent déjà 80 %)
 BUSY_PAUSE_S = 2
 MAX_ATTEMPTS = 5  # partie que Riot n'arrive pas à donner : abandonnée
 ERROR_PAUSE_S = 60
