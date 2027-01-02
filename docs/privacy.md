@@ -4,7 +4,7 @@ description: What BotDiff stores, why, for how long, and how to have it deleted.
 
 # Privacy Policy
 
-*Last updated: December 31, 2026*
+*Last updated: January 2, 2027*
 
 This page covers the public BotDiff bot and this website. BotDiff is run by its contributors ("we"). Its [source code](https://github.com/obitw/botdiff) is public, so everything below can be checked. If someone else hosts their own copy of the bot, they are responsible for it, not us.
 

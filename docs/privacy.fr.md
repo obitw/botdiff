@@ -4,7 +4,7 @@ description: Ce que BotDiff enregistre, pourquoi, combien de temps, et comment l
 
 # Politique de confidentialité
 
-*Dernière mise à jour : 31 décembre 2026*
+*Dernière mise à jour : 2 janvier 2027*
 
 Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses contributeurs (« nous »). Son [code source](https://github.com/obitw/botdiff) est public : tout ce qui suit peut être vérifié. Si quelqu'un héberge sa propre copie du bot, c'est cette personne qui en est responsable, pas nous.
 
