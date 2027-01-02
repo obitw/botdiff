@@ -9,7 +9,7 @@ from discord import app_commands
 
 from cogs.commands import CommandsCog
 from embeds.example import EXAMPLE_MATCH, EXAMPLE_PLAYER, example_session
-from embeds.example_alerts import ANIMATED_ALERTS, BUILDERS, SERVER_ALERTS
+from embeds.example_alerts import BUILDERS, SERVER_ALERTS
 from embeds.help import build_help_embed
 from embeds.views import MatchDetailsButton
 
@@ -141,8 +141,8 @@ FILES = {
 
 
 def test_chaque_choix_a_son_exemple() -> None:
-    assert set(KINDS) == {*BUILDERS, "animations"}
-    assert set(ANIMATED_ALERTS) | SERVER_ALERTS <= set(BUILDERS)
+    assert set(KINDS) == set(BUILDERS)
+    assert SERVER_ALERTS <= set(BUILDERS)
 
 
 @pytest.mark.parametrize("lang", ["fr", "en"])
@@ -167,10 +167,3 @@ async def test_alerte_fictive_au_nom_d_un_vrai_joueur(tracked_bot, cmds, riot, d
     it = FakeInteraction(tracked_bot)
     await invoke(cmds, cmds.test_alert, it, "Alice", "EUW", app_commands.Choice(name="x", value="rank_up"))
     assert "<@42>" in it.sent[0]["content"] and "BotDiff" not in it.sent[0]["content"]
-
-
-async def test_toutes_les_animations(bot, cmds, no_riot) -> None:
-    it = FakeInteraction(bot)
-    await invoke(cmds, cmds.test_alert, it, None, None, app_commands.Choice(name="x", value="animations"))
-    assert len(it.sent) == len(ANIMATED_ALERTS)
-    assert all(files_of(msg)[0].endswith(".webp") for msg in it.sent)

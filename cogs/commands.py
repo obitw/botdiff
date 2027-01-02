@@ -18,7 +18,7 @@ from cogs.goals import GoalCommands
 from database import GUILD_OPTIONS, TrackedPlayer
 from embeds import utils as embed_utils
 from embeds.example import EXAMPLE_ICON_ID, EXAMPLE_PLAYER
-from embeds.example_alerts import ANIMATED_ALERTS, SERVER_ALERTS, Context, build_example
+from embeds.example_alerts import SERVER_ALERTS, Context, build_example
 from embeds.help import HelpView, build_help_embed
 from embeds.leaderboard import build_week_cards
 from embeds.match import alert_text, build_match_embed
@@ -398,7 +398,6 @@ class CommandsCog(GoalCommands, commands.Cog):
             app_commands.Choice(name=_("Daily LP recap"), value="daily_lp"),
             app_commands.Choice(name=_("Weekly leaderboard"), value="leaderboard"),
             app_commands.Choice(name=_("Daily goal check"), value="goals"),
-            app_commands.Choice(name=_("All animations"), value="animations"),
         ]
     )
     @app_commands.default_permissions(manage_guild=True)
@@ -471,29 +470,24 @@ class CommandsCog(GoalCommands, commands.Cog):
     ) -> None:
         """Alerte d'exemple (partie fictive, et joueur aussi par défaut), précédée d'une ligne qui le dit.
 
-        `kind` : une des alertes de example_alerts.py, ou « animations » pour toutes celles qui bougent.
+        `kind` : une des alertes de example_alerts.py.
         """
         assert interaction.guild_id is not None
         icon_id = EXAMPLE_ICON_ID if player is None else None
         ref = player or EXAMPLE_PLAYER
-        player_sender = await self._test_sender(interaction, ref, icon_id)
-        answered = False
-        for name in ANIMATED_ALERTS if kind == "animations" else (kind,):
-            sender = None if name in SERVER_ALERTS else player_sender
-            signed = sender is not None  # la ligne part alors à part, en réponse à la commande
-            example = await build_example(
-                name, Context(ref, interaction.guild_id, self.bot.variants, lang, signed)
-            )
-            text = example.text
-            if not signed:
-                text = f"{notice}\n\n{text}" if text else notice
-            message = card_message(example.embeds, example.files, example.view, text)
-            if sender is not None and await self.bot.senders.send(sender, "l'alerte de test", **message):
-                continue
-            await interaction.followup.send(**message)
-            answered = True
-        if not answered:
+        sender = None if kind in SERVER_ALERTS else await self._test_sender(interaction, ref, icon_id)
+        signed = sender is not None  # la ligne part alors à part, en réponse à la commande
+        example = await build_example(
+            kind, Context(ref, interaction.guild_id, self.bot.variants, lang, signed)
+        )
+        text = example.text
+        if not signed:
+            text = f"{notice}\n\n{text}" if text else notice
+        message = card_message(example.embeds, example.files, example.view, text)
+        if sender is not None and await self.bot.senders.send(sender, "l'alerte de test", **message):
             await interaction.followup.send(notice)
+            return
+        await interaction.followup.send(**message)
 
     async def _test_session(self, interaction: discord.Interaction, player: PlayerRef, lang: str) -> None:
         """Récap de la dernière session du joueur (même en cours), d'après ses parties chez Riot."""

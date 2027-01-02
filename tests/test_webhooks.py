@@ -196,12 +196,12 @@ async def test_test_alert_exemple_au_nom_du_joueur(
     assert [m["content"] for m in it.sent] == ["🧪 Exemple, avec des données fictives."]
 
 
-async def test_test_alert_toutes_les_animations(tracked_bot, cmds, hooked) -> None:
-    """Au nom du joueur, sauf le classement, qui vient du bot (et sert de réponse)."""
+async def test_test_alert_du_serveur(tracked_bot, cmds, hooked) -> None:
+    """Le classement vient du bot, pas d'un joueur : il sert de réponse à la commande."""
     it = FakeInteraction(tracked_bot)
-    choice = app_commands.Choice(name="All animations", value="animations")
+    choice = app_commands.Choice(name="Weekly leaderboard", value="leaderboard")
     await invoke(cmds, cmds.test_alert, it, None, None, choice)
-    assert len(hooked.sent) == 5
+    assert hooked.sent == []
     assert [files_of(m)[0] for m in it.sent] == ["leaderboard.webp"]
 
 

@@ -13,5 +13,7 @@ COPY . .
 RUN mkdir -p /app/data && chown botdiff:botdiff /app/data
 
 ENV PYTHONUNBUFFERED=1
+# Moins de réserves de mémoire gardées par chaque fil : les cartes se dessinent dans plusieurs fils.
+ENV MALLOC_ARENA_MAX=2
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
 CMD ["python", "main.py"]
