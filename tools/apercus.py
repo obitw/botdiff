@@ -86,6 +86,7 @@ HOME_CARDS = {
 FILMS: dict[tuple[str, str], Path] = {}  # (langue, capture) → son animation, jouée dans la capture
 FILM_COLOR = (255, 0, 255)  # sa place dans la page capturée
 CARD_RADIUS = 8  # voir CSS
+FILM_HOLD = 3000  # ms sur la carte finale, avant que l'animation recommence
 HOME_FILM_WIDTH = 800  # animations de la page d'accueil : assez net, et 1 Mo environ
 ONLY: set[str] = set()  # captures demandées ; vide : toutes
 
@@ -436,6 +437,8 @@ def lp_history(now: int) -> LpHistory:
 
 
 def save_film(path: Path, frames: list[Image.Image], durations: list[int]) -> None:
+    """Le bot s'arrête plus longtemps sur la carte finale ; sur le site, on croirait l'animation terminée."""
+    durations = [*durations[:-1], min(durations[-1], FILM_HOLD)]
     frames[0].save(
         path,
         "WEBP",
