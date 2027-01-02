@@ -107,6 +107,21 @@ jobs:
                  du titre, qui décide de la version (`!` si un changement est incompatible).
             4. Essaie de démontrer que chaque problème trouvé est faux, en relisant le code concerné. Ne garde
                que ceux que tu peux prouver par un scénario précis : telle entrée, tel état, tel résultat.
+            5. Garde seulement ce qui vaut un nouveau push. Pour chaque problème, demande-toi :
+               - est-ce que ça arrivera vraiment, sur un bot public de taille modeste, dans les mois qui viennent ?
+               - si ça arrive, est-ce que quelqu'un sera gêné, et est-ce que ça dure ?
+               Un cas qui demande deux événements rares en même temps (une panne de Riot pendant un changement
+               de clé, deux gérants qui lancent la même commande à la même seconde) ne se signale pas. Un
+               défaut d'affichage qui disparaît tout seul ou au redémarrage non plus.
+               Exception : perte de données, faille de sécurité, bot arrêté ou alertes coupées pour tous les
+               serveurs se signalent même si c'est rare, tant que le scénario est réaliste.
+
+            Si `.review/comments.md` contient déjà ton résumé, la PR a déjà été relue, au commit indiqué à la
+            fin de ce résumé. Regarde alors seulement :
+            - si tes remarques précédentes sont corrigées ;
+            - si les changements faits depuis (`git log -p <commit>..HEAD`) cassent quelque chose.
+            Sur le reste, que tu as déjà relu, ne signale plus que du 🔴 : pas de nouveau 🟡 à chaque push. Si
+            ce commit n'existe plus, relis toute la PR.
 
             Ne signale pas : le style, ce que ruff ou les tests voient déjà, les goûts personnels, les bugs
             d'avant la PR (sauf si elle les aggrave), les « il faudrait vérifier que ». Une PR sans problème
@@ -114,7 +129,9 @@ jobs:
 
             Pour chaque problème, un commentaire sur la ligne en cause avec `create_inline_comment` et
             `confirmed: true` :
-            - commence par 🔴 (à corriger avant de merger) ou 🟡 (mineur) ;
+            - commence par 🔴 (à corriger avant de merger : un bug que des utilisateurs verront en usage normal,
+              ou l'une des exceptions du point 5) ou 🟡 (mineur : peu gênant, mais ça arrivera) ;
+            - trois 🟡 au plus par review, les plus utiles ;
             - en français simple, trois phrases au plus : ce qui casse, dans quel cas, comment corriger ;
             - un bloc `suggestion` seulement s'il corrige tout à lui seul ;
             - un seul commentaire par problème, même s'il apparaît à plusieurs endroits ;
