@@ -144,7 +144,6 @@ def test_mode_wal_et_sauvegarde(tmp_path) -> None:
     database.add_player("Alice", "EUW", "puuid-wal", 1)
     assert (tmp_path / "wal.db-wal").exists()  # écriture pas encore reportée dans le fichier principal
     backup = make_backup(database, datetime(2026, 12, 3, 12, 0))
-    assert backup.players == 1
     # la sauvegarde reste un fichier SQLite classique, restaurable en mémoire
     import gzip
     import sqlite3

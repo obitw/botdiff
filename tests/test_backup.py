@@ -52,12 +52,12 @@ def test_sauvegarde_complete_et_restaurable(tracked_bot, db) -> None:
     backup = make_backup(db, datetime(2026, 12, 3, 4, 0, tzinfo=TIMEZONE))
 
     assert backup.filename == "botdiff-2026-12-03-0400.db.gz"
-    assert (backup.players, backup.guilds, backup.games) == (2, 1, 1)
 
     restored = sqlite3.connect(":memory:")
     restored.deserialize(gzip.decompress(backup.data))
     puuids = {row[0] for row in restored.execute("SELECT puuid FROM tracked_players")}
     assert puuids == {PA, PB}
+    assert restored.execute("SELECT COUNT(*) FROM match_results").fetchone()[0] == 1
     assert restored.execute("PRAGMA user_version").fetchone()[0] == db.schema_version
 
 
@@ -67,7 +67,7 @@ async def test_envoi_dans_le_salon(tracked_bot, webhook) -> None:
 
     (sent,) = webhook.sent
     assert webhook.urls == [WEBHOOK]
-    assert sent["content"].startswith("💾 **Sauvegarde quotidienne** · 2 joueur(s) suivi(s) sur 1 serveur(s)")
+    assert sent["content"] == "💾 **Sauvegarde quotidienne**"
     assert sent["file"].filename.endswith(".db.gz")
     assert "username" not in sent  # nom et avatar : ceux du webhook, réglés dans Discord
 
