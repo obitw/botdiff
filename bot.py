@@ -20,8 +20,10 @@ from embeds import images
 from embeds import utils as embed_utils
 from embeds.predictions import PredictionButton
 from embeds.views import ClaimButton, MatchDetailsButton, ProfileButton
+from emojis import Emojis
 from i18n import DEFAULT_LANGUAGE, CommandTranslator, VariantPicker, language_of_locale
 from lolalytics import Lolalytics
+from panel import Panels
 from riot_api import RiotAPI
 from storage import storage_report
 from webhooks import PlayerSenders
@@ -57,6 +59,10 @@ class BotDiff(commands.Bot):
         self.variants = VariantPicker()
         # Alertes envoyées au nom du joueur.
         self.senders = PlayerSenders(self)
+        # Petites icônes dans le texte (champions, rangs).
+        self.icons = Emojis(self)
+        # Panneau de chaque serveur, modifié à chaque cycle de suivi.
+        self.panels = Panels(self)
 
     async def setup_hook(self) -> None:
         # Avant la connexion à Discord : aucune commande ni boucle ne tourne pendant le remplacement des PUUID.

@@ -58,6 +58,10 @@ On the **4th loss in a row**, the game alert opens with a tilt animation, only o
 
 ![Tilt alert](images/tilt.webp){ width="560" loading="lazy" }
 
+## Live panel
+
+[`/setup_panel`](commands.md#setup_panel-live-panel) posts a message that the bot updates **every 2 minutes**: who is in game (champion, queue, since when), and the server's **Solo/Duo** ranking with the LP gained or lost today.
+
 ## Session recap
 
 Two hours after a player's last ranked or normal game, the bot sums up their session: games, LP, time played and a verdict ("should have stopped", comeback…).

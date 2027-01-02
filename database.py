@@ -9,6 +9,7 @@ Tables :
   • goals            – objectif de rang de chaque compte suivi (voir goals.py)
   • live_alerts      – alertes de début de partie, auxquelles l'alerte de fin répond
   • predictions      – pronos des membres sur les parties en cours (voir predictions.py)
+  • panels           – panneau de chaque serveur : salon et message (/setup_panel, voir panel.py)
   • lp_history       – LP de chaque compte après ses classées Solo/Duo (courbe de /profile, voir lp_history.py)
 
 tracked_players.session_recap_at : fin de la dernière partie prise en compte par les récaps
@@ -382,6 +383,18 @@ def _migration_18_predictions(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE live_alerts ADD COLUMN ended INTEGER NOT NULL DEFAULT 0")
 
 
+def _migration_19_panels(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS panels (
+            guild_id   INTEGER PRIMARY KEY,
+            channel_id INTEGER NOT NULL,
+            message_id INTEGER NOT NULL
+        )
+        """
+    )
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -402,6 +415,7 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_16_unused,
     _migration_17_live_alerts,
     _migration_18_predictions,
+    _migration_19_panels,
 ]
 
 LIVE_ALERT_KEPT_S = 24 * 3600  # une partie est finie bien avant
@@ -922,6 +936,28 @@ class Database:
     def get_channel(self, guild_id: int) -> int | None:
         row = self.conn.execute("SELECT channel_id FROM config WHERE guild_id=?", (guild_id,)).fetchone()
         return row["channel_id"] if row else None
+
+    # ── Panneau (/setup_panel) ──────────────────────────────
+    def save_panel(self, guild_id: int, channel_id: int, message_id: int) -> None:
+        with self.conn:
+            self.conn.execute(
+                "INSERT OR REPLACE INTO panels (guild_id, channel_id, message_id) VALUES (?, ?, ?)",
+                (guild_id, channel_id, message_id),
+            )
+
+    def get_panel(self, guild_id: int) -> tuple[int, int] | None:
+        """(salon, message) du panneau de ce serveur."""
+        row = self.conn.execute(
+            "SELECT channel_id, message_id FROM panels WHERE guild_id=?", (guild_id,)
+        ).fetchone()
+        return (row["channel_id"], row["message_id"]) if row else None
+
+    def delete_panel(self, guild_id: int) -> None:
+        with self.conn:
+            self.conn.execute("DELETE FROM panels WHERE guild_id=?", (guild_id,))
+
+    def guilds_with_panel(self) -> list[int]:
+        return [r[0] for r in self.conn.execute("SELECT guild_id FROM panels ORDER BY guild_id")]
 
     # ── Langue ──────────────────────────────────────────────
     def set_language(self, guild_id: int, language: str) -> None:

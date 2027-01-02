@@ -18,7 +18,7 @@ VOTE_URL = "https://top.gg/bot/1483480810429485146/vote"
 COMMAND_GROUPS: dict[str, tuple[str, ...]] = {
     "help_group_players": ("add", "remove", "list", "unlink"),
     "help_group_stats": ("history", "profile", "champion", "compare", "leaderboard", "goal", "pronos"),
-    "help_group_admin": ("setup_channel", "language", "settings", "test_alert"),
+    "help_group_admin": ("setup_channel", "setup_panel", "language", "settings", "test_alert"),
 }
 
 

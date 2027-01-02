@@ -28,6 +28,7 @@ riot_api.py           Riot API client: rate limits, cache
 disk_cache.py         disk cache (cache.db)
 lolalytics.py         averages per champion
 predictions.py        predictions: points and ranking
+panel.py              live panel, edited on every cycle
 webhooks.py           alerts sent under the player's name
 key_change.py         Riot API key change
 models.py             game data
@@ -35,6 +36,7 @@ ranks.py, goals.py, sessions.py, leaderboard.py, daily_lp.py, lp_history.py
                       calculations, without Discord or network
 database.py           SQLite database and migrations
 i18n.py, messages/    texts in French and English
+emojis.py             small icons inside texts (the bot's Discord emojis)
 embeds/               messages and cards: one file per message
   draw.py             drawing tools
   pictures.py         card drawing

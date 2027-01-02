@@ -245,6 +245,27 @@ class FakeWebhook:
         return await self.channel.send(content, **kwargs)
 
 
+class FakeMessage:
+    """Message déjà envoyé, retrouvé par son ID (channel.get_partial_message)."""
+
+    def __init__(self, channel: FakeChannel, message_id: int) -> None:
+        self.channel, self.id = channel, message_id
+
+    def _check(self) -> None:
+        if self.channel.edit_error is not None:
+            raise self.channel.edit_error
+        if self.id in self.channel.deleted:
+            raise discord.NotFound(types.SimpleNamespace(status=404, reason="Not Found"), "Unknown Message")
+
+    async def edit(self, **kwargs: Any) -> None:
+        self._check()
+        self.channel.edited.append((self.id, kwargs))
+
+    async def delete(self) -> None:
+        self._check()
+        self.channel.deleted.add(self.id)
+
+
 class FakeChannel:
     def __init__(self, channel_id: int = CHANNEL_ID) -> None:
         self.id = channel_id
@@ -252,6 +273,12 @@ class FakeChannel:
         self.guild = types.SimpleNamespace(me=types.SimpleNamespace(id=BOT_USER_ID))
         self.manage_webhooks = False  # sans la permission, les alertes partent sous le nom du bot
         self.hooks: list[FakeWebhook] = []
+        self.edited: list[tuple[int, dict[str, Any]]] = []  # (ID du message, nouveau contenu)
+        self.deleted: set[int] = set()
+        self.edit_error: Exception | None = None
+
+    def get_partial_message(self, message_id: int) -> FakeMessage:
+        return FakeMessage(self, message_id)
 
     def permissions_for(self, member: Any) -> discord.Permissions:
         return discord.Permissions(manage_webhooks=self.manage_webhooks)
@@ -447,6 +474,18 @@ def bot(riot: FakeRiot, db: Database, channel: FakeChannel, channel_2: FakeChann
     b = BotDiff(riot_api=riot, db=db)
     channels = {CHANNEL_ID: channel, CHANNEL_2: channel_2}
     b.get_channel = channels.get  # type: ignore[method-assign]
+    b.app_emojis = {}  # emojis de l'application : nom → image
+
+    async def fetch_application_emojis() -> list[discord.PartialEmoji]:
+        return [discord.PartialEmoji(name=name, id=i) for i, name in enumerate(b.app_emojis, start=1)]
+
+    async def create_application_emoji(*, name: str, image: bytes) -> discord.PartialEmoji:
+        assert 2 <= len(name) <= 32 and name not in b.app_emojis and len(image) <= 256 * 1024
+        b.app_emojis[name] = image
+        return discord.PartialEmoji(name=name, id=len(b.app_emojis))
+
+    b.fetch_application_emojis = fetch_application_emojis  # type: ignore[method-assign]
+    b.create_application_emoji = create_application_emoji  # type: ignore[method-assign]
     return b
 
 
