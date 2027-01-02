@@ -354,6 +354,20 @@ async def test_icone_refusee_texte_sans_icone(bot, db, monkeypatch) -> None:
     assert tries == ["rank_gold"]  # pas redemandée à chaque cycle
 
 
+async def test_panne_passagere_icone_redemandee(bot, monkeypatch) -> None:
+    create = bot.create_application_emoji
+
+    async def down(**_) -> None:
+        raise discord.DiscordServerError(types.SimpleNamespace(status=503, reason="Unavailable"), "down")
+
+    monkeypatch.setattr(bot, "create_application_emoji", down)
+    assert await bot.icons.load(["Ahri"], []) == {}
+    monkeypatch.setattr(bot, "create_application_emoji", create)
+    assert await bot.icons.load(["Ahri"], []) == {}  # en pause
+    bot.icons._paused_until = 0
+    assert list(await bot.icons.load(["Ahri"], [])) == ["Ahri"]
+
+
 async def test_emojis_trop_lents_n_arretent_pas_le_panneau(bot, monkeypatch) -> None:
     await bot.icons.load(["Ahri"], [])
     monkeypatch.setattr("emojis.TIMEOUT_S", 0.01)

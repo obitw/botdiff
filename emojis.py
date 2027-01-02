@@ -77,6 +77,8 @@ class Emojis:
                 continue
             try:
                 emoji = await self.bot.create_application_emoji(name=name, image=_png(icon))
+            except discord.DiscordServerError:  # panne passagère : nouvel essai après la pause (voir load)
+                raise
             except discord.HTTPException as exc:
                 logger.warning("Emoji %s refusé par Discord : %s", name, exc)
                 self._refused.add(name)
