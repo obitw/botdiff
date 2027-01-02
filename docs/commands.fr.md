@@ -18,6 +18,7 @@ Un Riot ID, c'est un pseudo et un tag : `Faker#T1`. Pour un joueur **déjà suiv
 | `/champion` | Tes stats sur un champion face à la moyenne de ton rang | tout le monde |
 | `/compare` | Deux joueurs face à face | tout le monde |
 | `/leaderboard` | Classement de la semaine | tout le monde |
+| `/recap` | L'année 2026 du serveur en images | tout le monde |
 | `/goal` | Objectifs de rang | voir [Objectifs de rang](#objectifs-de-rang) |
 | `/pronos` | Classement des pronos | tout le monde |
 | `/setup_channel` | Choisir le salon des alertes | gestionnaires |
@@ -117,6 +118,14 @@ Compare le rang et les stats des deux joueurs, sur les classées et les normales
 Voir [ce qui compte](how-it-works.md#classement-de-la-semaine).
 
 ![/leaderboard](images/leaderboard.png){ width="520" }
+
+### `/recap` — l'année du serveur
+
+Parties, winrate, temps de jeu, pentas, awards et rangs finaux de 2026, pour tous les joueurs suivis du serveur. Les classées et les normales comptent, même celles jouées avant l'ajout du joueur.
+
+Le bot récupère les parties chez Riot la nuit : il faut quelques nuits pour que le récap soit prêt. En attendant, la commande affiche où il en est.
+
+![/recap](images/recap.png){ width="520" }
 
 ### `/pronos` — classement des pronos
 

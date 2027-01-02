@@ -451,6 +451,26 @@ MESSAGES: dict[str, dict[str, str]] = {
     "session_record": {"fr": "Bilan", "en": "Record"},
     "session_time": {"fr": "Temps de jeu", "en": "Playtime"},
     "session_champion": {"fr": "Champion", "en": "Champion"},
+    # ── /recap : l'année du serveur ─────────────────────────
+    "recap_title": {"fr": "Récap {year}", "en": "{year} recap"},
+    "recap_games": {"fr": "Games", "en": "Games"},
+    "recap_winrate": {"fr": "Winrate", "en": "Win rate"},
+    "recap_pentas": {"fr": "Pentas", "en": "Pentas"},
+    "recap_streak": {"fr": "Pire série de défaites", "en": "Worst losing streak"},
+    "recap_losses": {"fr": "{count} d'affilée", "en": "{count} in a row"},
+    "recap_most_pentas": {"fr": "Le plus de pentas", "en": "Most pentas"},
+    "recap_most_time": {"fr": "Le plus gros no-life", "en": "Biggest no-lifer"},
+    "recap_ranks_title": {"fr": "Rangs de fin de saison", "en": "End-of-season ranks"},
+    "recap_record": {"fr": "{games} games · {winrate}", "en": "{games} games · {winrate}"},
+    "recap_missing": {
+        "fr": "Sans compter {count} joueur(s), dont les games ne sont pas encore récupérées.",
+        "en": "Not counting {count} player(s), whose games aren't fetched yet.",
+    },
+    "recap_not_ready": {
+        "fr": "Le récap {year} n'est pas prêt : {percent} % des games récupérées. Ça avance chaque nuit.",
+        "en": "The {year} recap isn't ready: {percent}% of the games fetched. More every night.",
+    },
+    "recap_empty": {"fr": "Aucune game en {year}.", "en": "No games in {year}."},
     # ── /champion : stats sur un champion comparées à lolalytics ─
     "champion_unknown": {
         "fr": "Champion inconnu : **{champion}**.",
@@ -745,6 +765,9 @@ COMMAND_TEXTS_FR = {
     "Show the tracked players.": "Afficher la liste des joueurs surveillés.",
     "This week's leaderboard: who played and won the most games.": (
         "Classement de la semaine : qui a joué et gagné le plus de parties."
+    ),
+    "The server's 2026 recap: games, awards and final ranks.": (
+        "Récap 2026 du serveur : games, awards et rangs finaux."
     ),
     "week": "semaine",
     "Week to show (current week by default)": "Semaine à afficher (par défaut, la semaine en cours)",

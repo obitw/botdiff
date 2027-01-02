@@ -104,6 +104,7 @@ See [Installation](docs/installation.md) for the settings.
 | `/champion` | Your stats on a champion against the average at your rank (lolalytics) |
 | `/compare` | Two players face to face |
 | `/leaderboard` | This week's leaderboard |
+| `/recap` | The server's 2026 in pictures |
 | `/goal` | Rank goals: set one, see one, whole server, give up |
 | `/setup_channel` 🔒 | Choose the alert channel |
 | `/setup_panel` 🔒 | Live panel: who is in game, and the server's ranking |

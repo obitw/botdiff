@@ -12,6 +12,8 @@ Tables :
   • panels           – panneau de chaque serveur : salon et message (/setup_panel, voir panel.py)
   • lp_history       – LP de chaque compte après ses classées Solo/Duo (courbe de /profile, voir lp_history.py) ;
                        season_start : premier point d'une nouvelle saison, la courbe repart de là
+  • year_games       – parties de l'année de chaque compte, pour /recap (voir year_history.py) ; year_pending :
+                       celles à récupérer, year_listed : comptes dont la liste des parties est complète
   • season_ranks     – rang final de chaque compte à la fin d'une saison (voir seasons.py)
 
 tracked_players.session_recap_at : fin de la dernière partie prise en compte par les récaps
@@ -32,10 +34,11 @@ from pathlib import Path
 
 from i18n import DEFAULT_LANGUAGE
 from lp_history import LpPoint
-from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, PlayerRef, riot_key
+from models import QUEUE_RANKED_FLEX, QUEUE_RANKED_SOLO, Match, PlayerRef, riot_key
 from predictions import SettledVote, settle
 from ranks import Rank
 from sessions import SessionGame
+from year_recap import YearGame
 
 DATA_DIR = Path(os.getenv("BOTDIFF_DATA_DIR", "/app/data"))
 DB_PATH = DATA_DIR / "botdiff.db"
@@ -416,6 +419,39 @@ def _migration_20_seasons(conn: sqlite3.Connection) -> None:
     conn.execute("ALTER TABLE lp_history ADD COLUMN season_start INTEGER NOT NULL DEFAULT 0")
 
 
+def _migration_21_year_history(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS year_games (
+            puuid    TEXT    NOT NULL,
+            match_id TEXT    NOT NULL,
+            win      INTEGER NOT NULL,
+            deaths   INTEGER NOT NULL,
+            pentas   INTEGER NOT NULL,
+            champion TEXT    NOT NULL,
+            team_id  INTEGER NOT NULL,
+            duration INTEGER NOT NULL,
+            ended_at INTEGER NOT NULL,
+            PRIMARY KEY (puuid, match_id)
+        ) WITHOUT ROWID
+        """
+    )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS year_pending (
+            puuid    TEXT    NOT NULL,
+            match_id TEXT    NOT NULL,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY (match_id, puuid)
+        )
+        """
+    )
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_year_pending_attempts ON year_pending (attempts)")
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS year_listed (puuid TEXT, year INTEGER, PRIMARY KEY (puuid, year))"
+    )
+
+
 # L'index + 1 de chaque migration est la version de schéma qu'elle produit.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_1_initial,
@@ -438,12 +474,22 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _migration_18_predictions,
     _migration_19_panels,
     _migration_20_seasons,
+    _migration_21_year_history,
 ]
 
 LIVE_ALERT_KEPT_S = 24 * 3600  # une partie est finie bien avant
 
 # Tables à mettre à jour quand un PUUID change (un test vérifie qu'il n'en manque pas).
-PUUID_TABLES = ("tracked_players", "match_results", "lp_history", "season_ranks", "goals")
+PUUID_TABLES = (
+    "tracked_players",
+    "match_results",
+    "lp_history",
+    "season_ranks",
+    "year_games",
+    "year_pending",
+    "year_listed",
+    "goals",
+)
 
 _GOAL_COLUMNS = (
     "puuid, guild_id, target_tier, target_division, start_lp, last_lp, deadline,"
@@ -516,6 +562,9 @@ class Database:
             for table, column in (
                 ("lp_history", "puuid"),
                 ("season_ranks", "puuid"),
+                ("year_games", "puuid"),
+                ("year_pending", "puuid"),
+                ("year_listed", "puuid"),
                 ("stale_puuids", "puuid"),
                 ("puuid_aliases", "current_puuid"),
             ):
@@ -866,6 +915,87 @@ class Database:
             (guild_id, start, end),
         ).fetchall()
         return [PlayedGame(**{**dict(r), "win": bool(r["win"])}) for r in rows]
+
+    # ── Historique de l'année (voir year_history.py) ────────
+    def year_unlisted(self, year: int) -> list[str]:
+        """Comptes dont la liste des parties reste à demander."""
+        rows = self.conn.execute(
+            "SELECT puuid FROM tracked_players WHERE puuid NOT IN (SELECT puuid FROM stale_puuids)"
+            " AND puuid NOT IN (SELECT puuid FROM year_listed WHERE year=?) GROUP BY puuid ORDER BY MIN(rowid)",
+            (year,),
+        )
+        return [r[0] for r in rows]
+
+    def year_listed(self, year: int, puuid: str, match_ids: list[str]) -> None:
+        """Note les parties à récupérer. Le compte a pu être retiré pendant la demande."""
+        with self.conn:
+            if not self.conn.execute("SELECT 1 FROM tracked_players WHERE puuid=?", (puuid,)).fetchone():
+                return
+            self.conn.executemany(
+                "INSERT OR IGNORE INTO year_pending (puuid, match_id) SELECT ?1, ?2"
+                " WHERE NOT EXISTS (SELECT 1 FROM year_games WHERE puuid=?1 AND match_id=?2)",
+                [(puuid, match_id) for match_id in match_ids],
+            )
+            self.conn.execute("INSERT OR IGNORE INTO year_listed (puuid, year) VALUES (?, ?)", (puuid, year))
+
+    def year_next_match(self) -> str | None:
+        """Les parties en échec passent après les autres."""
+        row = self.conn.execute(
+            "SELECT match_id FROM year_pending ORDER BY attempts, rowid LIMIT 1"
+        ).fetchone()
+        return row[0] if row else None
+
+    def year_pending_count(self) -> int:
+        return self.conn.execute("SELECT COUNT(DISTINCT match_id) FROM year_pending").fetchone()[0]
+
+    def year_failed(self, match_id: str) -> int:
+        """Compte un échec ; renvoie leur nombre."""
+        with self.conn:
+            self.conn.execute("UPDATE year_pending SET attempts = attempts + 1 WHERE match_id=?", (match_id,))
+        row = self.conn.execute(
+            "SELECT MAX(attempts) FROM year_pending WHERE match_id=?", (match_id,)
+        ).fetchone()
+        return row[0] or 0
+
+    def year_drop(self, match_id: str) -> None:
+        with self.conn:
+            self.conn.execute("DELETE FROM year_pending WHERE match_id=?", (match_id,))
+
+    def year_save(self, match: Match) -> None:
+        """Enregistre la partie pour chaque joueur suivi (sauf remake) : elle n'est plus à récupérer."""
+        tracked = {r[0] for r in self.conn.execute("SELECT puuid FROM tracked_players")}
+        rows = [
+            (p.puuid, match.match_id, int(p.win), p.deaths, p.pentas, p.champion, p.team_id, match.duration,
+             match.ended_at or 0)
+            for p in match.participants
+            if p.puuid in tracked and not match.is_remake(p)
+        ]  # fmt: skip
+        with self.conn:
+            self.conn.executemany("INSERT OR IGNORE INTO year_games VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
+            self.conn.execute("DELETE FROM year_pending WHERE match_id=?", (match.match_id,))
+
+    def year_games(self, guild_id: int, start: int, end: int) -> list[YearGame]:
+        rows = self.conn.execute(
+            "SELECT y.* FROM year_games y JOIN tracked_players p ON p.puuid = y.puuid"
+            " WHERE p.guild_id=? AND y.ended_at >= ? AND y.ended_at < ?",
+            (guild_id, start, end),
+        )
+        return [YearGame(**{**dict(r), "win": bool(r["win"])}) for r in rows]
+
+    def year_progress(self, guild_id: int, year: int) -> dict[str, tuple[int, int] | None]:
+        """PUUID des joueurs du serveur → (parties récupérées, restantes), None si la liste n'est pas connue.
+
+        Une partie en échec n'est plus attendue : son nouvel essai passe après celles de tous les serveurs.
+        """
+        rows = self.conn.execute(
+            "SELECT p.puuid, l.puuid IS NOT NULL AS listed,"
+            " (SELECT COUNT(*) FROM year_games g WHERE g.puuid = p.puuid) AS done,"
+            " (SELECT COUNT(*) FROM year_pending w WHERE w.puuid = p.puuid AND w.attempts = 0) AS pending"
+            " FROM tracked_players p LEFT JOIN year_listed l ON l.puuid = p.puuid AND l.year = ?"
+            " WHERE p.guild_id=? ORDER BY p.rowid",
+            (year, guild_id),
+        )
+        return {r["puuid"]: (r["done"], r["pending"]) if r["listed"] else None for r in rows}
 
     # ── Sessions de jeu ─────────────────────────────────────
     def games_after(self, puuid: str, guild_id: int, after: int) -> list[SessionGame]:

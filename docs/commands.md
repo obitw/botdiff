@@ -18,6 +18,7 @@ A Riot ID is a name and a tag: `Faker#T1`. For a player who is **already tracked
 | `/champion` | Your stats on a champion against the average at your rank | everyone |
 | `/compare` | Two players face to face | everyone |
 | `/leaderboard` | This week's leaderboard | everyone |
+| `/recap` | The server's 2026 in pictures | everyone |
 | `/goal` | Rank goals | see [Rank goals](#rank-goals) |
 | `/pronos` | Prediction ranking | everyone |
 | `/setup_channel` | Choose the alert channel | managers |
@@ -117,6 +118,14 @@ Compares both players' rank and stats, over the ranked and normal games among th
 See [what counts](how-it-works.md#weekly-leaderboard).
 
 ![/leaderboard](images/leaderboard.png){ width="520" }
+
+### `/recap` — the server's year
+
+Games, win rate, playtime, pentas, awards and final ranks for 2026, for everyone tracked on the server. Ranked and normal games count, even those played before the player was added.
+
+The bot fetches the games from Riot at night, so the recap takes a few nights to be ready. Until then, the command shows the progress.
+
+![/recap](images/recap.png){ width="520" }
 
 ### `/pronos` — prediction ranking
 

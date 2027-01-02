@@ -15,6 +15,7 @@ This page covers the public BotDiff bot and this website. BotDiff is run by its 
 - Riot ID (name and tag) and PUUID, the identifier Riot gives to the account;
 - Solo/Duo and Flex rank, with LP, the LP history and the end-of-season rank;
 - games played since the account was added: result, date, duration, queue, champion, kills, deaths, assists, vision score, team, LP won or lost;
+- the ranked and normal games of 2026, even from before the account was added, for `/recap`: result, date, duration, champion, deaths, pentakills, team;
 - what the alerts need: current streak, last game seen, game in progress, last session recap;
 - the rank goal, if there is one: target, deadline, progress.
 
@@ -59,7 +60,7 @@ The bot's database is on the server that runs it.
 | Data | Kept |
 | --- | --- |
 | Tracked account, games, rank, goal | until the account is removed with `/remove` |
-| LP history, end-of-season rank | until no server tracks the account anymore |
+| LP history, end-of-season rank, 2026 games | until no server tracks the account anymore |
 | Link with a Discord member | until `/unlink`, or the account's removal |
 | Votes on games | no automatic deletion |
 | Server settings | no automatic deletion |
