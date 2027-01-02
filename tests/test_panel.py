@@ -183,6 +183,34 @@ async def test_retire_pendant_un_cycle_pas_reposte(tracked_bot, cmds, db, channe
     assert len(channel.sent) == 1 and db.get_panel(GUILD_ID) is None
 
 
+async def test_retire_pendant_le_nouvel_envoi(tracked_bot, cmds, db, channel, monkeypatch) -> None:
+    await panel(tracked_bot, cmds)
+    channel.deleted.add(db.get_panel(GUILD_ID)[1])
+    send = channel.send
+
+    async def slow_send(**message):
+        db.delete_panel(GUILD_ID)
+        return await send(**message)
+
+    monkeypatch.setattr(channel, "send", slow_send)
+    await tracked_bot.panels.update_all({}, NOW)
+    assert db.get_panel(GUILD_ID) is None
+    assert len(channel.sent) == 2 and len(channel.deleted) == 2  # le message en trop est supprimé
+
+
+async def test_deux_commandes_en_meme_temps_un_seul_panneau(tracked_bot, cmds, db, channel) -> None:
+    send = channel.send
+
+    async def slow_send(**message):
+        await asyncio.sleep(0)
+        return await send(**message)
+
+    channel.send = slow_send
+    await asyncio.gather(panel(tracked_bot, cmds), panel(tracked_bot, cmds))
+    assert len(channel.sent) == 2 and len(channel.deleted) == 1
+    assert db.get_panel(GUILD_ID)[1] not in channel.deleted
+
+
 async def test_message_du_panneau_pas_supprimable(tracked_bot, cmds, db, channel) -> None:
     await panel(tracked_bot, cmds)
     channel.edit_error = discord.Forbidden(types.SimpleNamespace(status=403, reason="Forbidden"), "no")
@@ -192,6 +220,9 @@ async def test_message_du_panneau_pas_supprimable(tracked_bot, cmds, db, channel
 
 
 async def test_refus(bot, cmds, db, channel, channel_2, monkeypatch) -> None:
+    it = await panel(bot, cmds)
+    assert it.sent[0]["content"] == "❌ Choisis d'abord le salon des alertes avec `/setup_channel`."
+    db.set_channel(GUILD_ID, 999)  # salon supprimé depuis
     it = await panel(bot, cmds)
     assert it.sent[0]["content"] == "❌ Choisis d'abord le salon des alertes avec `/setup_channel`."
     db.set_channel(GUILD_ID, CHANNEL_ID)
@@ -313,4 +344,7 @@ async def test_emojis_trop_lents_n_arretent_pas_le_panneau(bot, monkeypatch) -> 
     assert list(await bot.icons.load(["Ahri", "MonkeyKing"], [])) == ["Ahri"]
     monkeypatch.setattr(bot, "create_application_emoji", create)
     monkeypatch.setattr("emojis.TIMEOUT_S", 20)
+    # Pause : les panneaux suivants n'attendent pas à leur tour.
+    assert list(await bot.icons.load(["MonkeyKing"], [])) == ["Ahri"]
+    bot.icons._paused_until = 0
     assert list(await bot.icons.load(["MonkeyKing"], [])) == ["Ahri", "MonkeyKing"]

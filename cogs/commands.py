@@ -324,8 +324,8 @@ class CommandsCog(GoalCommands, commands.Cog):
     ) -> None:
         assert interaction.guild_id is not None and interaction.channel_id is not None
         guild_id, lang, db = interaction.guild_id, self.lang(interaction), self.bot.db
-        old = db.get_panel(guild_id)
         if action is not None and action.value == "remove":
+            old = db.get_panel(guild_id)
             if old is None:
                 raise UserFacingError("panel_none")
             await interaction.response.defer(ephemeral=True, thinking=True)
@@ -334,7 +334,8 @@ class CommandsCog(GoalCommands, commands.Cog):
             await interaction.followup.send(t(lang, "panel_removed" if deleted else "panel_removed_by_hand"))
             return
 
-        if db.get_channel(guild_id) is None:
+        alerts = db.get_channel(guild_id)
+        if alerts is None or self.bot.get_channel(alerts) is None:  # salon supprimé : serveur plus suivi
             raise UserFacingError("panel_needs_channel")
         target_id = interaction.channel_id if channel is None else channel.id
         perms = interaction.app_permissions if channel is None else channel.permissions_for(channel.guild.me)
@@ -350,8 +351,6 @@ class CommandsCog(GoalCommands, commands.Cog):
         except discord.HTTPException as exc:
             logger.warning("Panneau refusé par Discord (serveur %s) : %s", guild_id, exc)
             raise UserFacingError("panel_failed", channel=target_id) from exc
-        if old is not None:  # un seul panneau par serveur
-            await self.bot.panels.delete(old)
         await interaction.followup.send(t(lang, "panel_set", channel=target_id))
 
     @app_commands.guild_only()

@@ -60,11 +60,28 @@ class Panels:
                 logger.exception("Erreur inattendue (panneau) pour le serveur %s", guild_id)
 
     async def post(self, guild_id: int, channel: Any, now: float | None = None) -> None:
-        """Poste un nouveau panneau, retenu à la place de l'ancien."""
-        now = time.time() if now is None else now
-        message = await channel.send(embeds=await self._embeds(guild_id, now), allowed_mentions=NO_PING)
+        """Poste un nouveau panneau et supprime l'ancien : un seul par serveur."""
+        message = await self._send(guild_id, channel, time.time() if now is None else now)
+        # Relu après l'envoi, qui peut durer : un autre /setup_panel a pu passer entre-temps.
+        old = self.bot.db.get_panel(guild_id)
         self.bot.db.save_panel(guild_id, channel.id, message.id)
+        if old is not None:
+            await self.delete(old)
+
+    async def _repost(self, guild_id: int, place: tuple[int, int], channel: Any, now: float) -> None:
+        """Remplace un panneau supprimé à la main, sauf si /setup_panel l'a déplacé ou retiré entre-temps."""
+        if self.bot.db.get_panel(guild_id) != place:
+            return
+        message = await self._send(guild_id, channel, now)
+        if self.bot.db.get_panel(guild_id) != place:
+            await self.delete((channel.id, message.id))
+            return
+        self.bot.db.save_panel(guild_id, channel.id, message.id)
+
+    async def _send(self, guild_id: int, channel: Any, now: float) -> discord.Message:
+        message = await channel.send(embeds=await self._embeds(guild_id, now), allowed_mentions=NO_PING)
         log_event("panel", guild_id=guild_id)
+        return message
 
     async def delete(self, panel: tuple[int, int]) -> bool:
         """Supprime le message d'un panneau. False si Discord refuse."""
@@ -91,9 +108,7 @@ class Panels:
             async with asyncio.timeout(EDIT_TIMEOUT_S):
                 await channel.get_partial_message(place[1]).edit(embeds=embeds, allowed_mentions=NO_PING)
         except discord.NotFound:
-            # Supprimé à la main : on le reposte, sauf si /setup_panel vient de le déplacer ou de le retirer.
-            if self.bot.db.get_panel(guild_id) == place:
-                await self.post(guild_id, channel, now)
+            await self._repost(guild_id, place, channel, now)
 
     async def _embeds(self, guild_id: int, now: float) -> list[discord.Embed]:
         db = self.bot.db
