@@ -168,8 +168,8 @@ async def test_resultat_dans_l_alerte_de_fin(tracked_bot, tracking, riot, channe
     await tracking.run_cycle()
     end = next(m for m in channel.sent if "✅" in (m["content"] or ""))
     right, wrong = (line.split(" · ") for line in end["content"].split("\n")[-2:])
-    assert right[0] == "✅ Vote **win** : <@1> (+2)" and right[1] in variants_of("prediction_upset")
-    assert wrong[0] == "🤡 Vote **lose** : <@2>, <@3>"
+    assert right[0] == "✅ <@1> (+2)" and right[1] in variants_of("prediction_win_upset")
+    assert wrong[0] == "🤡 <@2>, <@3>"
     assert wrong[1] in variants_of("prediction_lose_wrong")
     assert end["allowed_mentions"].users is False  # personne n'est notifié
 
@@ -227,18 +227,20 @@ def result_text(votes: list[SettledVote], winner: int, teams: set[int], lang: st
 @pytest.mark.parametrize(
     "right, winner, teams, line, key",
     [
-        (True, 100, {100}, "✅ Vote **win** : <@1> (+1)", "prediction_win_right"),
-        (False, 200, {100}, "🤡 Vote **win** : <@1>", "prediction_win_wrong"),
-        (True, 100, {200}, "✅ Vote **lose** : <@1> (+1)", "prediction_lose_right"),
-        (False, 200, {200}, "🤡 Vote **lose** : <@1>", "prediction_lose_wrong"),
-        (True, 200, {100, 200}, "✅ Vote **rouges** : <@1> (+1)", "prediction_side_right"),
-        (False, 200, {100, 200}, "🤡 Vote **bleus** : <@1>", "prediction_side_wrong"),
+        (True, 100, {100}, "✅ <@1> (+1)", "prediction_win_right"),
+        (False, 200, {100}, "🤡 <@1>", "prediction_win_wrong"),
+        (True, 100, {200}, "✅ <@1> (+1)", "prediction_lose_right"),
+        (False, 200, {200}, "🤡 <@1>", "prediction_lose_wrong"),
+        (True, 100, {100}, "✅ <@1> (+2)", "prediction_win_upset"),
+        (True, 200, {100}, "✅ <@1> (+2)", "prediction_lose_upset"),
+        (True, 200, {100, 200}, "✅ <@1> (+1)", "prediction_side_right"),
+        (False, 200, {100, 200}, "🤡 <@1>", "prediction_side_wrong"),
     ],
 )
-def test_qui_a_vote_quoi(right, winner, teams, line, key) -> None:
-    votes = [SettledVote(1, right, int(right))]
-    if not right:  # un bon vote en face : la majorité ne s'est pas trompée
-        votes.append(SettledVote(2, True, 1))
+def test_la_phrase_depend_du_vote(right, winner, teams, line, key) -> None:
+    upset = key.endswith("upset")
+    votes = [SettledVote(1, right, 2 if upset else int(right))]
+    votes += [SettledVote(user, False, 0) for user in (2, 3) if upset]
     found = next(text for text in result_text(votes, winner, teams).split("\n") if "<@1>" in text)
     vote, comment = found.split(" · ")
     assert vote == line and comment in variants_of(key)

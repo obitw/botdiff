@@ -131,7 +131,7 @@ def prediction_result_text(
     guild_id: int,
     lang: str = DEFAULT_LANGUAGE,
 ) -> str:
-    """Qui a voté quoi, et une phrase selon le résultat ; vide si personne n'a voté.
+    """Qui avait raison, avec une phrase qui fait comprendre le vote ; vide si personne n'a voté.
 
     `teams` : équipes des joueurs suivis, comme pour les boutons de vote.
     """
@@ -141,18 +141,15 @@ def prediction_result_text(
     for right, voters in groups.items():
         if not voters:
             continue
-        team = winner if right else RED if winner == BLUE else BLUE
         outcome = "right" if right else "wrong"
         if len(teams) > 1:
-            choice, key = "blue" if team == BLUE else "red", f"prediction_side_{outcome}"
+            key = f"prediction_side_{outcome}"
         else:
-            choice = "win" if team in teams else "lose"
-            key = f"prediction_{choice}_{outcome}"
-        comment = picker.pick(guild_id, lang, "prediction_upset" if right and upset else key)
-        label = t(lang, f"prediction_{choice}").lower()
-        points = voters[0].points
-        line = f"prediction_{outcome}"
-        lines.append(t(lang, line, choice=label, names=_names(voters), points=points, comment=comment))
+            choice = "win" if right == (winner in teams) else "lose"
+            key = f"prediction_{choice}_{'upset' if right and upset else outcome}"
+        comment = picker.pick(guild_id, lang, key)
+        names, points = _names(voters), voters[0].points
+        lines.append(t(lang, f"prediction_{outcome}", names=names, points=points, comment=comment))
     return "\n".join(lines)
 
 

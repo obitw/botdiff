@@ -62,9 +62,9 @@ Le bot se moque gentiment, pour faire rire le salon : les autres lisent l'alerte
 | `game_versus` | Fin de partie : les joueurs suivis étaient dans des équipes opposées | `{names}` |
 | `game_remake` | `/test_alert` sur un remake, un joueur ou plusieurs (au moins 15 formulations) | `{names}` |
 | `worst_player` | Deuxième ligne de l'alerte de fin de partie, si un joueur suivi a la pire note de la partie, gagnée ou perdue (tous les modes : ni LP, ni lane, ni résultat). Commence toujours par « Pire joueur de la game. », puis une pique courte et méchante sur son jeu. Ni pseudo, ni KDA, ni note : ils sont déjà affichés | aucun (à plusieurs joueurs suivis, le bot ajoute le pseudo devant) |
-| `prediction_win_right` / `prediction_win_wrong` | Alerte de fin, après « Vote **win** : @membres » : le joueur a gagné / perdu (au moins 15 formulations pour tous les `prediction_*`). Un ou plusieurs votants : rester au neutre (« Ça y croyait pourtant ») | aucun |
-| `prediction_lose_right` / `prediction_lose_wrong` | Pareil après « Vote **lose** » : le joueur a perdu / gagné | aucun |
-| `prediction_upset` | Bon vote alors que la majorité s'est trompée (+2) | aucun |
+| `prediction_win_right` / `prediction_win_wrong` | Alerte de fin, après les membres qui ont voté win : le joueur a gagné / perdu. Le vote n'est pas écrit : **la phrase doit le faire comprendre** (« Ça y croyait pourtant »). Un ou plusieurs votants : rester au neutre. Au moins 15 formulations pour tous les `prediction_*` | aucun |
+| `prediction_lose_right` / `prediction_lose_wrong` | Pareil pour un vote lose : le joueur a perdu / gagné | aucun |
+| `prediction_win_upset` / `prediction_lose_upset` | Bon vote (win / lose) alors que la majorité s'est trompée (+2) | aucun |
 | `prediction_side_right` / `prediction_side_wrong` | Vote bleus ou rouges, quand les joueurs suivis s'affrontent | aucun |
 | `rank_up` / `rank_down` | Montée / descente de division dans le même tier (Gold II → Gold I) | `{name}` (en gras), `{old}`, `{new}` (« Gold I ») |
 | `rank_down_last` | Descente en division IV : le tier d'en dessous approche (Emerald III → Emerald IV ; au moins 15 formulations) | `{name}` (en gras), `{old}`, `{new}`, `{below}` (« le Platine », « l'Or » : article compris, donc jamais en début de phrase ni après « de ») |

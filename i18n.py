@@ -229,12 +229,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "This is your game. Play it instead of voting.",
     },
     "prediction_right": {
-        "fr": "✅ Vote **{choice}** : {names} (+{points}) · {comment}",
-        "en": "✅ Voted **{choice}**: {names} (+{points}) · {comment}",
+        "fr": "✅ {names} (+{points}) · {comment}",
+        "en": "✅ {names} (+{points}) · {comment}",
     },
     "prediction_wrong": {
-        "fr": "🤡 Vote **{choice}** : {names} · {comment}",
-        "en": "🤡 Voted **{choice}**: {names} · {comment}",
+        "fr": "🤡 {names} · {comment}",
+        "en": "🤡 {names} · {comment}",
     },
     "predictions_title": {"fr": "Classement des pronos", "en": "Prediction ranking"},
     "predictions_line": {
