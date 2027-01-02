@@ -36,6 +36,7 @@ Then, on the Discord server: `/setup_channel` in the alert channel, then `/add` 
 | `BOTDIFF_TIMEZONE` | `Europe/Paris` | Time zone of the leaderboard and the daily messages |
 | `BOTDIFF_FORCE_SYNC` | | `1` to send the slash commands to Discord again at startup |
 | `BACKUP_WEBHOOK` | | Discord webhook for [backups](#database-backups) (optional) |
+| `GUILDS_WEBHOOK` | | Discord webhook told when the bot is added to or removed from a server, with the list of servers at each start (optional) |
 
 ## Docker
 

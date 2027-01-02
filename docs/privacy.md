@@ -22,6 +22,8 @@ This page covers the public BotDiff bot and this website. BotDiff is run by its 
 
 **About each Discord server**: its ID, the alert channel's ID, the live panel's channel and message IDs, the language and the settings.
 
+When the bot is added to or removed from a server, the server's name, ID, member count and language are sent to a private Discord channel. The list of servers, with their number of tracked players, is also sent there at each start.
+
 Anyone who can use `/add` on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with `/settings`.
 
 ## Messages and logs
@@ -63,7 +65,7 @@ The bot's database is on the server that runs it.
 | Server settings | no automatic deletion |
 | Details of finished games (cache) | no automatic deletion |
 | Riot ID and region (cache) | used for 24 hours, then refreshed on the next request; the old entry isn't always erased right away |
-| Backups | no automatic deletion |
+| Backups, messages about the bot's servers | no automatic deletion |
 | Technical logs | no duration set by the bot |
 
 **Backups**: a copy of the database (not of the cache) is sent every night, and each time the bot starts, to a private Discord channel. Another copy is made when the bot changes its Riot API key, and also stays on its server. Data that has just been deleted therefore remains in the earlier backups.
