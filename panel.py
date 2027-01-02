@@ -122,6 +122,6 @@ class Panels:
             now,
             self.bot.icons,
             db.get_language(guild_id),
-            # Spectator en panne, ou bot qui vient de démarrer. Un compte introuvable ne compte pas.
-            incomplete=any(p.puuid not in self.games for p in players if p.puuid not in stale),
+            # Spectator en panne, ou bot qui vient de démarrer. Un compte introuvable (avec une raison) ne compte pas.
+            incomplete=any(p.puuid not in self.games for p in players if not stale.get(p.puuid)),
         )

@@ -260,6 +260,17 @@ async def test_spectator_en_panne(tracked_bot, cmds, tracking, riot, channel) ->
     assert "**Alice**" in lines[0] and lines[1:] == ["-# Il manque peut-être des games."]
 
 
+async def test_changement_de_cle_riot(tracked_bot, cmds, tracking, db, channel) -> None:
+    await panel(tracked_bot, cmds)
+    db.mark_all_stale()  # PUUID pas encore remplacés : on ne sait pas qui joue
+    await tracking.run_cycle(NOW)
+    assert last_edit(channel)[0] == "-# Il manque peut-être des games."
+    for puuid in (PA, PB):  # introuvables : on n'en saura pas plus
+        db.set_stale_reason(puuid, "introuvable")
+    await tracking.run_cycle(NOW + 120)
+    assert last_edit(channel)[0] == "Personne en game."
+
+
 async def test_partie_deja_finie_pas_affichee(tracked_bot, cmds, tracking, riot, channel) -> None:
     """Spectator donne encore la partie dont l'alerte de fin vient de partir."""
     await panel(tracked_bot, cmds)
