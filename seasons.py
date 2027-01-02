@@ -15,6 +15,10 @@ SEASON_SAVE_UNTIL = SEASON_END + timedelta(hours=12)
 # Au-delà, le rang d'avant un reset est celui d'une autre saison.
 SEASON_FORGOTTEN = SEASON_END + timedelta(days=90)
 
+# Le decay ne touche que les rangs Diamant et plus, et s'arrête en Émeraude.
+DECAY_FROM = TIER_ORDER["DIAMOND"] * 4
+DECAY_TO = TIER_ORDER["EMERALD"] * 4
+
 
 def _divisions(rank: Rank) -> int:
     """Nombre de divisions depuis Iron IV. Master et au-dessus n'en font qu'une."""
@@ -34,6 +38,8 @@ def season_reset(old: Rank | None, new: Rank, games: int = 1) -> bool:
         return False
     if new.season_games is not None and new.season_games <= games:
         return True  # toutes les parties de la saison sont là : l'ancien rang date d'avant
+    if _divisions(old) >= DECAY_FROM and _divisions(new) >= DECAY_TO:
+        return False  # longue pause en Diamant ou plus : un reset ramène bien plus bas
     return _divisions(old) - _divisions(new) > games
 
 

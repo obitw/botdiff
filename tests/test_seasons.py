@@ -65,6 +65,8 @@ def reset(riot, puuid: str, match_id: str, games: int = 1, rank=IRON, lp: int = 
         (Rank("PLATINUM", "IV", 0), Rank("GOLD", "I", 75, 201), 1, False),
         (Rank("MASTER", "I", 0), Rank("DIAMOND", "I", 75, 201), 1, False),
         (Rank("CHALLENGER", "I", 900), Rank("MASTER", "I", 300, 201), 1, False),
+        (Rank("DIAMOND", "II", 40), Rank("DIAMOND", "IV", 10, 151), 1, False),  # decay, puis une partie
+        (Rank("DIAMOND", "I", 40), Rank("PLATINUM", "I", 10, 151), 1, True),
         (Rank("SILVER", "IV", 0), Rank("PLATINUM", "IV", 0, 201), 1, False),  # une montée
         (Rank("GOLD", "II", 0), Rank("GOLD", "IV", 75, 205), 5, False),  # cinq défaites, bot arrêté
         (
