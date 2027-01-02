@@ -796,6 +796,7 @@
 </ul>
 <p><strong>Sur les membres Discord</strong> : l'ID Discord d'un membre lié à un compte suivi (bouton « C'est mon compte », ou <code>/add</code> avec un membre), et celui d'un membre qui vote sur une partie : son choix, la date et le résultat. Rien n'est enregistré dans la base pour les autres membres.</p>
 <p><strong>Sur chaque serveur Discord</strong> : son ID, l'ID du salon des alertes, ceux du salon et du message du panneau en direct, la langue et les réglages.</p>
+<p>Quand le bot est ajouté ou retiré d'un serveur, le nom du serveur, son ID, son nombre de membres et sa langue sont envoyés dans un salon Discord privé. La liste des serveurs, avec leur nombre de joueurs suivis, y est aussi envoyée à chaque démarrage.</p>
 <p>Toute personne qui peut utiliser <code>/add</code> sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec <code>/settings</code>.</p>
 <h2 id="messages-et-logs">Messages et logs<a class="headerlink" href="#messages-et-logs" title="Permanent link">&para;</a></h2>
 <p>Le bot ne lit pas les conversations du serveur : Discord ne lui transmet que le contenu des messages qui le mentionnent, et de ceux qu'on lui envoie en privé. Il n'enregistre pas ces messages dans sa base.</p>
@@ -856,7 +857,7 @@
 <td>utilisés 24 heures, puis actualisés à la demande suivante ; l'ancienne entrée n'est pas toujours effacée tout de suite</td>
 </tr>
 <tr>
-<td>Sauvegardes</td>
+<td>Sauvegardes, messages sur les serveurs du bot</td>
 <td>pas de suppression automatique</td>
 </tr>
 <tr>

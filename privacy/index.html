@@ -796,6 +796,7 @@
 </ul>
 <p><strong>About Discord members</strong>: the Discord ID of a member linked to a tracked account ("That's my account" button, or <code>/add</code> with a member), and of a member who votes on a game: their choice, the date and the result. Nothing is stored in the database for other members.</p>
 <p><strong>About each Discord server</strong>: its ID, the alert channel's ID, the live panel's channel and message IDs, the language and the settings.</p>
+<p>When the bot is added to or removed from a server, the server's name, ID, member count and language are sent to a private Discord channel. The list of servers, with their number of tracked players, is also sent there at each start.</p>
 <p>Anyone who can use <code>/add</code> on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with <code>/settings</code>.</p>
 <h2 id="messages-and-logs">Messages and logs<a class="headerlink" href="#messages-and-logs" title="Permanent link">&para;</a></h2>
 <p>The bot doesn't read the server's conversations: Discord only gives it the content of messages that mention it, and of those sent to it privately. It does not save these messages in its database.</p>
@@ -856,7 +857,7 @@
 <td>used for 24 hours, then refreshed on the next request; the old entry isn't always erased right away</td>
 </tr>
 <tr>
-<td>Backups</td>
+<td>Backups, messages about the bot's servers</td>
 <td>no automatic deletion</td>
 </tr>
 <tr>
