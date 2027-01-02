@@ -109,7 +109,8 @@ En plus des logs classiques, le bot écrit des lignes JSON pour la supervision :
 
 1. Crée une branche depuis `main` : `git switch -c feat/ma-fonctionnalite`.
 2. Ouvre une PR avec un titre clair et un préfixe, par exemple `feat: awards de la semaine`. Il décide du [numéro de version](installation.md#versions) et apparaît dans l'annonce.
-3. Quand le check `tests` est vert, merge-la toi-même : le bot est déployé automatiquement.
+3. Une IA relit la PR et commente les lignes en cause. Corrige ce qu'elle marque 🔴, ou réponds-lui si elle se trompe.
+4. Quand le check `tests` est vert, merge-la toi-même : le bot est déployé automatiquement.
 
 ## Documentation en ligne
 

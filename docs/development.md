@@ -109,7 +109,8 @@ On top of the usual logs, the bot writes JSON lines for monitoring:
 
 1. Create a branch from `main`: `git switch -c feat/my-feature`.
 2. Open a PR with a clear title and a prefix, for example `feat: weekly awards`. It decides the [version number](installation.md#versions) and appears in the announcement.
-3. When the `tests` check is green, merge it yourself: the bot is deployed automatically.
+3. An AI reviews the PR and comments on the lines at fault. Fix what it marks 🔴, or reply if it is wrong.
+4. When the `tests` check is green, merge it yourself: the bot is deployed automatically.
 
 ## Online documentation
 
