@@ -592,6 +592,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#setup_panel-live-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /setup_panel — live panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#language-bot-language" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -961,6 +972,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#setup_panel-live-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        /setup_panel — live panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#language-bot-language" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1097,6 +1119,11 @@
 <td>managers</td>
 </tr>
 <tr>
+<td><code>/setup_panel</code></td>
+<td>Post a live panel: who is in game, and the ranking</td>
+<td>managers</td>
+</tr>
+<tr>
 <td><code>/language</code></td>
 <td>Bot language on the server</td>
 <td>managers</td>
@@ -1179,6 +1206,11 @@
 "Send Messages", "Embed Links", "Attach Files" and "Manage Webhooks".
 Without it, commands reply but alerts never arrive.</p>
 </div>
+<h3 id="setup_panel-live-panel"><code>/setup_panel</code> — live panel<a class="headerlink" href="#setup_panel-live-panel" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/setup_panel [channel:#ranking] [action:Remove the panel]
+</code></pre></div>
+<p>Posts the <a href="../how-it-works/#live-panel">live panel</a> in this channel, or in the one you choose. One panel per server: running it again moves it.</p>
+<p>If the message is deleted, the bot posts it again. To get rid of it, use <code>action:Remove the panel</code>.</p>
 <h3 id="language-bot-language"><code>/language</code> — bot language<a class="headerlink" href="#language-bot-language" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>/language language:English
 </code></pre></div>
