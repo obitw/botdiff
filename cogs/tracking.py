@@ -752,9 +752,12 @@ class TrackingCog(commands.Cog):
         sender = await self.bot.senders.get(channel, refs)
         intro = alert_text(match, refs, self.bot.variants, guild_id, lang, sender is not None, streaks, lp)
         if game_id is not None:
-            votes = self.bot.db.settle_predictions(guild_id, game_id, winning_team(match), match.ended_at)
-            if votes:
-                intro = f"{intro}\n{prediction_result_text(votes, lang)}"
+            winner = winning_team(match)
+            votes = self.bot.db.settle_predictions(guild_id, game_id, winner, match.ended_at)
+            if votes and winner is not None:
+                teams = {part.team_id for p in players if (part := match.participant(p.puuid)) is not None}
+                result = prediction_result_text(votes, winner, teams, self.bot.variants, guild_id, lang)
+                intro = f"{intro}\n{result}"
         what = f"l'alerte du match {match.match_id}"
         message = card_message(embeds, files, view, intro)
         # Un webhook ne peut pas répondre à un message.

@@ -8,6 +8,7 @@ import discord
 import pytest
 
 from embeds.predictions import PredictionButton, prediction_result_text, prediction_view
+from i18n import VariantPicker
 from models import LiveGame, Match
 from predictions import SettledVote, predictable_teams, ranking, settle, winning_team
 
@@ -23,6 +24,7 @@ from .conftest import (
     buttons_of,
     invoke,
     make_live_game,
+    variants_of,
 )
 
 AHRI = 103
@@ -164,8 +166,11 @@ async def test_resultat_dans_l_alerte_de_fin(tracked_bot, tracking, riot, channe
     await click(tracked_bot, live, 1, 3)
     finish(riot)
     await tracking.run_cycle()
-    end = next(m for m in channel.sent if "Contre tout le monde" in (m["content"] or ""))
-    assert end["content"].endswith("🔮 Contre tout le monde : <@1> (+2)\n🤡 À côté : <@2>, <@3>")
+    end = next(m for m in channel.sent if "✅" in (m["content"] or ""))
+    right, wrong = (line.split(" · ") for line in end["content"].split("\n")[-2:])
+    assert right[0] == "✅ Vote **win** : <@1> (+2)" and right[1] in variants_of("prediction_upset")
+    assert wrong[0] == "🤡 Vote **lose** : <@2>, <@3>"
+    assert wrong[1] in variants_of("prediction_lose_wrong")
     assert end["allowed_mentions"].users is False  # personne n'est notifié
 
     late = await click(tracked_bot, live, 0, 4)
@@ -211,9 +216,32 @@ async def test_pronos_coupes(tracked_bot, tracking, riot, channel, db) -> None:
 
 
 def test_beaucoup_de_votants() -> None:
-    text = prediction_result_text([SettledVote(i, True, 1) for i in range(13)])
-    assert text.endswith("<@9>, +3 (+1)")
-    assert prediction_result_text([]) == ""
+    assert "<@9>, +3 (+1) · " in result_text([SettledVote(i, True, 1) for i in range(13)], 100, {100})
+    assert result_text([], 100, {100}) == ""
+
+
+def result_text(votes: list[SettledVote], winner: int, teams: set[int], lang: str = "fr") -> str:
+    return prediction_result_text(votes, winner, teams, VariantPicker(), GUILD_ID, lang)
+
+
+@pytest.mark.parametrize(
+    "right, winner, teams, line, key",
+    [
+        (True, 100, {100}, "✅ Vote **win** : <@1> (+1)", "prediction_win_right"),
+        (False, 200, {100}, "🤡 Vote **win** : <@1>", "prediction_win_wrong"),
+        (True, 100, {200}, "✅ Vote **lose** : <@1> (+1)", "prediction_lose_right"),
+        (False, 200, {200}, "🤡 Vote **lose** : <@1>", "prediction_lose_wrong"),
+        (True, 200, {100, 200}, "✅ Vote **rouges** : <@1> (+1)", "prediction_side_right"),
+        (False, 200, {100, 200}, "🤡 Vote **bleus** : <@1>", "prediction_side_wrong"),
+    ],
+)
+def test_qui_a_vote_quoi(right, winner, teams, line, key) -> None:
+    votes = [SettledVote(1, right, int(right))]
+    if not right:  # un bon vote en face : la majorité ne s'est pas trompée
+        votes.append(SettledVote(2, True, 1))
+    found = next(text for text in result_text(votes, winner, teams).split("\n") if "<@1>" in text)
+    vote, comment = found.split(" · ")
+    assert vote == line and comment in variants_of(key)
 
 
 async def test_commande_pronos(bot, cmds, db) -> None:

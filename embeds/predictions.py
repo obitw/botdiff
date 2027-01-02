@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import discord
 
-from i18n import DEFAULT_LANGUAGE, t
+from i18n import DEFAULT_LANGUAGE, VariantPicker, t
 from predictions import BLUE, RED, Predictor, SettledVote
 
 from .utils import COLOR_INFO
@@ -123,15 +123,36 @@ def _names(votes: list[SettledVote]) -> str:
     return f"{names}, +{len(votes) - MAX_NAMES}" if len(votes) > MAX_NAMES else names
 
 
-def prediction_result_text(votes: list[SettledVote], lang: str = DEFAULT_LANGUAGE) -> str:
-    """Qui avait raison, qui s'est trompé ; vide si personne n'a voté."""
-    right, wrong = [v for v in votes if v.right], [v for v in votes if not v.right]
+def prediction_result_text(
+    votes: list[SettledVote],
+    winner: int,
+    teams: set[int],
+    picker: VariantPicker,
+    guild_id: int,
+    lang: str = DEFAULT_LANGUAGE,
+) -> str:
+    """Qui a voté quoi, et une phrase selon le résultat ; vide si personne n'a voté.
+
+    `teams` : équipes des joueurs suivis, comme pour les boutons de vote.
+    """
+    groups = {True: [v for v in votes if v.right], False: [v for v in votes if not v.right]}
+    upset = len(groups[False]) > len(groups[True])
     lines = []
-    if right:
-        key = "prediction_upset" if len(wrong) > len(right) else "prediction_right"
-        lines.append(t(lang, key, names=_names(right), points=right[0].points))
-    if wrong:
-        lines.append(t(lang, "prediction_wrong", names=_names(wrong)))
+    for right, voters in groups.items():
+        if not voters:
+            continue
+        team = winner if right else RED if winner == BLUE else BLUE
+        outcome = "right" if right else "wrong"
+        if len(teams) > 1:
+            choice, key = "blue" if team == BLUE else "red", f"prediction_side_{outcome}"
+        else:
+            choice = "win" if team in teams else "lose"
+            key = f"prediction_{choice}_{outcome}"
+        comment = picker.pick(guild_id, lang, "prediction_upset" if right and upset else key)
+        label = t(lang, f"prediction_{choice}").lower()
+        points = voters[0].points
+        line = f"prediction_{outcome}"
+        lines.append(t(lang, line, choice=label, names=_names(voters), points=points, comment=comment))
     return "\n".join(lines)
 
 

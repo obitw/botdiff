@@ -26,7 +26,15 @@ MIN_VARIANTS = 25
 MAX_LENGTH = 120
 EMOJI = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u2793\u2795-\u27BF\u2B00-\u2BFF]")
 # Phrases affichées dans une carte, ou sous une ligne qui a déjà son emoji.
-WITHOUT_EMOJI = ("session_", "daily_lp_", "goal_set_", "goal_state_", "goal_inactive", "worst_player")
+WITHOUT_EMOJI = (
+    "session_",
+    "daily_lp_",
+    "goal_set_",
+    "goal_state_",
+    "goal_inactive",
+    "worst_player",
+    "prediction_",
+)
 # Phrases selon la performance (embeds.match.PERFORMANCE_SUFFIXES) : elles sortent moins souvent.
 MIN_PERFORMANCE_VARIANTS = 15
 PERFORMANCE_KEYS = {
@@ -39,6 +47,8 @@ PERFORMANCE_KEYS = {
 DAILY_KEYS = {"daily_lp_up", "daily_lp_down"}
 # Situations rares : descente en division IV, adversaires, remake.
 RARE_KEYS = {"rank_down_last", "game_started_versus", "game_remake"}
+# Une phrase courte après les votes, et plusieurs situations par partie.
+PREDICTION_KEYS = {key for key in MESSAGE_VARIANTS if key.startswith("prediction_")}
 
 
 def _fields(text: str) -> set[str]:
@@ -60,7 +70,7 @@ def test_fichier_de_messages(key: str) -> None:
     for lang, options in MESSAGE_VARIANTS[key].items():
         where = f"messages/{lang}/{key}.txt"
         base, contexts = split_key(key)
-        fewer = base in PERFORMANCE_KEYS | DAILY_KEYS | RARE_KEYS or "arena" in contexts
+        fewer = base in PERFORMANCE_KEYS | DAILY_KEYS | RARE_KEYS | PREDICTION_KEYS or "arena" in contexts
         minimum = MIN_PERFORMANCE_VARIANTS if fewer else MIN_VARIANTS
         assert len(options) >= minimum, f"{where} : {len(options)} formulations"
         duplicates = {text for text in options if options.count(text) > 1}
@@ -101,7 +111,7 @@ def _played_outside_ranked(key: str) -> bool:
     if key.endswith("_ranked") or split_key(key)[0] in DAILY_KEYS:
         return False
     return (
-        key in PERFORMANCE_KEYS
+        key in PERFORMANCE_KEYS | PREDICTION_KEYS
         or key == "worst_player"
         or any(context in VARIANT_MODES + VARIANT_MOMENTS for context in split_key(key)[1])
         or any(f"{key}_{mode}" in MESSAGE_VARIANTS for mode in VARIANT_MODES)
