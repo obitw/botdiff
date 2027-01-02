@@ -158,6 +158,44 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "👋 Tape `/help` pour voir mes commandes.",
         "en": "👋 Type `/help` to see my commands.",
     },
+    # ── Panneau (/setup_panel) ─────────────────────────────
+    "panel_live_title": {"fr": "🎮 En game", "en": "🎮 In game"},
+    "panel_ranking_title": {"fr": "🏆 Classement Solo/Duo", "en": "🏆 Solo/Duo ranking"},
+    "panel_nobody": {"fr": "Personne en game.", "en": "Nobody in game."},
+    "panel_no_players": {
+        "fr": "Aucun joueur suivi. Ajoute-en un avec `/add`.",
+        "en": "No tracked players. Add one with `/add`.",
+    },
+    "panel_loading": {"fr": "chargement", "en": "loading"},
+    "panel_incomplete": {
+        "fr": "Il manque peut-être des games.",
+        "en": "Some games may be missing.",
+    },
+    "panel_today": {"fr": "**{lp}** aujourd'hui", "en": "**{lp}** today"},
+    "panel_more": {"fr": "et {count} de plus", "en": "and {count} more"},
+    "panel_updated": {"fr": "Mis à jour {when}", "en": "Updated {when}"},
+    "panel_set": {
+        "fr": "✅ Panneau posté dans <#{channel}>. Il se met à jour tout seul.",
+        "en": "✅ Panel posted in <#{channel}>. It updates on its own.",
+    },
+    "panel_removed": {"fr": "✅ Panneau retiré.", "en": "✅ Panel removed."},
+    "panel_removed_by_hand": {
+        "fr": "✅ Le panneau ne sera plus mis à jour. Je n'ai pas pu supprimer son message : à toi de le faire.",
+        "en": "✅ The panel won't be updated anymore. I couldn't delete its message: that one's on you.",
+    },
+    "panel_none": {"fr": "Pas de panneau sur ce serveur.", "en": "There is no panel on this server."},
+    "panel_needs_channel": {
+        "fr": "Choisis d'abord le salon des alertes avec `/setup_channel`.",
+        "en": "Choose the alert channel first, with `/setup_channel`.",
+    },
+    "panel_missing_perms": {
+        "fr": "Je ne peux pas poster dans <#{channel}> : il me manque {perms}.",
+        "en": "I can't post in <#{channel}>: I'm missing {perms}.",
+    },
+    "panel_failed": {
+        "fr": "Impossible de poster dans <#{channel}>.",
+        "en": "I couldn't post in <#{channel}>.",
+    },
     # ── Réglages du serveur (/settings) ────────────────────
     "settings_title": {"fr": "**Réglages du serveur**", "en": "**Server settings**"},
     "settings_line": {"fr": "{label} : **{state}**", "en": "{label}: **{state}**"},
@@ -709,6 +747,14 @@ COMMAND_TEXTS_FR = {
     "This week": "Cette semaine",
     "Last week": "Semaine dernière",
     "Use this channel for end-of-game alerts.": "Définir ce salon comme canal d'alertes de fin de partie.",
+    "Live panel: who is in game, and the server's ranking.": (
+        "Panneau en direct : qui est en game, et le classement du serveur."
+    ),
+    "channel": "salon",
+    "Channel of the panel (this one by default)": "Salon du panneau (celui-ci par défaut)",
+    "Post the panel (by default) or remove it": "Poster le panneau (par défaut) ou le retirer",
+    "Post the panel": "Poster le panneau",
+    "Remove the panel": "Retirer le panneau",
     "Simulate an alert (to check how it looks).": "Simuler une alerte (pour tester le rendu).",
     "alert": "alerte",
     "Alert to simulate (end of game by default)": "Alerte à simuler (fin de partie par défaut)",

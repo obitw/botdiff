@@ -182,6 +182,14 @@ class CycleCache:
     async def active_game(self, puuid: str) -> LiveGame | None:
         return await self._get(("live", puuid), lambda: self.bot.riot.active_game(puuid))
 
+    def known_games(self) -> dict[str, LiveGame | None]:
+        """Parties en cours déjà demandées pendant ce cycle, par PUUID, sans les joueurs en erreur."""
+        return {
+            puuid: future.result()
+            for (kind, puuid), future in self._results.items()
+            if kind == "live" and future.done() and not future.cancelled() and future.exception() is None
+        }
+
     async def prefetch(self, puuids: set[str]) -> None:
         await asyncio.gather(
             *(self.match_ids(p) for p in puuids),
@@ -397,9 +405,6 @@ class TrackingCog(commands.Cog):
         # PUUID d'une ancienne clé Riot, pas encore remplacé : Riot le refuserait à chaque requête.
         stale = self.bot.db.stale_puuids()
         players = [p for p in self.bot.db.get_all_players() if p.puuid not in stale]
-        if not players:
-            return
-
         by_guild: dict[int, list[TrackedPlayer]] = defaultdict(list)
         for player in players:
             by_guild[player.guild_id].append(player)
@@ -430,6 +435,8 @@ class TrackingCog(commands.Cog):
             await self._refresh_riot_ids(players, cache.now)
         except Exception:
             logger.exception("Erreur inattendue (mise à jour des Riot ID)")
+
+        await self.bot.panels.update_all(cache.known_games(), cache.now)
 
         if cache.live_outages:
             logger.warning(

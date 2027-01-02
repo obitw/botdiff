@@ -20,7 +20,7 @@ Cette page concerne le bot public BotDiff et ce site. BotDiff est géré par ses
 
 **Sur les membres Discord** : l'ID Discord d'un membre lié à un compte suivi (bouton « C'est mon compte », ou `/add` avec un membre), et celui d'un membre qui vote sur une partie : son choix, la date et le résultat. Rien n'est enregistré dans la base pour les autres membres.
 
-**Sur chaque serveur Discord** : son ID, l'ID du salon des alertes, la langue et les réglages.
+**Sur chaque serveur Discord** : son ID, l'ID du salon des alertes, ceux du salon et du message du panneau en direct, la langue et les réglages.
 
 Toute personne qui peut utiliser `/add` sur un serveur peut y faire suivre un compte, y compris celui de quelqu'un d'autre. Les gérants du serveur peuvent le restreindre avec `/settings`.
 

@@ -58,6 +58,10 @@ Le bot annonce chaque montée ou descente de division, en Solo/Duo et en Flex. U
 
 ![Alerte tilt](images/tilt.webp){ width="560" loading="lazy" }
 
+## Panneau en direct
+
+[`/setup_panel`](commands.md#setup_panel-panneau-en-direct) poste un message que le bot met à jour **toutes les 2 minutes** : qui est en game (champion, file, depuis quand), et le classement **Solo/Duo** du serveur avec les LP gagnés ou perdus dans la journée.
+
 ## Récap de session
 
 Deux heures après sa dernière partie classée ou normale, le bot résume la session du joueur : ses parties, ses LP, son temps de jeu et un verdict (« il fallait s'arrêter », remontada…).

@@ -106,6 +106,7 @@ See [Installation](docs/installation.md) for the settings.
 | `/leaderboard` | This week's leaderboard |
 | `/goal` | Rank goals: set one, see one, whole server, give up |
 | `/setup_channel` 🔒 | Choose the alert channel |
+| `/setup_panel` 🔒 | Live panel: who is in game, and the server's ranking |
 | `/language` 🔒 | Bot language on the server |
 | `/settings` 🔒 | Server settings |
 | `/test_alert` 🔒 | See what an alert looks like |

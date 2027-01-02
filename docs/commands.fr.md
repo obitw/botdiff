@@ -21,6 +21,7 @@ Un Riot ID, c'est un pseudo et un tag : `Faker#T1`. Pour un joueur **déjà suiv
 | `/goal` | Objectifs de rang | voir [Objectifs de rang](#objectifs-de-rang) |
 | `/pronos` | Classement des pronos | tout le monde |
 | `/setup_channel` | Choisir le salon des alertes | gestionnaires |
+| `/setup_panel` | Poster un panneau en direct : qui est en game, et le classement | gestionnaires |
 | `/language` | Langue du bot sur le serveur | gestionnaires |
 | `/settings` | Voir ou changer les réglages du serveur | gestionnaires |
 | `/test_alert` | Voir à quoi ressemble une alerte | gestionnaires |
@@ -146,6 +147,16 @@ Tout le monde peut voir les objectifs. Un gestionnaire peut aussi fixer ou retir
     Dans *Modifier le salon → Permissions*, ajoutez le rôle **BotDiff**, avec « Voir le salon »,
     « Envoyer des messages », « Intégrer des liens », « Joindre des fichiers » et « Gérer les webhooks ».
     Sans ça, les commandes répondent mais les alertes n'arrivent jamais.
+
+### `/setup_panel` — panneau en direct
+
+```
+/setup_panel [salon:#classement] [action:Retirer le panneau]
+```
+
+Poste le [panneau en direct](how-it-works.md#panneau-en-direct) dans ce salon, ou dans celui de votre choix. Un seul panneau par serveur : relancer la commande le déplace.
+
+Si le message est supprimé, le bot le reposte. Pour s'en débarrasser : `action:Retirer le panneau`.
 
 ### `/language` — langue du bot
 

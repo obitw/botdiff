@@ -20,7 +20,7 @@ This page covers the public BotDiff bot and this website. BotDiff is run by its 
 
 **About Discord members**: the Discord ID of a member linked to a tracked account ("That's my account" button, or `/add` with a member), and of a member who votes on a game: their choice, the date and the result. Nothing is stored in the database for other members.
 
-**About each Discord server**: its ID, the alert channel's ID, the language and the settings.
+**About each Discord server**: its ID, the alert channel's ID, the live panel's channel and message IDs, the language and the settings.
 
 Anyone who can use `/add` on a server can have an account tracked there, including somebody else's. The server's managers can restrict this with `/settings`.
 

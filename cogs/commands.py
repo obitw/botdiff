@@ -57,6 +57,7 @@ AUTOCOMPLETE_LIMIT = 25  # maximum imposé par Discord
 TEST_SESSION_MATCHES = 10  # parties lues chez Riot pour /test_alert alert:Session recap
 # Ce qu'il faut au bot pour poster les alertes (texte, embeds, cartes en image).
 ALERT_PERMISSIONS = ("view_channel", "send_messages", "embed_links", "attach_files")
+PANEL_PERMISSIONS = ("view_channel", "send_messages", "embed_links")
 
 # Textes des commandes : en anglais, traduits pour les clients Discord en français (i18n.CommandTranslator).
 RIOT_ID_DESC = _("Riot name of the player (e.g. Faker or Faker#T1)")
@@ -298,6 +299,60 @@ class CommandsCog(GoalCommands, commands.Cog):
         if not perms.manage_webhooks:  # facultatif : sans elle, les alertes partent sous le nom du bot
             text = f"{text}\n-# {t(lang, 'channel_webhooks_hint')}"
         await interaction.response.send_message(text)
+
+    @app_commands.guild_only()
+    @app_commands.command(
+        name="setup_panel", description=_("Live panel: who is in game, and the server's ranking.")
+    )
+    @app_commands.rename(channel=_("channel"))
+    @app_commands.describe(
+        channel=_("Channel of the panel (this one by default)"),
+        action=_("Post the panel (by default) or remove it"),
+    )
+    @app_commands.choices(
+        action=[
+            app_commands.Choice(name=_("Post the panel"), value="post"),
+            app_commands.Choice(name=_("Remove the panel"), value="remove"),
+        ]
+    )
+    @app_commands.default_permissions(manage_guild=True)
+    async def setup_panel(
+        self,
+        interaction: discord.Interaction,
+        channel: discord.TextChannel | None = None,
+        action: app_commands.Choice[str] | None = None,
+    ) -> None:
+        assert interaction.guild_id is not None and interaction.channel_id is not None
+        guild_id, lang, db = interaction.guild_id, self.lang(interaction), self.bot.db
+        old = db.get_panel(guild_id)
+        if action is not None and action.value == "remove":
+            if old is None:
+                raise UserFacingError("panel_none")
+            await interaction.response.defer(ephemeral=True, thinking=True)
+            db.delete_panel(guild_id)  # d'abord : le cycle en cours ne doit pas le reposter
+            deleted = await self.bot.panels.delete(old)
+            await interaction.followup.send(t(lang, "panel_removed" if deleted else "panel_removed_by_hand"))
+            return
+
+        if db.get_channel(guild_id) is None:
+            raise UserFacingError("panel_needs_channel")
+        target_id = interaction.channel_id if channel is None else channel.id
+        perms = interaction.app_permissions if channel is None else channel.permissions_for(channel.guild.me)
+        missing = [t(lang, f"perm_{name}") for name in PANEL_PERMISSIONS if not getattr(perms, name)]
+        if missing:
+            raise UserFacingError("panel_missing_perms", channel=target_id, perms=", ".join(missing))
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        target = self.bot.get_channel(target_id)
+        try:
+            if target is None:
+                raise UserFacingError("panel_failed", channel=target_id)
+            await self.bot.panels.post(guild_id, target)
+        except discord.HTTPException as exc:
+            logger.warning("Panneau refusé par Discord (serveur %s) : %s", guild_id, exc)
+            raise UserFacingError("panel_failed", channel=target_id) from exc
+        if old is not None:  # un seul panneau par serveur
+            await self.bot.panels.delete(old)
+        await interaction.followup.send(t(lang, "panel_set", channel=target_id))
 
     @app_commands.guild_only()
     @app_commands.command(name="language", description=_("Change the bot's language on this server."))

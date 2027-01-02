@@ -21,6 +21,7 @@ A Riot ID is a name and a tag: `Faker#T1`. For a player who is **already tracked
 | `/goal` | Rank goals | see [Rank goals](#rank-goals) |
 | `/pronos` | Prediction ranking | everyone |
 | `/setup_channel` | Choose the alert channel | managers |
+| `/setup_panel` | Post a live panel: who is in game, and the ranking | managers |
 | `/language` | Bot language on the server | managers |
 | `/settings` | See or change the server's settings | managers |
 | `/test_alert` | See what an alert looks like | managers |
@@ -146,6 +147,16 @@ Run it **in the channel** that should receive the alerts. Without a channel, the
     In *Edit Channel → Permissions*, add the **BotDiff** role, with "View Channel",
     "Send Messages", "Embed Links", "Attach Files" and "Manage Webhooks".
     Without it, commands reply but alerts never arrive.
+
+### `/setup_panel` — live panel
+
+```
+/setup_panel [channel:#ranking] [action:Remove the panel]
+```
+
+Posts the [live panel](how-it-works.md#live-panel) in this channel, or in the one you choose. One panel per server: running it again moves it.
+
+If the message is deleted, the bot posts it again. To get rid of it, use `action:Remove the panel`.
 
 ### `/language` — bot language
 

@@ -26,6 +26,7 @@ async def test_chargement_des_extensions(bot) -> None:
             "remove",
             "settings",
             "setup_channel",
+            "setup_panel",
             "test_alert",
             "unlink",
         ]
